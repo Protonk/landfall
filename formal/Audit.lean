@@ -197,6 +197,7 @@ open Landfall.LastBit
 #check SixBit.covers_six_bits
 #check SixBit.target_residual
 #check SixBit.target_zero
+#check SixBit.target_zero_iff
 #check SixBit.origin_merge
 #check SixBit.observer_states
 #check SixBit.common_five_labels
@@ -221,6 +222,7 @@ open Landfall.LastBit
 #print axioms SixBit.covers_six_bits
 #print axioms SixBit.target_residual
 #print axioms SixBit.target_zero
+#print axioms SixBit.target_zero_iff
 #print axioms SixBit.origin_merge
 #print axioms SixBit.observer_states
 #print axioms SixBit.common_five_labels

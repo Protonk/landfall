@@ -26,6 +26,18 @@ theorem target_residual (j : Address) : target j = LastBit.residual (bits j) := 
 
 theorem target_zero : target 0 = 0 := by norm_num [target, point, offset]
 
+/-- At every other six-bit address xⱼ⁶⁴ exceeds 2ʲ, so the affine logarithm is strictly low. -/
+theorem target_zero_iff (j : Address) : target j = 0 ↔ j = 0 := by
+  refine ⟨fun h => ?_, fun hj => hj ▸ target_zero⟩
+  by_contra hj
+  have grid : ∀ k : Address, k ≠ 0 → (2 : ℚ) ^ k.val < (point k) ^ 64 := by decide +kernel
+  have power : (2 : ℝ) ^ j.val < (point j : ℝ) ^ 64 := by exact_mod_cast grid j hj
+  have strict := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2) (by positivity) power
+  simp only [Real.logb_pow, Real.logb_self_eq_one (by norm_num : (1 : ℝ) < 2), mul_one,
+    Nat.cast_ofNat] at strict
+  simp only [target, offset, Rat.cast_div, Rat.cast_natCast, Rat.cast_ofNat] at h
+  linarith only [strict, h]
+
 structure Machine (σ : Type) where
   step : ℕ → σ → Bool → σ
   start : σ

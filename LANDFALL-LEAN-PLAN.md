@@ -149,7 +149,7 @@ Across all 32 five-bit prefixes, each of the three residues occurs with a lower 
 
 ## The price of getting the origin right
 
-With holds on ticks three and five, **every uniform minimizer reports a positive correction at address zero**, where the affine coordinate already gives $\log_2(1)=0$. Put $D=\log_2(781/760)$. The best uniform error is $D/4$. Requiring the correct answer at zero raises it to $D/3$.
+With holds on ticks three and five, **every uniform minimizer reports a positive correction at address zero**, where the affine coordinate already gives $\log_2(1)=0$. This is the unique exact affine address on the six-bit grid. At every $j>0$, the integer comparison $(64+j)^{64}>64^{64}2^j$ makes the residual strictly positive. Put $D=\log_2(781/760)$. The best uniform error is $D/4$. Requiring the correct answer at zero raises it to $D/3$.
 
 The examiner now scores **one weighting on all 64 native addresses**. At tick $i$ Alice charges against the layer, incoming residue, saved quotient digit, and native bit. She then updates the residue and either holds the digit or overwrites it with the new quotient. Her total is write-only. Each row allows offline real charges and gives an attained minimum.
 
