@@ -688,3 +688,78 @@ open Landfall.LastBit
 #print axioms SplicePrecision.first_common_precision
 #print axioms SplicePrecision.component_horizons_insufficient
 #print axioms SplicePrecision.carries_at_join
+
+-- Online carry decisions and the paired B+C control.
+#check CarryStop.waiting_iff
+#check CarryStop.scan_snoc
+#check CarryStop.scan_bounds
+#check CarryStop.receive_append
+#check CarryStop.receive_prefix
+#check CarryStop.scan_sound
+#check CarryStop.mixed_completions
+#check CarryStop.stopping_iff
+#check CarryStop.control_words
+#check CarryStop.control_stops
+#check CarryStop.control_receipts
+
+#print axioms CarryStop.waiting_iff
+#print axioms CarryStop.scan_snoc
+#print axioms CarryStop.scan_bounds
+#print axioms CarryStop.receive_append
+#print axioms CarryStop.receive_prefix
+#print axioms CarryStop.scan_sound
+#print axioms CarryStop.mixed_completions
+#print axioms CarryStop.stopping_iff
+#print axioms CarryStop.control_words
+#print axioms CarryStop.control_stops
+#print axioms CarryStop.control_receipts
+
+-- Reversal on the two wires and the record made on the voyage.
+#check Reversal.turn_held_delivery
+#check Reversal.recorded_sum
+#check Reversal.native_phase
+#check Reversal.native_off_grid
+#check Reversal.complement_address
+#check Reversal.native_complement
+#check Reversal.complementary_interval
+#check Reversal.native_sum_interval
+#check Reversal.native_never
+#check Reversal.native_waits
+#check Reversal.delivered_phases
+#check Reversal.reversal_addresses
+#check Reversal.ninth_pair
+#check Reversal.delivered_interval
+#check Reversal.delivered_wrap
+#check Reversal.delivered_certifies_zero
+#check Reversal.ninth_pulse
+
+#print axioms Reversal.turn_held_delivery
+#print axioms Reversal.recorded_sum
+#print axioms Reversal.native_phase
+#print axioms Reversal.native_off_grid
+#print axioms Reversal.complement_address
+#print axioms Reversal.native_complement
+#print axioms Reversal.complementary_interval
+#print axioms Reversal.native_sum_interval
+#print axioms Reversal.native_never
+#print axioms Reversal.native_waits
+#print axioms Reversal.delivered_phases
+#print axioms Reversal.reversal_addresses
+#print axioms Reversal.ninth_pair
+#print axioms Reversal.delivered_interval
+#print axioms Reversal.delivered_wrap
+#print axioms Reversal.delivered_certifies_zero
+#print axioms Reversal.ninth_pulse
+
+-- Waiting probabilities and whole-word marginals under both finite laws.
+#check WaitingLaw.waiting_iff_complement
+#check WaitingLaw.independent_counts
+#check WaitingLaw.coupled_waits
+#check WaitingLaw.waiting_fractions
+#check WaitingLaw.wire_marginals
+
+#print axioms WaitingLaw.waiting_iff_complement
+#print axioms WaitingLaw.independent_counts
+#print axioms WaitingLaw.coupled_waits
+#print axioms WaitingLaw.waiting_fractions
+#print axioms WaitingLaw.wire_marginals

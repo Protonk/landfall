@@ -300,6 +300,28 @@ At fourteen, completions realizing $319/2^{14}$ and $320/2^{14}$ give different 
 
 A navigator given the exact ratios can test the joined word directly. For $B+C$, Lean checks $2^5(76\cdot2048)^{256}\le(77\cdot2049)^{256}<2^6(76\cdot2048)^{256}$ against native squaring. This procedure uses the exact operands. The fifteen-pulse lower bound applies to a navigator receiving words with independent completions. [Native product certificate](formal/Arithmetic/Splice.lean) · [Scope of the word-only bound](formal/Arithmetic/SplicePrecision.lean)
 
+## Turning one piece around
+
+After reading the first $d\ge1$ bits on each wire, the navigator needs one carry to obtain the joined depth-$d$ address. It keeps a pending verdict. Each mixed pair leaves it pending, `00` sets it to zero, and `11` sets it to one. The first equal pair settles the verdict permanently. While all $t$ extra pairs are mixed, their two suffix addresses sum to $2^t-1$. Completing both at their lower endpoints gives carry zero. Completing both at their midpoints gives carry one, exactly on the included diagonal. At positive output depth these give different cells even across the wrap. Thus a words-only navigator can certify an output exactly when this rule stops, assuming all independent real completions are eligible. [Stopping rule, soundness and earliest decision](formal/Arithmetic/CarryStop.lean)
+
+On native $B+C$, pulses 9 through 15 read `1101001` and `0010111`. The first six pairs are mixed. Pulse fifteen brings `11` and supplies the carry that moves the depth-eight sum into cell 5. With just the installed nine-pulse receipt on $B$ and eleven-pulse receipt on $C$, the navigator can read one warranted extra pair, `10`. The verdict is still pending. [Native transcripts and receipt limits](formal/Arithmetic/CarryStop.lean)
+
+Dido can also turn a directed piece $x$ around after delivery, giving it phase $\{-x\}$. Take $B$ alone and ask for the ordinary eight-pulse word of the sum at the binade origin. Alice makes her usual held release. Dido performs the reversal. What the later navigator can certify depends on what Dido passes on. [Reversal operation and the three observations](formal/Arithmetic/Reversal.lean)
+
+| Evidence at the join | First sound verdict |
+| --- | --- |
+| Two native pulse words, independently completable | Every finite observation still admits different cells |
+| Two delivered pulse words, independently completable | Pulse nine certifies `00000000` |
+| Dido’s record that she turned this very piece around | `00000000` before any pulses |
+
+For native $x=\log_2(77/76)$, equality $2^m x=a$ would give $77^{2^m}=2^a76^{2^m}$, an odd integer equal to an even one. At every finite depth the words for $x$ and $1-x$ are bitwise complements. At common precision $m$ their separate observations admit the whole sum interval $[1-2^{-m},1+2^{-m})$. The actual pair sums to a turn. A navigator receiving only the words must also answer for completions on either side, however far it runs either wire. [Native complement, attainable interval and unbounded wait](formal/Arithmetic/Reversal.lean)
+
+The delivered phases are $9/512$ and $503/512$. Both experiments yield addresses $(4,251)$ at pulse eight. At nine the native addresses are $(9,502)$ and the delivered addresses are $(9,503)$. The latter observations admit $[512,514)/512$, which wraps exactly onto $[0,1/256)$. The pulse that certifies the delivered output is also the first wrong pulse of the **reversed** delivery. The original forward nine-pulse receipt still holds. Dido’s operation provides a different way to certify the sum on one voyage. Its record identifies the input and its reverse, so every eligible pair sums to zero modulo one before the navigator reads either stream. [Ninth-pulse equivalences and recorded sum](formal/Arithmetic/Reversal.lean) · [Forward receipt](formal/Arithmetic/Splice.lean)
+
+### What the joint law changes
+
+After $t$ extra paired pulses there are $4^t$ independently possible transcripts. For each first word, exactly one second word leaves every pair mixed. The undecided count is $2^t$, with fair-bit probability $2^{-t}$. Now draw one fair $t$-bit word and give the other wire its complement. Every transcript keeps the same reader waiting. Each specified word on either wire has probability $2^{-t}$ under both laws. For $t>0$ the waiting probabilities differ, even though the entire finite law on each individual wire agrees. The reader in this count sees only the pulses. Giving it a record of reversal changes the evidence it may use. [Exact counts, waiting fractions and both whole-word marginals](formal/Arithmetic/WaitingLaw.lean)
+
 ## Standing guidance to discuss with the owner
 
 Use the owner’s assessment to decide what deserves a standing instruction in [AGENTS.md](AGENTS.md). Discuss what a reusable result should record about its observer and allowed operations, how to identify dependence on transcendence theorems, what to preserve when a candidate fails, and where corrections to earlier work should live. Keep questions awaiting the owner in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). The source repos have their own contributor guidance.
@@ -377,7 +399,7 @@ The last-bit theorem above proves the native-order case at $k=n-1$. For a single
 
 ## 6. Bring the rooted chase back to the tiling
 
-The first-release language already gives two explicit laws on one rooted experiment, with masses $1/2$ and $\log_2(10/7)$. A transport to another preferred direction would have to specify how both the completed set and its law move. The splice gives an observation to transport as well. A proposed change of frame must explain where the retained peg and permitted operand completions go, and whether adding there and reading the registered carry recovers the transported answer. Which measure the chase obliges the navigator to preserve remains open. [Two cylinder sums](#two-accounts-of-the-navigators-completed-voyages)
+The first-release language already gives two explicit laws on one rooted experiment, with masses $1/2$ and $\log_2(10/7)$. A transport to another preferred direction would have to specify how both the completed set and its law move. The splice gives an observation to transport as well. A proposed change of frame must explain where the retained peg and permitted operand completions go, and whether adding there and reading the registered carry recovers the transported answer. Reversal adds a joint observation to transport. Preserving the law on each wire separately allows the probability of still waiting after $t$ pairs to change from $2^{-t}$ to one. Which joint law or record the chase entitles the later navigator to inherit remains open. [Two cylinder sums](#two-accounts-of-the-navigators-completed-voyages) · [What the joint law changes](#what-the-joint-law-changes)
 
 On $1\le x<2$, let $T(x)=x^2/2^b$, with $b=1$ if $x^2\ge2$, zero otherwise. After emitting $n$ logarithmic address bits, let Alice use the coarse coordinate on $T^n(x)$. Prove that the remaining error is $2^{-n}F(T^n(x)-1)$. Each logarithmic cell, with endpoints $2^{j/2^n}$ and $2^{(j+1)/2^n}$, carries one bump of height $2^{-n}M$, $M=\max F$. Its unsigned variation is $2^{1-n}M$. The normalized cell masses $2^{-n}$ agree under refinement and determine $dx/(x\ln2)$ on the binade. Use one-sided endpoint values where a cell is half-open.
 
