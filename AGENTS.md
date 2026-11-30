@@ -1,8 +1,8 @@
 # Working in Landfall
 
-The owner wants an intermediate research artifact they can use to decide which arguments have applications and how far to proceed with Lean. The ambition is to carry Dido’s equality condition onto the log-circle, starting from Day’s coarse approximation and refinement. Could the permitted computations force the one curve on which Alice, continually entering wrong figures, can still catch Eve? The eventual arithmetic question is whether a hypothetical algebraic relation would require a machine to identify two histories whose continuations must differ.
+The ambition is to carry Dido’s equality condition onto the log-circle, starting from Day’s coarse approximation and refinement. Could the permitted computations force the one curve on which Alice, continually entering wrong figures, can still catch Eve? The eventual arithmetic question is whether a hypothetical algebraic relation would require a machine to identify two histories whose continuations must differ.
 
-Read the opening of [the plan](LANDFALL-LEAN-PLAN.md) first. It gives a positive example, a case where changing the machine reverses the outcome, and the gap between them. The numbered experiments later in the plan are candidates for formalization. The current handoff consists of guidance. The owner will use the assessment to choose the next work.
+Read the opening of [the plan](LANDFALL-LEAN-PLAN.md) for the question and the source manuscripts. For the completed experiments, start with [the audit handoff](AUDIT-HANDOFF.md). It identifies the exact declarations and what each observer receives. The old build order is historical. Use the [README](README.md#reproduce-the-lean-passes) to reproduce the checked results.
 
 ## Questions for the owner
 
@@ -10,6 +10,6 @@ Read the opening of [the plan](LANDFALL-LEAN-PLAN.md) first. It gives a positive
 
 ## Local materials
 
-This repo owns guidance and material for the combined result. The sibling checkouts `../SlideRule/`, `../benford/`, and `../wedoincircles/` own their respective manuscripts, memos, and experiments. The plan records their starting revisions. Use lowercase `benford` in filesystem paths. [SlideRule’s Landfall folder](../SlideRule/landfall/) holds the earlier human-readable bridge and the reader guidance that went with it.
+This repo owns guidance and material for the combined result. The sibling checkouts `../SlideRule/`, `../benford/`, and `../wedoincircles/` own their respective manuscripts, memos, and experiments. Use lowercase `benford` in filesystem paths. The [source map](LANDFALL-LEAN-PLAN.md#pinned-source-manuscripts-and-memos) also works from a standalone clone.
 
 Give a reader enough information to reproduce a comparison. For a machine claim, identify the inputs and operations Alice gets, what survives a merge, what the observer sees, and what counts as success. For a geometric claim, name the curve, its clock, and the quantity attaining equality. Say whether the support is a derivation here, an upstream argument, a recorded experiment, or a Lean-checked theorem. A source memo can guide work while its original is on another machine. Identify the original passage when a conclusion depends on checking it.
