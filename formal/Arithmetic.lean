@@ -5,3 +5,4 @@ import Arithmetic.Stopping
 import Arithmetic.RationalCharges
 import Arithmetic.Division
 import Arithmetic.LastBit
+import Arithmetic.SixBit

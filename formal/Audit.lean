@@ -191,3 +191,52 @@ open Landfall.LastBit
 #print axioms seven_states_suffice
 #print axioms seven_states_required
 #print axioms exact_five_needs_32
+
+-- Full-grid prices, signed errors at the origin, and the two certificate observers.
+#check SixBit.bits_address
+#check SixBit.covers_six_bits
+#check SixBit.target_residual
+#check SixBit.target_zero
+#check SixBit.origin_merge
+#check SixBit.observer_states
+#check SixBit.common_five_labels
+#check SixBit.origin_balance
+#check SixBit.origin_gap
+#check SixBit.forced_errors
+#check SixBit.uniform_held_optimum
+#check SixBit.exact_origin_optimum
+#check SixBit.exact_origin_errors
+#check SixBit.marked_words
+#check SixBit.marked_table_exact
+#check SixBit.marked_balance
+#check SixBit.exact_marks_optimum
+#check SixBit.first_two_exact_optimum
+#check SixBit.uniform_overwrite_optimum
+#check SixBit.final_labels_optimum
+#check SixBit.every_label_optimum
+#check SixBit.hundredth_between
+#check SixBit.hundredth_tradeoff
+
+#print axioms SixBit.bits_address
+#print axioms SixBit.covers_six_bits
+#print axioms SixBit.target_residual
+#print axioms SixBit.target_zero
+#print axioms SixBit.origin_merge
+#print axioms SixBit.observer_states
+#print axioms SixBit.common_five_labels
+#print axioms SixBit.origin_balance
+#print axioms SixBit.origin_gap
+#print axioms SixBit.forced_errors
+#print axioms SixBit.uniform_held_optimum
+#print axioms SixBit.exact_origin_optimum
+#print axioms SixBit.exact_origin_errors
+#print axioms SixBit.marked_words
+#print axioms SixBit.marked_table_exact
+#print axioms SixBit.marked_balance
+#print axioms SixBit.exact_marks_optimum
+#print axioms SixBit.first_two_exact_optimum
+#print axioms SixBit.uniform_overwrite_optimum
+#print axioms SixBit.final_labels_optimum
+#print axioms SixBit.every_label_optimum
+#print axioms SixBit.hundredth_between
+#print axioms SixBit.hundredth_tradeoff

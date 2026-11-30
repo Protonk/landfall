@@ -26,4 +26,6 @@ In the third pass Alice produces the bit herself by dividing $2r+b$ by three. Re
 
 On `00uu0v`, overwriting the quotient on tick five costs $\tfrac14\log_2(1235/1232)$ even though Eve has certified lower throughout `00`. Holding it for the last tick fits any real table on the four words. Across all five-bit prefixes, seven cases distinguish the residue and Eve’s certificate. Exact pricing of one more native bit requires 32. [Last-bit proofs](formal/Arithmetic/LastBit.lean) · [Fourth-pass assessment](LANDFALL-LEAN-PLAN.md#what-the-last-native-bit-costs)
 
+On all 64 addresses, holding the quotient on ticks three and five gives sharp uniform error $D/4$ for $D=\log_2(781/760)$. Every optimal weighting emits a total of $+D/4$ at address zero. Requiring the correct zero raises the price to $D/3$. The pass also prices the four marked addresses and the two seven-label observers using checked rational path products. [Full-grid theorems](formal/Arithmetic/SixBit.lean) · [Origin assessment](LANDFALL-LEAN-PLAN.md#the-price-of-getting-the-origin-right)
+
 The kernel replay checks the compiled declarations in every project module. [Remaining operational question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)

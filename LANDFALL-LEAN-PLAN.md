@@ -147,6 +147,27 @@ At depth $m$ put $x_j=1+j/2^m$ and $h=2^{-(m+1)}$. Switching the last bit from z
 
 Across all 32 five-bit prefixes, each of the three residues occurs with a lower certificate and with an upper certificate. Only prefix index 13 (`01101`) is undecided, with residue one. Those seven pairs suffice to report the residue and Eve’s certificate, and every encoding that reports both needs seven distinguishable cases. Pricing the next bit of residual exactly requires 32 distinguishable prefixes at that same cut. These counts and the four-word comparison are Lean-checked. [Five-bit observations and state bounds](formal/Arithmetic/LastBit.lean)
 
+## The price of getting the origin right
+
+With holds on ticks three and five, **every uniform minimizer reports a positive correction at address zero**, where the affine coordinate already gives $\log_2(1)=0$. Put $D=\log_2(781/760)$. The best uniform error is $D/4$. Requiring the correct answer at zero raises it to $D/3$.
+
+The examiner now scores **one weighting on all 64 native addresses**. At tick $i$ Alice charges against the layer, incoming residue, saved quotient digit, and native bit. She then updates the residue and either holds the digit or overwrites it with the new quotient. Her total is write-only. Each row allows offline real charges and gives an attained minimum.
+
+| Register holds | Addresses required exact | Minimum worst-case error |
+| --- | --- | --- |
+| None, or tick 5 only | None | $\tfrac14\log_2(71/68)$ |
+| Tick 3 only, or ticks 3 and 5 | None | $D/4$ |
+| Ticks 3 and 5 | $0$ | $D/3$ |
+| Ticks 3 and 5 | $0,1,12,13$ | $\tfrac13\log_2(5005/4864)$ |
+
+After tick three, `000` and `011` both have readable state $(0,0)$. Appending `000` or `111` forces $S_7+S_{24}=S_0+S_{31}$ for every weighting. The true residuals have discrepancy $\log_2[(71\cdot88)/(64\cdot95)]=D$. With signed error $e_j=S_j-F_6(j)$, this gives $e_0+e_{31}-e_7-e_{24}=D$. At the uniform optimum, $e_0=e_{31}=+D/4$ and $e_7=e_{24}=-D/4$. With $e_0=0$ the other three errors have the same respective signs and magnitude $D/3$ at the constrained optimum. Lean checks $D/4<1/100<D/3$. The four marked addresses admit any real table, but a weighting within $1/100$ on all words must give up exactness even at zero.
+
+The four-mark lower bound already follows from requiring exactness at **0 and 1**. The paths give $S_1+S_6+S_{24}=2S_0+S_{31}$, whose residual discrepancy is $\log_2[(65\cdot70\cdot88)/(64^2\cdot95)]$. With those two addresses fixed, three error terms remain. A weighting attaining this bound also gets 12 and 13 exactly right. [Register prices and forced signs](formal/Arithmetic/SixBit.lean)
+
+The seven-label observers use the same final pair of residue and squaring certificate. Keeping the full prefix through four bits, then reducing to the pair after tick five, gives sharp error $\tfrac14\log_2(715/712)$. Keeping the pair at every cut gives $\tfrac14\log_2(515/508)$. The layer is readable in both machines. A decided side persists, and from an undecided side the layer identifies the unique cylinder whose children need testing. Lean checks both state traces against Eve’s signal. Earlier charges can still depend on distinctions available when they were emitted.
+
+For each lower bound the kernel checks equality of the two multisets of charged transitions. Each upper certificate supplies one table of positive rational factors $g$ indexed by layer, readable state and bit. For a claimed price $\log_2(C)/n$, tick $i$ emits $\log_2(g)/n-b_i/2^i$, with ticks numbered from one. The six charges sum to $\log_2(P_j)/n-j/64$, where $P_j$ is the path product. At every $x_j=1+j/64$ the checker verifies $x_j^n\le C P_j$ and $P_j\le C x_j^n$ by rational arithmetic, with $P_j=x_j^n$ at each required exact address. An independent offline linear solve identified tight paths. Rounding the free factors to rationals and solving the tight path products exactly produced the committed tables. Lean checks the resulting prices. [Certificate tables](formal/Arithmetic/SixBitFactors.lean) · [Soundness and full-grid checks](formal/Arithmetic/SixBit.lean)
+
 ## Standing guidance to discuss with the owner
 
 Use the owner’s assessment to decide what deserves a standing instruction in [AGENTS.md](AGENTS.md). Discuss what a reusable result should record about its observer and allowed operations, how to identify dependence on transcendence theorems, what to preserve when a candidate fails, and where corrections to earlier work should live. Keep questions awaiting the owner in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). The source repos have their own contributor guidance.
