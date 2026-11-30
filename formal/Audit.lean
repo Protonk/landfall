@@ -242,3 +242,124 @@ open Landfall.LastBit
 #print axioms SixBit.every_label_optimum
 #print axioms SixBit.hundredth_between
 #print axioms SixBit.hundredth_tradeoff
+
+-- Existing endpoint and density lemmas used by the chronological and sign proofs.
+#check LastBit.edge_snoc
+#check Eve.edge_strict
+#check Eve.native_between
+
+#print axioms LastBit.edge_snoc
+#print axioms Eve.edge_strict
+#print axioms Eve.native_between
+
+-- Chronological readings and their sharp prices.
+#check Voyage.mark_zero
+#check Voyage.taken_increment
+#check Voyage.next_reading
+#check Voyage.merged_readings
+#check Voyage.exact_states_injective
+#check Voyage.exact_state_count
+#check Voyage.voyage_marks
+#check Voyage.realized_readings
+#check Voyage.final_only_exact
+#check Voyage.binding_common_iff
+#check Voyage.binding_pinned_iff
+#check Voyage.hold_exact
+#check Voyage.exact_voyage_witnesses
+
+#print axioms Voyage.mark_zero
+#print axioms Voyage.taken_increment
+#print axioms Voyage.next_reading
+#print axioms Voyage.merged_readings
+#print axioms Voyage.exact_states_injective
+#print axioms Voyage.exact_state_count
+#print axioms Voyage.voyage_marks
+#print axioms Voyage.realized_readings
+#print axioms Voyage.final_only_exact
+#print axioms Voyage.binding_common_iff
+#print axioms Voyage.binding_pinned_iff
+#print axioms Voyage.hold_exact
+#print axioms Voyage.exact_voyage_witnesses
+
+-- Partial fidelity at the origin and quotes along the all-zero voyage.
+#check OriginBudget.origin_floor
+#check OriginBudget.intermediate_attained
+#check OriginBudget.budget_optimum
+#check OriginBudget.least_at_hundredth
+#check OriginBudget.normalize_zero_voyage
+#check OriginBudget.all_zero_quotes_optimum
+
+#print axioms OriginBudget.origin_floor
+#print axioms OriginBudget.intermediate_attained
+#print axioms OriginBudget.budget_optimum
+#print axioms OriginBudget.least_at_hundredth
+#print axioms OriginBudget.normalize_zero_voyage
+#print axioms OriginBudget.all_zero_quotes_optimum
+
+-- Finite sign names, dyadic values, and simplest midpoints.
+#check SignName.eq_of_initial
+#check SignName.natIndex_cast
+#check SignName.prefix_self
+#check SignName.prefix_snoc
+#check SignName.initial_of_prefix
+#check SignName.compare_parent
+#check SignName.vertex_even
+#check SignName.vertex_odd
+#check SignName.node_even
+#check SignName.node_odd
+#check SignName.bracket_iff
+#check SignName.simplest_midpoint
+#check SignName.endpoint_ancestry
+#check SignName.node_at_word
+#check SignName.sibling_names
+#check SignName.zero_extensions
+#check SignName.node_length
+#check SignName.value_node
+#check SignName.value_vertex
+#check SignName.native_bracket
+
+#print axioms SignName.eq_of_initial
+#print axioms SignName.natIndex_cast
+#print axioms SignName.prefix_self
+#print axioms SignName.prefix_snoc
+#print axioms SignName.initial_of_prefix
+#print axioms SignName.compare_parent
+#print axioms SignName.vertex_even
+#print axioms SignName.vertex_odd
+#print axioms SignName.node_even
+#print axioms SignName.node_odd
+#print axioms SignName.bracket_iff
+#print axioms SignName.simplest_midpoint
+#print axioms SignName.endpoint_ancestry
+#print axioms SignName.node_at_word
+#print axioms SignName.sibling_names
+#print axioms SignName.zero_extensions
+#print axioms SignName.node_length
+#print axioms SignName.value_node
+#print axioms SignName.value_vertex
+#print axioms SignName.native_bracket
+
+-- The square-generated sign path and the ordered-field experiment.
+#check SurrealCut.square_walk_brackets
+#check SurrealCut.plus_extends_root
+#check SurrealCut.root_lt_plus
+#check SurrealCut.finite_comparisons
+#check SurrealCut.root_matches
+#check SurrealCut.plus_matches
+#check SurrealCut.vertices_order
+#check SurrealCut.root_simplest
+#check SurrealCut.unique_at_omega
+#check SurrealCut.fixed_wrong_sign_name
+#check SurrealCut.infinitesimal_square
+
+#print axioms SurrealCut.square_walk_brackets
+#print axioms SurrealCut.plus_extends_root
+#print axioms SurrealCut.root_lt_plus
+#print axioms SurrealCut.finite_comparisons
+#print axioms SurrealCut.root_matches
+#print axioms SurrealCut.plus_matches
+#print axioms SurrealCut.vertices_order
+#print axioms SurrealCut.root_simplest
+#print axioms SurrealCut.unique_at_omega
+#print axioms SurrealCut.fixed_wrong_sign_name
+#print axioms SurrealCut.infinitesimal_square

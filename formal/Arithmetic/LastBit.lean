@@ -10,7 +10,7 @@ noncomputable def spacing (m : ℕ) : ℝ := 1 / 2 ^ (m + 1)
 noncomputable def increment (m j : ℕ) : ℝ :=
   Real.logb 2 (1 + spacing m / Eve.edge m j) - spacing m
 
-private theorem edge_snoc (pre : List Bool) (b : Bool) :
+theorem edge_snoc (pre : List Bool) (b : Bool) :
     Eve.edge (pre ++ [b]).length (Reader.address (pre ++ [b])) =
       Eve.edge pre.length (Reader.address pre) + b.toNat * spacing pre.length := by
   rw [Reader.address_snoc]

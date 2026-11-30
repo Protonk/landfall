@@ -8,7 +8,7 @@ theorem edge_ne_mark (m j : ℕ) : edge m j ≠ Real.sqrt 2 := by
   have h := (irrational_sqrt_two.ne_rat (1 + (j : ℚ) / 2 ^ m)).symm
   simpa [edge] using h
 
-private theorem edge_strict (m : ℕ) : StrictMono (edge m) := by
+theorem edge_strict (m : ℕ) : StrictMono (edge m) := by
   intro j k hjk
   unfold edge
   gcongr
@@ -130,7 +130,7 @@ theorem wrong_at_each_precision (m : ℕ) :
   · have hi := (edge_strict m).monotone (show j.val + 1 ≤ i.val by omega)
     simp [route, hmidhi.le.trans hi, hhi.le.trans hi]
 
-private theorem native_between {x y : ℝ} (hx : 1 ≤ x) (hxy : x < y) (hy : y ≤ 2) :
+theorem native_between {x y : ℝ} (hx : 1 ≤ x) (hxy : x < y) (hy : y ≤ 2) :
     ∃ m, ∃ j : Fin (2 ^ m), x < edge m j ∧ edge m j < y := by
   let mid := (x + y) / 2
   have hgap : 0 < mid - x := by dsimp [mid]; linarith
