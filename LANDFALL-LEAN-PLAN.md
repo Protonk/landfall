@@ -123,7 +123,29 @@ The raw bit routes the binade at $7/4$. It equals the physical squaring response
 
 For the observer who needs both the residue and the three-way certificate, the four rows have distinct observation pairs. Every encoding that supports this observer is injective on the four prefixes. The four reachable $(r_2,q_2)$ pairs suffice. At residue zero the decoder reads the saved bit to distinguish lower from upper. Residues one and two decode to undecided and upper respectively.
 
-At arbitrary depth, let $Q_i$ encode the quotient digits seen through step $i$. Appending $q_{i+1}$ gives $Q_{i+1}=2Q_i+q_{i+1}$. Substituting the step identity into $j_{i+1}=2j_i+b_{i+1}$ proves $j_m=3Q_m+r_m$ for every finite word. For example, `101011` has address 43, quotient word `001110` and final residue 1. The full quotient transcript retains its length and, together with the final residue, distinguishes even words with leading zeros. This is a proof-side reconstruction. The delayed reader retains one quotient digit at a time. All results in this section are Lean-checked. [Division and reassembly proofs](formal/Arithmetic/Division.lean) · [Next cut](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+At arbitrary depth, let $Q_i$ encode the quotient digits seen through step $i$. Appending $q_{i+1}$ gives $Q_{i+1}=2Q_i+q_{i+1}$. Substituting the step identity into $j_{i+1}=2j_i+b_{i+1}$ proves $j_m=3Q_m+r_m$ for every finite word. For example, `101011` has address 43, quotient word `001110` and final residue 1. The full quotient transcript retains its length and, together with the final residue, distinguishes even words with leading zeros. This is a proof-side reconstruction. The delayed reader retains one quotient digit at a time. All results in this section are Lean-checked. [Division and reassembly proofs](formal/Arithmetic/Division.lean) · [Next cut](#what-the-last-native-bit-costs)
+
+## What the last native bit costs
+
+On the four words `00uu0v`, Eve has already certified lower after `00` for every continuation. Alice reads the native bits in order, charges against her incoming residue and one saved quotient digit, and writes to a total she cannot read. The cut is just before $v$. Lean derives these addresses and states from the same division step as the third pass.
+
+| Prefix at the cut | Address for $v=0$ | Address for $v=1$ | $q_4$ | $(r_5,q_5)$ after overwrite |
+| --- | ---: | ---: | ---: | --- |
+| `00000` | 0 | 1 | 0 | $(0,0)$ |
+| `00110` | 12 | 13 | 1 | $(0,0)$ |
+
+Tick four produces $q_4=u$. Tick five reads zero in both histories and overwrites the register. The final charge sees the same state in both rows, so every score has the form $A_u+B_v$. Conversely, charges on ticks three and six realize any such table. The two possible final advances have equal native width $1/64$. Their logarithmic lengths are $\log_2(65/64)$ and $\log_2(77/76)$. Subtracting the affine advance from each leaves the same difference. By the four-entry theorem, the **minimum worst-case error**, attained by real charges, is
+
+$$
+\frac{1}{4}\log_2\frac{65\cdot76}{64\cdot77}
+=\frac{1}{4}\log_2\frac{1235}{1232}.
+$$
+
+If tick five updates the residue and holds the register, tick six can charge $T(q_4,v)$ and fit any real table on the four words. This uses the same one-bit register for one more tick. Both native intervals lie below $\sqrt2$. [Word addresses, register traces, and sharp fitting theorems](formal/Arithmetic/LastBit.lean)
+
+At depth $m$ put $x_j=1+j/2^m$ and $h=2^{-(m+1)}$. Switching the last bit from zero to one changes the required residual by $I_j=\log_2(1+h/x_j)-h$. The increment strictly decreases with $j$. In any deterministic additive reader the prefix total cancels when subtracting the two final scores. Two prefixes reaching the same state have the same score increment. If Alice prices both endings of both prefixes within $\tau$, the four errors give $|I_j-I_k|\le4\tau$. This test uses only those four continuations. Exact pricing on **every** word of length $m+1$ therefore forces all $2^m$ prefixes to reach distinct states. Given the residue, the state must also determine the quotient integer $Q_m$ in $j=3Q_m+r_m$, however Alice chooses to encode it. [Increment, merge bound, and quotient recovery](formal/Arithmetic/LastBit.lean)
+
+Across all 32 five-bit prefixes, each of the three residues occurs with a lower certificate and with an upper certificate. Only prefix index 13 (`01101`) is undecided, with residue one. Those seven pairs suffice to report the residue and Eve’s certificate, and every encoding that reports both needs seven distinguishable cases. Pricing the next bit of residual exactly requires 32 distinguishable prefixes at that same cut. These counts and the four-word comparison are Lean-checked. [Five-bit observations and state bounds](formal/Arithmetic/LastBit.lean)
 
 ## Standing guidance to discuss with the owner
 
@@ -196,7 +218,7 @@ $$
 
 Give the demon the expected counts $\mathbb E\Phi_S$. Two probability laws $P,Q$ with equal expected counts certify $E(S)\ge\lvert\mathbb E_PF_n-\mathbb E_QF_n\rvert/2$. Prove this direction first. The full finite duality says the maximum of these certificates equals $E(S)$, by sup-norm duality. The elementary four-address proof is sufficient to check the first integration.
 
-For a single fixed bit order, generalize the exact result using the strict decrease of Benford density. Two distinct prefix offsets assign different Benford mass to equal positive suffix increments. Consequently an exact deterministic reader with purely additive real edge output needs $2^k$ distinct states after $k<n$ bits in any fixed order. The open extension lets Alice choose up to $s$ readers of width $q$, their orders and transition tables, and sum their scores. Fix $n,q,s,\tau$ before asking whether some such collection attains error $\le\tau$. To rule them all out it is enough that **each allowed collection has a witness**, which may differ across collections. The family 379 tagged-permutation construction is a useful comparison for what an exact reassembly has to remember. [Family 379 on reassembling a sum](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex)
+The last-bit theorem above proves the native-order case at $k=n-1$. For a single fixed bit order, generalize the exact result using the strict decrease of Benford density. Two distinct prefix offsets assign different Benford mass to equal positive suffix increments. Consequently an exact deterministic reader with purely additive real edge output needs $2^k$ distinct states after $k<n$ bits in any fixed order. The open extension lets Alice choose up to $s$ readers of width $q$, their orders and transition tables, and sum their scores. Fix $n,q,s,\tau$ before asking whether some such collection attains error $\le\tau$. To rule them all out it is enough that **each allowed collection has a witness**, which may differ across collections. The family 379 tagged-permutation construction is a useful comparison for what an exact reassembly has to remember. [Family 379 on reassembling a sum](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex)
 
 ## 6. Bring the rooted chase back to the tiling
 

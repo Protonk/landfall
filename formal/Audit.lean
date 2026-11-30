@@ -132,3 +132,62 @@ open Landfall.Division
 #print axioms reassembly
 #print axioms quotient_and_remainder
 #print axioms transcript_injective
+
+-- The last native bit, the overwritten or held quotient, and the depth-five state counts.
+open Landfall.LastBit
+
+#check Reader.run_snoc
+#check Reader.address_snoc
+#check Reader.address_injective_at_length
+#check residual_increment
+#check increment_strictAnti
+#check score_increment
+#check merged_increment_bound
+#check exact_states_injective
+#check exact_state_count
+#check exact_recovers_quotient
+#check word_address
+#check lower_on_continuations
+#check overwrite_trace
+#check overwrite_split
+#check overwrite_tables
+#check target_discrepancy
+#check increment_gap
+#check overwrite_optimum
+#check overwrite_not_exact
+#check held_at_cut
+#check hold_exact
+#check five_signal
+#check five_certificate_image
+#check seven_certificate_states
+#check seven_states_suffice
+#check seven_states_required
+#check exact_five_needs_32
+
+#print axioms Reader.run_snoc
+#print axioms Reader.address_snoc
+#print axioms Reader.address_injective_at_length
+#print axioms residual_increment
+#print axioms increment_strictAnti
+#print axioms score_increment
+#print axioms merged_increment_bound
+#print axioms exact_states_injective
+#print axioms exact_state_count
+#print axioms exact_recovers_quotient
+#print axioms word_address
+#print axioms lower_on_continuations
+#print axioms overwrite_trace
+#print axioms overwrite_split
+#print axioms overwrite_tables
+#print axioms target_discrepancy
+#print axioms increment_gap
+#print axioms overwrite_optimum
+#print axioms overwrite_not_exact
+#print axioms held_at_cut
+#print axioms hold_exact
+#print axioms five_signal
+#print axioms five_certificate_image
+#print axioms seven_certificate_states
+#print axioms seven_states_suffice
+#print axioms seven_states_required
+#print axioms exact_five_needs_32

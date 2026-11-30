@@ -214,26 +214,9 @@ theorem quotient_and_remainder (bits : List Bool) :
   have := (transcript 0 bits).2.isLt
   omega
 
-private theorem address_injective_at_length {xs ys : List Bool}
-    (hlen : xs.length = ys.length) (haddr : Reader.address xs = Reader.address ys) : xs = ys := by
-  induction xs using List.reverseRecOn generalizing ys with
-  | nil => cases ys <;> simp_all
-  | append_singleton xs x ih =>
-    obtain rfl | ⟨ys, y, rfl⟩ := List.eq_nil_or_concat' ys
-    · simp at hlen
-    · have same_length : xs.length = ys.length := by simpa using hlen
-      have snoc (l : List Bool) (b : Bool) :
-          Reader.address (l ++ [b]) = 2 * Reader.address l + b.toNat := by
-        simp [Reader.address, List.foldl_append]
-      rw [snoc, snoc] at haddr
-      have same_last : x = y := by
-        cases x <;> cases y <;> simp_all [Bool.toNat] <;> omega
-      subst y
-      exact congrArg (· ++ [x]) (ih same_length (by omega))
-
 theorem transcript_injective : Function.Injective (transcript 0) := by
   intro xs ys h
-  apply address_injective_at_length
+  apply Reader.address_injective_at_length
   · rw [← quotient_length 0 xs, ← quotient_length 0 ys, h]
   · rw [reassembly xs, reassembly ys, h]
 

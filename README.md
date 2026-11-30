@@ -24,4 +24,6 @@ The second pass supplies Eve's binade carry from squaring. Delivered on transiti
 
 In the third pass Alice produces the bit herself by dividing $2r+b$ by three. Reading the current quotient preserves the original sharp error. Saving it for one transition permits exact fitting on the four words. Across the whole binade the depth-two quotient routes at $7/4$ and fails on the native input $3/2$. The complete quotient word and final residue recover the input at any depth. [Timing and reassembly theorems](formal/Arithmetic/Division.lean) · [Third-pass assessment](LANDFALL-LEAN-PLAN.md#the-quotient-digit-at-the-merge)
 
+On `00uu0v`, overwriting the quotient on tick five costs $\tfrac14\log_2(1235/1232)$ even though Eve has certified lower throughout `00`. Holding it for the last tick fits any real table on the four words. Across all five-bit prefixes, seven cases distinguish the residue and Eve’s certificate. Exact pricing of one more native bit requires 32. [Last-bit proofs](formal/Arithmetic/LastBit.lean) · [Fourth-pass assessment](LANDFALL-LEAN-PLAN.md#what-the-last-native-bit-costs)
+
 The kernel replay checks the compiled declarations in every project module. [Remaining operational question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
