@@ -33,6 +33,11 @@ private theorem cell_mod (d : ℕ) (z : ℝ) : (cell d z : ℤ) = ⌊(2:ℝ)^d *
     ← Int.natCast_floor_eq_floor (mul_nonneg (by positivity) (Int.fract_nonneg z))]
   exact (Int.emod_eq_of_lt (by positivity) bound).symm
 
+/-- The pulse address of any real phase, including negative phases and whole turns. -/
+theorem address_mod (d : ℕ) (z : ℝ) :
+    (Reader.address (receive d z) : ℤ) = ⌊(2:ℝ)^d * z⌋ % (2:ℤ)^d := by
+  rw [address_receive, cell_mod]
+
 private theorem shifted_cell (d : ℕ) (j : Fin (2^d)) (z : ℝ) :
     cell d (z + peg d j) = (cell d z + j.val) % 2^d := by
   have scaled : (2:ℝ)^d * (z + peg d j) = (2:ℝ)^d*z + j.val := by

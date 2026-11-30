@@ -269,7 +269,36 @@ Let $a$ be 1 or $7/4$ and $w_N=2^{-(N+2)}$. The completed cylinder for waiting t
 
 After release the receiver may be given a public log-phase peg $t=j/2^d$ and add it to the segment before starting the clock. The peg and its precision are an additional input. Commonly translating Dido’s two endpoints still cancels in their difference. For $k\ge1$, two arbitrary real phases give identical $k$-pulse words at **every** depth-$d$ peg exactly when their ordinary words agree through $\max(k,d)$ pulses. The proof takes fractional parts, counts half-open cells, and rotates their indices modulo the grid size. If two fine cells in the same half differ, a peg can move one to zero across the wrap while leaving the other in the upper half. Equality at the halfway mark emits 1. [Registered-receiver theorem](formal/Arithmetic/Registered.lean) · [Endpoint translation](formal/Arithmetic/Pulse.lean)
 
-The named voyages occupy depth-eight cells 5 and 4. The peg $123/256$ puts their native lengths in cells 128 and 127, producing 1 and 0 on the first pulse. Any overwrite weighting delivers one length and must fail on at least one voyage at this peg. Every depth-seven peg gives the same first pulse on the two native lengths. The two installed held substitutes pass **every** depth-eight peg on their own voyages for one pulse. The receiver can spend a registered mark in place of waiting. The experiment supplies that mark in log-phase units. Its arithmetic source and the obligation, if any, to preserve a measure when changing preferred direction remain open. [Peg witnesses](formal/Arithmetic/Registered.lean) · [Owner’s questions](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+The named voyages occupy depth-eight cells 5 and 4. The peg $123/256$ puts their native lengths in cells 128 and 127, producing 1 and 0 on the first pulse. Any overwrite weighting delivers one length and must fail on at least one voyage at this peg. Every depth-seven peg gives the same first pulse on the two native lengths. The two installed held substitutes pass **every** depth-eight peg on their own voyages for one pulse. The receiver can spend a registered mark in place of waiting. In this experiment the examiner supplies the mark. The calibration below obtains the same mark from an earlier release. [Peg witnesses](formal/Arithmetic/Registered.lean) · [Owner’s questions](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+
+## Calibrating the peg and splicing the rope
+
+Let $A$ be the held-quotient voyage from $1$ to $65/64$ and $B$ the one from $19/16$ to $77/64$. On a separate run of $A$, Dido delivers $11/512$ with ten permitted pulses. The receiver spends eight, reads `00000101`, and counts back five of the 256 phase cells from the half-turn. It retains the index $128-5=123$ across voyages. A later $A$ gives 1 and a later $B$ gives 0 on the first pulse at that peg. The same calibration rule on $B$ spends eight of its nine pulses, reads `00000100`, and retains $128-4=124$. Both later voyages then give 1. In each case the held lengths and the native references give the stated answers. The receiver gets the half-turn, the cell counter and permission to carry the mark forward. Alice’s state resets for each voyage. The named-source promise licenses the eight reads. With all 32 five-bit prefixes eligible, every held-register state has a ceiling of five. [Calibration, both controls, and source condition](formal/Arithmetic/Splice.lean) · [Full-population bound](formal/Arithmetic/ReleaseRegister.lean)
+
+For the splice, run the outer-cylinder navigator on $C=0^{10}1$. Its actual 1 delivers $1/2048$ with eleven promised pulses. The receiver may keep this segment and add the next one, from a separate held release on $A$ or $B$. On the native side the ratios multiply, so their log phases add. Both products lie in the original binade. The last two columns give the integer addresses of the full eight-pulse words. [Both release procedures and the splice table](formal/Arithmetic/Splice.lean)
+
+| Piece | Native ratio | Delivered length | Native address | Delivered address |
+| --- | --- | ---: | ---: | ---: |
+| $A$ | $65/64$ | $11/512$ | 5 | 5 |
+| $B$ | $77/76$ | $9/512$ | 4 | 4 |
+| $C$ | $2049/2048$ | $1/2048$ | 0 | 0 |
+| $A+C$ | $(65/64)(2049/2048)$ | $45/2048$ | 5 | 5 |
+| $B+C$ | $(77/76)(2049/2048)$ | $37/2048$ | **5** | **4** |
+
+At the peg earned from $A$, adding 123 moves native $B+C$ to cell 128 and the delivered splice to 127. Their first pulses are **1 and 0**. The nine-pulse promise on $B$ and the eleven-pulse promise on $C$ both hold. The discrepancy comes from the carry into the depth-eight address when the pieces are added. The native remainders contribute one and the delivered remainders contribute zero. The registered-receiver theorem also gives a statement over every depth-eight peg. Both native products have address 5, so they give the same first pulse at every peg. The two delivered splices give different first pulses at the earned peg. [Registered splice and individual promises](formal/Arithmetic/Splice.lean) · [The carry on each side](formal/Arithmetic/SplicePrecision.lean)
+
+### What the two words authorize at the join
+
+Suppose the later navigator receives only the two native pulse words, with every independent real completion eligible. A word of length $m$ and address $i$ permits the half-open phase interval $[i/2^m,(i+1)/2^m)$. Add the lower endpoints and the upper endpoints of the two input intervals. Their possible sums fill that whole half-open interval, even for unequal input precisions. An output word is sound exactly when reducing these sums modulo one puts all of them in its cell. At a common depth $m$, write $f_x=\{2^m x\}$ and $f_y=\{2^m y\}$. The sum address is the two addresses plus $\mathbf 1[f_x+f_y\ge1]$, reduced modulo $2^m$. The diagonal itself carries. [Independent completions, output criterion, and diagonal](formal/Arithmetic/Join.lean)
+
+| Pulses observed on each of $B,C$ | Native addresses | Possible sums before reduction | Possible depth-eight addresses |
+| ---: | --- | --- | --- |
+| 14 | 308, 11 | $[319,321)/2^{14}$ | 4 and 5 |
+| 15 | 617, 23 | $[640,642)/2^{15}$ | 5 |
+
+At fourteen, completions realizing $319/2^{14}$ and $320/2^{14}$ give different outputs from the same two words. At fifteen, $640/2^{15}=5/256$ belongs to cell 5 and the entire remaining interval stays in it. Refining observations only removes completions. Thus **fifteen is the first common precision** that certifies the native depth-eight word. Nine native bits from $B$ and eleven from $C$ also admit conflicting completions. Obtaining fifteen correct native pulses from each piece is additional evidence. The measured $37/2048$ continues to give address 4. [Finite words, attained intervals, and sharp precision](formal/Arithmetic/SplicePrecision.lean)
+
+A navigator given the exact ratios can test the joined word directly. For $B+C$, Lean checks $2^5(76\cdot2048)^{256}\le(77\cdot2049)^{256}<2^6(76\cdot2048)^{256}$ against native squaring. This procedure uses the exact operands. The fifteen-pulse lower bound applies to a navigator receiving words with independent completions. [Native product certificate](formal/Arithmetic/Splice.lean) · [Scope of the word-only bound](formal/Arithmetic/SplicePrecision.lean)
 
 ## Standing guidance to discuss with the owner
 
@@ -325,7 +354,7 @@ Prove the interval test for halting. Intersect the closed intervals of radius $\
 
 ## 5. Move the cut before broadening the machine
 
-Alice can initiate a release with the outer-cylinder tag and promise $m+1$ pulses at the depth reached. Its guaranteed coverage depends on the source and on which observations the receiver may buy. [Release contracts and coverage](#when-alice-calls-the-handoff) · [Open handoff question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+Alice can initiate a release with the outer-cylinder tag and promise $m+1$ pulses at the depth reached. A previous release now supplies a peg. When the receiver joins two later releases, §5 must specify which evidence crosses the join. Fifteen native pulses per input certify the example from words alone, and exact ratios provide a separate arithmetic test. [Release contracts and coverage](#when-alice-calls-the-handoff) · [Sharp splice precision](#what-the-two-words-authorize-at-the-join) · [Open handoff question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
 
 Keep the target on the same six-bit addresses and change only the order in which the reader sees their bits. Compare `123456`, `135246`, and the sum of one independent score in each order.
 
@@ -348,7 +377,7 @@ The last-bit theorem above proves the native-order case at $k=n-1$. For a single
 
 ## 6. Bring the rooted chase back to the tiling
 
-The first-release language already gives two explicit laws on one rooted experiment, with masses $1/2$ and $\log_2(10/7)$. A transport to another preferred direction would have to specify how both the completed set and its law move. [Two cylinder sums](#two-accounts-of-the-navigators-completed-voyages)
+The first-release language already gives two explicit laws on one rooted experiment, with masses $1/2$ and $\log_2(10/7)$. A transport to another preferred direction would have to specify how both the completed set and its law move. The splice gives an observation to transport as well. A proposed change of frame must explain where the retained peg and permitted operand completions go, and whether adding there and reading the registered carry recovers the transported answer. Which measure the chase obliges the navigator to preserve remains open. [Two cylinder sums](#two-accounts-of-the-navigators-completed-voyages)
 
 On $1\le x<2$, let $T(x)=x^2/2^b$, with $b=1$ if $x^2\ge2$, zero otherwise. After emitting $n$ logarithmic address bits, let Alice use the coarse coordinate on $T^n(x)$. Prove that the remaining error is $2^{-n}F(T^n(x)-1)$. Each logarithmic cell, with endpoints $2^{j/2^n}$ and $2^{(j+1)/2^n}$, carries one bump of height $2^{-n}M$, $M=\max F$. Its unsigned variation is $2^{1-n}M$. The normalized cell masses $2^{-n}$ agree under refinement and determine $dx/(x\ln2)$ on the binade. Use one-sided endpoint values where a cell is half-open.
 

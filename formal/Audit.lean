@@ -600,14 +600,91 @@ open Landfall.LastBit
 #print axioms ReleaseMass.rooted_cylinder_mass
 
 -- A public dyadic peg selected after release and the named one-pulse probes.
+#check Registered.address_mod
 #check Registered.registered_iff
 #check Registered.named_peg_one
 #check Registered.overwrite_peg_failure
 #check Registered.seven_pegs_agree
 #check Registered.held_all_eight_pegs
 
+#print axioms Registered.address_mod
 #print axioms Registered.registered_iff
 #print axioms Registered.named_peg_one
 #print axioms Registered.overwrite_peg_failure
 #print axioms Registered.seven_pegs_agree
 #print axioms Registered.held_all_eight_pegs
+
+-- Independent pulse-word completions, half-open sum cells, and the carry across the join.
+#check Join.receive_iff_cell
+#check Join.sums_fill
+#check Join.possible_phases
+#check Join.promises_iff_cell
+#check Join.can_promise_iff
+#check Join.refine_promise
+#check Join.address_add
+
+#print axioms Join.receive_iff_cell
+#print axioms Join.sums_fill
+#print axioms Join.possible_phases
+#print axioms Join.promises_iff_cell
+#print axioms Join.can_promise_iff
+#print axioms Join.refine_promise
+#print axioms Join.address_add
+
+-- Calibration on one held release, followed by the two actual releases being spliced.
+#check Splice.held_release
+#check Splice.held_receipt
+#check Splice.calibration_voyage
+#check Splice.calibrated_mark
+#check Splice.calibration_ceiling
+#check Splice.calibration_control
+#check Splice.c_input
+#check Splice.c_length
+#check Splice.navigator_piece
+#check Splice.splice_deliveries
+#check Splice.product_phase
+#check Splice.product_receiver
+#check Splice.product_eight
+#check Splice.delivered_eight
+#check Splice.component_addresses
+#check Splice.joined_addresses
+#check Splice.splice_geometry
+#check Splice.registered_splices
+#check Splice.certified_splice_fails
+
+#print axioms Splice.held_release
+#print axioms Splice.held_receipt
+#print axioms Splice.calibration_voyage
+#print axioms Splice.calibrated_mark
+#print axioms Splice.calibration_ceiling
+#print axioms Splice.calibration_control
+#print axioms Splice.c_input
+#print axioms Splice.c_length
+#print axioms Splice.navigator_piece
+#print axioms Splice.splice_deliveries
+#print axioms Splice.product_phase
+#print axioms Splice.product_receiver
+#print axioms Splice.product_eight
+#print axioms Splice.delivered_eight
+#print axioms Splice.component_addresses
+#print axioms Splice.joined_addresses
+#print axioms Splice.splice_geometry
+#print axioms Splice.registered_splices
+#print axioms Splice.certified_splice_fails
+
+-- The first common native observation precision certifying the depth-eight splice word.
+#check SplicePrecision.input_addresses
+#check SplicePrecision.input_intervals
+#check SplicePrecision.fourteen_ambiguous
+#check SplicePrecision.fifteen_certifies
+#check SplicePrecision.first_common_precision
+#check SplicePrecision.component_horizons_insufficient
+#check SplicePrecision.carries_at_join
+
+#print axioms SplicePrecision.input_addresses
+#print axioms SplicePrecision.input_intervals
+#print axioms SplicePrecision.fourteen_ambiguous
+#print axioms SplicePrecision.fifteen_certifies
+#print axioms SplicePrecision.first_common_precision
+#print axioms SplicePrecision.component_horizons_insufficient
+#print axioms SplicePrecision.carries_at_join

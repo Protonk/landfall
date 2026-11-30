@@ -20,3 +20,6 @@ import Arithmetic.ReleaseRegister
 import Arithmetic.Navigator
 import Arithmetic.ReleaseMass
 import Arithmetic.Registered
+import Arithmetic.Join
+import Arithmetic.Splice
+import Arithmetic.SplicePrecision
