@@ -83,3 +83,52 @@ open Landfall.Eve
 #print axioms target48_irrational
 #print axioms rational_fit_iff
 #print axioms rational_infimum
+
+-- One step, two quotient timings, the depth-two certificate, and finite reassembly.
+open Landfall.Division
+
+#check step_spec
+#check step_residue
+#check current_absorbed
+#check current_ignores_wire
+#check current_optimum
+#check read_before_overwrite
+#check repeated_timing
+#check delayed_exact
+#check prefix_rows
+#check quotient_routes
+#check correct_on_repeated
+#check wrong_iff
+#check wrong_on_ten
+#check wrong_at_midpoint
+#check encoding_injective
+#check four_states_required
+#check four_reachable_suffice
+#check quotient_length
+#check final_residue
+#check reassembly
+#check quotient_and_remainder
+#check transcript_injective
+
+#print axioms step_spec
+#print axioms step_residue
+#print axioms current_absorbed
+#print axioms current_ignores_wire
+#print axioms current_optimum
+#print axioms read_before_overwrite
+#print axioms repeated_timing
+#print axioms delayed_exact
+#print axioms prefix_rows
+#print axioms quotient_routes
+#print axioms correct_on_repeated
+#print axioms wrong_iff
+#print axioms wrong_on_ten
+#print axioms wrong_at_midpoint
+#print axioms encoding_injective
+#print axioms four_states_required
+#print axioms four_reachable_suffice
+#print axioms quotient_length
+#print axioms final_residue
+#print axioms reassembly
+#print axioms quotient_and_remainder
+#print axioms transcript_injective

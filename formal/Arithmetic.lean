@@ -3,3 +3,4 @@ import Arithmetic.Partition
 import Arithmetic.Carry
 import Arithmetic.Stopping
 import Arithmetic.RationalCharges
+import Arithmetic.Division

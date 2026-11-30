@@ -104,7 +104,26 @@ For a depth-$m$ prefix with mantissa index $j$, set $L=2^m+j$, $U=L+1$ and $K=2^
 
 With rational charges and the same timely bit, the feasible tolerances are exactly $\tau>0$. Four rational table entries can approximate the four real targets to any positive tolerance. At address 48 the target is $\log_2(7/4)-3/4$. A rational logarithm $p/q$ would give $7^q=2^p4^q$ with $p,q>0$, equating an odd integer with an even one. Thus zero is the infimum and exact output fails. [Lean rational-charge proof](formal/Arithmetic/RationalCharges.lean)
 
-The results in this section are Lean-checked. The remaining chase issue is operational delivery of the carry to the transition that can still use the suffix. [Owner question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+The results in this section are Lean-checked. The third pass below realizes the required response on the tested prefixes using Alice's own arithmetic.
+
+## The quotient digit at the merge
+
+Alice reads one native bit $b_i$ and forms $z_i=2r_{i-1}+b_i$. Integer division gives a quotient bit $q_i$ and the same residue $r_i$ as the original mod-three transition. In the first timing model the charge reads $i,r_{i-1},b_i,q_i$. Substituting $q_i=\lfloor z_i/3\rfloor$ gives one ordinary weighting that works for every start state and every input word. Conversely, any ordinary weighting can ignore $q_i$. The sharp four-word error is therefore still $\tfrac14\log_2(553/508)$.
+
+In the second model Alice initializes one bit to zero. She reads the old register for the charge, then stores the new quotient. After `00` or `11`, $r_2=0$ and $q_2=u$. On transition three Alice still has $q_2$ and sees $v$, while the division she performs on that transition gives $q_3=0$. A single charge $T(q_2,v)$ there fits any **real** target table exactly. The total stays write-only. The bit comes from Alice's second division and the register carries it across the merge. The table entries are still offline real constants, as priced in pass two. [Lean timing proofs](formal/Arithmetic/Division.lean)
+
+| Native prefix | $q_2$ | $r_2$ | Squaring certificate for all completions |
+| --- | ---: | ---: | --- |
+| `00` | 0 | 0 | Lower |
+| `01` | 0 | 1 | Undecided |
+| `10` | 0 | 2 | Upper |
+| `11` | 1 | 0 | Upper |
+
+The raw bit routes the binade at $7/4$. It equals the physical squaring response on every continuation of the two tested prefixes. Its disagreement set on the binade is exactly $[\sqrt2,7/4)$, including every completion of `10`. At the native input $3/2$, Alice's quotient is zero and the squaring response is upper. Thus exact fitting here supports the four-word information result. Identifying the optimal geometric split still requires the all-native routing hypothesis from pass two.
+
+For the observer who needs both the residue and the three-way certificate, the four rows have distinct observation pairs. Every encoding that supports this observer is injective on the four prefixes. The four reachable $(r_2,q_2)$ pairs suffice. At residue zero the decoder reads the saved bit to distinguish lower from upper. Residues one and two decode to undecided and upper respectively.
+
+At arbitrary depth, let $Q_i$ encode the quotient digits seen through step $i$. Appending $q_{i+1}$ gives $Q_{i+1}=2Q_i+q_{i+1}$. Substituting the step identity into $j_{i+1}=2j_i+b_{i+1}$ proves $j_m=3Q_m+r_m$ for every finite word. For example, `101011` has address 43, quotient word `001110` and final residue 1. The full quotient transcript retains its length and, together with the final residue, distinguishes even words with leading zeros. This is a proof-side reconstruction. The delayed reader retains one quotient digit at a time. All results in this section are Lean-checked. [Division and reassembly proofs](formal/Arithmetic/Division.lean) · [Next cut](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
 
 ## Standing guidance to discuss with the owner
 
