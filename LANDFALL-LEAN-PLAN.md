@@ -203,6 +203,40 @@ To name $r=\sqrt2$, compare each native midpoint’s integer square with the bin
 
 There is a separate Lean theorem for any ordered field extending $\mathbb R$. If $0<\eta<t$ for every positive embedded real $t$, then $r+\eta$ gives the same native routing bits as $r$. Every native dyadic differs from $r$ by a nonzero real amount. An examiner permitted to square the candidate and test equality sees $(r+\eta)^2>2=r^2$. Dido’s native routing observations alone admit both candidates. For the surreal field, taking $\eta=1/\omega$ is a **paper consequence**. The ordinal $\omega$ exceeds every positive real, so its reciprocal satisfies the field theorem’s hypothesis. The pinned Lean development implements sign order and proves the general field implication. [Ordered-field theorem](formal/Arithmetic/SurrealCut.lean) · [The surreal field and its embedded reals and ordinals](https://www.texmacs.org/joris/sss/sss.html)
 
+## When Dido hands over the measured segment
+
+Dido fixes the first end at Alice’s corrected log quote $a-1+S(p)$, where $a=1+j/2^m$. Eve supplies 1. Dido fixes the other end at $a+h-1+S(p1)$, with $h=2^{-(m+1)}$. A receiver takes the oriented length $\widehat\ell=h+S(p1)-S(p)$ and a pulse clock. Dido keeps both readings. Alice reads the layer, her incoming state, and the native bit, and her accumulated correction is write-only. On this voyage the delivered length is exactly $h+w(m,\mathrm{state}(p),1)$. Prefixes that merge at the same depth therefore hand over the same length, however different their earlier quotes. Once the receiver has used the segment, revising the first quote changes the length Dido would have had to supply. At a finite horizon some revisions still give the same carry word. [Quote, segment, and merge theorems](formal/Arithmetic/Pulse.lean)
+
+The native reference starts at $r=(a+h)/a$. Each pulse squares its current significand, emits 1 if the square is at least 2, and divides the square by two on that branch. The receiver can double the phase $z=\{\widehat\ell\}$ on the log-circle, emitting 1 and subtracting one whenever the double reaches 1. This phase runner gives exactly the carry word of a squarer initialized at $2^z$. Its operations are doubling, threshold comparison, and subtraction. Lean proves the two transitions correspond under $\log_2$, including equality, and the first $k$ pulses form a word of length $k$ with binary address $\lfloor 2^kz\rfloor$. This makes the word’s phase interval closed on the left and open on the right. Leading zeros count as pulses. [Squaring, doubling, and word encoding](formal/Arithmetic/Pulse.lean)
+
+| Five-bit prefix | Native marks | Native ratio | First eight carries | Length with $q_4$ held | First missed pulse |
+| --- | --- | ---: | --- | ---: | ---: |
+| `00000` | $1\to65/64$ | $65/64$ | `00000101` | $11/512$ | 11 |
+| `00110` | $19/16\to77/64$ | $77/76$ | `00000100` | $9/512$ | 10 |
+
+With tick five overwriting the register, zero correction delivers $1/64$ on both voyages and gets the common first seven bits `0000010` right. For every overwrite weighting, at least one of the two voyages fails by pulse eight. Either voyage can be made the successful one by fixing its tick-six charge in advance. With $q_4$ held, one weighting charges $3/512$ on the final 1 after `00000` and $1/512$ after `00110`. Adding the affine $1/64$ gives the table’s two lengths. Both are wrong and both give the eight requested answers. The kernel checks the longer native traces by the integer inequalities
+
+$$
+2^{45}64^{2048}\le65^{2048}<2^{46}64^{2048},\qquad
+2^{19}76^{1024}\le77^{1024}<2^{20}76^{1024}.
+$$
+
+At pulse 11 the first native word ends in 1 with address 45, while the dyadic word has address 44. At pulse 10 the second native word ends in 1 with address 19, while the dyadic word has address 18. Each shorter prefix agrees on its own voyage. [Integer certificates, attaining weights, and first disagreements](formal/Arithmetic/PulseVoyages.lean)
+
+### How many pulses distinguish the prefixes
+
+Write $M=2^m$, $n=M+j$, $r_n=(2n+1)/(2n)$, and $B_{m,k}(j)=\lfloor2^k\log_2 r_n\rfloor$. A single weighting gives every correct $k$-pulse word at depth $m$ exactly when $B_{m,k}$ is constant on the prefixes reaching each readable state. Necessity follows from identical handed-over lengths. For sufficiency, let $d$ be that state’s common code and choose the dyadic midpoint $(2d+1)/2^{k+1}$. On the actual 1 at layer $m$, charge the midpoint minus $h$. This uses the existing permission to choose layer-dependent weights in advance. The runtime charge looks up the incoming state and the bit. [Weighting criterion and construction](formal/Arithmetic/PulseHorizon.lean)
+
+Let $K(m)$ be the first horizon whose native words distinguish all $2^m$ prefixes. Lean proves $K(0)=0$ and $2m\le K(m)\le 2m+3$ for $m\ge1$. For the lower bound, $\ln(1+x)<x$ for $x>0$ and $\ln2>1/2$ give $\log_2 r_n<1/M$. At horizon $2m-1$ the codes are therefore among $0,\ldots,M/2-1$. For the upper bound, adjacent ratios satisfy $r_n/r_{n+1}=1+1/[n(2n+3)]$. For adjacent valid addresses $n(2n+3)<8M^2$. Bernoulli’s inequality gives $(r_n/r_{n+1})^{8M^2}>2$, so scaling the adjacent log lengths by $2^{2m+3}$ separates them by more than one. At any horizon $k\ge K(m)$, one weighting correct on every voyage requires at least $2^m$ readable states. Dido asks only for carry bits. The state count compares voyages, each with the single taken continuation. [Bounds on the first distinguishing horizon and state count](formal/Arithmetic/PulseHorizon.lean)
+
+### Absolute position and an infinitesimal
+
+On the full six-bit grid with holds on ticks three and five, hand over the **absolute quote at the origin** once. Every weighting within $1/100$ gives a quote $c$ with $1/128<c<1/64$. The previous balance gives $c\ge\log_2(781/760)-3/100$. The new lower-end comparison is $781^{3200}>2^{121}760^{3200}$, and the tolerance at zero already gives $c\le1/100$. Every admissible weighting therefore gives `0000001` on this **one fixed voyage**. Native squaring at 1 gives `0000000`. For a detached segment a common translation of both endpoints cancels exactly. Reading the absolute mark exposes an error that such a translation of the rope cannot expose. [Origin bound and words](formal/Arithmetic/PulseControls.lean) · [Translation of the endpoints](formal/Arithmetic/Pulse.lean)
+
+Fix one positive infinitesimal $\eta$ in an ordered field extending $\mathbb R$. At $r=\sqrt2$ and $r+\eta$ the first carry is 1. The former normalizes to 1 and the latter to $1+e$ with $e>0$ infinitesimal. Squaring $1+e$ leaves $1+(2e+e^2)$, whose excess is again a positive infinitesimal. At **every standard finite horizon** the two words agree, with only the first bit set. The exact square test at the initial mark distinguishes $r^2=2$ from $(r+\eta)^2>2$. The specialization $\eta=1/\omega$ in the surreal field is a paper consequence of the checked ordered-field theorem. [First normalization, finite pulse words, and strict square comparison](formal/Arithmetic/PulseControls.lean) · [Ordered-field hypotheses](formal/Arithmetic/SurrealCut.lean)
+
+The clock starts when the experiment releases the segment. The sharpened §5 question is what observation in Alice’s own state can authorize its release and how many subsequent pulses she is undertaking to get right. [Owner’s question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+
 ## Standing guidance to discuss with the owner
 
 Use the owner’s assessment to decide what deserves a standing instruction in [AGENTS.md](AGENTS.md). Discuss what a reusable result should record about its observer and allowed operations, how to identify dependence on transcendence theorems, what to preserve when a candidate fails, and where corrections to earlier work should live. Keep questions awaiting the owner in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). The source repos have their own contributor guidance.
@@ -256,6 +290,8 @@ Prove the interval test for halting. Intersect the closed intervals of radius $\
 - With **all** charges and the initial offset rational, the four-address infimum is still $D/4$. Every larger tolerance is attainable by density. At equality the four errors are forced to alternate at the bound, forcing the fitted value at address zero to be $D/4$. This is irrational. If $D/4=p/q>0$ were rational, $553^q=2^{4p}508^q$ would equate an odd integer with an even one.
 
 ## 5. Move the cut before broadening the machine
+
+The segment experiment prices an externally timed release against the receiver’s next $k$ pulses. A release initiated by Alice would need a signal available in her own state and a stated horizon for the guarantee. [Measured segment and horizon](#when-dido-hands-over-the-measured-segment) · [Open release question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
 
 Keep the target on the same six-bit addresses and change only the order in which the reader sees their bits. Compare `123456`, `135246`, and the sum of one independent score in each order.
 

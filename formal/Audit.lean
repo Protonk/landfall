@@ -363,3 +363,125 @@ open Landfall.LastBit
 #print axioms SurrealCut.unique_at_omega
 #print axioms SurrealCut.fixed_wrong_sign_name
 #print axioms SurrealCut.infinitesimal_square
+
+-- Detached quotes, squaring, doubling, and the binary address of a pulse word.
+#check Pulse.segment_logbook
+#check Pulse.segment_charge
+#check Pulse.merged_segment
+#check Pulse.translated_segment
+#check Pulse.word_length
+#check Pulse.take_word
+#check Pulse.square_normalized
+#check Pulse.double_normalized
+#check Pulse.log_normalized
+#check Pulse.log_step
+#check Pulse.square_word_eq_double
+#check Pulse.word_floor
+#check Pulse.receive_normalized
+#check Pulse.receive_by_squaring
+#check Pulse.receive_of_interval
+#check Pulse.ratio_at_marks
+#check Pulse.ratio_normalized
+#check Pulse.reference_log
+#check Pulse.agrees_shorter
+#check Pulse.powers_le_iff
+#check Pulse.powers_lt_iff
+#check Pulse.square_word_of_powers
+
+#print axioms Pulse.segment_logbook
+#print axioms Pulse.segment_charge
+#print axioms Pulse.merged_segment
+#print axioms Pulse.translated_segment
+#print axioms Pulse.word_length
+#print axioms Pulse.take_word
+#print axioms Pulse.square_normalized
+#print axioms Pulse.double_normalized
+#print axioms Pulse.log_normalized
+#print axioms Pulse.log_step
+#print axioms Pulse.square_word_eq_double
+#print axioms Pulse.word_floor
+#print axioms Pulse.receive_normalized
+#print axioms Pulse.receive_by_squaring
+#print axioms Pulse.receive_of_interval
+#print axioms Pulse.ratio_at_marks
+#print axioms Pulse.ratio_normalized
+#print axioms Pulse.reference_log
+#print axioms Pulse.agrees_shorter
+#print axioms Pulse.powers_le_iff
+#print axioms Pulse.powers_lt_iff
+#print axioms Pulse.square_word_of_powers
+
+-- The two five-bit voyages and the first missed pulse of each dyadic substitute.
+#check PulseVoyages.voyage_ratios
+#check PulseVoyages.native_eight
+#check PulseVoyages.overwrite_seven
+#check PulseVoyages.overwrite_eight
+#check PulseVoyages.overwrite_horizon
+#check PulseVoyages.held_tick_six
+#check PulseVoyages.held_segments
+#check PulseVoyages.held_first_misses
+#check PulseVoyages.held_eight
+#check PulseVoyages.overwrite_can_match_either
+#check PulseVoyages.held_wrong_lengths
+
+#print axioms PulseVoyages.voyage_ratios
+#print axioms PulseVoyages.native_eight
+#print axioms PulseVoyages.overwrite_seven
+#print axioms PulseVoyages.overwrite_eight
+#print axioms PulseVoyages.overwrite_horizon
+#print axioms PulseVoyages.held_tick_six
+#print axioms PulseVoyages.held_segments
+#print axioms PulseVoyages.held_first_misses
+#print axioms PulseVoyages.held_eight
+#print axioms PulseVoyages.overwrite_can_match_either
+#print axioms PulseVoyages.held_wrong_lengths
+
+-- State-dependent weights and the first horizon that distinguishes all prefixes.
+#check PulseHorizon.reference_bucket
+#check PulseHorizon.agrees_iff_bucket
+#check PulseHorizon.weighting_iff
+#check PulseHorizon.log_ratio_lt_mesh
+#check PulseHorizon.bucket_lt_half
+#check PulseHorizon.adjacent_ratio
+#check PulseHorizon.adjacent_gap
+#check PulseHorizon.separates_iff_words
+#check PulseHorizon.upper_separates
+#check PulseHorizon.first_is_least
+#check PulseHorizon.separates_iff_horizon
+#check PulseHorizon.horizon_zero
+#check PulseHorizon.horizon_bounds
+#check PulseHorizon.distinct_states
+#check PulseHorizon.states_at_horizon
+
+#print axioms PulseHorizon.reference_bucket
+#print axioms PulseHorizon.agrees_iff_bucket
+#print axioms PulseHorizon.weighting_iff
+#print axioms PulseHorizon.log_ratio_lt_mesh
+#print axioms PulseHorizon.bucket_lt_half
+#print axioms PulseHorizon.adjacent_ratio
+#print axioms PulseHorizon.adjacent_gap
+#print axioms PulseHorizon.separates_iff_words
+#print axioms PulseHorizon.upper_separates
+#print axioms PulseHorizon.first_is_least
+#print axioms PulseHorizon.separates_iff_horizon
+#print axioms PulseHorizon.horizon_zero
+#print axioms PulseHorizon.horizon_bounds
+#print axioms PulseHorizon.distinct_states
+#print axioms PulseHorizon.states_at_horizon
+
+-- The absolute origin quote and a fixed positive infinitesimal under repeated squaring.
+#check PulseControls.origin_quote_eq
+#check PulseControls.origin_bounds
+#check PulseControls.origin_words
+#check PulseControls.square_above_one
+#check PulseControls.above_one_word
+#check PulseControls.first_normalization
+#check PulseControls.infinitesimal_carries
+
+#print axioms PulseControls.origin_quote_eq
+#print axioms PulseControls.origin_bounds
+#print axioms PulseControls.origin_words
+#print axioms PulseControls.square_above_one
+#print axioms PulseControls.above_one_word
+#print axioms PulseControls.first_normalization
+#print axioms PulseControls.infinitesimal_carries
