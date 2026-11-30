@@ -5,8 +5,8 @@ namespace Landfall.Reader
 abbrev Charge (σ : Type) := ℕ → σ → Bool → ℝ
 
 /-- Only the layer, control state and current bit are available at an emission. -/
-def run {σ : Type} (step : ℕ → σ → Bool → σ) (charge : Charge σ)
-    (layer : ℕ) (state : σ) : List Bool → ℝ
+def run {σ R : Type} [AddZeroClass R] (step : ℕ → σ → Bool → σ)
+    (charge : ℕ → σ → Bool → R) (layer : ℕ) (state : σ) : List Bool → R
   | [] => 0
   | b :: rest => charge layer state b + run step charge (layer + 1) (step layer state b) rest
 
@@ -23,6 +23,12 @@ def score (w : Charge (Fin 3)) : Table := fun u v => run modThree w 0 0 (word u 
 theorem prefix_merge (u : Bool) : modThree 1 (modThree 0 0 u) u = 0 := by
   cases u <;> decide
 
+theorem score_split (w : Charge (Fin 3)) (u v : Bool) :
+    score w u v = (w 0 0 u + w 1 (modThree 0 0 u) u) + run modThree w 2 0 [v, v, v, v] := by
+  change w 0 0 u + (w 1 (modThree 0 0 u) u +
+    run modThree w 2 (modThree 1 (modThree 0 0 u) u) [v, v, v, v]) = _
+  rw [prefix_merge, ← add_assoc]
+
 /-- Project and realize both directions of the additive-table description on the four words. -/
 theorem canFit_sixBits_iff (t : Table) (τ : ℝ) :
     (∃ w, Fits t (score w) τ) ↔ CanFit t τ := by
@@ -33,11 +39,7 @@ theorem canFit_sixBits_iff (t : Table) (τ : ℝ) :
        fun v => run modThree w 2 0 [v, v, v, v]⟩
     refine ⟨c, ?_⟩
     intro u v
-    have decompose : score w u v = c.score u v := by
-      change w 0 0 u + (w 1 (modThree 0 0 u) u +
-        run modThree w 2 (modThree 1 (modThree 0 0 u) u) [v, v, v, v]) = _
-      rw [prefix_merge, ← add_assoc]
-      rfl
+    have decompose : score w u v = c.score u v := score_split w u v
     simpa only [← decompose] using (show |t u v - score w u v| ≤ τ from hw u v)
   · rintro ⟨c, hc⟩
     let w : Charge (Fin 3) := fun layer _ b =>
