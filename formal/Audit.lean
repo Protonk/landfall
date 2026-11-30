@@ -4,12 +4,14 @@ open Landfall
 
 -- Inspect with `lake env lean Audit.lean`. Replay the project with `lake env leanchecker -v Arithmetic`.
 #check canFit_iff
+#check tagged_exact
 #check Reader.prefix_merge
 #check Reader.canFit_sixBits_iff
 #check sixBit_optimum
 #check Reader.tagged_sixBits_exact
 #check three_hit_control
 #check Probes.discrepancy_target
+#check Probes.loss_strictMono
 #check Probes.discrepancy_pos
 #check Partition.minimax
 #check Partition.admits_optimum_iff
@@ -18,12 +20,14 @@ open Landfall
 #check sixBit_same_routing
 
 #print axioms canFit_iff
+#print axioms tagged_exact
 #print axioms Reader.prefix_merge
 #print axioms Reader.canFit_sixBits_iff
 #print axioms sixBit_optimum
 #print axioms Reader.tagged_sixBits_exact
 #print axioms three_hit_control
 #print axioms Probes.discrepancy_target
+#print axioms Probes.loss_strictMono
 #print axioms Probes.discrepancy_pos
 #print axioms Partition.minimax
 #print axioms Partition.admits_optimum_iff

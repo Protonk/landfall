@@ -20,7 +20,7 @@ lake env lean Audit.lean
 lake env leanchecker -v Arithmetic
 ```
 
-At the research checkpoint the two inventory lists each had 339 names, with four names missing their counterpart. The closeout audit has **341 distinct declarations**, each with a statement and an axiom report. The union of the reported axioms is `propext`, `Classical.choice`, and `Quot.sound`. The separate kernel command replays **33 project modules**, including the import root. [Audit inventory](formal/Audit.lean) · [Import root](formal/Arithmetic.lean)
+At the research checkpoint the two inventory lists each had 339 names, with four names missing their counterpart. Fable independently reproduced the first-pass closeout at `84f3432` from a fresh clone. That revision’s selected inventory had **341 paired declarations**. The reported axioms across them were `propext`, `Classical.choice`, and `Quot.sound`. The kernel replay covered all 33 project modules including the import root, using mathlib’s compiled artifacts from the pinned cache. The inventory includes selected public results and controls. [Audited inventory](https://github.com/Protonk/landfall/blob/84f343248a72fe15abfb8ff5543bc05b46b855a5/formal/Audit.lean) · [Independent reproduction and appendices](https://github.com/Protonk/landfall/blob/6f5ffc8dfb0d8b630261f77c92d752621b2a1a34/audits/FABLE-FIRST-PASS.md#1-reproduction) · [Current inventory](formal/Audit.lean)
 
 To compare the two name sets yourself, run this from `formal/` with Python 3.
 
