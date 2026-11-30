@@ -43,6 +43,51 @@ What would transport this result to the chase? Specify Eve’s action, Alice’s
 
 The four-address test below asks what information a particular machine loses when it exchanges continuations. The rooted chase asks what can be recovered when a logarithmic address is supplied. Neither experiment currently derives Dido’s equality from the chase. The arithmetic extension would additionally need to turn a hypothesized algebraic relation into a specific forbidden identification of histories. SlideRule asks this for $P(e,\ln 2)=0$. The circle repo discusses $(e,\pi)$. Full Schanuel concerns the transcendence degree of arbitrary rationally linearly independent complex inputs together with their exponentials. [SlideRule’s arithmetic question](../SlideRule/reckoning/ETAK.md) · [Circle project’s arithmetic target](../wedoincircles/memos/LINDEMANN-BRIEF.md)
 
+## Recommended first Lean result
+
+**For the four-probe reader below, forgetting the prefix bit makes the exponential grid the unique partition minimizing worst correction error. Keeping that bit gives zero error on every partition.** Both statements allow independent real charges in each cell. The midpoint example and the six-bit example can use the same first proof in Lean.
+
+### What one merge costs
+
+Fix $\alpha,\beta>0$ with $\alpha+\beta\le1$, the same in every cell. The designer chooses an ordered partition of $[1,2]$ into $N\ge1$ nondegenerate cells with real boundaries. On cell $[a,b]$ an examiner can test any labelled history $(u,v)\in\{0,1\}^2$ at
+
+$$
+x_{uv}=a+(\alpha u+\beta v)(b-a),\qquad T_{uv}=F(x_{uv}-1).
+$$
+
+Alice reads $u$, emits a charge, and enters a common state for both prefixes in the cell. She then reads $v$ and emits a second charge. The cell index is supplied at both steps, the charges can be chosen offline, and her accumulated output is write-only. The examiner scores absolute error against $T$ on any of the four histories in any cell. Day's Algorithm 2 gives a precedent for choosing a coarse stage by what refinement can achieve. His downstream objective is relative error of a polynomial correction on the range of $z=x^a y^b$. The absolute error and the four probes here are choices for this experiment. [Day, Algorithm 2, Eq. (10) and §4.4](https://arxiv.org/html/2307.15600v1#S4.SS4)
+
+Let $D=T_{10}+T_{01}-T_{00}-T_{11}$. Every attainable score has the form $A_u+B_v$ and has alternating sum zero. Thus some error has magnitude at least $D/4$. Raise the two diagonal targets by $D/4$ and lower the other two by $D/4$. The resulting table $H$ has alternating sum zero, so $H_{uv}=H_{u0}+H_{0v}-H_{00}$ gives legal charges attaining the bound. The affine part of $F$ cancels. With $h=(b-a)/a$ the remaining logarithms give
+
+$$
+D=\log_2\frac{x_{10}x_{01}}{x_{00}x_{11}}
+  =\log_2\!\left(1+\frac{\alpha\beta h^2}{1+(\alpha+\beta)h}\right)>0.
+$$
+
+In binade coordinates $D$ is the excess of $dx/(x\ln2)$ mass on $[x_{00},x_{01}]$ over the mass on $[x_{10},x_{11}]$. These intervals have equal length. This supplies the Benford observable in §3 directly.
+
+- With $\alpha=\beta=1/2$ the two middle histories visit the same midpoint and $D=\log_2 C(a,b)$. The machine's optimal error is half the midpoint chord error in the opening example.
+- With $[a,b]=[1,2]$, $\alpha=48/64$ and $\beta=15/64$, the four mantissas have numerators $0,15,48,63$. In the mod-three reader, `00` and `11` both reach zero. The first bit distinguishes the rows before the merge and the third distinguishes the columns afterwards, so the attaining charges are realizable. Its optimum on those words is $\tfrac14\log_2(553/508)$. An observer given only the fair prefix and suffix marginals sees the same data for the two laws supported on opposite diagonals. Their target means differ by $D/2$. Every compatible coupling is a mixture of these two, so reporting the midpoint of their means has sharp worst error $D/4$.
+- Carry the prefix bit through the suffix decision and Alice can emit $T_{uv}$ on the second decision. The loss is zero on every cell. Even with the merge, Alice can fit any three entries exactly by solving for a row and a column charge. The fourth then misses by $D$. Under independent fair bits the best probability of an exact hit in one trial is therefore $3/4$ on **every** partition. This answers the finite version of the luck question.
+
+### Which clock this selects
+
+The optimal cell loss $D/4$ increases strictly with $b/a$. Comparing $h^2/(1+sh)$ at $0\le h<k$, with $s=\alpha+\beta$, leaves the positive difference $(k-h)(k+h+skh)$ after cross-multiplication. Independent charges let every cell attain its optimum simultaneously. The largest ratio therefore determines the worst loss. The ratios multiply to two, so the unique optimum has $x_k=2^{k/N}$. Further restrictions on the charges preserve the lower bound for the same merge and probes. Grid selection also needs attainment under those restrictions, as the width-five sweep illustrates.
+
+To compare equality cases, mark $e^{2\pi i\log_2 x_k}$ at time $k/N$ and join successive marks by chords. The polygon is rooted at $1$ and traversed counterclockwise. Its successive arcs subtend angles $2\pi\log_2(x_{k+1}/x_k)$. For $N\ge3$ the optimum is exactly the regular inscribed polygon, the equality case of polygonal Dido, $L_N^2=4N\tan(\pi/N)A_N$. At four cells the marks form a square. Forget the marks and follow the whole unit circle. The clocks $x(t)=2^t$ and $x(t)=1+t$ both give $L=2\pi$, $A=\pi$ and zero Dido deficit, although at half time one gives $\sqrt2$ and the other $3/2$. The equality of the **marked** cases is a deduction here using the upstream polygonal equality theorem. [Dido’s prerogative](../wedoincircles/iso/DIDOS-PREROGATIVE.md)
+
+**Limit criterion.** Write $R_N=\max_k(x_{k+1}/x_k)$ and compare $R_N^N$ to its sharp lower bound $2$. If each old cell is split in two and its endpoints persist, $R_{2N}^2\ge R_N$ because the two child ratios multiply to the parent ratio. Thus $R_{2^n}^{2^n}\to2$ forces equality at every depth. The dyadic marks then determine $x(t)=2^t$ for a continuous clock. A first split at $3/2$ already gives $R_2^2=9/4$, a gap all subsequent refinements retain.
+
+The examiner can state the same criterion in units of correction error. Let $E_N$ be the best worst error for the given partition and $E_N^\star$ the best over all partitions. The formula for $D/4$ is asymptotic to $\alpha\beta h^2/(4\ln 2)$ as $h\downarrow0$. The largest cell has $h=R_N-1$, and the optimal one has $h=2^{1/N}-1\sim(\ln2)/N$. Hence $E_N/E_N^\star\to1$ is equivalent to $R_N^N\to2$. Merely requiring $E_N\to0$ also accepts the uniform additive grid, where $h\le1/N$.
+
+### Build order and the first implication owed
+
+1. **Lean-checked finite result.** `canFit_iff` proves both the lower bound and attainment over real row and column charges. `sixBit_optimum` instantiates it from the six transitions per word, and `Reader.tagged_sixBits_exact` realizes arbitrary targets by retaining the first bit. `three_hit_control` checks the three exact hits and the obstruction to a fourth when the discrepancy is nonzero. For the actual log residual, `Probes.canFit_cell_iff` and `Probes.loss_strictMono` give the cell cost and its strict increase. `Partition.minimax` and `Partition.admits_optimum_iff` prove attainment and uniqueness over all positive cell counts, with $\sqrt2$ recovered in `Partition.two_cell_split`. The polygonal Dido comparison and the limiting relative-error criterion above are paper arguments. [Build instructions](README.md#reproduce-the-first-lean-pass) · [Theorem audit](formal/Audit.lean)
+2. Test the **first split** against Eve's actual response. With integer arithmetic a dyadic guess $s=d/2^n$ can be placed relative to $\sqrt2$ by comparing $d^2$ with $2^{2n+1}$. Bisection with that feedback converges although every dyadic guess misses. It uses revisable bounds and growing integer registers. On the native six-bit grid, $90^2<2\cdot64^2<91^2$. Lean checks that the distinct cuts $181/128$ and $\sqrt2$ give identical routing on every one of the 64 inputs. To transfer the theorem, extract nested marks from a legal successful history and derive the sharp all-cells loss, or the relative limit above, from what Eve can observe. Cell labels, freely chosen real charges and worst-case testing are resources supplied in the finite theorem. [Routing witness](formal/Arithmetic/Crossings.lean)
+3. For a memory bound that already applies to native bits, take two distinct prefix offsets and vary one unread bit. The same strict four-entry inequality rules out their merge in an exact additive reader. This gives the $2^k$ state bound after $k<n$ bits in any fixed order (§5). For approximate or signalled answers, §§4–5 give the rational threshold and change-of-order tests. If a logarithmic address is supplied, §6 instead gives the rooted error and cylinder masses.
+
+The conductor-eight and strip calculations remain independent comparisons. Applying Bowen requires a root-independent invariant probability on the stated tiling space. Applying the arithmetic program requires a construction taking $P(e,\ln2)=0$ to two equal **legal machine states** with separated required continuations. The modulo-three collision supplies a model of that last step once an identification is known. [Open decisions](OPEN-QUESTIONS.md)
+
 ## Standing guidance to discuss with the owner
 
 Use the owner’s assessment to decide what deserves a standing instruction in [AGENTS.md](AGENTS.md). Discuss what a reusable result should record about its observer and allowed operations, how to identify dependence on transcendence theorems, what to preserve when a candidate fails, and where corrections to earlier work should live. Keep questions awaiting the owner in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md). The source repos have their own contributor guidance.
