@@ -485,3 +485,129 @@ open Landfall.LastBit
 #print axioms PulseControls.above_one_word
 #print axioms PulseControls.first_normalization
 #print axioms PulseControls.infinitesimal_carries
+
+-- Arming before the input, chronological quotes, first release, and sound promises.
+#check Release.run_eq_scan
+#check Release.scan_append
+#check Release.armed_release
+#check Release.armed_logbook
+#check Release.ends_snoc
+#check Release.first_release_prefix_free
+#check Release.installed_sound_iff
+#check Release.sound_release
+#check Release.design_iff_common
+#check Release.one_weighting_iff
+#check Release.common_prefix_contract
+#check Release.live_at_layer
+
+#print axioms Release.run_eq_scan
+#print axioms Release.scan_append
+#print axioms Release.armed_release
+#print axioms Release.armed_logbook
+#print axioms Release.ends_snoc
+#print axioms Release.first_release_prefix_free
+#print axioms Release.installed_sound_iff
+#print axioms Release.sound_release
+#print axioms Release.design_iff_common
+#print axioms Release.one_weighting_iff
+#print axioms Release.common_prefix_contract
+#print axioms Release.live_at_layer
+
+-- The first variable carry, its integer test, and the two outer cylinders.
+#check Rising.reference_phase
+#check Rising.phase_at_edge
+#check Rising.bit_iff
+#check Rising.bit_residual
+#check Rising.bit_on_voyage
+#check Rising.bit_cut
+#check Rising.zero_address
+#check Rising.waiting_zeros
+#check Rising.next_word
+#check Rising.depth_five
+#check Rising.depth_six_probe
+#check Rising.outer_bits
+
+#print axioms Rising.reference_phase
+#print axioms Rising.phase_at_edge
+#print axioms Rising.bit_iff
+#print axioms Rising.bit_residual
+#print axioms Rising.bit_on_voyage
+#print axioms Rising.bit_cut
+#print axioms Rising.zero_address
+#print axioms Rising.waiting_zeros
+#print axioms Rising.next_word
+#print axioms Rising.depth_five
+#print axioms Rising.depth_six_probe
+#print axioms Rising.outer_bits
+
+-- Full and restricted live populations under the two register schedules.
+#check ReleaseRegister.five_then_six
+#check ReleaseRegister.all_six_straddle
+#check ReleaseRegister.full_gate_sound
+#check ReleaseRegister.full_population_bound
+#check ReleaseRegister.named_overwrite_sound
+#check ReleaseRegister.named_overwrite_bound
+#check ReleaseRegister.named_held_sound
+#check ReleaseRegister.installed_held_limit
+#check ReleaseRegister.named_held_all_horizons
+
+#print axioms ReleaseRegister.five_then_six
+#print axioms ReleaseRegister.all_six_straddle
+#print axioms ReleaseRegister.full_gate_sound
+#print axioms ReleaseRegister.full_population_bound
+#print axioms ReleaseRegister.named_overwrite_sound
+#print axioms ReleaseRegister.named_overwrite_bound
+#print axioms ReleaseRegister.named_held_sound
+#print axioms ReleaseRegister.installed_held_limit
+#print axioms ReleaseRegister.named_held_all_horizons
+
+-- One installed navigator, its complete release language, and its abstentions.
+#check Navigator.waiting_length
+#check Navigator.retained
+#check Navigator.live_after_two
+#check Navigator.release_language
+#check Navigator.completed_injective
+#check Navigator.waiting_mark
+#check Navigator.navigator_release
+#check Navigator.navigator_sound
+#check Navigator.never_releases
+
+#print axioms Navigator.waiting_length
+#print axioms Navigator.retained
+#print axioms Navigator.live_after_two
+#print axioms Navigator.release_language
+#print axioms Navigator.completed_injective
+#print axioms Navigator.waiting_mark
+#print axioms Navigator.navigator_release
+#print axioms Navigator.navigator_sound
+#print axioms Navigator.never_releases
+
+-- Fair and logarithmic cylinder weights, their partial sums and limits.
+#check ReleaseMass.completed_cylinder
+#check ReleaseMass.outer_rooted_total
+#check ReleaseMass.fair_partial
+#check ReleaseMass.rooted_partial
+#check ReleaseMass.rooted_tail_vanishes
+#check ReleaseMass.fair_kraft_mass
+#check ReleaseMass.rooted_cylinder_mass
+
+#print axioms ReleaseMass.completed_cylinder
+#print axioms ReleaseMass.outer_rooted_total
+#print axioms ReleaseMass.fair_partial
+#print axioms ReleaseMass.rooted_partial
+#print axioms ReleaseMass.rooted_tail_vanishes
+#print axioms ReleaseMass.fair_kraft_mass
+#print axioms ReleaseMass.rooted_cylinder_mass
+
+-- A public dyadic peg selected after release and the named one-pulse probes.
+#check Registered.registered_iff
+#check Registered.named_peg_one
+#check Registered.overwrite_peg_failure
+#check Registered.seven_pegs_agree
+#check Registered.held_all_eight_pegs
+
+#print axioms Registered.registered_iff
+#print axioms Registered.named_peg_one
+#print axioms Registered.overwrite_peg_failure
+#print axioms Registered.seven_pegs_agree
+#print axioms Registered.held_all_eight_pegs

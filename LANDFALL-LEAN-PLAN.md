@@ -235,7 +235,41 @@ On the full six-bit grid with holds on ticks three and five, hand over the **abs
 
 Fix one positive infinitesimal $\eta$ in an ordered field extending $\mathbb R$. At $r=\sqrt2$ and $r+\eta$ the first carry is 1. The former normalizes to 1 and the latter to $1+e$ with $e>0$ infinitesimal. Squaring $1+e$ leaves $1+(2e+e^2)$, whose excess is again a positive infinitesimal. At **every standard finite horizon** the two words agree, with only the first bit set. The exact square test at the initial mark distinguishes $r^2=2$ from $(r+\eta)^2>2$. The specialization $\eta=1/\omega$ in the surreal field is a paper consequence of the checked ordered-field theorem. [First normalization, finite pulse words, and strict square comparison](formal/Arithmetic/PulseControls.lean) · [Ordered-field hypotheses](formal/Arithmetic/SurrealCut.lean)
 
-The clock starts when the experiment releases the segment. The sharpened §5 question is what observation in Alice’s own state can authorize its release and how many subsequent pulses she is undertaking to get right. [Owner’s question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+## When Alice calls the handoff
+
+At a live prefix $p$ Alice can arm a release from her layer $m$ and readable state $s$, before Eve supplies a bit. The gate states the horizon $k$ at the same time. Dido ties Alice’s current quote. A 0 updates the reader and lets the voyage continue. An actual 1 under an armed gate ends the voyage. Dido records the second quote and delivers their difference with $k$. The quote and accumulated correction never enter Alice’s gate, charge or state transition. Lean checks both recorded quotes against the original reader and proves that the first-release words are prefix-free. [Runner, logbook, and prefix-free theorem](formal/Arithmetic/Release.lean)
+
+To certify $k$ with an installed weighting, test its **one** delivered word against the native words of every live $p$ reaching $(m,s)$ for which the source permits the continuation $p1$. This uniformity compares separate voyages. Dido needs only the two quotes on the voyage in her logbook. If the weights are still being designed, the longest common prefix of the capped native words gives the greatest attainable horizon through that cap. A single layer-dependent table can serve all the gate’s offers whenever this test holds in every armed state. Its existence proof chooses representatives offline. The gates in the examples below are executable lookups or state tests. [Installed and design criteria](formal/Arithmetic/Release.lean)
+
+### The price of a source promise
+
+At depth five the first five carries are zero for all 32 prefixes. Carry six is 1 at addresses 0 through 13 and 0 at 14 through 31. Lean checks the integer powers and finds witnesses on opposite sides in each of the six readable $(r,q)$ states for both register schedules. For instance, state $(0,0)$ contains 0 and 18 under overwrite, and 0 and 15 with tick five held. Every state has sharp horizon five when the full population is eligible. Zero correction delivers $1/64$ and attains it. [Integer boundary](formal/Arithmetic/Rising.lean) · [Population and gate proofs](formal/Arithmetic/ReleaseRegister.lean)
+
+| Eligible depth-five prefixes | Register on tick five | What the installed gate can promise |
+| --- | --- | --- |
+| All 32 | Overwrite or hold | Five pulses in every state. At six every state contains a conflicting pair. |
+| Only `00000` and `00110` | Overwrite | Seven on both with zero correction. Pulse eight separates their native words. |
+| Only `00000` and `00110` | Hold | The installed $11/512$ and $9/512$ give ten and nine respectively. A different single real table can deliver both native lengths and serve every finite horizon. |
+
+The same prefix reaches the same register whether the source promise is present or absent. The promise changes which other voyages must agree. Waiting until $m\ge k$ makes a fixed $k$-pulse request trivial because the next native segment at that depth gives $k$ zeros. That wait changes the segment on offer. A contract of $m+1$ pulses always asks for the first bit that can vary. Writing $h=2^{-(m+1)}$ and $a=1+j/2^m$, the last bit is 1 precisely when the residual increment is nonnegative,
+
+$$
+\log_2(1+h/a)\ge h \quad\Longleftrightarrow\quad a\le h/(2^h-1).
+$$
+
+At depth five that bit complements Eve’s binade carry at $a$. At depth six, $a=91/64$ gives 1 on both tests. This coincidence at five cannot identify the two observations. [Depth-dependent contracts and probe](formal/Arithmetic/Rising.lean) · [Restricted-source theorems](formal/Arithmetic/ReleaseRegister.lean)
+
+### Two accounts of the navigator’s completed voyages
+
+One extra three-valued memory records `00`, `11` or mixed alongside the existing residue and quotient register. On either outer opening Alice arms at every subsequent layer and releases on the first 1. One installed weighting serves every waiting time. It charges zero in `00`, giving length $h$ and the native word $0^m1$. On the releasing 1 in `11` it charges $-h/2$, giving $h/2$ and $m+1$ zeros. The depth-dependent threshold puts the two cylinders on the claimed sides at every eligible depth. The first-release words are precisely $00\,0^n1$ and $11\,0^n1$ for $n\ge0$. Streams starting mixed and outer streams with an all-zero tail never deliver. [Navigator, coverage, and sound release](formal/Arithmetic/Navigator.lean)
+
+Let $a$ be 1 or $7/4$ and $w_N=2^{-(N+2)}$. The completed cylinder for waiting time $n$ is $[a+w_{n+1},a+w_n)$. Through $0\le n<N$, its fair weights telescope on the two sides to $1/2-2w_N$. The rooted weights are $\log_2((a+w_n)/(a+w_{n+1}))$. In each outer cylinder the remaining mass is $\log_2((a+w_N)/a)$, which tends to zero. Thus the fair-bit Kraft sum is $1/2$, while the rooted mass is $\log_2(5/4)+\log_2(8/7)=\log_2(10/7)$. Both sums count exactly the same first releases. The choice of a law changes their measured coverage. [Cylinder endpoints, finite sums, and both limits](formal/Arithmetic/ReleaseMass.lean)
+
+### Registering the delivered length against a peg
+
+After release the receiver may be given a public log-phase peg $t=j/2^d$ and add it to the segment before starting the clock. The peg and its precision are an additional input. Commonly translating Dido’s two endpoints still cancels in their difference. For $k\ge1$, two arbitrary real phases give identical $k$-pulse words at **every** depth-$d$ peg exactly when their ordinary words agree through $\max(k,d)$ pulses. The proof takes fractional parts, counts half-open cells, and rotates their indices modulo the grid size. If two fine cells in the same half differ, a peg can move one to zero across the wrap while leaving the other in the upper half. Equality at the halfway mark emits 1. [Registered-receiver theorem](formal/Arithmetic/Registered.lean) · [Endpoint translation](formal/Arithmetic/Pulse.lean)
+
+The named voyages occupy depth-eight cells 5 and 4. The peg $123/256$ puts their native lengths in cells 128 and 127, producing 1 and 0 on the first pulse. Any overwrite weighting delivers one length and must fail on at least one voyage at this peg. Every depth-seven peg gives the same first pulse on the two native lengths. The two installed held substitutes pass **every** depth-eight peg on their own voyages for one pulse. The receiver can spend a registered mark in place of waiting. The experiment supplies that mark in log-phase units. Its arithmetic source and the obligation, if any, to preserve a measure when changing preferred direction remain open. [Peg witnesses](formal/Arithmetic/Registered.lean) · [Owner’s questions](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
 
 ## Standing guidance to discuss with the owner
 
@@ -291,7 +325,7 @@ Prove the interval test for halting. Intersect the closed intervals of radius $\
 
 ## 5. Move the cut before broadening the machine
 
-The segment experiment prices an externally timed release against the receiver’s next $k$ pulses. A release initiated by Alice would need a signal available in her own state and a stated horizon for the guarantee. [Measured segment and horizon](#when-dido-hands-over-the-measured-segment) · [Open release question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
+Alice can initiate a release with the outer-cylinder tag and promise $m+1$ pulses at the depth reached. Its guaranteed coverage depends on the source and on which observations the receiver may buy. [Release contracts and coverage](#when-alice-calls-the-handoff) · [Open handoff question](OPEN-QUESTIONS.md#the-next-decision-about-alice-and-eve)
 
 Keep the target on the same six-bit addresses and change only the order in which the reader sees their bits. Compare `123456`, `135246`, and the sum of one independent score in each order.
 
@@ -313,6 +347,8 @@ Give the demon the expected counts $\mathbb E\Phi_S$. Two probability laws $P,Q$
 The last-bit theorem above proves the native-order case at $k=n-1$. For a single fixed bit order, generalize the exact result using the strict decrease of Benford density. Two distinct prefix offsets assign different Benford mass to equal positive suffix increments. Consequently an exact deterministic reader with purely additive real edge output needs $2^k$ distinct states after $k<n$ bits in any fixed order. The open extension lets Alice choose up to $s$ readers of width $q$, their orders and transition tables, and sum their scores. Fix $n,q,s,\tau$ before asking whether some such collection attains error $\le\tau$. To rule them all out it is enough that **each allowed collection has a witness**, which may differ across collections. The family 379 tagged-permutation construction is a useful comparison for what an exact reassembly has to remember. [Family 379 on reassembling a sum](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/intro.tex)
 
 ## 6. Bring the rooted chase back to the tiling
+
+The first-release language already gives two explicit laws on one rooted experiment, with masses $1/2$ and $\log_2(10/7)$. A transport to another preferred direction would have to specify how both the completed set and its law move. [Two cylinder sums](#two-accounts-of-the-navigators-completed-voyages)
 
 On $1\le x<2$, let $T(x)=x^2/2^b$, with $b=1$ if $x^2\ge2$, zero otherwise. After emitting $n$ logarithmic address bits, let Alice use the coarse coordinate on $T^n(x)$. Prove that the remaining error is $2^{-n}F(T^n(x)-1)$. Each logarithmic cell, with endpoints $2^{j/2^n}$ and $2^{(j+1)/2^n}$, carries one bump of height $2^{-n}M$, $M=\max F$. Its unsigned variation is $2^{1-n}M$. The normalized cell masses $2^{-n}$ agree under refinement and determine $dx/(x\ln2)$ on the binade. Use one-sided endpoint values where a cell is half-open.
 
