@@ -62,7 +62,7 @@ private theorem shorter {a b : ℝ} {k n : ℕ} (le : k ≤ n) (eq : phaseWord n
     phaseWord k a = phaseWord k b := by
   simpa only [phaseWord, take_word _ le] using congrArg (List.take k) eq
 
-private theorem lift_gridPhase {d n : ℕ} (le : d ≤ n) (j : Fin (2^d)) : ∃ t : Fin (2^n), gridPhase d j = gridPhase n t := by
+theorem lift_gridPhase {d n : ℕ} (le : d ≤ n) (j : Fin (2^d)) : ∃ t : Fin (2^n), gridPhase d j = gridPhase n t := by
   obtain ⟨e,rfl⟩ := Nat.exists_eq_add_of_le le
   let t : Fin (2^(d+e)) := ⟨j.val*2^e, by rw [pow_add]; exact Nat.mul_lt_mul_of_pos_right j.isLt (by positivity)⟩
   exact ⟨t, by simp [t, gridPhase, pow_add]; field_simp⟩

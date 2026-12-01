@@ -34,7 +34,7 @@ The installment on the turned frame had 365 paired entries and 35 project module
 
 A later pass gave the Lean files and identifiers literal names. For every constant declared in the 43 modules, the type and, for a definition, the value were serialized without binder names before and after that pass. Applying the rename table to the first dump reproduced the second for all 2125 constants, so the counts stay at 506 and 43 and every audited statement is unchanged up to renaming. This is a recorded comparison of the two builds. A link pinned to an earlier revision shows the names that revision used. [Renaming pass and its full rename table at 3d3e661](https://github.com/Protonk/landfall/commit/3d3e661027e76346739c3d968053b33743d486bf) · [Tree before the pass](https://github.com/Protonk/landfall/tree/32a7d1c0ab4d697c61303b50306b626f4309e1c0/formal)
 
-The investigation of one logarithmic rule at two departures brings the inventory to **537 paired declarations and 44 project modules**, including the import root. [Measured lengths and conditional shares](AUDIT-HANDOFF.md#measuring-at-two-departures)
+The investigation of one logarithmic rule at two departures reached **537 paired declarations and 44 project modules** at `0132b46`. Reusing the two measured lengths and testing an exact-ratio input brings the inventory to **573 paired declarations and 46 project modules**, including the import root. [Measured lengths and conditional shares](AUDIT-HANDOFF.md#measuring-at-two-departures) · [Reuse experiments](AUDIT-HANDOFF.md#reuse-of-the-two-releases) · [Two doubts about applying these results to the chase](ABYSSAL-DOUBTS.md)
 
 ```sh
 python3 - <<'PY'

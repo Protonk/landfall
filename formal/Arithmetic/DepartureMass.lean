@@ -247,15 +247,19 @@ private theorem measured_word (b : Bool) :
   cases b <;> rw [Pulse.phaseWord_normalized (by constructor <;> norm_num)] <;>
     norm_num [Pulse.word, Pulse.doubleStep]
 
-theorem gate_sound : Release.Sound latest gate (fun _ => True) charge := by
+theorem gate_sound_of_singletons {w : Reader.Charge Bool} (fit : ∀ b, Pulse.Agrees latest w [b] 2) :
+    Release.Sound latest gate (fun _ => True) w := by
   intro m s k arm p eligible
   by_cases hm : m = 1
   · subst m
     have hk : 2 = k := by simpa [gate, Release.atLayer] using arm
     subst k
     obtain ⟨b, rfl⟩ := List.length_eq_one_iff.mp eligible.1
-    rw [Pulse.Agrees, segment_length, measured_word, reference_two]
+    exact fit b
   · simp [gate, Release.atLayer, hm] at arm
+
+theorem gate_sound : Release.Sound latest gate (fun _ => True) charge :=
+  gate_sound_of_singletons fun b => by rw [Pulse.Agrees, segment_length, measured_word, reference_two]
 
 theorem measured_release (b : Bool) :
     Release.run latest gate charge [b, true] = some ((if b then 1/8 else 3/8), 2) ∧

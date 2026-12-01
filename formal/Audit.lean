@@ -1189,3 +1189,78 @@ open Landfall.LastBit
 #print axioms DepartureMass.merged_two
 #print axioms DepartureMass.forgotten_release
 #print axioms DepartureMass.zero_charge_one
+
+-- Exact ratio records, actual releases, and the finite reuse budgets.
+#check Registered.lift_gridPhase
+#check DepartureMass.gate_sound_of_singletons
+#check RatioRecord.initial_share
+#check RatioRecord.halves
+#check RatioRecord.recover_index
+#check RatioRecord.cell_ratio
+#check RatioRecord.child_index
+#check RatioRecord.indexed_child
+#check RatioRecord.native_left
+#check RatioRecord.shared_ratios
+#check RatioRecord.share_from_record
+#check RatioRecord.read_ratio
+#check RatioRecord.product_pulses
+#check RatioRecord.two_native_01
+#check ReleaseReuse.native_sum
+#check ReleaseReuse.native_rows
+#check ReleaseReuse.pair_grid
+#check ReleaseReuse.triple_grid
+#check ReleaseReuse.pair_reuse
+#check ReleaseReuse.triple_reuse
+#check ReleaseReuse.least_pair_precision
+#check ReleaseReuse.least_triple_precision
+#check ReleaseReuse.installed_release
+#check ReleaseReuse.sound_of_reuse
+#check ReleaseReuse.pair_installation
+#check ReleaseReuse.triple_installation
+#check ReleaseReuse.repair_charges
+#check ReleaseReuse.sum_runs
+#check ReleaseReuse.power_certificates
+#check ReleaseReuse.native_products
+#check ReleaseReuse.original_splice
+#check ReleaseReuse.original_pairs
+#check ReleaseReuse.pair_fails_three
+#check ReleaseReuse.equal_pair_witnesses
+#check ReleaseReuse.words_do_not_certify
+#check ReleaseReuse.exact_real_table
+
+#print axioms Registered.lift_gridPhase
+#print axioms DepartureMass.gate_sound_of_singletons
+#print axioms RatioRecord.initial_share
+#print axioms RatioRecord.halves
+#print axioms RatioRecord.recover_index
+#print axioms RatioRecord.cell_ratio
+#print axioms RatioRecord.child_index
+#print axioms RatioRecord.indexed_child
+#print axioms RatioRecord.native_left
+#print axioms RatioRecord.shared_ratios
+#print axioms RatioRecord.share_from_record
+#print axioms RatioRecord.read_ratio
+#print axioms RatioRecord.product_pulses
+#print axioms RatioRecord.two_native_01
+#print axioms ReleaseReuse.native_sum
+#print axioms ReleaseReuse.native_rows
+#print axioms ReleaseReuse.pair_grid
+#print axioms ReleaseReuse.triple_grid
+#print axioms ReleaseReuse.pair_reuse
+#print axioms ReleaseReuse.triple_reuse
+#print axioms ReleaseReuse.least_pair_precision
+#print axioms ReleaseReuse.least_triple_precision
+#print axioms ReleaseReuse.installed_release
+#print axioms ReleaseReuse.sound_of_reuse
+#print axioms ReleaseReuse.pair_installation
+#print axioms ReleaseReuse.triple_installation
+#print axioms ReleaseReuse.repair_charges
+#print axioms ReleaseReuse.sum_runs
+#print axioms ReleaseReuse.power_certificates
+#print axioms ReleaseReuse.native_products
+#print axioms ReleaseReuse.original_splice
+#print axioms ReleaseReuse.original_pairs
+#print axioms ReleaseReuse.pair_fails_three
+#print axioms ReleaseReuse.equal_pair_witnesses
+#print axioms ReleaseReuse.words_do_not_certify
+#print axioms ReleaseReuse.exact_real_table
