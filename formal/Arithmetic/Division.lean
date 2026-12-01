@@ -83,7 +83,7 @@ def afterTwo (p : TwoBits) : DigitState := step (step initial.residue p.1).resid
 
 theorem repeated_timing (u v : Bool) :
     (afterTwo (u, u)).residue = 0 ∧ (afterTwo (u, u)).quotient = u ∧
-    (afterTwo (u, u)).quotient = Eve.wordCarry u v ∧
+    (afterTwo (u, u)).quotient = SquareCarry.wordCarry u v ∧
     (step (afterTwo (u, u)).residue v).quotient = false := by
   cases u <;> cases v <;> decide
 
@@ -96,9 +96,9 @@ theorem delayed_exact (t : Table) :
   rw [(repeated_timing u v).2.1]
 
 def prefixIndex (p : TwoBits) : Fin (2 ^ 2) :=
-  ⟨Reader.address [p.1, p.2], Eve.address_lt [p.1, p.2]⟩
+  ⟨Reader.address [p.1, p.2], SquareCarry.address_lt [p.1, p.2]⟩
 
-def certificate (p : TwoBits) : Option Bool := Eve.signal 2 (prefixIndex p)
+def certificate (p : TwoBits) : Option Bool := SquareCarry.signal 2 (prefixIndex p)
 
 def row (p : TwoBits) : Bool × Fin 3 × Option Bool :=
   ((afterTwo p).quotient, (afterTwo p).residue, certificate p)
@@ -110,35 +110,35 @@ theorem prefix_rows :
     row (true, true)   = (true,  0, some true) := by decide
 
 /-- The quotient is constant on each closed-left two-bit prefix cylinder. -/
-theorem quotient_routes (p : TwoBits) {x : ℝ} (hx : x ∈ Eve.cylinder 2 (prefixIndex p)) :
-    (afterTwo p).quotient = Eve.route (7 / 4) x := by
+theorem quotient_eq_cutBit (p : TwoBits) {x : ℝ} (hx : x ∈ SquareCarry.cylinder 2 (prefixIndex p)) :
+    (afterTwo p).quotient = SquareCarry.cutBit (7 / 4) x := by
   obtain ⟨a, b⟩ := p
   cases a <;> cases b <;>
-    norm_num [prefixIndex, Reader.address, List.foldl, Eve.cylinder, Eve.edge, Eve.route,
+    norm_num [prefixIndex, Reader.address, List.foldl, SquareCarry.cylinder, SquareCarry.edge, SquareCarry.cutBit,
       afterTwo, initial, step, Bool.toNat] at hx ⊢ <;> linarith [hx.1, hx.2]
 
 /-- This includes the upper part of 01 and all of 10; at 7/4 the two upper branches agree. -/
-theorem wrong_iff (p : TwoBits) {x : ℝ} (hx : x ∈ Eve.cylinder 2 (prefixIndex p)) :
-    (afterTwo p).quotient ≠ Eve.route (Real.sqrt 2) x ↔ x ∈ Set.Ico (Real.sqrt 2) (7 / 4) := by
+theorem wrong_iff (p : TwoBits) {x : ℝ} (hx : x ∈ SquareCarry.cylinder 2 (prefixIndex p)) :
+    (afterTwo p).quotient ≠ SquareCarry.cutBit (Real.sqrt 2) x ↔ x ∈ Set.Ico (Real.sqrt 2) (7 / 4) := by
   have h : Real.sqrt 2 < (7 / 4 : ℝ) := (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
-  rw [quotient_routes p hx]
-  simp only [Eve.route, ne_eq, decide_eq_decide, Set.mem_Ico]
+  rw [quotient_eq_cutBit p hx]
+  simp only [SquareCarry.cutBit, ne_eq, decide_eq_decide, Set.mem_Ico]
   grind
 
 theorem correct_on_repeated (u : Bool) (rest : List Bool) :
     let bits := [u, u] ++ rest
-    (afterTwo (u, u)).quotient = Eve.carry bits.length (2 ^ bits.length + Reader.address bits) :=
-  (repeated_timing u false).2.1.trans (Eve.all_suffixes u rest).1.symm
+    (afterTwo (u, u)).quotient = SquareCarry.carry bits.length (2 ^ bits.length + Reader.address bits) :=
+  (repeated_timing u false).2.1.trans (SquareCarry.all_suffixes u rest).1.symm
 
-theorem wrong_on_ten {x : ℝ} (hx : x ∈ Eve.cylinder 2 (prefixIndex (true, false))) :
-    (afterTwo (true, false)).quotient = false ∧ Eve.route (Real.sqrt 2) x = true := by
+theorem wrong_on_ten {x : ℝ} (hx : x ∈ SquareCarry.cylinder 2 (prefixIndex (true, false))) :
+    (afterTwo (true, false)).quotient = false ∧ SquareCarry.cutBit (Real.sqrt 2) x = true := by
   have cert : certificate (true, false) = some true := by decide
-  exact ⟨by decide, (Eve.signal_iff_all _ _ true).mp cert x hx⟩
+  exact ⟨by decide, (SquareCarry.signal_iff_all _ _ true).mp cert x hx⟩
 
 theorem wrong_at_midpoint :
-    (afterTwo (true, false)).quotient = false ∧ Eve.route (Real.sqrt 2) (3 / 2) = true := by
+    (afterTwo (true, false)).quotient = false ∧ SquareCarry.cutBit (Real.sqrt 2) (3 / 2) = true := by
   apply wrong_on_ten
-  norm_num [prefixIndex, Reader.address, List.foldl, Bool.toNat, Eve.cylinder, Eve.edge]
+  norm_num [prefixIndex, Reader.address, List.foldl, Bool.toNat, SquareCarry.cylinder, SquareCarry.edge]
 
 /-- A decoder for both observations has to distinguish every pair of prefixes. -/
 theorem encoding_injective {σ : Type*} (encode : TwoBits → σ)

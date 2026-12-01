@@ -12,11 +12,11 @@ def bit (m j : ℕ) : Bool :=
 
 noncomputable def phase (m j : ℕ) := Real.logb 2 (nativeRatio (2^m+j))
 
-theorem reference_phase (k : ℕ) (p : List Bool) : reference k p = receive k (phase p.length (Reader.address p)) := by
+theorem reference_phase (k : ℕ) (p : List Bool) : reference k p = phaseWord k (phase p.length (Reader.address p)) := by
   rw [reference_log, ratio_at_marks]; rfl
 
-theorem phase_at_edge (m j : ℕ) : phase m j = Real.logb 2 (1 + spacing m / Eve.edge m j) := by
-  unfold phase nativeRatio spacing Eve.edge
+theorem phase_at_edge (m j : ℕ) : phase m j = Real.logb 2 (1 + spacing m / SquareCarry.edge m j) := by
+  unfold phase nativeRatio spacing SquareCarry.edge
   congr 1
   push_cast
   rw [pow_succ]
@@ -33,16 +33,16 @@ theorem bit_iff (m j : ℕ) : bit m j = true ↔ spacing m ≤ phase m j := by
 theorem bit_residual (m j : ℕ) : bit m j = true ↔ 0 ≤ LastBit.increment m j := by
   rw [bit_iff, phase_at_edge, LastBit.increment, sub_nonneg]
 
-theorem bit_on_voyage (p : List Bool) : bit p.length (Reader.address p) = true ↔
+theorem bit_at_prefix (p : List Bool) : bit p.length (Reader.address p) = true ↔
     LastBit.residual p ≤ LastBit.residual (p ++ [true]) := by
-  rw [bit_residual, ← Voyage.taken_increment, sub_nonneg]
+  rw [bit_residual, ← ReadingPair.taken_increment, sub_nonneg]
 
 theorem bit_cut (m j : ℕ) : bit m j = true ↔
-    Eve.edge m j ≤ spacing m / ((2:ℝ) ^ spacing m - 1) := by
+    SquareCarry.edge m j ≤ spacing m / ((2:ℝ) ^ spacing m - 1) := by
   let h := spacing m
-  let a := Eve.edge m j
+  let a := SquareCarry.edge m j
   have hp : 0 < h := by dsimp [h, spacing]; positivity
-  have ap : 0 < a := by dsimp [a, Eve.edge]; positivity
+  have ap : 0 < a := by dsimp [a, SquareCarry.edge]; positivity
   have den : 0 < (2:ℝ)^h - 1 := sub_pos.mpr (Real.one_lt_rpow (by norm_num) hp)
   rw [bit_iff, phase_at_edge, Real.le_logb_iff_rpow_le (by norm_num) (by positivity)]
   change (2:ℝ)^h ≤ 1 + h/a ↔ a ≤ h / (2^h-1)
@@ -59,7 +59,7 @@ private theorem norm (m j : ℕ) : phase m j ∈ Set.Ico 0 1 :=
 theorem waiting_zeros {k : ℕ} (p : List Bool) (hk : k ≤ p.length) :
     reference k p = List.replicate k false := by
   rw [reference_phase]
-  apply receive_of_interval (norm ..) _ _ (List.length_replicate ..)
+  apply phaseWord_of_interval (norm ..) _ _ (List.length_replicate ..)
   rw [zero_address, Nat.cast_zero, zero_add]
   refine ⟨mul_nonneg (by positivity) (norm ..).1, ?_⟩
   have scale := (lt_div_iff₀ (by positivity)).mp (PulseHorizon.log_ratio_lt_mesh p.length (Reader.address p))
@@ -80,7 +80,7 @@ theorem next_word (p : List Bool) : reference (p.length+1) p =
   have test := bit_iff m j
   rw [spacing, div_le_iff₀ (by positivity), mul_comm] at test
   rw [reference_phase]
-  apply receive_of_interval (norm ..) _ _ (by simp)
+  apply phaseWord_of_interval (norm ..) _ _ (by simp)
   rw [Reader.address_snoc, zero_address, Nat.mul_zero, Nat.zero_add]
   change ((bit m j).toNat : ℝ) ≤ 2^(m+1)*z ∧ 2^(m+1)*z < (bit m j).toNat + 1
   cases hb : bit m j with
@@ -91,11 +91,11 @@ theorem next_word (p : List Bool) : reference (p.length+1) p =
     norm_num only [Bool.toNat_true, Nat.cast_one, one_add_one_eq_two]
     exact ⟨test.mp hb, bound⟩
 
-theorem depth_five : ∀ j : Fin 32, bit 5 j = decide (j.val ≤ 13) ∧ bit 5 j = !Eve.carry 5 (32+j.val) := by
+theorem depth_five : ∀ j : Fin 32, bit 5 j = decide (j.val ≤ 13) ∧ bit 5 j = !SquareCarry.carry 5 (32+j.val) := by
   decide +kernel
 
-theorem depth_six_probe : Eve.edge 6 27 = 91/64 ∧ bit 6 27 = true ∧ Eve.carry 6 91 = true := by
-  exact ⟨by norm_num [Eve.edge], by decide +kernel, by decide⟩
+theorem depth_six_probe : SquareCarry.edge 6 27 = 91/64 ∧ bit 6 27 = true ∧ SquareCarry.carry 6 91 = true := by
+  exact ⟨by norm_num [SquareCarry.edge], by decide +kernel, by decide⟩
 
 private theorem log_two_upper : Real.log 2 < 3/4 := by
   have a := Real.log_lt_log (by norm_num : (0:ℝ)<2) (by norm_num : (2:ℝ)<(35/32:ℝ)^8)
@@ -104,10 +104,10 @@ private theorem log_two_upper : Real.log 2 < 3/4 := by
 
 /-- Uniform tests on the outer cylinders, valid even for their unused continuations. -/
 theorem outer_bits (m j : ℕ) (hm : 2 ≤ m) :
-    (Eve.edge m j ≤ 5/4 → bit m j = true) ∧ (7/4 ≤ Eve.edge m j → bit m j = false) := by
-  let a := Eve.edge m j
+    (SquareCarry.edge m j ≤ 5/4 → bit m j = true) ∧ (7/4 ≤ SquareCarry.edge m j → bit m j = false) := by
+  let a := SquareCarry.edge m j
   let h := spacing m
-  have ap : 0 < a := by dsimp [a, Eve.edge]; positivity
+  have ap : 0 < a := by dsimp [a, SquareCarry.edge]; positivity
   have hp : 0 < h := by dsimp [h, spacing]; positivity
   have hsmall : h ≤ 1/8 := by
     apply one_div_le_one_div_of_le (by norm_num)

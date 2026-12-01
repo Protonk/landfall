@@ -109,34 +109,36 @@ theorem original_odd_counterexample : ∃ w : Reader.Charge (Fin 3),
   change (1 + 0 : ℝ) = 1 ∧ (0 + 0 : ℝ) = 0
   norm_num
 
+/-- Address positions one and six, most significant first. In both reading orders these
+bits arrive on ticks one and six. -/
 def firstBit (j : Address) := j.val.testBit 5
 def sixthBit (j : Address) := j.val.testBit 0
 def event (j : Address) := firstBit j == sixthBit j
-def port (lastPort : Bool) := if lastPort then sixthBit else firstBit
+def markedBit (lastPort : Bool) := if lastPort then sixthBit else firstBit
 
-/-- At the first mark store its bit. At the sixth replace that bit with the verdict. -/
-def receiptStep (i : ℕ) (saved b : Bool) : Bool :=
+/-- On tick one store the incoming bit. On tick six replace it with the verdict. -/
+def verdictStep (i : ℕ) (saved b : Bool) : Bool :=
   if i = 0 then b else if i = 5 then saved == b else saved
 
-def receipt (o : Order) (j : Address) : Bool :=
-  Reader.stateAfter receiptStep 0 false (input o j)
+def verdict (o : Order) (j : Address) : Bool :=
+  Reader.stateAfter verdictStep 0 false (input o j)
 
-theorem reads_event (o : Order) : ∀ j, receipt o j = event j := by
+theorem verdict_eq_event (o : Order) : ∀ j, verdict o j = event j := by
   cases o <;> decide
 
-def payout (hit : Bool) : ℝ := if hit then 1 else 0
+def indicator (hit : Bool) : ℝ := if hit then 1 else 0
 
-theorem receipt_masses (o : Order) :
-    mean P (fun j => payout (receipt o j)) = 1 ∧ mean Q (fun j => payout (receipt o j)) = 0 := by
-  simp only [reads_event]
+theorem verdict_probabilities (o : Order) :
+    mean P (fun j => indicator (verdict o j)) = 1 ∧ mean Q (fun j => indicator (verdict o j)) = 0 := by
+  simp only [verdict_eq_event]
   change ((1 + 1 : ℝ) / 2 = 1) ∧ ((0 + 0 : ℝ) / 2 = 0)
   norm_num
 
-/-- Each specified bit on either port has probability 1/2 for either source. -/
+/-- Each specified bit at either marked position has probability 1/2 for either source. -/
 theorem wire_marginals (which value : Bool) :
-    let read := fun j => payout (port which j == value)
+    let read := fun j => indicator (markedBit which j == value)
     mean P read = 1 / 2 ∧ mean Q read = 1 / 2 := by
-  cases which <;> cases value <;> norm_num [mean, P, Q, draw, payout, port, firstBit, sixthBit,
+  cases which <;> cases value <;> norm_num [mean, P, Q, draw, indicator, markedBit, firstBit, sixthBit,
     Nat.testBit, Nat.shiftRight_eq_div_pow]
 
 /-- Only the two marked transitions turn the pointer. Its starting phase is 1. -/

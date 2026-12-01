@@ -18,10 +18,10 @@ theorem reference_bucket (k : ℕ) (p : List Bool) :
 
 theorem agrees_iff_bucket {σ} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) (k : ℕ) :
     Agrees M w p k ↔ ⌊2 ^ k * Int.fract (segment M w p)⌋₊ = bucket p.length k (Reader.address p) := by
-  have delivered : Reader.address (receive k (segment M w p)) = _ :=
+  have delivered : Reader.address (phaseWord k (segment M w p)) = _ :=
     (word_floor ⟨Int.fract_nonneg _, Int.fract_lt_one _⟩ k).2
   rw [← delivered, ← reference_bucket]
-  exact ⟨congrArg Reader.address, Reader.address_injective_at_length (by simp [receive, reference, word_length])⟩
+  exact ⟨congrArg Reader.address, Reader.address_injective_at_length (by simp [phaseWord, reference, word_length])⟩
 
 private theorem bucket_lt (m k j : ℕ) : bucket m k j < 2 ^ k := by
   unfold bucket
@@ -57,14 +57,14 @@ def ConstantOnStates {σ} (M : Machine σ) (m k : ℕ) : Prop :=
   ∀ p q : List Bool, p.length = m → q.length = m → state M p = state M q →
     bucket m k (Reader.address p) = bucket m k (Reader.address q)
 
-/-- One offline weighting for all voyages at this depth and horizon. Only the charge
+/-- One offline weighting for all prefixes at this depth and horizon. Only the charge
 on the known layer and the actual 1 needs to read the incoming state. -/
 theorem weighting_iff {σ} (M : Machine σ) (m k : ℕ) :
     (∃ w, Correct M w m k) ↔ ConstantOnStates M m k := by
   constructor
   · rintro ⟨w, fit⟩ p q hp hq merge
     have same := merged_segment w (hp.trans hq.symm) merge
-    have eq := (fit p hp).symm.trans ((congrArg (receive k) same).trans (fit q hq))
+    have eq := (fit p hp).symm.trans ((congrArg (phaseWord k) same).trans (fit q hq))
     simpa only [reference_bucket, hp, hq] using congrArg Reader.address eq
   · intro constant
     classical
@@ -172,7 +172,7 @@ def Separates (m k : ℕ) : Prop :=
   Function.Injective (fun j : Fin (2 ^ m) => bucket m k j.val)
 
 def index {m} (p : Fin m → Bool) : Fin (2 ^ m) :=
-  ⟨Reader.address (List.ofFn p), by simpa using Eve.address_lt (List.ofFn p)⟩
+  ⟨Reader.address (List.ofFn p), by simpa using SquareCarry.address_lt (List.ofFn p)⟩
 
 theorem index_bijective (m : ℕ) : Function.Bijective (index (m := m)) := by
   apply (Fintype.bijective_iff_injective_and_card _).mpr
@@ -251,7 +251,7 @@ theorem distinct_states {σ} {M : Machine σ} {w : Reader.Charge σ} {m k}
   intro p q merge
   have same := merged_segment w (p := List.ofFn p) (q := List.ofFn q) (by simp) merge
   apply (separates_iff_words m k).mp separates
-  exact (fit _ List.length_ofFn).symm.trans ((congrArg (receive k) same).trans (fit _ List.length_ofFn))
+  exact (fit _ List.length_ofFn).symm.trans ((congrArg (phaseWord k) same).trans (fit _ List.length_ofFn))
 
 theorem states_at_horizon {σ} [Fintype σ] {M : Machine σ} {w : Reader.Charge σ} {m k}
     (enough : firstHorizon m ≤ k) (fit : Correct M w m k) : 2 ^ m ≤ Fintype.card σ := by

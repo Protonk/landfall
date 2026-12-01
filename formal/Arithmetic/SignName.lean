@@ -240,10 +240,10 @@ theorem sibling_names (p : List Bool) :
     (markName p ++ [true]).IsPrefix (markName (p ++ [true])) ∧
     (upperName p ++ [false]).IsPrefix (markName (p ++ [true])) := by
   simpa [markName, upperName, Reader.address_snoc, Bool.toNat] using
-    endpoint_ancestry _ _ (Eve.address_lt p)
+    endpoint_ancestry _ _ (SquareCarry.address_lt p)
 
 
-/-- A continuing walk can keep quoting a completed endpoint name for any finite run of zeros. -/
+/-- A continuing walk keeps the name of a completed endpoint through any finite run of zeros. -/
 theorem zero_extensions (p : List Bool) (n : ℕ) :
     markName (p ++ List.replicate n false) = markName p := by
   induction n with
@@ -296,43 +296,43 @@ private theorem value_child (m j : ℕ) (b : Bool) :
   ring
 
 theorem value_node (m j : ℕ) (hj : j < 2 ^ m) :
-    value (node m j) = (Eve.edge m j + Eve.edge m (j + 1)) / 2 := by
+    value (node m j) = (SquareCarry.edge m j + SquareCarry.edge m (j + 1)) / 2 := by
   induction m generalizing j with
   | zero =>
     have : j = 0 := by simpa using hj
     subst j
-    norm_num [node, value, afterFirst, fractional, polarity, Eve.edge]
+    norm_num [node, value, afterFirst, fractional, polarity, SquareCarry.edge]
   | succ m ih =>
     rw [pow_succ] at hj
     obtain ⟨k, rfl | rfl⟩ : ∃ k, j = 2 * k ∨ j = 2 * k + 1 := ⟨j / 2, by omega⟩
     all_goals
       simp only [node_even, node_odd, value_child, ih k (by omega)]
-      simp [Eve.edge, pow_succ, polarity]
+      simp [SquareCarry.edge, pow_succ, polarity]
       ring
 
-theorem value_vertex (m j : ℕ) (hj : j ≤ 2 ^ m) : value (vertex m j) = Eve.edge m j := by
+theorem value_vertex (m j : ℕ) (hj : j ≤ 2 ^ m) : value (vertex m j) = SquareCarry.edge m j := by
   induction m generalizing j with
   | zero =>
     have : j = 0 ∨ j = 1 := by simp at hj; omega
-    obtain rfl | rfl := this <;> norm_num [vertex, value, afterFirst, polarity, Eve.edge]
+    obtain rfl | rfl := this <;> norm_num [vertex, value, afterFirst, polarity, SquareCarry.edge]
   | succ m ih =>
     rw [pow_succ] at hj
     obtain ⟨k, rfl | rfl⟩ : ∃ k, j = 2 * k ∨ j = 2 * k + 1 := ⟨j / 2, by omega⟩
     · rw [vertex_even, ih k (by omega)]
-      simp [Eve.edge, pow_succ]
+      simp [SquareCarry.edge, pow_succ]
       ring
     · rw [vertex_odd, value_node m k (by omega)]
-      simp [Eve.edge, pow_succ]
+      simp [SquareCarry.edge, pow_succ]
       ring
 
-/-- The numerical bracket of a walk and the simplest new name that its 1 child quotes. -/
+/-- The numerical bracket of a walk and the simplest new name taken by its 1 child. -/
 theorem native_bracket (p : List Bool) :
     let m := p.length
     let j := Reader.address p
-    value (markName p) = Eve.edge m j ∧ value (upperName p) = Eve.edge m (j + 1) ∧
+    value (markName p) = SquareCarry.edge m j ∧ value (upperName p) = SquareCarry.edge m (j + 1) ∧
     value (markName (p ++ [false])) = value (markName p) ∧
     value (markName (p ++ [true])) = (value (markName p) + value (upperName p)) / 2 := by
-  have bound := Eve.address_lt p
+  have bound := SquareCarry.address_lt p
   have lo := value_vertex _ _ bound.le
   have hi := value_vertex _ _ (Nat.succ_le_of_lt bound)
   exact ⟨lo, hi, congrArg value (sibling_names p).1, by

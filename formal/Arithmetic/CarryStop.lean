@@ -1,6 +1,6 @@
 import Arithmetic.SplicePrecision
 
-/-! After the initial words the navigator reads one pair of bits per tick.
+/-! After the initial words the reader at the join gets one pair of bits per tick.
 The first equal pair decides the carry into the original addresses. -/
 namespace Landfall.CarryStop
 
@@ -21,8 +21,8 @@ theorem waiting_iff (ps : List Tick) : scan ps = none ↔ ∀ p ∈ ps, p.1 ≠ 
     obtain ⟨a,b⟩ := p
     by_cases eq : a = b <;> simp [scan, eq, ih]
 
-/-- The online reader retains just its verdict. Equal bits settle a pending
-decision, and a settled verdict survives every later tick. -/
+/-- The online reader retains just its verdict. Equal bits decide a pending
+verdict, and a decided verdict survives every later tick. -/
 def step (verdict : Option Bool) (p : Tick) : Option Bool :=
   verdict.orElse fun _ => if p.1 = p.2 then some p.1 else none
 
@@ -64,47 +64,47 @@ private theorem doubled (x : ℝ) : (doubleStep (Int.fract x)).2 = Int.fract (2*
   · rename_i lo
     rw [Int.fract_eq_self.mpr (show 2*Int.fract x ∈ Set.Ico 0 1 by constructor <;> linarith [Int.fract_nonneg x])]
 
-private theorem receive_cons (t : ℕ) (x : ℝ) :
-    receive (t+1) x = (doubleStep (Int.fract x)).1 :: receive t (2*x) := by simp [receive, word, doubled]
+private theorem phaseWord_cons (t : ℕ) (x : ℝ) :
+    phaseWord (t+1) x = (doubleStep (Int.fract x)).1 :: phaseWord t (2*x) := by simp [phaseWord, word, doubled]
 
-theorem receive_append (d t : ℕ) (x : ℝ) :
-    receive (d+t) x = receive d x ++ receive t (2^d*x) := by
+theorem phaseWord_append (d t : ℕ) (x : ℝ) :
+    phaseWord (d+t) x = phaseWord d x ++ phaseWord t (2^d*x) := by
   induction d generalizing x with
-  | zero => simp [receive, word]
+  | zero => simp [phaseWord, word]
   | succ d ih =>
-    rw [Nat.succ_add, receive_cons, receive_cons d, ih, List.cons_append, pow_succ, mul_assoc]
+    rw [Nat.succ_add, phaseWord_cons, phaseWord_cons d, ih, List.cons_append, pow_succ, mul_assoc]
 
-theorem receive_prefix {m n : ℕ} (h : m ≤ n) (x : ℝ) : (receive m x).IsPrefix (receive n x) := by
-  simpa only [receive, take_word _ h] using List.take_prefix m (receive n x)
+theorem phaseWord_prefix {m n : ℕ} (h : m ≤ n) (x : ℝ) : (phaseWord m x).IsPrefix (phaseWord n x) := by
+  simpa only [phaseWord, take_word _ h] using List.take_prefix m (phaseWord n x)
 
 private theorem fill {w : List Bool} {f : ℝ} (hf : f ∈ Set.Ico 0 1) :
     let x := ((Reader.address w : ℝ)+f) / 2^w.length
-    receive w.length x = w ∧ Int.fract (2^w.length*x) = f := by
+    phaseWord w.length x = w ∧ Int.fract (2^w.length*x) = f := by
   let N := (2:ℝ)^w.length
   have pos : 0 < N := by dsimp [N]; positivity
-  have bound : (Reader.address w : ℝ)+1 ≤ N := by dsimp [N]; exact_mod_cast Eve.address_lt w
+  have bound : (Reader.address w : ℝ)+1 ≤ N := by dsimp [N]; exact_mod_cast SquareCarry.address_lt w
   have norm : ((Reader.address w : ℝ)+f)/N ∈ Set.Ico 0 1 :=
     ⟨div_nonneg (add_nonneg (Nat.cast_nonneg _) hf.1) pos.le, (div_lt_one pos).mpr (by linarith [hf.2])⟩
   have scale : N*(((Reader.address w : ℝ)+f)/N) = (Reader.address w : ℝ)+f := by field_simp
-  refine ⟨receive_of_interval norm _ _ rfl (by rw [scale]; constructor <;> linarith [hf.1,hf.2]), ?_⟩
+  refine ⟨phaseWord_of_interval norm _ _ rfl (by rw [scale]; constructor <;> linarith [hf.1,hf.2]), ?_⟩
   change Int.fract (N*_) = f
   rw [scale, add_comm, Int.fract_add_natCast, Int.fract_eq_self.mpr hf]
 
 /-- Full observed transcripts on the two independent wires. -/
 def Matches (u v : List Bool) (ps : List Tick) (x y : ℝ) : Prop :=
-  receive (u.length+ps.length) x = u ++ ps.map Prod.fst ∧
-  receive (v.length+ps.length) y = v ++ ps.map Prod.snd
+  phaseWord (u.length+ps.length) x = u ++ ps.map Prod.fst ∧
+  phaseWord (v.length+ps.length) y = v ++ ps.map Prod.snd
 
 private theorem separate {w tail : List Bool} {x : ℝ}
-    (h : receive (w.length+tail.length) x = w++tail) :
-    receive w.length x = w ∧ receive tail.length (2^w.length*x) = tail := by
-  rw [receive_append] at h
+    (h : phaseWord (w.length+tail.length) x = w++tail) :
+    phaseWord w.length x = w ∧ phaseWord tail.length (2^w.length*x) = tail := by
+  rw [phaseWord_append] at h
   exact List.append_inj h (word_length ..)
 
-private theorem tail_bounds {w : List Bool} {z : ℝ} (h : receive w.length z = w) :
+private theorem tail_bounds {w : List Bool} {z : ℝ} (h : phaseWord w.length z = w) :
     (Reader.address w : ℝ) ≤ 2^w.length*Int.fract z ∧
     2^w.length*Int.fract z < (Reader.address w : ℝ)+1 := by
-  have mem := (receive_iff_cell ..).mp h
+  have mem := (phaseWord_iff_cell ..).mp h
   have pos : (0:ℝ) < 2^w.length := by positivity
   exact ⟨by simpa [mul_comm] using (div_le_iff₀ pos).mp mem.1,
     by simpa [mul_comm] using (lt_div_iff₀ pos).mp mem.2⟩
@@ -136,19 +136,19 @@ theorem scan_sound {u v : List Bool} (depth : u.length = v.length) {ps : List Ti
 
 /-- Insert an arbitrary point of the suffix cell after the initial word. -/
 private theorem complete (w tail : List Bool) (f : ℝ) (hf : f ∈ Set.Ico 0 1) :
-    ∃ x : ℝ, receive (w.length+tail.length) x = w++tail ∧
+    ∃ x : ℝ, phaseWord (w.length+tail.length) x = w++tail ∧
       Int.fract (2^w.length*x) = ((Reader.address tail : ℝ)+f)/2^tail.length := by
   let r := ((Reader.address tail : ℝ)+f)/2^tail.length
   have N : (0:ℝ) < 2^tail.length := by positivity
-  have bound : (Reader.address tail : ℝ)+1 ≤ 2^tail.length := by exact_mod_cast Eve.address_lt tail
+  have bound : (Reader.address tail : ℝ)+1 ≤ 2^tail.length := by exact_mod_cast SquareCarry.address_lt tail
   have hr : r ∈ Set.Ico 0 1 := ⟨div_nonneg (add_nonneg (Nat.cast_nonneg _) hf.1) N.le,
     (div_lt_one N).mpr (by linarith [hf.2])⟩
   let x := ((Reader.address w : ℝ)+r)/2^w.length
   obtain ⟨pre, remainder⟩ := fill (w := w) hr
   refine ⟨x, ?_, remainder⟩
-  rw [receive_append, pre]
-  have suff : receive tail.length (2^w.length*x) = receive tail.length r := by
-    simp only [receive, x, remainder, Int.fract_eq_self.mpr hr]
+  rw [phaseWord_append, pre]
+  have suff : phaseWord tail.length (2^w.length*x) = phaseWord tail.length r := by
+    simp only [phaseWord, x, remainder, Int.fract_eq_self.mpr hr]
   rw [suff, (fill (w := tail) hf).1]
 
 /-- With all pairs mixed, lower endpoints witness zero. Taking both suffix
@@ -170,7 +170,7 @@ theorem mixed_completions (u v : List Bool) (depth : u.length = v.length) {ps : 
   cases b <;> simp [f] <;> linarith
 
 private theorem code_of_match {u v : List Bool} {ps x y} (depth : u.length = v.length) (seen : Matches u v ps x y) :
-    Reader.address (receive u.length (x+y)) =
+    Reader.address (phaseWord u.length (x+y)) =
       (Reader.address u + Reader.address v + carry u.length x y) % 2^u.length := by
   have hu := (separate (w := u) (tail := ps.map Prod.fst) (by simpa using seen.1)).1
   have hv := (separate (w := v) (tail := ps.map Prod.snd) (by simpa using seen.2)).1
@@ -179,9 +179,9 @@ private theorem code_of_match {u v : List Bool} {ps x y} (depth : u.length = v.l
 /-- The online verdict is both sound and earliest under independent completions.
 At positive depth the two possible carry values name distinct output cells modulo a turn. -/
 theorem stopping_iff (u v : List Bool) (depth : u.length = v.length) (hd : 1 ≤ u.length) (ps : List Tick) :
-    CanPromise (u ++ ps.map Prod.fst) (v ++ ps.map Prod.snd) u.length ↔ (scan ps).isSome := by
-  have fromObs {x y : ℝ} (hx : receive (u ++ ps.map Prod.fst).length x = u ++ ps.map Prod.fst)
-      (hy : receive (v ++ ps.map Prod.snd).length y = v ++ ps.map Prod.snd) :
+    CanCertify (u ++ ps.map Prod.fst) (v ++ ps.map Prod.snd) u.length ↔ (scan ps).isSome := by
+  have fromObs {x y : ℝ} (hx : phaseWord (u ++ ps.map Prod.fst).length x = u ++ ps.map Prod.fst)
+      (hy : phaseWord (v ++ ps.map Prod.snd).length y = v ++ ps.map Prod.snd) :
       Matches u v ps x y := ⟨by simpa using hx, by simpa using hy⟩
   cases verdict : scan ps with
   | none =>
@@ -203,11 +203,11 @@ theorem stopping_iff (u v : List Bool) (depth : u.length = v.length) (hd : 1 ≤
     obtain ⟨x,hx,_⟩ := complete u (ps.map Prod.fst) 0 (by norm_num)
     obtain ⟨y,hy,_⟩ := complete v (ps.map Prod.snd) 0 (by norm_num)
     have seen : Matches u v ps x y := ⟨by simpa using hx,by simpa using hy⟩
-    refine ⟨receive u.length (x+y), word_length .., ?_⟩
+    refine ⟨phaseWord u.length (x+y), word_length .., ?_⟩
     intro x' y' hx' hy'
     have seen' := fromObs hx' hy'
-    rw [show (receive u.length (x+y)).length = u.length from word_length ..]
-    apply Reader.address_injective_at_length (by simp [receive, word_length])
+    rw [show (phaseWord u.length (x+y)).length = u.length from word_length ..]
+    apply Reader.address_injective_at_length (by simp [phaseWord, word_length])
     rw [code_of_match depth seen, code_of_match depth seen', scan_sound depth seen verdict, scan_sound depth seen' verdict]
 
 /-- Pulses 9 through 15 on the native B and C wires. -/
@@ -217,7 +217,7 @@ def cSuffix := [false,false,true,false,true,true,true]
 open SplicePrecision (bWord cWord)
 
 theorem control_words :
-    bWord 15 = PulseVoyages.eight true ++ bSuffix ∧
+    bWord 15 = NamedRuns.eight true ++ bSuffix ∧
     cWord 15 = List.replicate 8 false ++ cSuffix := by
   obtain ⟨hb,hc⟩ := Prod.mk.inj SplicePrecision.input_addresses.2
   exact ⟨Reader.address_injective_at_length (word_length ..) hb,
@@ -230,13 +230,13 @@ theorem control_stops :
   rw [control_words.1, control_words.2]
   decide
 
-/-- The installed B and C receipts cover one extra pair together. The navigator
+/-- The installed B and C horizons cover one extra pair together. The reader
 is still waiting when those paired readings run out. -/
-theorem control_receipts :
+theorem control_releases :
     Splice.heldRelease true = some (Splice.heldLength true,9) ∧
     Splice.cRelease = some (Splice.cLength,11) ∧
-    scan (after 8 (bWord 9) (cWord 11)) = none ∧ ¬CanPromise (bWord 9) (cWord 11) 8 := by
-  refine ⟨(Splice.held_release true).1, Splice.navigator_piece.1, ?_, SplicePrecision.component_horizons_insufficient⟩
+    scan (after 8 (bWord 9) (cWord 11)) = none ∧ ¬CanCertify (bWord 9) (cWord 11) 8 := by
+  refine ⟨(Splice.held_release true).1, Splice.outer_piece.1, ?_, SplicePrecision.component_horizons_insufficient⟩
   rw [show bWord 9 = (bWord 15).take 9 from (take_word _ (by decide : 9 ≤ 15) _).symm,
     show cWord 11 = (cWord 15).take 11 from (take_word _ (by decide : 11 ≤ 15) _).symm,
     control_words.1, control_words.2]

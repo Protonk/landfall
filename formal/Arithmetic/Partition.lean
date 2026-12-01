@@ -1,4 +1,4 @@
-import Arithmetic.Benford
+import Arithmetic.Probes
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.FinCases

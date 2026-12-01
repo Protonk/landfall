@@ -11,7 +11,7 @@ def bits (j : Address) : List Bool :=
 theorem bits_address : ∀ j : Address, Reader.address (bits j) = j.val := by decide
 
 theorem covers_six_bits (xs : List Bool) (h : xs.length = 6) : ∃ j, bits j = xs := by
-  let j : Address := ⟨Reader.address xs, by simpa [h] using Eve.address_lt xs⟩
+  let j : Address := ⟨Reader.address xs, by simpa [h] using SquareCarry.address_lt xs⟩
   exact ⟨j, Reader.address_injective_at_length h.symm (bits_address j)⟩
 
 def offset (j : Address) : ℚ := (j.val : ℚ) / 64
@@ -21,8 +21,8 @@ noncomputable def target (j : Address) : ℝ := Real.logb 2 (point j) - offset j
 
 theorem target_residual (j : Address) : target j = LastBit.residual (bits j) := by
   rw [LastBit.residual, bits_address]
-  change _ = correction (Eve.edge 6 j)
-  norm_num [target, point, offset, correction, Eve.edge]
+  change _ = correction (SquareCarry.edge 6 j)
+  norm_num [target, point, offset, correction, SquareCarry.edge]
 
 theorem target_zero : target 0 = 0 := by norm_num [target, point, offset]
 
@@ -75,7 +75,7 @@ abbrev ObserverState := ℕ ⊕ (Fin 3 × Option Bool)
 
 private def residue (j : ℕ) : Fin 3 := ⟨j % 3, Nat.mod_lt _ (by decide)⟩
 private def side (i j : ℕ) : Option Bool :=
-  Eve.signal i ⟨j % 2 ^ i, Nat.mod_lt _ (by positivity)⟩
+  SquareCarry.signal i ⟨j % 2 ^ i, Nat.mod_lt _ (by positivity)⟩
 
 def observer (onlyAtFive : Bool) : Machine ObserverState where
   start := if onlyAtFive then .inl 0 else .inr (0, none)
@@ -96,15 +96,15 @@ def observer (onlyAtFive : Bool) : Machine ObserverState where
           side (i + 1) (2 * undecided + b.toNat)
       .inr (Reader.modThree i r b, next)
 
-/-- Check the actual observer transitions against Eve's endpoint test at every cut,
+/-- Check the actual observer transitions against the endpoint carry test at every cut,
     including the common final labels before tick six. -/
 theorem observer_states : ∀ late : Bool, ∀ i : Fin 7, ∀ j : Address,
     let pre := (bits j).take i.val
     let k := Reader.address pre
     Reader.stateAfter (observer late).step 0 (observer late).start pre =
       if late && i.val < 5 then .inl k else
-        .inr (Reader.stateAfter Reader.modThree 0 0 pre, Eve.signal i.val ⟨k, by
-          have h := Eve.address_lt pre
+        .inr (Reader.stateAfter Reader.modThree 0 0 pre, SquareCarry.signal i.val ⟨k, by
+          have h := SquareCarry.address_lt pre
           have len : pre.length = i.val := by
             rw [List.length_take]
             change min i.val 6 = i.val

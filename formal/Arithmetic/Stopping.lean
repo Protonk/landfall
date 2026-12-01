@@ -1,8 +1,8 @@
-import Arithmetic.Carry
+import Arithmetic.SquareCarry
 import Arithmetic.Partition
 import Mathlib.NumberTheory.Real.Irrational
 
-namespace Landfall.Eve
+namespace Landfall.SquareCarry
 
 theorem edge_ne_mark (m j : ℕ) : edge m j ≠ Real.sqrt 2 := by
   have h := (irrational_sqrt_two.ne_rat (1 + (j : ℚ) / 2 ^ m)).symm
@@ -27,43 +27,43 @@ theorem signal_after_two_bits (u : Bool) :
 
 private theorem signal_true_iff (m : ℕ) (j : Fin (2 ^ m)) :
     signal m j = some true ↔ Real.sqrt 2 ≤ edge m j := by
-  simp [signal, carry_at_edge, route]
+  simp [signal, carry_at_edge, cutBit]
 
 private theorem signal_false_iff (m : ℕ) (j : Fin (2 ^ m)) :
     signal m j = some false ↔ edge m (j.val + 1) < Real.sqrt 2 := by
   have h := edge_strict m (Nat.lt_succ_self j.val)
-  simp [signal, carry_at_edge, route]
+  simp [signal, carry_at_edge, cutBit]
   grind
 
 theorem signal_none_iff (m : ℕ) (j : Fin (2 ^ m)) :
     signal m j = none ↔ Real.sqrt 2 ∈ cylinder m j := by
   have hl := edge_ne_mark m j
   have hu := edge_ne_mark m (j.val + 1)
-  simp [signal, carry_at_edge, route, cylinder, Set.mem_Ico]
+  simp [signal, carry_at_edge, cutBit, cylinder, Set.mem_Ico]
   grind
 
 /-- A side can be signalled precisely when it is common to the whole half-open cylinder. -/
 theorem signal_iff_all (m : ℕ) (j : Fin (2 ^ m)) (side : Bool) :
-    signal m j = some side ↔ ∀ x ∈ cylinder m j, route (Real.sqrt 2) x = side := by
+    signal m j = some side ↔ ∀ x ∈ cylinder m j, cutBit (Real.sqrt 2) x = side := by
   have hwidth := edge_strict m (Nat.lt_succ_self j.val)
   have hlo : edge m j ∈ cylinder m j := ⟨le_rfl, hwidth⟩
   cases side with
   | true =>
     rw [signal_true_iff]
     constructor
-    · exact fun h x hx => by simp [route, h.trans hx.1]
+    · exact fun h x hx => by simp [cutBit, h.trans hx.1]
     · intro h
-      simpa [route] using h _ hlo
+      simpa [cutBit] using h _ hlo
   | false =>
     rw [signal_false_iff]
     constructor
-    · exact fun h x hx => by simp [route, not_le.mpr (hx.2.trans h)]
+    · exact fun h x hx => by simp [cutBit, not_le.mpr (hx.2.trans h)]
     · intro h
-      have below : edge m j < Real.sqrt 2 := by simpa [route] using h _ hlo
+      have below : edge m j < Real.sqrt 2 := by simpa [cutBit] using h _ hlo
       by_contra! hle
       have hi := lt_of_le_of_ne hle (edge_ne_mark m (j.val + 1)).symm
       have := h _ (show Real.sqrt 2 ∈ cylinder m j from ⟨below.le, hi⟩)
-      simp [route] at this
+      simp [cutBit] at this
 
 private theorem unique_cell (m : ℕ) {x : ℝ} (hx : x ∈ Set.Ico 1 2) :
     ∃! j : Fin (2 ^ m), x ∈ cylinder m j := by
@@ -103,7 +103,7 @@ theorem undecided_mantissa (m : ℕ) (j : Fin (2 ^ m)) :
 
 /-- Match the physical carry on every native probe at one precision. Ties go up. -/
 def Matches (m : ℕ) (s : ℝ) : Prop :=
-  ∀ j : Fin (2 ^ m), route s (edge m j) = carry m (2 ^ m + j.val)
+  ∀ j : Fin (2 ^ m), cutBit s (edge m j) = carry m (2 ^ m + j.val)
 
 /-- The midpoint of the undecided cylinder is a wrong cut on the next dyadic grid. -/
 theorem wrong_at_each_precision (m : ℕ) :
@@ -126,9 +126,9 @@ theorem wrong_at_each_precision (m : ℕ) :
   rw [carry_at_edge]
   by_cases hij : i.val ≤ j.val
   · have hi := (edge_strict m).monotone hij
-    simp [route, not_le.mpr (hi.trans_lt hmidlo), not_le.mpr (hi.trans_lt hlo')]
+    simp [cutBit, not_le.mpr (hi.trans_lt hmidlo), not_le.mpr (hi.trans_lt hlo')]
   · have hi := (edge_strict m).monotone (show j.val + 1 ≤ i.val by omega)
-    simp [route, hmidhi.le.trans hi, hhi.le.trans hi]
+    simp [cutBit, hmidhi.le.trans hi, hhi.le.trans hi]
 
 theorem native_between {x y : ℝ} (hx : 1 ≤ x) (hxy : x < y) (hy : y ≤ 2) :
     ∃ m, ∃ j : Fin (2 ^ m), x < edge m j ∧ edge m j < y := by
@@ -156,7 +156,7 @@ theorem signal_iff_native (m : ℕ) (j : Fin (2 ^ m)) (side : Bool) :
     rw [carry_at_edge] at left
     cases side
     · rw [signal_false_iff]
-      have below : edge m j < Real.sqrt 2 := by simpa [route] using left
+      have below : edge m j < Real.sqrt 2 := by simpa [cutBit] using left
       by_contra! hle
       have hi := lt_of_le_of_ne hle (edge_ne_mark m (j.val + 1)).symm
       have hend : edge m (j.val + 1) ≤ 2 := calc
@@ -164,9 +164,9 @@ theorem signal_iff_native (m : ℕ) (j : Fin (2 ^ m)) (side : Bool) :
         _ = 2 := by simp [edge]; norm_num
       obtain ⟨d, i, hl, hu⟩ := native_between mark_in_binade.1.le hi hend
       have both := h d i ⟨below.le.trans hl.le, hu⟩
-      simp [carry_at_edge, route, hl.le] at both
+      simp [carry_at_edge, cutBit, hl.le] at both
     · apply (signal_true_iff m j).mpr
-      simpa [route] using left
+      simpa [cutBit] using left
 
 /-- The quantifier over all precisions is inside the quantifier over one fixed cut. -/
 theorem fixed_cut_iff (s : ℝ) : (∀ m, Matches m s) ↔ s = Real.sqrt 2 := by
@@ -187,8 +187,8 @@ theorem fixed_cut_iff (s : ℝ) : (∀ m, Matches m s) ↔ s = Real.sqrt 2 := by
   · rintro rfl m j
     exact (carry_at_edge _ _).symm
 
-theorem routing_iff_optimal_split (P : Partition 2) (p : Probes) :
+theorem cut_iff_optimal_split (P : Partition 2) (p : Probes) :
     (∀ m, Matches m (P.vertex 1)) ↔ P.Admits p (p.loss (Partition.commonRatio 2 - 1)) :=
   (fixed_cut_iff _).trans (P.two_cell_split p).symm
 
-end Landfall.Eve
+end Landfall.SquareCarry

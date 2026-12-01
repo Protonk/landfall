@@ -1,29 +1,29 @@
-import Arithmetic.PegLaw
+import Arithmetic.WindowLaw
 
 namespace Landfall.ClockFold
 
-open PegLaw
+open WindowLaw
 open Suffix (Tail pack)
 
 noncomputable def address (d : ℕ) (z : ℝ) : Tail d :=
-  ⟨Reader.address (Pulse.receive d z), by
-    simpa [Pulse.receive, Pulse.word_length] using Eve.address_lt (Pulse.receive d z)⟩
+  ⟨Reader.address (Pulse.phaseWord d z), by
+    simpa [Pulse.phaseWord, Pulse.word_length] using SquareCarry.address_lt (Pulse.phaseWord d z)⟩
 
 noncomputable def advance (z : ℝ) := (Pulse.doubleStep (Int.fract z)).2
 noncomputable def emitted (z : ℝ) := (Pulse.doubleStep (Int.fract z)).1
 
 theorem clock_word (d : ℕ) (z : ℝ) :
-    Pulse.receive (d+1) z = emitted z :: Pulse.receive d (advance z) := by
+    Pulse.phaseWord (d+1) z = emitted z :: Pulse.phaseWord d (advance z) := by
   have hz : advance z ∈ Set.Ico 0 1 := Pulse.double_normalized ⟨Int.fract_nonneg z, Int.fract_lt_one z⟩
-  rw [Pulse.receive_normalized hz]
+  rw [Pulse.phaseWord_normalized hz]
   rfl
 
 theorem clock_address (d : ℕ) (z : ℝ) :
     address (d+1) z = pack (emitted z) (address d (advance z)) := by
   apply Fin.ext
-  change Reader.address (Pulse.receive (d+1) z) = _
+  change Reader.address (Pulse.phaseWord (d+1) z) = _
   rw [clock_word, Pulse.address_cons]
-  cases h : emitted z <;> simp [pack, address, Pulse.receive, Pulse.word_length]
+  cases h : emitted z <;> simp [pack, address, Pulse.phaseWord, Pulse.word_length]
 
 def fold {d : ℕ} (k : Cell d) : Tail d := Fin.ofNat _ k.val
 
@@ -34,15 +34,15 @@ def fold {d : ℕ} (k : Cell d) : Tail d := Fin.ofNat _ k.val
 theorem doubling_fold (d : ℕ) (z : ℝ) : address d (advance z) = fold (address (d+1) z) := by
   rw [clock_address, fold_pack]
 
-/-- A coarse peg with numerator p can be installed before the ordinary tick by using
+/-- A coarse shift with numerator p can be applied before the ordinary tick by using
     the same numerator on the twice finer grid. Dropping that first pulse gives its read. -/
 theorem registered_tail {d : ℕ} (p : Tail d) (z : ℝ) :
     (Registered.read (d+1) (d+1) (pack false p) z).tail = Registered.read d d p (advance z) := by
-  let shifted := z + Registered.peg (d+1) (pack false p)
-  change (Pulse.receive (d+1) shifted).tail = _
+  let shifted := z + Registered.gridPhase (d+1) (pack false p)
+  change (Pulse.phaseWord (d+1) shifted).tail = _
   rw [clock_word, List.tail_cons]
   apply Reader.address_injective_at_length
-  · simp [Registered.read, Pulse.receive, Pulse.word_length]
+  · simp [Registered.read, Pulse.phaseWord, Pulse.word_length]
   · change (address d (advance shifted)).val = _
     rw [doubling_fold, Registered.read_address]
     have h := Registered.read_address (d+1) (pack false p) z
@@ -51,25 +51,25 @@ theorem registered_tail {d : ℕ} (p : Tail d) (z : ℝ) :
     rw [h, Nat.mod_mod_of_dvd _ (pow_dvd_pow 2 (by omega : d ≤ d+1)), doubling_fold]
     simp [pack, fold, Nat.mod_add_mod]
 
-def initialPeg {d : ℕ} : (r : ℕ) → Tail d → Tail (d+r)
+def initialShift {d : ℕ} : (r : ℕ) → Tail d → Tail (d+r)
   | 0, p => p
-  | r+1, p => pack false (initialPeg r p)
+  | r+1, p => pack false (initialShift r p)
 
-theorem initial_peg_index {d : ℕ} (r : ℕ) (p : Tail d) : (initialPeg r p).val = p.val := by
+theorem initial_shift_index {d : ℕ} (r : ℕ) (p : Tail d) : (initialShift r p).val = p.val := by
   induction r with
   | zero => rfl
-  | succ r ih => simpa [initialPeg, pack] using ih
+  | succ r ih => simpa [initialShift, pack] using ih
 
 /-- After registration at the start, the remaining word is exactly the coarse registered
     word after r ordinary advances. Its first bit is the designated pulse r+1. -/
 theorem registered_drop {d : ℕ} (r : ℕ) (p : Tail d) (z : ℝ) :
-    (Registered.read (d+r) (d+r) (initialPeg r p) z).drop r =
+    (Registered.read (d+r) (d+r) (initialShift r p) z).drop r =
       Registered.read d d p (advance^[r] z) := by
   induction r generalizing z with
   | zero => rfl
   | succ r ih =>
     rw [← List.drop_tail, Function.iterate_succ_apply]
-    exact (congrArg (List.drop r) (registered_tail (initialPeg r p) z)).trans (ih (advance z))
+    exact (congrArg (List.drop r) (registered_tail (initialShift r p) z)).trans (ih (advance z))
 
 noncomputable def mass {ι : Type*} [Fintype ι] (d : ℕ) (w : ι → ℝ) (z : ι → ℝ) (k : Tail d) :=
   Suffix.finiteLaw w (fun t => address d (z t)) {k}
@@ -81,7 +81,7 @@ private theorem split_weight {d : ℕ} (k : Cell d) (s : Tail d) (v : ℝ) :
   have eq (a c : Bool) : pack a t = pack c s ↔ a = c ∧ t = s := by
     constructor
     · intro h
-      exact ⟨by simpa using congrArg Suffix.first h, by simpa using congrArg fold h⟩
+      exact ⟨by simpa using congrArg Suffix.leadingBit h, by simpa using congrArg fold h⟩
     · rintro ⟨rfl, rfl⟩; rfl
   cases b <;> simp [eq]
 
@@ -99,19 +99,19 @@ private theorem antipode {d : ℕ} (s : Tail d) : pack false s + half d = pack t
 theorem reconstruct_step {ι : Type*} [Fintype ι] (d : ℕ) (w : ι → ℝ) (z : ι → ℝ) (s : Tail d) :
     let μ := mass (d+1) w z
     let sum := mass d w (fun i => advance (z i)) s
-    let diff := windowPrice μ (pack false s) - windowPrice μ (pack false s + 1)
+    let diff := windowMass μ (pack false s) - windowMass μ (pack false s + 1)
     μ (pack false s) = (sum + diff)/2 ∧ μ (pack true s) = (sum - diff)/2 := by
   dsimp only
-  rw [doubled_mass, adjacent_price, antipode]
+  rw [doubled_mass, adjacent_windowMass, antipode]
   constructor <;> ring
 
-/-- At each level the examiner supplies every peg of the remaining grid. Each price
+/-- At each level the hypothesis supplies every shift of the remaining grid. Each mass
     uses the indicated ordinary advance of its starting law. -/
 def Levels {ι κ : Type*} [Fintype ι] [Fintype κ] (w : ι → ℝ) (v : κ → ℝ) :
     (d : ℕ) → (ι → ℝ) → (κ → ℝ) → Prop
   | 0, _, _ => True
   | d+1, x, y =>
-    (∀ p : Cell d, price w (fun i => answer p (x i)) = price v (fun i => answer p (y i))) ∧
+    (∀ p : Cell d, eventMass w (fun i => answer p (x i)) = eventMass v (fun i => answer p (y i))) ∧
       Levels w v d (fun i => advance (x i)) (fun i => advance (y i))
 
 theorem levels_reconstruct {ι κ : Type*} [Fintype ι] [Fintype κ] (w : ι → ℝ) (v : κ → ℝ)
@@ -123,10 +123,10 @@ theorem levels_reconstruct {ι κ : Type*} [Fintype ι] [Fintype κ] (w : ι →
     have unique (z : ℝ) : address 0 z = k := Subsingleton.elim (α := Fin 1) _ _
     simp [mass, Suffix.finiteLaw, unique, total]
   | succ d ih =>
-    obtain ⟨pegs, later⟩ := h
+    obtain ⟨shifts, later⟩ := h
     have sums := ih _ _ later
-    have reports (j : Cell d) : windowPrice (mass (d+1) w x) j = windowPrice (mass (d+1) v y) j :=
-      (registered_price w x j).symm.trans ((pegs (challenge j)).trans (registered_price v y j))
+    have reports (j : Cell d) : windowMass (mass (d+1) w x) j = windowMass (mass (d+1) v y) j :=
+      (registered_eventMass w x j).symm.trans ((shifts (windowShift j)).trans (registered_eventMass v y j))
     funext k
     obtain ⟨b, s, rfl⟩ := Suffix.address_cases k
     have left := reconstruct_step d w x s
@@ -138,15 +138,15 @@ theorem levels_reconstruct {ι κ : Type*} [Fintype ι] [Fintype κ] (w : ι →
     · exact left.2.trans right.2.symm
 
 /-- Feed each ordinary pulse to the next ordered child. Mark the actual prefixes on
-    this passage, then turn their endpoints. -/
+    this path, then turn their endpoints. -/
 noncomputable def walkMarks (a : ℝ) (d : ℕ) (z : ℝ) : Suffix.Marks :=
-  let w := Pulse.receive (d+1) z
-  (FrameReceipt.turn (Departure.translatedMark a 1 (Reader.address (w.take 1))),
-   FrameReceipt.turn (Departure.translatedMark a (d+1) (Reader.address w)))
+  let w := Pulse.phaseWord (d+1) z
+  (TurnedMarks.turn (Departure.translatedMark a 1 (Reader.address (w.take 1))),
+   TurnedMarks.turn (Departure.translatedMark a (d+1) (Reader.address w)))
 
 theorem walk_observation (a : ℝ) (d : ℕ) (z : ℝ) :
     walkMarks a d z = Suffix.observe a (address (d+1) z) := by
-  have first : Suffix.first (address (d+1) z) = emitted z := by rw [clock_address, Suffix.first_pack]
+  have first : Suffix.leadingBit (address (d+1) z) = emitted z := by rw [clock_address, Suffix.leadingBit_pack]
   apply Prod.ext
   · simp [walkMarks, Suffix.observe, first, clock_word, Reader.address]
   · rfl
@@ -154,7 +154,7 @@ theorem walk_observation (a : ℝ) (d : ℕ) (z : ℝ) :
 theorem turned_fold (a : ℝ) (d : ℕ) (z : ℝ) :
     let marks := walkMarks a d z
     Departure.coordinate marks.2 - 2^d * Departure.coordinate marks.1 =
-        ((Reader.address (Pulse.receive (d+1) z) % 2^d : ℕ) : ℝ) ∧
+        ((Reader.address (Pulse.phaseWord (d+1) z) % 2^d : ℕ) : ℝ) ∧
       Suffix.decodeSuffix d marks = address d (advance z) := by
   change _ = ((fold (address (d+1) z)).val : ℝ) ∧ _
   rw [walk_observation, clock_address, fold_pack, Suffix.suffix_coordinate, Suffix.reads_suffix]
@@ -165,6 +165,6 @@ theorem log_walk (a : ℝ) (d : ℕ) {x : ℝ} (hx : x ∈ Set.Ico 1 2) :
     (Suffix.decodeSuffix d marks).val = Reader.address (Pulse.word Pulse.squareStep (d+1) x) % 2^d := by
   dsimp only
   rw [(turned_fold ..).2, doubling_fold, Pulse.square_word_eq_double hx]
-  simp [fold, address, Pulse.receive_normalized (Pulse.log_normalized hx)]
+  simp [fold, address, Pulse.phaseWord_normalized (Pulse.log_normalized hx)]
 
 end Landfall.ClockFold

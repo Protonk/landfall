@@ -9,7 +9,7 @@ open scoped Ordinal
 noncomputable section
 
 /-- Turn right precisely when the dyadic midpoint's integer square is below the boundary. -/
-def turn (m j : ℕ) : Bool := !Eve.carry (m + 1) (2 ^ (m + 1) + (2 * j + 1))
+def turn (m j : ℕ) : Bool := !SquareCarry.carry (m + 1) (2 ^ (m + 1) + (2 * j + 1))
 
 def cell : ℕ → ℕ
   | 0 => 0
@@ -22,23 +22,23 @@ private theorem cell_bound (m : ℕ) : cell m < 2 ^ m := by
     simp only [cell, pow_succ]
     cases turn m (cell m) <;> simp [Bool.toNat] <;> omega
 
-private theorem even_edge (m j : ℕ) : Eve.edge (m + 1) (2 * j) = Eve.edge m j := by
-  simp [Eve.edge, pow_succ]
+private theorem even_edge (m j : ℕ) : SquareCarry.edge (m + 1) (2 * j) = SquareCarry.edge m j := by
+  simp [SquareCarry.edge, pow_succ]
   ring
 
 /-- Each comparison uses an integer square. Its chosen open bracket contains the real root. -/
 theorem square_walk_brackets (m : ℕ) :
-    Eve.edge m (cell m) < Real.sqrt 2 ∧ Real.sqrt 2 < Eve.edge m (cell m + 1) := by
+    SquareCarry.edge m (cell m) < Real.sqrt 2 ∧ Real.sqrt 2 < SquareCarry.edge m (cell m + 1) := by
   induction m with
   | zero =>
-    norm_num [cell, Eve.edge]
+    norm_num [cell, SquareCarry.edge]
     exact Real.lt_sqrt_of_sq_lt (by norm_num)
   | succ m ih =>
-    have ne := Eve.edge_ne_mark (m + 1) (2 * cell m + 1)
-    have ht : turn m (cell m) = true ↔ Eve.edge (m + 1) (2 * cell m + 1) < Real.sqrt 2 := by
-      simp [turn, Eve.carry_at_edge, Eve.route]
+    have ne := SquareCarry.edge_ne_mark (m + 1) (2 * cell m + 1)
+    have ht : turn m (cell m) = true ↔ SquareCarry.edge (m + 1) (2 * cell m + 1) < Real.sqrt 2 := by
+      simp [turn, SquareCarry.carry_at_edge, SquareCarry.cutBit]
     cases h : turn m (cell m)
-    · have side : Real.sqrt 2 < Eve.edge (m + 1) (2 * cell m + 1) := lt_of_le_of_ne
+    · have side : Real.sqrt 2 < SquareCarry.edge (m + 1) (2 * cell m + 1) := lt_of_le_of_ne
         (by simpa [h] using ht) ne.symm
       simpa only [cell, h, Bool.toNat_false, Nat.add_zero, even_edge] using And.intro ih.1 side
     · have upper := even_edge m (cell m + 1)
@@ -80,7 +80,7 @@ theorem root_lt_plus : key root < key plus := by
   simp [digit, root, plus, polarity]
 
 /-- Even a strict comparison in either direction with any completed finite
-name is settled before the extra sign. This includes dyadics outside the binade. -/
+name is decided before the extra sign. This includes dyadics outside the binade. -/
 theorem finite_comparisons (w : List Bool) :
     (key (finite w) < key root ↔ key (finite w) < key plus) ∧
     (key root < key (finite w) ↔ key plus < key (finite w)) := by
@@ -138,14 +138,14 @@ private theorem vertex_mono (m : ℕ) {j k : ℕ} (jk : j ≤ k) (hk : k ≤ 2 ^
   · exact le_rfl
   · exact (vertex_rising m h hk).le
 
-/-- The same tie-to-upper bit as Eve's native squaring response, queried on a sign name. -/
+/-- The same tie-to-upper bit as the native squaring carry, queried on a sign name. -/
 def Matches (x : Name) : Prop :=
-  ∀ m (j : Fin (2 ^ m)), decide (key x ≤ key (finite (vertex m j))) = Eve.carry m (2 ^ m + j.val)
+  ∀ m (j : Fin (2 ^ m)), decide (key x ≤ key (finite (vertex m j))) = SquareCarry.carry m (2 ^ m + j.val)
 
 private theorem matches_iff (x : Name) :
     Matches x ↔ ∀ m (j : Fin (2 ^ m)),
-      key x ≤ key (finite (vertex m j)) ↔ Real.sqrt 2 ≤ Eve.edge m j := by
-  simp [Matches, Eve.carry_at_edge, Eve.route]
+      key x ≤ key (finite (vertex m j)) ↔ Real.sqrt 2 ≤ SquareCarry.edge m j := by
+  simp [Matches, SquareCarry.carry_at_edge, SquareCarry.cutBit]
 
 private theorem matches_of_walk {x : Name} (hx : ∀ m, Prefix (node m (cell m)) x) : Matches x := by
   apply (matches_iff _).mpr
@@ -154,11 +154,11 @@ private theorem matches_of_walk {x : Name} (hx : ∀ m, Prefix (node m (cell m))
   have real := square_walk_brackets m
   by_cases h : j.val ≤ cell m
   · have low := (vertex_mono m h (cell_bound m).le).trans_lt bracket.1
-    have lowR := ((Eve.edge_strict m).monotone h).trans_lt real.1
+    have lowR := ((SquareCarry.edge_strict m).monotone h).trans_lt real.1
     exact ⟨fun bad => (low.not_ge bad).elim, fun bad => (lowR.not_ge bad).elim⟩
   · have h' : cell m + 1 ≤ j.val := by omega
     have hi := bracket.2.le.trans (vertex_mono m h' j.isLt.le)
-    have hiR := real.2.le.trans ((Eve.edge_strict m).monotone h')
+    have hiR := real.2.le.trans ((SquareCarry.edge_strict m).monotone h')
     exact iff_of_true hi hiR
 
 theorem root_matches : Matches root := matches_of_walk (stream_prefix root root_at)
@@ -171,15 +171,15 @@ private theorem refine_vertex (m j d : ℕ) : vertex (m + d) (j * 2 ^ d) = verte
     rw [pow_succ, ← Nat.mul_assoc, Nat.mul_comm _ 2]
     exact (vertex_even _ _).trans ih
 
-private theorem refine_edge (m j d : ℕ) : Eve.edge (m + d) (j * 2 ^ d) = Eve.edge m j := by
-  simp [Eve.edge, pow_add, mul_div_mul_right _ _ (by positivity : (2 : ℝ) ^ d ≠ 0)]
+private theorem refine_edge (m j d : ℕ) : SquareCarry.edge (m + d) (j * 2 ^ d) = SquareCarry.edge m j := by
+  simp [SquareCarry.edge, pow_add, mul_div_mul_right _ _ (by positivity : (2 : ℝ) ^ d ≠ 0)]
 
 /-- A comparison between two finite dyadic names agrees with arithmetic across grid depths. -/
 theorem vertices_order {m n j k : ℕ} (hk : k ≤ 2 ^ n)
-    (h : Eve.edge m j < Eve.edge n k) :
+    (h : SquareCarry.edge m j < SquareCarry.edge n k) :
     key (finite (vertex m j)) < key (finite (vertex n k)) := by
   rw [← refine_edge m j n, ← refine_edge n k m, Nat.add_comm n m] at h
-  have jk := (Eve.edge_strict (m + n)).lt_iff_lt.mp h
+  have jk := (SquareCarry.edge_strict (m + n)).lt_iff_lt.mp h
   rw [← refine_vertex m j n, ← refine_vertex n k m, Nat.add_comm n m]
   apply vertex_rising _ jk
   rw [Nat.add_comm, pow_add]
@@ -195,11 +195,11 @@ theorem root_simplest {x : Name} (hx : Matches x) : Initial root x := by
     let j : Fin (2 ^ m) := ⟨_, cell_bound m⟩
     have lower : key (finite (vertex m (cell m))) < key x :=
       lt_of_not_ge (fun h => lo.not_ge ((same m j).mp h))
-    have ceiling : Eve.edge m (cell m + 1) ≤ 2 := calc
-      _ ≤ Eve.edge m (2 ^ m) := (Eve.edge_strict m).monotone (cell_bound m)
-      _ = 2 := by simp [Eve.edge]; norm_num
+    have ceiling : SquareCarry.edge m (cell m + 1) ≤ 2 := calc
+      _ ≤ SquareCarry.edge m (2 ^ m) := (SquareCarry.edge_strict m).monotone (cell_bound m)
+      _ = 2 := by simp [SquareCarry.edge]; norm_num
     have one : (1 : ℝ) ≤ Real.sqrt 2 := by norm_num
-    obtain ⟨d, i, rlt, ilt⟩ := Eve.native_between one hi ceiling
+    obtain ⟨d, i, rlt, ilt⟩ := SquareCarry.native_between one hi ceiling
     exact ⟨lower, ((same d i).mpr rlt.le).trans_lt (vertices_order (cell_bound m) ilt)⟩
   have extend (m : ℕ) := initial_of_prefix (path m)
   constructor
@@ -232,7 +232,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- Separate arithmetic experiment in an ordered extension of the reals. -/
 theorem infinitesimal_square (ι : ℝ →+* K) (order : StrictMono ι) (η : K)
     (pos : 0 < η) (small : ∀ t : ℝ, 0 < t → η < ι t) :
-    (∀ m (j : Fin (2 ^ m)), (ι (Real.sqrt 2) + η ≤ ι (Eve.edge m j) ↔ Real.sqrt 2 ≤ Eve.edge m j)) ∧
+    (∀ m (j : Fin (2 ^ m)), (ι (Real.sqrt 2) + η ≤ ι (SquareCarry.edge m j) ↔ Real.sqrt 2 ≤ SquareCarry.edge m j)) ∧
     2 < (ι (Real.sqrt 2) + η) ^ 2 := by
   constructor
   · intro m j
@@ -240,7 +240,7 @@ theorem infinitesimal_square (ι : ℝ →+* K) (order : StrictMono ι) (η : K)
     · intro h
       exact order.le_iff_le.mp ((le_add_of_nonneg_right pos.le).trans h)
     · intro h
-      have hl := lt_of_le_of_ne h (Eve.edge_ne_mark m j).symm
+      have hl := lt_of_le_of_ne h (SquareCarry.edge_ne_mark m j).symm
       have step := small _ (sub_pos.mpr hl)
       rw [map_sub] at step
       exact (lt_sub_iff_add_lt'.mp step).le

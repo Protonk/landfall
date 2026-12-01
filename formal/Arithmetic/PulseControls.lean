@@ -6,22 +6,22 @@ namespace Landfall.PulseControls
 
 open Pulse
 
-/-- Here Dido hands over an absolute position on the six-bit voyage at the origin. -/
-noncomputable def originQuote (w : Reader.Charge Division.DigitState) :=
-  quote OriginBudget.machine w (SixBit.bits 0)
+/-- An absolute estimate at the six-bit origin, in place of a difference of two estimates. -/
+noncomputable def originEstimate (w : Reader.Charge Division.DigitState) :=
+  logEstimate OriginBudget.machine w (SixBit.bits 0)
 
-theorem origin_quote_eq (w : Reader.Charge Division.DigitState) :
-    originQuote w = OriginBudget.score w 0 := by
-  simp [originQuote, quote, Voyage.mark, SixBit.bits_address, Eve.edge, OriginBudget.score, SixBit.Machine.score]
+theorem origin_estimate_eq (w : Reader.Charge Division.DigitState) :
+    originEstimate w = OriginBudget.score w 0 := by
+  simp [originEstimate, logEstimate, ReadingPair.mark, SixBit.bits_address, SquareCarry.edge, OriginBudget.score, SixBit.Machine.score]
 
 theorem origin_bounds {w} (fit : SixBit.Uniform (OriginBudget.score w) (1 / 100)) :
-    1 / 128 < originQuote w ∧ originQuote w < 1 / 64 := by
+    1 / 128 < originEstimate w ∧ originEstimate w < 1 / 64 := by
   have cross : 2 ^ 121 * 760 ^ 3200 < 781 ^ 3200 := by decide +kernel
   have log := (powers_lt_iff 781 760 3200 121 (by decide) (by decide)).mp cross
   change 121 < 3200 * SixBit.originGap at log
   have upper := (abs_le.mp (fit 0)).2
   rw [SixBit.target_zero, sub_zero] at upper
-  rw [origin_quote_eq]
+  rw [origin_estimate_eq]
   constructor <;> linarith [OriginBudget.origin_floor fit]
 
 section Squaring
@@ -33,12 +33,12 @@ private theorem at_one (k : ℕ) : word squareStep k (1 : K) = List.replicate k 
   | zero => rfl
   | succ k ih => simp [word, squareStep, List.replicate_succ, ih]
 
-/-- Every admissible weighting fails on the seventh pulse of this one fixed voyage. -/
+/-- Every admissible weighting fails on the seventh pulse of this one fixed word. -/
 theorem origin_words {w} (fit : SixBit.Uniform (OriginBudget.score w) (1 / 100)) :
-    receive 7 (originQuote w) = [false, false, false, false, false, false, true] ∧
+    phaseWord 7 (originEstimate w) = [false, false, false, false, false, false, true] ∧
     word squareStep 7 (1 : ℝ) = List.replicate 7 false := by
   obtain ⟨lo, hi⟩ := origin_bounds fit
-  refine ⟨receive_of_interval (by constructor <;> linarith) _ _ rfl ?_, at_one 7⟩
+  refine ⟨phaseWord_of_interval (by constructor <;> linarith) _ _ rfl ?_, at_one 7⟩
   rw [show Reader.address [false, false, false, false, false, false, true] = 1 by decide, Nat.cast_one]
   constructor <;> linarith
 

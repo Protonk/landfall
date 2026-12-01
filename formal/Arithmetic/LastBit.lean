@@ -3,26 +3,26 @@ import Arithmetic.Division
 namespace Landfall.LastBit
 
 noncomputable def residual (bits : List Bool) : ℝ :=
-  correction (Eve.edge bits.length (Reader.address bits))
+  correction (SquareCarry.edge bits.length (Reader.address bits))
 
 noncomputable def spacing (m : ℕ) : ℝ := 1 / 2 ^ (m + 1)
 
 noncomputable def increment (m j : ℕ) : ℝ :=
-  Real.logb 2 (1 + spacing m / Eve.edge m j) - spacing m
+  Real.logb 2 (1 + spacing m / SquareCarry.edge m j) - spacing m
 
 theorem edge_snoc (pre : List Bool) (b : Bool) :
-    Eve.edge (pre ++ [b]).length (Reader.address (pre ++ [b])) =
-      Eve.edge pre.length (Reader.address pre) + b.toNat * spacing pre.length := by
+    SquareCarry.edge (pre ++ [b]).length (Reader.address (pre ++ [b])) =
+      SquareCarry.edge pre.length (Reader.address pre) + b.toNat * spacing pre.length := by
   rw [Reader.address_snoc]
-  simp [Eve.edge, spacing, pow_succ]
+  simp [SquareCarry.edge, spacing, pow_succ]
   ring
 
 theorem residual_increment (pre : List Bool) :
     residual (pre ++ [true]) - residual (pre ++ [false]) =
       increment pre.length (Reader.address pre) := by
-  let x := Eve.edge pre.length (Reader.address pre)
+  let x := SquareCarry.edge pre.length (Reader.address pre)
   let h := spacing pre.length
-  have hx : 0 < x := by dsimp [x, Eve.edge]; positivity
+  have hx : 0 < x := by dsimp [x, SquareCarry.edge]; positivity
   have hh : 0 < h := by dsimp [h, spacing]; positivity
   have ratio : (x + h) / x = 1 + h / x := by field_simp
   have logs := Real.logb_div (b := 2) (add_pos hx hh).ne' hx.ne'
@@ -34,9 +34,9 @@ theorem residual_increment (pre : List Bool) :
 
 theorem increment_strictAnti (m : ℕ) : StrictAnti (increment m) := by
   intro j k hjk
-  have pos (n : ℕ) : 0 < Eve.edge m n := by unfold Eve.edge; positivity
+  have pos (n : ℕ) : 0 < SquareCarry.edge m n := by unfold SquareCarry.edge; positivity
   have hh : 0 < spacing m := by unfold spacing; positivity
-  have hx : Eve.edge m j < Eve.edge m k := by unfold Eve.edge; gcongr
+  have hx : SquareCarry.edge m j < SquareCarry.edge m k := by unfold SquareCarry.edge; gcongr
   unfold increment
   apply sub_lt_sub_right
   apply Real.strictMonoOn_logb (by norm_num : (1 : ℝ) < 2)
@@ -47,7 +47,7 @@ section Reader
 
 variable {σ : Type} (step : ℕ → σ → Bool → σ) (w : Reader.Charge σ) (start : σ)
 
-/-- The examiner tests every word with one bit to read after the depth-m cut. -/
+/-- The tolerance covers every word with one bit to read after the depth-m cut. -/
 def Accurate (m : ℕ) (τ : ℝ) : Prop :=
   ∀ bits : List Bool, bits.length = m + 1 →
     |residual bits - Reader.run step w 0 start bits| ≤ τ
@@ -115,8 +115,8 @@ theorem word_address (u v : Bool) : Reader.address (word u v) = 12 * u.toNat + v
 
 theorem lower_on_continuations (u : Bool) (rest : List Bool) :
     let bits := cutPrefix u ++ rest
-    Eve.carry bits.length (2 ^ bits.length + Reader.address bits) = false :=
-  (Eve.all_suffixes false ([u, u, false] ++ rest)).1
+    SquareCarry.carry bits.length (2 ^ bits.length + Reader.address bits) = false :=
+  (SquareCarry.all_suffixes false ([u, u, false] ++ rest)).1
 
 def savedAfter : List Bool → Division.DigitState :=
   Reader.stateAfter (fun _ s b => Division.step s.residue b) 0 Division.initial
@@ -163,7 +163,7 @@ theorem increment_gap : increment 5 0 - increment 5 6 = Real.logb 2 (1235 / 1232
   have logs := Real.logb_div (b := 2) (by norm_num : (65 / 64 : ℝ) ≠ 0)
     (by norm_num : (77 / 76 : ℝ) ≠ 0)
   norm_num at logs
-  norm_num [increment, spacing, Eve.edge]
+  norm_num [increment, spacing, SquareCarry.edge]
   linarith only [logs]
 
 theorem overwrite_optimum (τ : ℝ) :
@@ -203,10 +203,10 @@ theorem hold_exact (t : Table) : ∃ w : Division.WireCharge, ∀ u v,
 
 def fiveObservation (p : Fin 5 → Bool) : Fin 3 × Option Bool :=
   let bits := List.ofFn p
-  (Reader.stateAfter Reader.modThree 0 0 bits, Eve.signal 5 ⟨Reader.address bits, by
-    simpa [bits] using Eve.address_lt bits⟩)
+  (Reader.stateAfter Reader.modThree 0 0 bits, SquareCarry.signal 5 ⟨Reader.address bits, by
+    simpa [bits] using SquareCarry.address_lt bits⟩)
 
-theorem five_signal : ∀ j : Fin (2 ^ 5), Eve.signal 5 j =
+theorem five_signal : ∀ j : Fin (2 ^ 5), SquareCarry.signal 5 j =
     (if j.val < 13 then some false else if j.val = 13 then none else some true) := by decide
 
 theorem five_certificate_image :

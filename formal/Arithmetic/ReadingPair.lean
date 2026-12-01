@@ -1,10 +1,10 @@
 import Arithmetic.SixBit
 
-namespace Landfall.Voyage
+namespace Landfall.ReadingPair
 
 open LastBit (cutPrefix residual increment)
 
-noncomputable def mark (p : List Bool) := Eve.edge p.length (Reader.address p)
+noncomputable def mark (p : List Bool) := SquareCarry.edge p.length (Reader.address p)
 
 theorem mark_zero (p : List Bool) : mark (p ++ [false]) = mark p := by
   unfold mark
@@ -16,16 +16,16 @@ theorem taken_increment (p : List Bool) :
   have same : residual (p ++ [false]) = residual p := congrArg correction (mark_zero p)
   rw [← same, LastBit.residual_increment]
 
-/-- Dido's two observations of a prefix and its actual continuation. -/
-def logbook {σ : Type} (M : SixBit.Machine σ) (w : Reader.Charge σ) (p : List Bool) : ℝ × ℝ :=
+/-- The accumulated charge at a prefix and after its continuation by an incoming 1. -/
+def readingPair {σ : Type} (M : SixBit.Machine σ) (w : Reader.Charge σ) (p : List Bool) : ℝ × ℝ :=
   (Reader.run M.step w 0 M.start p, Reader.run M.step w 0 M.start (p ++ [true]))
 
 theorem next_reading {σ} (M : SixBit.Machine σ) (w : Reader.Charge σ) (p : List Bool) :
-    (logbook M w p).2 = (logbook M w p).1 + w p.length (Reader.stateAfter M.step 0 M.start p) true := by
-  simp [logbook, Reader.run_snoc]
+    (readingPair M w p).2 = (readingPair M w p).1 + w p.length (Reader.stateAfter M.step 0 M.start p) true := by
+  simp [readingPair, Reader.run_snoc]
 
 def Accurate {σ} (M : SixBit.Machine σ) (w : Reader.Charge σ) (p : List Bool) (α β : ℝ) : Prop :=
-  |(logbook M w p).1 - residual p| ≤ α ∧ |(logbook M w p).2 - residual (p ++ [true])| ≤ β
+  |(readingPair M w p).1 - residual p| ≤ α ∧ |(readingPair M w p).2 - residual (p ++ [true])| ≤ β
 
 theorem merged_readings {σ} {M : SixBit.Machine σ} {w : Reader.Charge σ} {m : ℕ}
     {p q : List Bool} {α β : ℝ} (hp : p.length = m) (hq : q.length = m)
@@ -57,22 +57,22 @@ theorem exact_state_count {σ} [Fintype σ] {M : SixBit.Machine σ} {w : Reader.
     (fit : ∀ p : Fin m → Bool, Accurate M w (List.ofFn p) 0 0) : 2 ^ m ≤ Fintype.card σ := by
   simpa using Fintype.card_le_of_injective _ (exact_states_injective fit)
 
-theorem voyage_marks :
+theorem named_marks :
     (mark (cutPrefix false), mark (cutPrefix false ++ [true])) = (1, 65 / 64) ∧
     (mark (cutPrefix true), mark (cutPrefix true ++ [true])) = (19 / 16, 77 / 64) := by
-  norm_num [mark, cutPrefix, Eve.edge, Reader.address, List.foldl, Bool.toNat]
+  norm_num [mark, cutPrefix, SquareCarry.edge, Reader.address, List.foldl, Bool.toNat]
 
 /-- Tick three writes a row charge. On the taken 1, tick six reads the old register. -/
 def weights (row rise : Bool → ℝ) : Reader.Charge Division.DigitState :=
   fun i s b => if i = 2 then row b else if i = 5 && b then rise s.quotient else 0
 
 theorem realized_readings (hold : Bool) (row rise : Bool → ℝ) (u : Bool) :
-    logbook (SixBit.register false hold) (weights row rise) (cutPrefix u) =
+    readingPair (SixBit.register false hold) (weights row rise) (cutPrefix u) =
       (row u, row u + rise (if hold then u else false)) := by
-  cases hold <;> cases u <;> simp [logbook, cutPrefix, Reader.run, weights, SixBit.register] <;> rfl
+  cases hold <;> cases u <;> simp [readingPair, cutPrefix, Reader.run, weights, SixBit.register] <;> rfl
 
 theorem final_only_exact (t : Bool → ℝ) :
-    ∃ w, ∀ u, (logbook (SixBit.register false false) w (cutPrefix u)).2 = t u := by
+    ∃ w, ∀ u, (readingPair (SixBit.register false false) w (cutPrefix u)).2 = t u := by
   exact ⟨weights t (fun _ => 0), fun u => by simp [realized_readings]⟩
 
 noncomputable def delta : ℝ := Real.logb 2 (1235 / 1232)
@@ -94,10 +94,10 @@ private theorem overwrite_lower {w α β} (fit : ∀ u, Accurate (SixBit.registe
   change |rise false - rise true| ≤ 2 * (α + β) at h
   simpa [gap, abs_of_pos delta_pos] using h
 
-/-- Shift the earlier quotes oppositely by a quarter gap and charge the mean advance. -/
+/-- Shift the earlier readings oppositely by a quarter gap and charge the mean advance. -/
 noncomputable def commonWeights := weights
   (fun u => residual (cutPrefix u) + (if u then - delta / 4 else delta / 4)) (fun _ => meanRise)
-/-- Quote the exact residual at the cut and charge the mean advance. -/
+/-- Read the exact residual at the cut and charge the mean advance. -/
 noncomputable def pinnedWeights := weights (fun u => residual (cutPrefix u)) (fun _ => meanRise)
 
 theorem binding_common_iff (τ : ℝ) :
@@ -121,17 +121,17 @@ theorem binding_pinned_iff (β : ℝ) :
     cases u <;> constructor <;> linarith [gap, delta_pos]
 
 theorem hold_exact (before after : Bool → ℝ) :
-    ∃ w, ∀ u, logbook (SixBit.register false true) w (cutPrefix u) = (before u, after u) := by
+    ∃ w, ∀ u, readingPair (SixBit.register false true) w (cutPrefix u) = (before u, after u) := by
   refine ⟨weights before (fun u => after u - before u), fun u => ?_⟩
   simp [realized_readings]
 
-/-- Specialize the two exact experiments to the logarithmic residuals of the actual voyages. -/
-theorem exact_voyage_witnesses :
-    (∃ w, ∀ u, (logbook (SixBit.register false false) w (cutPrefix u)).2 =
+/-- Specialize the two exact experiments to the logarithmic residuals of the two named prefixes. -/
+theorem exact_named_witnesses :
+    (∃ w, ∀ u, (readingPair (SixBit.register false false) w (cutPrefix u)).2 =
       residual (cutPrefix u ++ [true])) ∧
     (∃ w, ∀ u, Accurate (SixBit.register false true) w (cutPrefix u) 0 0) := by
   refine ⟨final_only_exact _, ?_⟩
   obtain ⟨w, hw⟩ := hold_exact (fun u => residual (cutPrefix u)) (fun u => residual (cutPrefix u ++ [true]))
   exact ⟨w, fun u => by simp [Accurate, hw]⟩
 
-end Landfall.Voyage
+end Landfall.ReadingPair

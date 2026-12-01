@@ -17,7 +17,7 @@ open Landfall
 #check Partition.admits_optimum_iff
 #check Partition.geometric_vertex
 #check Partition.two_cell_split
-#check sixBit_same_routing
+#check sixBit_same_cutBit
 
 #print axioms canFit_iff
 #print axioms tagged_exact
@@ -33,12 +33,12 @@ open Landfall
 #print axioms Partition.admits_optimum_iff
 #print axioms Partition.geometric_vertex
 #print axioms Partition.two_cell_split
-#print axioms sixBit_same_routing
+#print axioms sixBit_same_cutBit
 
--- Eve's input, its delivery interfaces, the stopping criterion, and the rational boundary.
-open Landfall.Eve
+-- The square carry, the two times at which it is supplied, the stopping criterion, and the rational boundary.
+open Landfall.SquareCarry
 
-#check carry_eq_route
+#check carry_eq_cutBit
 #check carry_iff_square
 #check prefix_certificate
 #check all_suffixes
@@ -50,7 +50,7 @@ open Landfall.Eve
 #check late_with_last_bit
 #check midpoint_exact
 #check probe91
-#check impostor_six
+#check rational_cut_six
 #check probe181
 #check signal_iff_all
 #check signal_after_two_bits
@@ -59,13 +59,13 @@ open Landfall.Eve
 #check undecided_mantissa
 #check wrong_at_each_precision
 #check fixed_cut_iff
-#check routing_iff_optimal_split
+#check cut_iff_optimal_split
 #check target48
 #check target48_irrational
 #check rational_fit_iff
 #check rational_infimum
 
-#print axioms carry_eq_route
+#print axioms carry_eq_cutBit
 #print axioms carry_iff_square
 #print axioms prefix_certificate
 #print axioms all_suffixes
@@ -77,7 +77,7 @@ open Landfall.Eve
 #print axioms late_with_last_bit
 #print axioms midpoint_exact
 #print axioms probe91
-#print axioms impostor_six
+#print axioms rational_cut_six
 #print axioms probe181
 #print axioms signal_iff_all
 #print axioms signal_after_two_bits
@@ -86,7 +86,7 @@ open Landfall.Eve
 #print axioms undecided_mantissa
 #print axioms wrong_at_each_precision
 #print axioms fixed_cut_iff
-#print axioms routing_iff_optimal_split
+#print axioms cut_iff_optimal_split
 #print axioms target48
 #print axioms target48_irrational
 #print axioms rational_fit_iff
@@ -104,7 +104,7 @@ open Landfall.Division
 #check repeated_timing
 #check delayed_exact
 #check prefix_rows
-#check quotient_routes
+#check quotient_eq_cutBit
 #check correct_on_repeated
 #check wrong_iff
 #check wrong_on_ten
@@ -127,7 +127,7 @@ open Landfall.Division
 #print axioms repeated_timing
 #print axioms delayed_exact
 #print axioms prefix_rows
-#print axioms quotient_routes
+#print axioms quotient_eq_cutBit
 #print axioms correct_on_repeated
 #print axioms wrong_iff
 #print axioms wrong_on_ten
@@ -200,7 +200,7 @@ open Landfall.LastBit
 #print axioms seven_states_required
 #print axioms exact_five_needs_32
 
--- Full-grid prices, signed errors at the origin, and the two certificate observers.
+-- Full-grid optima, signed errors at the origin, and the two certificate observers.
 #check SixBit.bits_address
 #check SixBit.covers_six_bits
 #check SixBit.target_residual
@@ -253,56 +253,56 @@ open Landfall.LastBit
 
 -- Existing endpoint and density lemmas used by the chronological and sign proofs.
 #check LastBit.edge_snoc
-#check Eve.edge_strict
-#check Eve.native_between
+#check SquareCarry.edge_strict
+#check SquareCarry.native_between
 
 #print axioms LastBit.edge_snoc
-#print axioms Eve.edge_strict
-#print axioms Eve.native_between
+#print axioms SquareCarry.edge_strict
+#print axioms SquareCarry.native_between
 
--- Chronological readings and their sharp prices.
-#check Voyage.mark_zero
-#check Voyage.taken_increment
-#check Voyage.next_reading
-#check Voyage.merged_readings
-#check Voyage.exact_states_injective
-#check Voyage.exact_state_count
-#check Voyage.voyage_marks
-#check Voyage.realized_readings
-#check Voyage.final_only_exact
-#check Voyage.binding_common_iff
-#check Voyage.binding_pinned_iff
-#check Voyage.hold_exact
-#check Voyage.exact_voyage_witnesses
+-- Readings before and after an incoming 1, and their sharp error bounds.
+#check ReadingPair.mark_zero
+#check ReadingPair.taken_increment
+#check ReadingPair.next_reading
+#check ReadingPair.merged_readings
+#check ReadingPair.exact_states_injective
+#check ReadingPair.exact_state_count
+#check ReadingPair.named_marks
+#check ReadingPair.realized_readings
+#check ReadingPair.final_only_exact
+#check ReadingPair.binding_common_iff
+#check ReadingPair.binding_pinned_iff
+#check ReadingPair.hold_exact
+#check ReadingPair.exact_named_witnesses
 
-#print axioms Voyage.mark_zero
-#print axioms Voyage.taken_increment
-#print axioms Voyage.next_reading
-#print axioms Voyage.merged_readings
-#print axioms Voyage.exact_states_injective
-#print axioms Voyage.exact_state_count
-#print axioms Voyage.voyage_marks
-#print axioms Voyage.realized_readings
-#print axioms Voyage.final_only_exact
-#print axioms Voyage.binding_common_iff
-#print axioms Voyage.binding_pinned_iff
-#print axioms Voyage.hold_exact
-#print axioms Voyage.exact_voyage_witnesses
+#print axioms ReadingPair.mark_zero
+#print axioms ReadingPair.taken_increment
+#print axioms ReadingPair.next_reading
+#print axioms ReadingPair.merged_readings
+#print axioms ReadingPair.exact_states_injective
+#print axioms ReadingPair.exact_state_count
+#print axioms ReadingPair.named_marks
+#print axioms ReadingPair.realized_readings
+#print axioms ReadingPair.final_only_exact
+#print axioms ReadingPair.binding_common_iff
+#print axioms ReadingPair.binding_pinned_iff
+#print axioms ReadingPair.hold_exact
+#print axioms ReadingPair.exact_named_witnesses
 
--- Partial fidelity at the origin and quotes along the all-zero voyage.
+-- Partial fidelity at the origin and readings along the all-zero path.
 #check OriginBudget.origin_floor
 #check OriginBudget.intermediate_attained
 #check OriginBudget.budget_optimum
 #check OriginBudget.least_at_hundredth
-#check OriginBudget.normalize_zero_voyage
-#check OriginBudget.all_zero_quotes_optimum
+#check OriginBudget.normalize_zero_path
+#check OriginBudget.all_zero_readings_optimum
 
 #print axioms OriginBudget.origin_floor
 #print axioms OriginBudget.intermediate_attained
 #print axioms OriginBudget.budget_optimum
 #print axioms OriginBudget.least_at_hundredth
-#print axioms OriginBudget.normalize_zero_voyage
-#print axioms OriginBudget.all_zero_quotes_optimum
+#print axioms OriginBudget.normalize_zero_path
+#print axioms OriginBudget.all_zero_readings_optimum
 
 -- Finite sign names, dyadic values, and simplest midpoints.
 #check SignName.eq_of_initial
@@ -372,8 +372,8 @@ open Landfall.LastBit
 #print axioms SurrealCut.fixed_wrong_sign_name
 #print axioms SurrealCut.infinitesimal_square
 
--- Detached quotes, squaring, doubling, and the binary address of a pulse word.
-#check Pulse.segment_logbook
+-- Log estimates and their differences, squaring, doubling, and the binary address of a pulse word.
+#check Pulse.segment_readingPair
 #check Pulse.segment_charge
 #check Pulse.merged_segment
 #check Pulse.translated_segment
@@ -385,9 +385,9 @@ open Landfall.LastBit
 #check Pulse.log_step
 #check Pulse.square_word_eq_double
 #check Pulse.word_floor
-#check Pulse.receive_normalized
-#check Pulse.receive_by_squaring
-#check Pulse.receive_of_interval
+#check Pulse.phaseWord_normalized
+#check Pulse.phaseWord_by_squaring
+#check Pulse.phaseWord_of_interval
 #check Pulse.ratio_at_marks
 #check Pulse.ratio_normalized
 #check Pulse.reference_log
@@ -396,7 +396,7 @@ open Landfall.LastBit
 #check Pulse.powers_lt_iff
 #check Pulse.square_word_of_powers
 
-#print axioms Pulse.segment_logbook
+#print axioms Pulse.segment_readingPair
 #print axioms Pulse.segment_charge
 #print axioms Pulse.merged_segment
 #print axioms Pulse.translated_segment
@@ -408,9 +408,9 @@ open Landfall.LastBit
 #print axioms Pulse.log_step
 #print axioms Pulse.square_word_eq_double
 #print axioms Pulse.word_floor
-#print axioms Pulse.receive_normalized
-#print axioms Pulse.receive_by_squaring
-#print axioms Pulse.receive_of_interval
+#print axioms Pulse.phaseWord_normalized
+#print axioms Pulse.phaseWord_by_squaring
+#print axioms Pulse.phaseWord_of_interval
 #print axioms Pulse.ratio_at_marks
 #print axioms Pulse.ratio_normalized
 #print axioms Pulse.reference_log
@@ -419,30 +419,30 @@ open Landfall.LastBit
 #print axioms Pulse.powers_lt_iff
 #print axioms Pulse.square_word_of_powers
 
--- The two five-bit voyages and the first missed pulse of each dyadic substitute.
-#check PulseVoyages.voyage_ratios
-#check PulseVoyages.native_eight
-#check PulseVoyages.overwrite_seven
-#check PulseVoyages.overwrite_eight
-#check PulseVoyages.overwrite_horizon
-#check PulseVoyages.held_tick_six
-#check PulseVoyages.held_segments
-#check PulseVoyages.held_first_misses
-#check PulseVoyages.held_eight
-#check PulseVoyages.overwrite_can_match_either
-#check PulseVoyages.held_wrong_lengths
+-- The two named five-bit prefixes and the first missed pulse of each dyadic substitute.
+#check NamedRuns.named_ratios
+#check NamedRuns.native_eight
+#check NamedRuns.overwrite_seven
+#check NamedRuns.overwrite_eight
+#check NamedRuns.overwrite_horizon
+#check NamedRuns.held_tick_six
+#check NamedRuns.held_segments
+#check NamedRuns.held_first_misses
+#check NamedRuns.held_eight
+#check NamedRuns.overwrite_can_match_either
+#check NamedRuns.held_wrong_lengths
 
-#print axioms PulseVoyages.voyage_ratios
-#print axioms PulseVoyages.native_eight
-#print axioms PulseVoyages.overwrite_seven
-#print axioms PulseVoyages.overwrite_eight
-#print axioms PulseVoyages.overwrite_horizon
-#print axioms PulseVoyages.held_tick_six
-#print axioms PulseVoyages.held_segments
-#print axioms PulseVoyages.held_first_misses
-#print axioms PulseVoyages.held_eight
-#print axioms PulseVoyages.overwrite_can_match_either
-#print axioms PulseVoyages.held_wrong_lengths
+#print axioms NamedRuns.named_ratios
+#print axioms NamedRuns.native_eight
+#print axioms NamedRuns.overwrite_seven
+#print axioms NamedRuns.overwrite_eight
+#print axioms NamedRuns.overwrite_horizon
+#print axioms NamedRuns.held_tick_six
+#print axioms NamedRuns.held_segments
+#print axioms NamedRuns.held_first_misses
+#print axioms NamedRuns.held_eight
+#print axioms NamedRuns.overwrite_can_match_either
+#print axioms NamedRuns.held_wrong_lengths
 
 -- State-dependent weights and the first horizon that distinguishes all prefixes.
 #check PulseHorizon.reference_bucket
@@ -477,8 +477,8 @@ open Landfall.LastBit
 #print axioms PulseHorizon.distinct_states
 #print axioms PulseHorizon.states_at_horizon
 
--- The absolute origin quote and a fixed positive infinitesimal under repeated squaring.
-#check PulseControls.origin_quote_eq
+-- The absolute estimate at the origin and a fixed positive infinitesimal under repeated squaring.
+#check PulseControls.origin_estimate_eq
 #check PulseControls.origin_bounds
 #check PulseControls.origin_words
 #check PulseControls.square_above_one
@@ -486,7 +486,7 @@ open Landfall.LastBit
 #check PulseControls.first_normalization
 #check PulseControls.infinitesimal_carries
 
-#print axioms PulseControls.origin_quote_eq
+#print axioms PulseControls.origin_estimate_eq
 #print axioms PulseControls.origin_bounds
 #print axioms PulseControls.origin_words
 #print axioms PulseControls.square_above_one
@@ -494,31 +494,31 @@ open Landfall.LastBit
 #print axioms PulseControls.first_normalization
 #print axioms PulseControls.infinitesimal_carries
 
--- Arming before the input, chronological quotes, first release, and sound promises.
+-- Arming before the input, the two endpoint estimates, first release, and sound horizons.
 #check Release.run_eq_scan
 #check Release.scan_append
 #check Release.armed_release
-#check Release.armed_logbook
+#check Release.armed_endpoints
 #check Release.ends_snoc
 #check Release.first_release_prefix_free
 #check Release.installed_sound_iff
 #check Release.sound_release
 #check Release.design_iff_common
 #check Release.one_weighting_iff
-#check Release.common_prefix_contract
+#check Release.commonLength_greatest
 #check Release.live_at_layer
 
 #print axioms Release.run_eq_scan
 #print axioms Release.scan_append
 #print axioms Release.armed_release
-#print axioms Release.armed_logbook
+#print axioms Release.armed_endpoints
 #print axioms Release.ends_snoc
 #print axioms Release.first_release_prefix_free
 #print axioms Release.installed_sound_iff
 #print axioms Release.sound_release
 #print axioms Release.design_iff_common
 #print axioms Release.one_weighting_iff
-#print axioms Release.common_prefix_contract
+#print axioms Release.commonLength_greatest
 #print axioms Release.live_at_layer
 
 -- The first variable carry, its integer test, and the two outer cylinders.
@@ -526,7 +526,7 @@ open Landfall.LastBit
 #check Rising.phase_at_edge
 #check Rising.bit_iff
 #check Rising.bit_residual
-#check Rising.bit_on_voyage
+#check Rising.bit_at_prefix
 #check Rising.bit_cut
 #check Rising.zero_address
 #check Rising.waiting_zeros
@@ -539,7 +539,7 @@ open Landfall.LastBit
 #print axioms Rising.phase_at_edge
 #print axioms Rising.bit_iff
 #print axioms Rising.bit_residual
-#print axioms Rising.bit_on_voyage
+#print axioms Rising.bit_at_prefix
 #print axioms Rising.bit_cut
 #print axioms Rising.zero_address
 #print axioms Rising.waiting_zeros
@@ -569,26 +569,26 @@ open Landfall.LastBit
 #print axioms ReleaseRegister.installed_held_limit
 #print axioms ReleaseRegister.named_held_all_horizons
 
--- One installed navigator, its complete release language, and its abstentions.
-#check Navigator.waiting_length
-#check Navigator.retained
-#check Navigator.live_after_two
-#check Navigator.release_language
-#check Navigator.completed_injective
-#check Navigator.waiting_mark
-#check Navigator.navigator_release
-#check Navigator.navigator_sound
-#check Navigator.never_releases
+-- The outer-cylinder reader, its complete release language, and the inputs it never releases.
+#check OuterCylinder.waiting_length
+#check OuterCylinder.retained
+#check OuterCylinder.live_after_two
+#check OuterCylinder.release_language
+#check OuterCylinder.completed_injective
+#check OuterCylinder.waiting_mark
+#check OuterCylinder.outer_release
+#check OuterCylinder.outer_sound
+#check OuterCylinder.never_releases
 
-#print axioms Navigator.waiting_length
-#print axioms Navigator.retained
-#print axioms Navigator.live_after_two
-#print axioms Navigator.release_language
-#print axioms Navigator.completed_injective
-#print axioms Navigator.waiting_mark
-#print axioms Navigator.navigator_release
-#print axioms Navigator.navigator_sound
-#print axioms Navigator.never_releases
+#print axioms OuterCylinder.waiting_length
+#print axioms OuterCylinder.retained
+#print axioms OuterCylinder.live_after_two
+#print axioms OuterCylinder.release_language
+#print axioms OuterCylinder.completed_injective
+#print axioms OuterCylinder.waiting_mark
+#print axioms OuterCylinder.outer_release
+#print axioms OuterCylinder.outer_sound
+#print axioms OuterCylinder.never_releases
 
 -- Fair and logarithmic cylinder weights, their partial sums and limits.
 #check ReleaseMass.completed_cylinder
@@ -607,51 +607,51 @@ open Landfall.LastBit
 #print axioms ReleaseMass.fair_kraft_mass
 #print axioms ReleaseMass.rooted_cylinder_mass
 
--- A public dyadic peg selected after release and the named one-pulse probes.
+-- A dyadic shift selected after release and the named one-pulse probes.
 #check Registered.address_mod
 #check Registered.registered_iff
-#check Registered.named_peg_one
-#check Registered.overwrite_peg_failure
-#check Registered.seven_pegs_agree
-#check Registered.held_all_eight_pegs
+#check Registered.named_shift_one
+#check Registered.overwrite_shift_failure
+#check Registered.seven_shifts_agree
+#check Registered.held_all_eight_shifts
 
 #print axioms Registered.address_mod
 #print axioms Registered.registered_iff
-#print axioms Registered.named_peg_one
-#print axioms Registered.overwrite_peg_failure
-#print axioms Registered.seven_pegs_agree
-#print axioms Registered.held_all_eight_pegs
+#print axioms Registered.named_shift_one
+#print axioms Registered.overwrite_shift_failure
+#print axioms Registered.seven_shifts_agree
+#print axioms Registered.held_all_eight_shifts
 
 -- Independent pulse-word completions, half-open sum cells, and the carry across the join.
-#check Join.receive_iff_cell
+#check Join.phaseWord_iff_cell
 #check Join.sums_fill
 #check Join.possible_phases
-#check Join.promises_iff_cell
-#check Join.can_promise_iff
-#check Join.refine_promise
+#check Join.certifies_iff_cell
+#check Join.can_certify_iff
+#check Join.refine_certificate
 #check Join.address_add
 
-#print axioms Join.receive_iff_cell
+#print axioms Join.phaseWord_iff_cell
 #print axioms Join.sums_fill
 #print axioms Join.possible_phases
-#print axioms Join.promises_iff_cell
-#print axioms Join.can_promise_iff
-#print axioms Join.refine_promise
+#print axioms Join.certifies_iff_cell
+#print axioms Join.can_certify_iff
+#print axioms Join.refine_certificate
 #print axioms Join.address_add
 
 -- Calibration on one held release, followed by the two actual releases being spliced.
 #check Splice.held_release
-#check Splice.held_receipt
-#check Splice.calibration_voyage
-#check Splice.calibrated_mark
+#check Splice.held_release_value
+#check Splice.calibration_run
+#check Splice.calibrated_phase
 #check Splice.calibration_ceiling
 #check Splice.calibration_control
 #check Splice.c_input
 #check Splice.c_length
-#check Splice.navigator_piece
-#check Splice.splice_deliveries
+#check Splice.outer_piece
+#check Splice.splice_lengths
 #check Splice.product_phase
-#check Splice.product_receiver
+#check Splice.product_phaseWord
 #check Splice.product_eight
 #check Splice.delivered_eight
 #check Splice.component_addresses
@@ -661,17 +661,17 @@ open Landfall.LastBit
 #check Splice.certified_splice_fails
 
 #print axioms Splice.held_release
-#print axioms Splice.held_receipt
-#print axioms Splice.calibration_voyage
-#print axioms Splice.calibrated_mark
+#print axioms Splice.held_release_value
+#print axioms Splice.calibration_run
+#print axioms Splice.calibrated_phase
 #print axioms Splice.calibration_ceiling
 #print axioms Splice.calibration_control
 #print axioms Splice.c_input
 #print axioms Splice.c_length
-#print axioms Splice.navigator_piece
-#print axioms Splice.splice_deliveries
+#print axioms Splice.outer_piece
+#print axioms Splice.splice_lengths
 #print axioms Splice.product_phase
-#print axioms Splice.product_receiver
+#print axioms Splice.product_phaseWord
 #print axioms Splice.product_eight
 #print axioms Splice.delivered_eight
 #print axioms Splice.component_addresses
@@ -701,29 +701,29 @@ open Landfall.LastBit
 #check CarryStop.waiting_iff
 #check CarryStop.scan_snoc
 #check CarryStop.scan_bounds
-#check CarryStop.receive_append
-#check CarryStop.receive_prefix
+#check CarryStop.phaseWord_append
+#check CarryStop.phaseWord_prefix
 #check CarryStop.scan_sound
 #check CarryStop.mixed_completions
 #check CarryStop.stopping_iff
 #check CarryStop.control_words
 #check CarryStop.control_stops
-#check CarryStop.control_receipts
+#check CarryStop.control_releases
 
 #print axioms CarryStop.waiting_iff
 #print axioms CarryStop.scan_snoc
 #print axioms CarryStop.scan_bounds
-#print axioms CarryStop.receive_append
-#print axioms CarryStop.receive_prefix
+#print axioms CarryStop.phaseWord_append
+#print axioms CarryStop.phaseWord_prefix
 #print axioms CarryStop.scan_sound
 #print axioms CarryStop.mixed_completions
 #print axioms CarryStop.stopping_iff
 #print axioms CarryStop.control_words
 #print axioms CarryStop.control_stops
-#print axioms CarryStop.control_receipts
+#print axioms CarryStop.control_releases
 
--- Reversal on the two wires and the record made on the voyage.
-#check Reversal.turn_held_delivery
+-- Reversal on the two wires and the record that this piece was reversed.
+#check Reversal.reverse_held_release
 #check Reversal.recorded_sum
 #check Reversal.native_phase
 #check Reversal.native_off_grid
@@ -741,7 +741,7 @@ open Landfall.LastBit
 #check Reversal.delivered_certifies_zero
 #check Reversal.ninth_pulse
 
-#print axioms Reversal.turn_held_delivery
+#print axioms Reversal.reverse_held_release
 #print axioms Reversal.recorded_sum
 #print axioms Reversal.native_phase
 #print axioms Reversal.native_off_grid
@@ -772,7 +772,7 @@ open Landfall.LastBit
 #print axioms WaitingLaw.waiting_fractions
 #print axioms WaitingLaw.wire_marginals
 
--- Two bit orders, the receipt on the actual passage, and its geometric handoff.
+-- Two bit orders, the one-bit verdict register, and the verdict reread from the turned marks.
 #check SixBit.target_gap
 #check TwoOrders.layer_law
 #check TwoOrders.score_mean
@@ -781,20 +781,20 @@ open Landfall.LastBit
 #check TwoOrders.summed_error_lower_bound
 #check TwoOrders.original_forward
 #check TwoOrders.original_odd_counterexample
-#check TwoOrders.reads_event
-#check TwoOrders.receipt_masses
+#check TwoOrders.verdict_eq_event
+#check TwoOrders.verdict_probabilities
 #check TwoOrders.wire_marginals
 #check TwoOrders.phase_from_marks
 #check TwoOrders.phase_means
-#check FrameReceipt.turn_coordinate
-#check FrameReceipt.turn_mark_index
-#check FrameReceipt.transported_port
-#check FrameReceipt.rereads_event
-#check FrameReceipt.honor
-#check FrameReceipt.matched_price
-#check FrameReceipt.turned_masses
-#check FrameReceipt.same_wire_reports
-#check FrameReceipt.no_wire_price
+#check TurnedMarks.turn_coordinate
+#check TurnedMarks.turn_mark_index
+#check TurnedMarks.readBit_turnedMark
+#check TurnedMarks.rereads_event
+#check TurnedMarks.fromRegister_eq_compareMarks
+#check TurnedMarks.matched_probability
+#check TurnedMarks.turned_probabilities
+#check TurnedMarks.same_wire_reports
+#check TurnedMarks.wire_reports_insufficient
 
 #print axioms SixBit.target_gap
 #print axioms TwoOrders.layer_law
@@ -804,31 +804,31 @@ open Landfall.LastBit
 #print axioms TwoOrders.summed_error_lower_bound
 #print axioms TwoOrders.original_forward
 #print axioms TwoOrders.original_odd_counterexample
-#print axioms TwoOrders.reads_event
-#print axioms TwoOrders.receipt_masses
+#print axioms TwoOrders.verdict_eq_event
+#print axioms TwoOrders.verdict_probabilities
 #print axioms TwoOrders.wire_marginals
 #print axioms TwoOrders.phase_from_marks
 #print axioms TwoOrders.phase_means
-#print axioms FrameReceipt.turn_coordinate
-#print axioms FrameReceipt.turn_mark_index
-#print axioms FrameReceipt.transported_port
-#print axioms FrameReceipt.rereads_event
-#print axioms FrameReceipt.honor
-#print axioms FrameReceipt.matched_price
-#print axioms FrameReceipt.turned_masses
-#print axioms FrameReceipt.same_wire_reports
-#print axioms FrameReceipt.no_wire_price
+#print axioms TurnedMarks.turn_coordinate
+#print axioms TurnedMarks.turn_mark_index
+#print axioms TurnedMarks.readBit_turnedMark
+#print axioms TurnedMarks.rereads_event
+#print axioms TurnedMarks.fromRegister_eq_compareMarks
+#print axioms TurnedMarks.matched_probability
+#print axioms TurnedMarks.turned_probabilities
+#print axioms TurnedMarks.same_wire_reports
+#print axioms TurnedMarks.wire_reports_insufficient
 
 -- Two translated departures, the joint law of exact marks, and the observed root bit.
 #check Departure.zero_observation
 #check Departure.chart_coordinate
 #check Departure.relative_index
 #check Departure.known_root_address
-#check Departure.known_root_ticket
+#check Departure.known_root_verdict
 #check Departure.witness_words
 #check Departure.witness_marks
 #check Departure.collision
-#check Departure.no_pair_redemption
+#check Departure.no_pair_decoder
 #check Departure.children_bijective
 #check Departure.fresh_bits
 #check Departure.fresh_addresses
@@ -837,22 +837,22 @@ open Landfall.LastBit
 #check Departure.same_joint_law
 #check Departure.fresh_atom
 #check Departure.independent_agreement
-#check Departure.fresh_prices
-#check Departure.no_joint_law_price
+#check Departure.fresh_probabilities
+#check Departure.joint_law_insufficient
 #check Departure.departure_coordinate
-#check Departure.earns_bit
-#check Departure.earned_redemption
+#check Departure.departureBit_eq
+#check Departure.departureBit_verdict
 #check Departure.must_distinguish
 
 #print axioms Departure.zero_observation
 #print axioms Departure.chart_coordinate
 #print axioms Departure.relative_index
 #print axioms Departure.known_root_address
-#print axioms Departure.known_root_ticket
+#print axioms Departure.known_root_verdict
 #print axioms Departure.witness_words
 #print axioms Departure.witness_marks
 #print axioms Departure.collision
-#print axioms Departure.no_pair_redemption
+#print axioms Departure.no_pair_decoder
 #print axioms Departure.children_bijective
 #print axioms Departure.fresh_bits
 #print axioms Departure.fresh_addresses
@@ -861,17 +861,17 @@ open Landfall.LastBit
 #print axioms Departure.same_joint_law
 #print axioms Departure.fresh_atom
 #print axioms Departure.independent_agreement
-#print axioms Departure.fresh_prices
-#print axioms Departure.no_joint_law_price
+#print axioms Departure.fresh_probabilities
+#print axioms Departure.joint_law_insufficient
 #print axioms Departure.departure_coordinate
-#print axioms Departure.earns_bit
-#print axioms Departure.earned_redemption
+#print axioms Departure.departureBit_eq
+#print axioms Departure.departureBit_verdict
 #print axioms Departure.must_distinguish
 
--- Known depths, arbitrary translated departures, finite ticket laws and the earned parity bit.
+-- Known depths, arbitrary translated departures, event masses under finite laws and the saved parity bit.
 #check Pulse.address_cons
 #check PulseHorizon.index_bijective
-#check Suffix.first_pack
+#check Suffix.leadingBit_pack
 #check Suffix.address_cases
 #check Suffix.observe_word
 #check Suffix.realized_word
@@ -881,9 +881,9 @@ open Landfall.LastBit
 #check Suffix.reads_suffix
 #check Suffix.collision
 #check Suffix.mark_fiber
-#check Suffix.ticket_iff
-#check Suffix.six_bit_tickets
-#check Suffix.price_of_mark_law
+#check Suffix.decidedByMarks_iff
+#check Suffix.six_bit_events
+#check Suffix.eventMass_of_mark_law
 #check Suffix.point_mass_counterexample
 #check Suffix.endpoint_coordinate
 #check Suffix.departure_parity
@@ -891,11 +891,11 @@ open Landfall.LastBit
 #check Suffix.first_floor
 #check Suffix.recovers_address
 #check Suffix.record_necessary
-#check Suffix.price_with_parity
+#check Suffix.eventMass_with_parity
 
 #print axioms Pulse.address_cons
 #print axioms PulseHorizon.index_bijective
-#print axioms Suffix.first_pack
+#print axioms Suffix.leadingBit_pack
 #print axioms Suffix.address_cases
 #print axioms Suffix.observe_word
 #print axioms Suffix.realized_word
@@ -905,9 +905,9 @@ open Landfall.LastBit
 #print axioms Suffix.reads_suffix
 #print axioms Suffix.collision
 #print axioms Suffix.mark_fiber
-#print axioms Suffix.ticket_iff
-#print axioms Suffix.six_bit_tickets
-#print axioms Suffix.price_of_mark_law
+#print axioms Suffix.decidedByMarks_iff
+#print axioms Suffix.six_bit_events
+#print axioms Suffix.eventMass_of_mark_law
 #print axioms Suffix.point_mass_counterexample
 #print axioms Suffix.endpoint_coordinate
 #print axioms Suffix.departure_parity
@@ -915,9 +915,9 @@ open Landfall.LastBit
 #print axioms Suffix.first_floor
 #print axioms Suffix.recovers_address
 #print axioms Suffix.record_necessary
-#print axioms Suffix.price_with_parity
+#print axioms Suffix.eventMass_with_parity
 
--- Sharp uniform residual quotes from the ordered pair, including the forced quote at zero.
+-- Sharp uniform corrections computed from the ordered pair, including the forced value at zero.
 #check SuffixResidual.residual_formula
 #check SuffixResidual.six_bit_residual
 #check SuffixResidual.paired_gap
@@ -946,96 +946,96 @@ open Landfall.LastBit
 #print axioms SuffixResidual.forced_origin
 #print axioms SuffixResidual.exact_with_parity
 
--- One-peg prices, same-phase tickets and the depth-d cell law.
+-- One-shift window masses, two tests on the same phase, and the depth-d cell law.
 #check Registered.read_from_word
-#check PegLaw.challenge_involutive
-#check PegLaw.phase_cell_iff
-#check PegLaw.cell_at_peg
-#check PegLaw.read_window
-#check PegLaw.read_yes_iff
-#check PegLaw.answer_window
-#check PegLaw.vector_iff
-#check PegLaw.opposite_window
-#check PegLaw.leaves_window
-#check PegLaw.compound_cell
-#check PegLaw.settle_from_word
-#check PegLaw.adjacent_price
-#check PegLaw.opposite_prices
-#check PegLaw.single_prices_iff
-#check PegLaw.total_cell_mass
-#check PegLaw.registered_price
-#check PegLaw.source_single_iff
-#check PegLaw.compound_price
-#check PegLaw.compound_prices_iff
-#check PegLaw.compound_law_iff
+#check WindowLaw.windowShift_involutive
+#check WindowLaw.phase_cell_iff
+#check WindowLaw.cell_at_gridPhase
+#check WindowLaw.read_window
+#check WindowLaw.read_yes_iff
+#check WindowLaw.answer_window
+#check WindowLaw.vector_iff
+#check WindowLaw.opposite_window
+#check WindowLaw.leaves_window
+#check WindowLaw.cellTest_eq
+#check WindowLaw.yesThenNo_from_word
+#check WindowLaw.adjacent_windowMass
+#check WindowLaw.opposite_windowMass
+#check WindowLaw.windowMass_iff
+#check WindowLaw.total_cell_mass
+#check WindowLaw.registered_eventMass
+#check WindowLaw.source_single_iff
+#check WindowLaw.cellTest_mass
+#check WindowLaw.cellTest_masses_iff
+#check WindowLaw.cellTest_law_iff
 
 #print axioms Registered.read_from_word
-#print axioms PegLaw.challenge_involutive
-#print axioms PegLaw.phase_cell_iff
-#print axioms PegLaw.cell_at_peg
-#print axioms PegLaw.read_window
-#print axioms PegLaw.read_yes_iff
-#print axioms PegLaw.answer_window
-#print axioms PegLaw.vector_iff
-#print axioms PegLaw.opposite_window
-#print axioms PegLaw.leaves_window
-#print axioms PegLaw.compound_cell
-#print axioms PegLaw.settle_from_word
-#print axioms PegLaw.adjacent_price
-#print axioms PegLaw.opposite_prices
-#print axioms PegLaw.single_prices_iff
-#print axioms PegLaw.total_cell_mass
-#print axioms PegLaw.registered_price
-#print axioms PegLaw.source_single_iff
-#print axioms PegLaw.compound_price
-#print axioms PegLaw.compound_prices_iff
-#print axioms PegLaw.compound_law_iff
+#print axioms WindowLaw.windowShift_involutive
+#print axioms WindowLaw.phase_cell_iff
+#print axioms WindowLaw.cell_at_gridPhase
+#print axioms WindowLaw.read_window
+#print axioms WindowLaw.read_yes_iff
+#print axioms WindowLaw.answer_window
+#print axioms WindowLaw.vector_iff
+#print axioms WindowLaw.opposite_window
+#print axioms WindowLaw.leaves_window
+#print axioms WindowLaw.cellTest_eq
+#print axioms WindowLaw.yesThenNo_from_word
+#print axioms WindowLaw.adjacent_windowMass
+#print axioms WindowLaw.opposite_windowMass
+#print axioms WindowLaw.windowMass_iff
+#print axioms WindowLaw.total_cell_mass
+#print axioms WindowLaw.registered_eventMass
+#print axioms WindowLaw.source_single_iff
+#print axioms WindowLaw.cellTest_mass
+#print axioms WindowLaw.cellTest_masses_iff
+#print axioms WindowLaw.cellTest_law_iff
 
--- Independent and bound four-cell controls, earned pegs and named releases.
-#check PegSettlement.four_cell_masses
-#check PegSettlement.four_single_prices
-#check PegSettlement.four_independent
-#check PegSettlement.four_bound_prices
-#check PegSettlement.earned_pegs
-#check PegSettlement.cell_four_pegs
-#check PegSettlement.calibrated_cell_four
-#check PegSettlement.settlement_from_word
-#check PegSettlement.named_readings
-#check PegSettlement.named_settlement
+-- Four-cell controls on independent draws and on the same draw, calibrated shifts and named releases.
+#check CellTests.four_cell_masses
+#check CellTests.four_single_masses
+#check CellTests.four_independent
+#check CellTests.four_same_draw_masses
+#check CellTests.calibrated_shifts
+#check CellTests.cell_four_shifts
+#check CellTests.calibrated_cell_four
+#check CellTests.testRelease_from_word
+#check CellTests.named_readings
+#check CellTests.named_test
 
-#print axioms PegSettlement.four_cell_masses
-#print axioms PegSettlement.four_single_prices
-#print axioms PegSettlement.four_independent
-#print axioms PegSettlement.four_bound_prices
-#print axioms PegSettlement.earned_pegs
-#print axioms PegSettlement.cell_four_pegs
-#print axioms PegSettlement.calibrated_cell_four
-#print axioms PegSettlement.settlement_from_word
-#print axioms PegSettlement.named_readings
-#print axioms PegSettlement.named_settlement
+#print axioms CellTests.four_cell_masses
+#print axioms CellTests.four_single_masses
+#print axioms CellTests.four_independent
+#print axioms CellTests.four_same_draw_masses
+#print axioms CellTests.calibrated_shifts
+#print axioms CellTests.cell_four_shifts
+#print axioms CellTests.calibrated_cell_four
+#print axioms CellTests.testRelease_from_word
+#print axioms CellTests.named_readings
+#print axioms CellTests.named_test
 
 -- Eight-pulse reports and the last two ordinary bits.
 #check Registered.read_address
-#check PegLaw.group_price
+#check WindowLaw.eventMass_pushforward
 #check ClockReports.ordinary_word
 #check ClockReports.registered_word
 #check ClockReports.pulse_at
 #check ClockReports.three_reports
 #check ClockReports.named_publication
 #check ClockReports.pair_reconstruction
-#check ClockReports.control_prices
+#check ClockReports.control_masses
 #check ClockReports.control_reports
 #check ClockReports.control_last_three
 
 #print axioms Registered.read_address
-#print axioms PegLaw.group_price
+#print axioms WindowLaw.eventMass_pushforward
 #print axioms ClockReports.ordinary_word
 #print axioms ClockReports.registered_word
 #print axioms ClockReports.pulse_at
 #print axioms ClockReports.three_reports
 #print axioms ClockReports.named_publication
 #print axioms ClockReports.pair_reconstruction
-#print axioms ClockReports.control_prices
+#print axioms ClockReports.control_masses
 #print axioms ClockReports.control_reports
 #print axioms ClockReports.control_last_three
 
@@ -1045,7 +1045,7 @@ open Landfall.LastBit
 #check ClockFold.fold_pack
 #check ClockFold.doubling_fold
 #check ClockFold.registered_tail
-#check ClockFold.initial_peg_index
+#check ClockFold.initial_shift_index
 #check ClockFold.registered_drop
 #check ClockFold.doubled_mass
 #check ClockFold.reconstruct_step
@@ -1059,7 +1059,7 @@ open Landfall.LastBit
 #print axioms ClockFold.fold_pack
 #print axioms ClockFold.doubling_fold
 #print axioms ClockFold.registered_tail
-#print axioms ClockFold.initial_peg_index
+#print axioms ClockFold.initial_shift_index
 #print axioms ClockFold.registered_drop
 #print axioms ClockFold.doubled_mass
 #print axioms ClockFold.reconstruct_step
@@ -1068,7 +1068,7 @@ open Landfall.LastBit
 #print axioms ClockFold.turned_fold
 #print axioms ClockFold.log_walk
 
--- The local child rule, pre-draw prices and settlement from the arriving marks.
+-- The local child rule, probabilities before the draw, and the event read from the two marks afterwards.
 #check FreshDraw.shared_edge_charts
 #check FreshDraw.child_image
 #check FreshDraw.child_reading
@@ -1076,25 +1076,25 @@ open Landfall.LastBit
 #check FreshDraw.local_fold
 #check FreshDraw.sampler_walk
 #check FreshDraw.selected_children
-#check FreshDraw.seed_price
+#check FreshDraw.seed_probability
 #check FreshDraw.word_weights
 #check FreshDraw.four_fair_reports
-#check FreshDraw.fresh_price
+#check FreshDraw.fresh_probability
 #check FreshDraw.fair_transport
-#check FreshDraw.cell_one_prices
+#check FreshDraw.cell_one_probabilities
 #check FreshDraw.actual_prefix
 #check FreshDraw.cell_one_from_rule
 #check FreshDraw.path_weight_sound
-#check FreshDraw.quote_sound
-#check FreshDraw.programs_govern
-#check FreshDraw.second_child_odds
+#check FreshDraw.ruleProbability_sound
+#check FreshDraw.samplers_govern
+#check FreshDraw.second_child_rule
 #check FreshDraw.second_given_first
-#check FreshDraw.public_quotes
+#check FreshDraw.rule_probabilities
 #check FreshDraw.transport_from_rule
 #check FreshDraw.folded_injective
 #check FreshDraw.possible_suffixes
-#check FreshDraw.same_briefing
-#check FreshDraw.no_briefing_price
+#check FreshDraw.same_preDraw
+#check FreshDraw.preDraw_insufficient
 #check FreshDraw.first_child_control
 
 #print axioms FreshDraw.shared_edge_charts
@@ -1104,23 +1104,23 @@ open Landfall.LastBit
 #print axioms FreshDraw.local_fold
 #print axioms FreshDraw.sampler_walk
 #print axioms FreshDraw.selected_children
-#print axioms FreshDraw.seed_price
+#print axioms FreshDraw.seed_probability
 #print axioms FreshDraw.word_weights
 #print axioms FreshDraw.four_fair_reports
-#print axioms FreshDraw.fresh_price
+#print axioms FreshDraw.fresh_probability
 #print axioms FreshDraw.fair_transport
-#print axioms FreshDraw.cell_one_prices
+#print axioms FreshDraw.cell_one_probabilities
 #print axioms FreshDraw.actual_prefix
 #print axioms FreshDraw.cell_one_from_rule
 #print axioms FreshDraw.path_weight_sound
-#print axioms FreshDraw.quote_sound
-#print axioms FreshDraw.programs_govern
-#print axioms FreshDraw.second_child_odds
+#print axioms FreshDraw.ruleProbability_sound
+#print axioms FreshDraw.samplers_govern
+#print axioms FreshDraw.second_child_rule
 #print axioms FreshDraw.second_given_first
-#print axioms FreshDraw.public_quotes
+#print axioms FreshDraw.rule_probabilities
 #print axioms FreshDraw.transport_from_rule
 #print axioms FreshDraw.folded_injective
 #print axioms FreshDraw.possible_suffixes
-#print axioms FreshDraw.same_briefing
-#print axioms FreshDraw.no_briefing_price
+#print axioms FreshDraw.same_preDraw
+#print axioms FreshDraw.preDraw_insufficient
 #print axioms FreshDraw.first_child_control

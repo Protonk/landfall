@@ -1,9 +1,9 @@
-import Arithmetic.Navigator
+import Arithmetic.OuterCylinder
 
-/-! Two accounts for the prefix-free completed voyages of the same navigator. -/
+/-! Two weightings of the prefix-free completed words of the outer-cylinder reader. -/
 namespace Landfall.ReleaseMass
 
-open Navigator Filter
+open OuterCylinder Filter
 open scoped Topology BigOperators
 
 noncomputable def width (n : ℕ) : ℝ := 1 / 2^(n+2)
@@ -16,28 +16,28 @@ private theorem width_pos (n : ℕ) : 0 < width n := by unfold width; positivity
 
 private theorem endpoints (u : Bool) (n : ℕ) :
     let w := completed u n
-    Voyage.mark w = base u + width (n+1) ∧ Eve.edge w.length (Reader.address w + 1) = base u + width n := by
+    ReadingPair.mark w = base u + width (n+1) ∧ SquareCarry.edge w.length (Reader.address w + 1) = base u + width n := by
   let w := completed u n
   have len : w.length = n+1+2 := by simp [w, completed]
-  have left : Voyage.mark w = base u + width (n+1) := by
-    change Eve.edge (waiting u n ++ [true]).length (Reader.address (waiting u n ++ [true])) = _
-    rw [LastBit.edge_snoc, ← Voyage.mark, waiting_mark]
+  have left : ReadingPair.mark w = base u + width (n+1) := by
+    change SquareCarry.edge (waiting u n ++ [true]).length (Reader.address (waiting u n ++ [true])) = _
+    rw [LastBit.edge_snoc, ← ReadingPair.mark, waiting_mark]
     simp [LastBit.spacing, width, show n+2+1 = n+1+2 by omega]
   refine ⟨left, ?_⟩
-  change Eve.edge w.length (Reader.address w+1) = _
+  change SquareCarry.edge w.length (Reader.address w+1) = _
   calc
-    _ = Voyage.mark w + 1 / 2^w.length := by simp [Voyage.mark, Eve.edge, add_div, add_assoc]
+    _ = ReadingPair.mark w + 1 / 2^w.length := by simp [ReadingPair.mark, SquareCarry.edge, add_div, add_assoc]
     _ = base u + width (n+1) + width (n+1) := by rw [left, len]; rfl
     _ = _ := by rw [width_half]; ring
 
 theorem completed_cylinder (u : Bool) (n : ℕ) :
     let w := completed u n
-    Eve.cylinder w.length (Reader.address w) = Set.Ico (base u + width (n+1)) (base u + width n) := by
+    SquareCarry.cylinder w.length (Reader.address w) = Set.Ico (base u + width (n+1)) (base u + width n) := by
   exact congrArg₂ Set.Ico (endpoints u n).1 (endpoints u n).2
 
 noncomputable def fair (w : List Bool) : ℝ := 1 / 2^w.length
 noncomputable def rooted (w : List Bool) : ℝ :=
-  Real.logb 2 (Eve.edge w.length (Reader.address w + 1) / Voyage.mark w)
+  Real.logb 2 (SquareCarry.edge w.length (Reader.address w + 1) / ReadingPair.mark w)
 
 /-- Logarithmic measure still waiting after n eligible ticks in this outer cylinder. -/
 noncomputable def tailMass (u : Bool) (n : ℕ) := Real.logb 2 ((base u + width n) / base u)

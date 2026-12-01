@@ -4,7 +4,8 @@ namespace Landfall.Release
 
 open Pulse
 
-/-- Alice chooses the terms before seeing the next bit. A zero consumes the tick and continues. -/
+/-- The gate reads the layer and state before the next bit and may offer a horizon.
+A zero consumes the tick and continues. -/
 abbrev Gate (σ : Type) := ℕ → σ → Option ℕ
 
 structure Event (σ : Type) where
@@ -13,7 +14,7 @@ structure Event (σ : Type) where
   horizon : ℕ
   deriving DecidableEq
 
-/-- An execution trace for Dido. The receiver sees just the projection in `run`. -/
+/-- The first release event on an input. The receiver sees just the projection in `run`. -/
 def scan {σ} (M : SixBit.Machine σ) (g : Gate σ) (i : ℕ) (s : σ) : List Bool → Option (Event σ)
   | [] => none
   | b :: bs =>
@@ -23,48 +24,49 @@ def scan {σ} (M : SixBit.Machine σ) (g : Gate σ) (i : ℕ) (s : σ) : List Bo
 
 abbrev Live {σ} (M : SixBit.Machine σ) (g : Gate σ) (p : List Bool) := scan M g 0 M.start p = none
 
-/-- Dido alone keeps the endpoints. The receiver gets their difference and the promised horizon. -/
-structure Receipt where
+/-- The two endpoint estimates and the offered horizon. No charge or transition reads this
+record. The receiver gets only `output`, their difference and the horizon. -/
+structure EndpointRecord where
   first : ℝ
   last : ℝ
   horizon : ℕ
 
-noncomputable def Receipt.deliver (r : Receipt) := (r.last - r.first, r.horizon)
+noncomputable def EndpointRecord.output (r : EndpointRecord) := (r.last - r.first, r.horizon)
 
-private noncomputable def nextQuote {σ} (w : Reader.Charge σ) (i : ℕ) (s : σ) (b : Bool) (q : ℝ) :=
+private noncomputable def nextEstimate {σ} (w : Reader.Charge σ) (i : ℕ) (s : σ) (b : Bool) (q : ℝ) :=
   q + b.toNat * LastBit.spacing i + w i s b
 
-private theorem quote_snoc {σ} (M : SixBit.Machine σ) (w : Reader.Charge σ) (p : List Bool) (b : Bool) :
-    nextQuote w p.length (state M p) b (quote M w p) = quote M w (p ++ [b]) := by
-  simp only [nextQuote, quote, Voyage.mark, LastBit.edge_snoc, Reader.run_snoc, Nat.zero_add, state]
+private theorem estimate_snoc {σ} (M : SixBit.Machine σ) (w : Reader.Charge σ) (p : List Bool) (b : Bool) :
+    nextEstimate w p.length (state M p) b (logEstimate M w p) = logEstimate M w (p ++ [b]) := by
+  simp only [nextEstimate, logEstimate, ReadingPair.mark, LastBit.edge_snoc, Reader.run_snoc, Nat.zero_add, state]
   ring
 
-/-- One pass with a single installed table. The pre-input offer can use only the layer and state.
-Dido ties the first quote when armed. On a zero she continues with the updated quote.
-No charge, transition or arming decision can read Dido's quote. -/
-noncomputable def logbook {σ} (M : SixBit.Machine σ) (g : Gate σ) (w : Reader.Charge σ)
-    (i : ℕ) (s : σ) (q : ℝ) : List Bool → Option Receipt
+/-- One pass with a single installed table. The offer before the input can use only the layer and
+state. When the gate is armed the current estimate is retained as the first endpoint. On a zero the
+pass continues with the updated estimate. No charge, transition or arming decision can read it. -/
+noncomputable def endpoints {σ} (M : SixBit.Machine σ) (g : Gate σ) (w : Reader.Charge σ)
+    (i : ℕ) (s : σ) (q : ℝ) : List Bool → Option EndpointRecord
   | [] => none
   | b :: bs =>
     let offer := (g i s).map fun k => (q, k)
-    let q' := nextQuote w i s b q
+    let q' := nextEstimate w i s b q
     match b, offer with
     | true, some (tied, k) => some ⟨tied, q', k⟩
-    | _, _ => logbook M g w (i+1) (M.step i s b) q' bs
+    | _, _ => endpoints M g w (i+1) (M.step i s b) q' bs
 
 noncomputable def run {σ} (M : SixBit.Machine σ) (g : Gate σ) (w : Reader.Charge σ) (xs : List Bool) :
-    Option (ℝ × ℕ) := (logbook M g w 0 M.start 0 xs).map Receipt.deliver
+    Option (ℝ × ℕ) := (endpoints M g w 0 M.start 0 xs).map EndpointRecord.output
 
 theorem run_eq_scan {σ} (M : SixBit.Machine σ) (g : Gate σ) (w : Reader.Charge σ) (xs : List Bool) :
     run M g w xs = (scan M g 0 M.start xs).map
       fun e => (LastBit.spacing e.depth + w e.depth e.incoming true, e.horizon) := by
-  have go (xs : List Bool) (i s q) : (logbook M g w i s q xs).map Receipt.deliver =
+  have go (xs : List Bool) (i s q) : (endpoints M g w i s q xs).map EndpointRecord.output =
       (scan M g i s xs).map fun e => (LastBit.spacing e.depth + w e.depth e.incoming true, e.horizon) := by
     induction xs generalizing i s q with
     | nil => rfl
     | cons b bs ih =>
       cases b <;> cases h : g i s <;>
-        simp [logbook, scan, h, ih, Receipt.deliver, nextQuote, add_assoc]
+        simp [endpoints, scan, h, ih, EndpointRecord.output, nextEstimate, add_assoc]
   exact go xs 0 M.start 0
 
 theorem scan_append {σ} (M : SixBit.Machine σ) (g : Gate σ) (i s) (p tail : List Bool) :
@@ -100,11 +102,11 @@ private theorem state_snoc {σ} (M : SixBit.Machine σ) (i s) (p : List Bool) (b
   | nil => simp [Reader.stateAfter]
   | cons a p ih => simp [Reader.stateAfter, ih, Nat.add_assoc, Nat.add_comm 1]
 
-private theorem logbook_after_live {σ} {M : SixBit.Machine σ} {g : Gate σ} (w : Reader.Charge σ)
+private theorem endpoints_after_live {σ} {M : SixBit.Machine σ} {g : Gate σ} (w : Reader.Charge σ)
     {p : List Bool} (live : Live M g p) (tail : List Bool) :
-    logbook M g w 0 M.start 0 (p ++ tail) = logbook M g w p.length (state M p) (quote M w p) tail := by
+    endpoints M g w 0 M.start 0 (p ++ tail) = endpoints M g w p.length (state M p) (logEstimate M w p) tail := by
   induction p using List.reverseRecOn generalizing tail with
-  | nil => simp [state, Reader.stateAfter, quote, Voyage.mark, Eve.edge, Reader.address, Reader.run]
+  | nil => simp [state, Reader.stateAfter, logEstimate, ReadingPair.mark, SquareCarry.edge, Reader.address, Reader.run]
   | append_singleton p b ih =>
     unfold Live at live
     rw [scan_append] at live
@@ -117,13 +119,13 @@ private theorem logbook_after_live {σ} {M : SixBit.Machine σ} {g : Gate σ} (w
       simp only [first, Nat.zero_add] at live
       change scan M g p.length (state M p) [b] = none at live
       cases b <;> cases arm : g p.length (state M p) <;>
-        simp [scan, logbook, arm, st, quote_snoc] at live ⊢
+        simp [scan, endpoints, arm, st, estimate_snoc] at live ⊢
 
-theorem armed_logbook {σ} {M : SixBit.Machine σ} {g : Gate σ} (w : Reader.Charge σ) {p k}
+theorem armed_endpoints {σ} {M : SixBit.Machine σ} {g : Gate σ} (w : Reader.Charge σ) {p k}
     (live : Live M g p) (arm : g p.length (state M p) = some k) :
-    logbook M g w 0 M.start 0 (p ++ [true]) = some ⟨quote M w p, quote M w (p ++ [true]), k⟩ := by
-  rw [logbook_after_live w live]
-  simp [logbook, arm, quote_snoc]
+    endpoints M g w 0 M.start 0 (p ++ [true]) = some ⟨logEstimate M w p, logEstimate M w (p ++ [true]), k⟩ := by
+  rw [endpoints_after_live w live]
+  simp [endpoints, arm, estimate_snoc]
 
 /-- The final tick of this word is its first release. Extensions can observe an earlier event. -/
 def Ends {σ} (M : SixBit.Machine σ) (g : Gate σ) (x : List Bool) : Prop :=
@@ -167,16 +169,16 @@ def Sound {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : List Bool → Pro
 theorem installed_sound_iff {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : List Bool → Prop)
     (w : Reader.Charge σ) (m : ℕ) (s : σ) (k : ℕ) :
     SoundAt M g source w m s k ↔ ∀ p, Eligible M g source m s p →
-      Pulse.receive k (LastBit.spacing m + w m s true) = Pulse.reference k p := by
+      Pulse.phaseWord k (LastBit.spacing m + w m s true) = Pulse.reference k p := by
   unfold SoundAt Pulse.Agrees
   constructor <;> intro h p hp <;> simpa only [Pulse.segment_charge, hp.1, hp.2.1] using h p hp
 
-/-- On a permitted voyage an armed, sound reader hands over one length with its terms.
+/-- On a permitted input an armed, sound reader releases one length with its horizon.
 Soundness compares every live history compatible with this state and source. -/
 theorem sound_release {σ} {M : SixBit.Machine σ} {g : Gate σ} {source} {w : Reader.Charge σ}
     (sound : Sound M g source w) {p k} (live : Live M g p) (permitted : source p)
     (arm : g p.length (state M p) = some k) :
-    ∃ length, run M g w (p ++ [true]) = some (length, k) ∧ receive k length = reference k p :=
+    ∃ length, run M g w (p ++ [true]) = some (length, k) ∧ phaseWord k length = reference k p :=
   ⟨segment M w p, (armed_release w live arm).1, sound _ _ k arm p ⟨rfl, rfl, live, permitted⟩⟩
 
 def Common {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : List Bool → Prop) (m : ℕ) (s : σ) (k : ℕ) :=
@@ -191,7 +193,7 @@ theorem design_iff_common {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : L
   · intro common
     by_cases hit : ∃ p, Eligible M g source m s p
     · obtain ⟨p, hp⟩ := hit
-      let z := Real.logb 2 (Voyage.mark (p ++ [true]) / Voyage.mark p)
+      let z := Real.logb 2 (ReadingPair.mark (p ++ [true]) / ReadingPair.mark p)
       refine ⟨fun i _ _ => z - LastBit.spacing i, (installed_sound_iff ..).mpr ?_⟩
       intro q hq
       rw [add_sub_cancel]
@@ -207,7 +209,7 @@ theorem one_weighting_iff {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : L
   · intro common
     classical
     let phase (m : ℕ) (s : σ) := if h : ∃ p, Eligible M g source m s p then
-      Real.logb 2 (Voyage.mark (h.choose ++ [true]) / Voyage.mark h.choose) else 0
+      Real.logb 2 (ReadingPair.mark (h.choose ++ [true]) / ReadingPair.mark h.choose) else 0
     refine ⟨fun m s _ => phase m s - LastBit.spacing m, fun m s k arm => (installed_sound_iff ..).mpr ?_⟩
     intro p hp
     have hit : ∃ p, Eligible M g source m s p := ⟨p, hp⟩
@@ -218,7 +220,7 @@ noncomputable def commonLength {σ} (M : SixBit.Machine σ) (g : Gate σ) (sourc
     (m : ℕ) (s : σ) (cap : ℕ) : ℕ := open Classical in Nat.findGreatest (Common M g source m s) cap
 
 /-- Longest common prefix length of the capped native traces. An empty live fiber admits the cap. -/
-theorem common_prefix_contract {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : List Bool → Prop)
+theorem commonLength_greatest {σ} (M : SixBit.Machine σ) (g : Gate σ) (source : List Bool → Prop)
     (m s cap) :
     IsGreatest {k | k ≤ cap ∧ ∃ w, SoundAt M g source w m s k} (commonLength M g source m s cap) ∧
     ∀ k ≤ cap, (∃ w, SoundAt M g source w m s k) ↔ ∀ p q, Eligible M g source m s p →
@@ -231,11 +233,11 @@ theorem common_prefix_contract {σ} (M : SixBit.Machine σ) (g : Gate σ) (sourc
   simpa only [Common, Pulse.reference, Pulse.take_word _ le] using design_iff_common M g source m s k
 
 /-- A preinstalled finite gate reads only the current layer and state. -/
-def atLayer {σ} (depth : ℕ) (terms : σ → ℕ) : Gate σ := fun i s => if i = depth then some (terms s) else none
+def atLayer {σ} (depth : ℕ) (horizon : σ → ℕ) : Gate σ := fun i s => if i = depth then some (horizon s) else none
 
-theorem live_at_layer {σ} (M : SixBit.Machine σ) (terms : σ → ℕ) (p : List Bool) (m : ℕ) (h : p.length ≤ m) :
-    Live M (atLayer m terms) p := by
-  have go (xs : List Bool) (i s) (hi : i + xs.length ≤ m) : scan M (atLayer m terms) i s xs = none := by
+theorem live_at_layer {σ} (M : SixBit.Machine σ) (horizon : σ → ℕ) (p : List Bool) (m : ℕ) (h : p.length ≤ m) :
+    Live M (atLayer m horizon) p := by
+  have go (xs : List Bool) (i s) (hi : i + xs.length ≤ m) : scan M (atLayer m horizon) i s xs = none := by
     induction xs generalizing i s with
     | nil => rfl
     | cons b xs ih =>

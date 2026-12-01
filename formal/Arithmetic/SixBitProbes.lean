@@ -1,5 +1,5 @@
-import Arithmetic.SlideRule
-import Arithmetic.Benford
+import Arithmetic.Reader
+import Arithmetic.Probes
 
 namespace Landfall
 
@@ -21,8 +21,8 @@ theorem sixBit_optimum (τ : ℝ) :
     sixProbes.canFit_cell_iff (by norm_num : (0 : ℝ) < 1) (by norm_num : (1 : ℝ) ≤ 2)]
   norm_num [Probes.loss, Probes.factor, sixProbes]
 
-/-- With only the routing bit observable, a different cut reproduces all 64 answers. -/
-theorem sixBit_same_routing :
+/-- With only the cut bit observable, a different cut reproduces all 64 answers. -/
+theorem sixBit_same_cutBit :
     (181 / 128 : ℝ) < Real.sqrt 2 ∧ ∀ j : Fin 64,
       (1 + (j.val : ℝ) / 64 < Real.sqrt 2 ↔ 1 + (j.val : ℝ) / 64 < 181 / 128) := by
   have lo : (181 / 128 : ℝ) < Real.sqrt 2 := Real.lt_sqrt_of_sq_lt (by norm_num)

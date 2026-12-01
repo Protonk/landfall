@@ -5,11 +5,11 @@ namespace Landfall.SuffixResidual
 open Suffix
 
 noncomputable def residual {m : ℕ} (j : Address m) : ℝ :=
-  correction (Eve.edge (m + 1) j.val)
+  correction (SquareCarry.edge (m + 1) j.val)
 
 theorem residual_formula {m : ℕ} (j : Address m) :
     residual j = Real.logb 2 (1 + j.val / (2 : ℝ) ^ (m + 1)) - j.val / (2 : ℝ) ^ (m + 1) := by
-  simp [residual, correction, Eve.edge]
+  simp [residual, correction, SquareCarry.edge]
 
 theorem six_bit_residual (j : SixBit.Address) : residual (m := 5) j = SixBit.target j := by
   rw [residual_formula]
@@ -78,19 +78,19 @@ theorem gap_bound {m : ℕ} (s : Tail m) :
   exact ⟨gap_endpoints.2 ▸ gap_decreases.antitoneOn ht e₁ ht.2,
     gap_endpoints.1 ▸ gap_decreases.antitoneOn e₀ ht ht.1⟩
 
-def Fits (m : ℕ) (quote : Marks → ℝ) (τ : ℝ) : Prop :=
-  ∀ a (j : Address m), |quote (observe a j) - residual j| ≤ τ
+def Fits (m : ℕ) (rule : Marks → ℝ) (τ : ℝ) : Prop :=
+  ∀ a (j : Address m), |rule (observe a j) - residual j| ≤ τ
 
 /-- Only the decoded suffix enters the midpoint of the two possible targets. -/
-noncomputable def midpointQuote (m : ℕ) (z : Marks) : ℝ :=
+noncomputable def midpointRule (m : ℕ) (z : Marks) : ℝ :=
   let s := decodeSuffix m z
   (residual (pack false s) + residual (pack true s)) / 2
 
-theorem midpoint_fits (m : ℕ) : Fits m (midpointQuote m) tolerance := by
+theorem midpoint_fits (m : ℕ) : Fits m (midpointRule m) tolerance := by
   intro a j
   obtain ⟨b, s, rfl⟩ := address_cases j
   have bounds := abs_le.mp (gap_bound s)
-  simp only [midpointQuote, reads_suffix, abs_le]
+  simp only [midpointRule, reads_suffix, abs_le]
   cases b <;> constructor <;> linarith only [bounds.1, bounds.2]
 
 private theorem pack_zero (m : ℕ) : pack false (0 : Tail m) = (0 : Address m) := by
@@ -104,24 +104,24 @@ theorem origin_targets (m : ℕ) :
   simpa [pack_zero, zero, gap_endpoints.1] using And.intro zero gap
 
 /-- At *each* offset the origin observation must serve the high address from half a unit left. -/
-private theorem origin_bounds {m : ℕ} {quote : Marks → ℝ} {τ : ℝ} (fit : Fits m quote τ) (a : ℝ) :
-    2 * tolerance - τ ≤ quote (observe a (0 : Address m)) ∧
-      quote (observe a (0 : Address m)) ≤ τ := by
+private theorem origin_bounds {m : ℕ} {rule : Marks → ℝ} {τ : ℝ} (fit : Fits m rule τ) (a : ℝ) :
+    2 * tolerance - τ ≤ rule (observe a (0 : Address m)) ∧
+      rule (observe a (0 : Address m)) ≤ τ := by
   have low := (abs_le.mp (fit a 0)).2
   have high := (abs_le.mp (fit (a - 1/2) (pack true (0 : Tail m)))).1
   rw [collision, sub_add_cancel, pack_zero, (origin_targets m).2] at high
   rw [(origin_targets m).1, sub_zero] at low
   exact ⟨by linarith only [high], low⟩
 
-theorem attainable_iff (m : ℕ) (τ : ℝ) : (∃ quote, Fits m quote τ) ↔ tolerance ≤ τ := by
+theorem attainable_iff (m : ℕ) (τ : ℝ) : (∃ rule, Fits m rule τ) ↔ tolerance ≤ τ := by
   constructor
-  · rintro ⟨quote, fit⟩
+  · rintro ⟨rule, fit⟩
     obtain ⟨lo, hi⟩ := origin_bounds fit 0
     linarith
-  · exact fun h => ⟨midpointQuote m, fun a j => (midpoint_fits m a j).trans h⟩
+  · exact fun h => ⟨midpointRule m, fun a j => (midpoint_fits m a j).trans h⟩
 
-theorem forced_origin {m : ℕ} {quote : Marks → ℝ} (optimal : Fits m quote tolerance) (a : ℝ) :
-    quote (observe a (0 : Address m)) = tolerance := by
+theorem forced_origin {m : ℕ} {rule : Marks → ℝ} (optimal : Fits m rule tolerance) (a : ℝ) :
+    rule (observe a (0 : Address m)) = tolerance := by
   obtain ⟨lo, hi⟩ := origin_bounds optimal a
   linarith
 

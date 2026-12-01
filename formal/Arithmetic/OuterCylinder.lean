@@ -1,7 +1,7 @@
 import Arithmetic.Release
 import Arithmetic.Rising
 
-namespace Landfall.Navigator
+namespace Landfall.OuterCylinder
 
 open Release Pulse
 open LastBit (spacing)
@@ -118,55 +118,55 @@ theorem completed_injective : Function.Injective (fun un : Bool × ℕ => comple
 
 noncomputable def base (u : Bool) : ℝ := if u then 7/4 else 1
 
-theorem waiting_mark (u : Bool) (n : ℕ) : Voyage.mark (waiting u n) = base u := by
+theorem waiting_mark (u : Bool) (n : ℕ) : ReadingPair.mark (waiting u n) = base u := by
   induction n with
   | zero =>
-    cases u <;> norm_num [waiting, base, Voyage.mark, Eve.edge, Reader.address, List.foldl]
+    cases u <;> norm_num [waiting, base, ReadingPair.mark, SquareCarry.edge, Reader.address, List.foldl]
   | succ n ih =>
     rw [show waiting u (n+1) = waiting u n ++ [false] by simp [waiting, List.replicate_succ'],
-      Voyage.mark_zero, ih]
+      ReadingPair.mark_zero, ih]
 
-noncomputable def lengthOffered (u : Bool) (m : ℕ) := if u then spacing m / 2 else spacing m
+noncomputable def releasedLength (u : Bool) (m : ℕ) := if u then spacing m / 2 else spacing m
 
-private theorem offered_word (u : Bool) (m : ℕ) : receive (m+1) (lengthOffered u m) =
+private theorem released_word (u : Bool) (m : ℕ) : phaseWord (m+1) (releasedLength u m) =
     List.replicate m false ++ [!u] := by
   have pos : 0 < spacing m := by unfold spacing; positivity
   have bound : spacing m < 1 := by
     rw [spacing, div_lt_one (by positivity)]
     exact one_lt_pow₀ (by norm_num) (by omega)
   have unit : (2:ℝ)^(m+1) * spacing m = 1 := by simp [spacing]
-  apply receive_of_interval (by cases u <;> simp [lengthOffered, Set.mem_Ico] <;> constructor <;> linarith) _ _ (by simp)
-  cases u <;> simp [lengthOffered, Reader.address_snoc, Rising.zero_address, ← mul_div_assoc, unit]
+  apply phaseWord_of_interval (by cases u <;> simp [releasedLength, Set.mem_Ico] <;> constructor <;> linarith) _ _ (by simp)
+  cases u <;> simp [releasedLength, Reader.address_snoc, Rising.zero_address, ← mul_div_assoc, unit]
   norm_num
 
 /-- The same installed gate and weighting work at every release time. -/
-theorem navigator_release (u : Bool) (n : ℕ) :
+theorem outer_release (u : Bool) (n : ℕ) :
     let p := waiting u n
-    run machine gate weights (completed u n) = some (lengthOffered u p.length, p.length+1) ∧
-    receive (p.length+1) (lengthOffered u p.length) = reference (p.length+1) p := by
+    run machine gate weights (completed u n) = some (releasedLength u p.length, p.length+1) ∧
+    phaseWord (p.length+1) (releasedLength u p.length) = reference (p.length+1) p := by
   let p := waiting u n
-  have seg : segment machine weights p = lengthOffered u p.length := by
+  have seg : segment machine weights p = releasedLength u p.length := by
     rw [segment_charge]
-    cases u <;> simp [p, weights, waiting_tag, lengthOffered, side]
+    cases u <;> simp [p, weights, waiting_tag, releasedLength, side]
     ring
   refine ⟨(armed_release weights (waiting_ready u n).1 (waiting_ready u n).2).1.trans (by rw [seg]), ?_⟩
-  rw [offered_word, Rising.next_word]
+  rw [released_word, Rising.next_word]
   have bounds := Rising.outer_bits p.length (Reader.address p) (by simp [p])
-  change (Voyage.mark p ≤ 5/4 → _) ∧ (7/4 ≤ Voyage.mark p → _) at bounds
+  change (ReadingPair.mark p ≤ 5/4 → _) ∧ (7/4 ≤ ReadingPair.mark p → _) at bounds
   rw [waiting_mark] at bounds
   cases u
   · rw [bounds.1 (by norm_num [base])]; rfl
   · rw [bounds.2 (by norm_num [base])]; rfl
 
-theorem navigator_sound : Sound machine gate (fun _ => True) weights := by
+theorem outer_sound : Sound machine gate (fun _ => True) weights := by
   intro m s k arm p hp
   obtain ⟨rfl,rfl,live,_⟩ := hp
   obtain ⟨⟨u,n,rfl⟩,rfl⟩ := (ready_iff ..).mp ⟨live,arm⟩
   have actual := (armed_release weights live arm).1
-  have certified := navigator_release u n
+  have certified := outer_release u n
   rw [← show waiting u n ++ [true] = completed u n from rfl] at certified
   have eq := Option.some.inj (actual.symm.trans certified.1)
-  exact (congrArg (receive _) (Prod.mk.inj eq).1).trans certified.2
+  exact (congrArg (phaseWord _) (Prod.mk.inj eq).1).trans certified.2
 
 /-- Infinite inputs with no completed prefix: mixed opening or a tail consisting entirely of zeros. -/
 theorem never_releases (a b : Bool) (tail : ℕ → Bool) :
@@ -181,4 +181,4 @@ theorem never_releases (a b : Bool) (tail : ℕ → Bool) :
     · intro all n i; simp [all]
   · simp [h]
 
-end Landfall.Navigator
+end Landfall.OuterCylinder

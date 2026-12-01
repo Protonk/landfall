@@ -111,9 +111,9 @@ private theorem residual_zeros (n : ℕ) : LastBit.residual (List.replicate n fa
     induction n with
     | zero => rfl
     | succ n ih => simpa [List.replicate_succ', Reader.address_snoc] using ih
-  simp [LastBit.residual, addr, Eve.edge, correction]
+  simp [LastBit.residual, addr, SquareCarry.edge, correction]
 
-theorem normalize_zero_voyage (w : Reader.Charge Division.DigitState) (hz : score w 0 = 0) :
+theorem normalize_zero_path (w : Reader.Charge Division.DigitState) (hz : score w 0 = 0) :
     (∀ j, score (normalize w) j = score w j) ∧
     ∀ n ≤ 6, Reader.run machine.step (normalize w) 0 Division.initial (List.replicate n false) =
       LastBit.residual (List.replicate n false) := by
@@ -126,7 +126,7 @@ theorem normalize_zero_voyage (w : Reader.Charge Division.DigitState) (hz : scor
   · intro n _
     rw [normalized_run, List.length_replicate, sub_self, residual_zeros]
 
-theorem all_zero_quotes_optimum (τ : ℝ) :
+theorem all_zero_readings_optimum (τ : ℝ) :
     (∃ w, Uniform (score w) τ ∧ ∀ n ≤ 6,
       Reader.run machine.step w 0 machine.start (List.replicate n false) =
         LastBit.residual (List.replicate n false)) ↔ originGap / 3 ≤ τ := by
@@ -138,7 +138,7 @@ theorem all_zero_quotes_optimum (τ : ℝ) :
     exact (zeros 6 le_rfl).trans (residual_zeros 6)
   · intro h
     obtain ⟨w, fit, pins⟩ := (SixBit.exact_origin_optimum τ).mpr h
-    obtain ⟨scores, zeros⟩ := normalize_zero_voyage w ((pins 0 (by simp)).trans SixBit.target_zero)
+    obtain ⟨scores, zeros⟩ := normalize_zero_path w ((pins 0 (by simp)).trans SixBit.target_zero)
     exact ⟨normalize w, fun j => by rw [scores]; exact fit j, zeros⟩
 
 end Landfall.OriginBudget

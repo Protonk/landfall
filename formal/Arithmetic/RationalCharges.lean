@@ -1,7 +1,7 @@
-import Arithmetic.Carry
+import Arithmetic.SquareCarry
 import Mathlib.NumberTheory.Real.Irrational
 
-namespace Landfall.Eve
+namespace Landfall.SquareCarry
 
 /-- Clearing the denominator of a rational logarithm would identify an odd and an even natural. -/
 theorem log_seven_fourths_irrational : Irrational (Real.logb 2 (7 / 4)) := by
@@ -56,4 +56,4 @@ theorem rational_infimum : IsGLB {τ : ℝ | RationalFit τ} 0 := by
   rw [h]
   exact isGLB_Ioi
 
-end Landfall.Eve
+end Landfall.SquareCarry

@@ -1,6 +1,6 @@
-import Arithmetic.Voyage
+import Arithmetic.ReadingPair
 
-/-! A detached segment drives a receiver with one pulse per squaring. -/
+/-! A released segment is read as one pulse per squaring. -/
 
 namespace Landfall.Pulse
 
@@ -8,22 +8,23 @@ open SixBit (Machine)
 
 abbrev state {σ : Type} (M : Machine σ) (p : List Bool) := Reader.stateAfter M.step 0 M.start p
 
-noncomputable def quote {σ : Type} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) : ℝ :=
-  Voyage.mark p - 1 + Reader.run M.step w 0 M.start p
+/-- The affine coordinate of the prefix mark plus the accumulated charge. -/
+noncomputable def logEstimate {σ : Type} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) : ℝ :=
+  ReadingPair.mark p - 1 + Reader.run M.step w 0 M.start p
 
-/-- Dido delivers the oriented difference of her two corrected quotes on the actual voyage. -/
+/-- The oriented difference of the two log estimates across an incoming 1. -/
 noncomputable def segment {σ : Type} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) : ℝ :=
-  quote M w (p ++ [true]) - quote M w p
+  logEstimate M w (p ++ [true]) - logEstimate M w p
 
-theorem segment_logbook {σ} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) :
-    segment M w p = LastBit.spacing p.length + (Voyage.logbook M w p).2 - (Voyage.logbook M w p).1 := by
-  simp only [segment, quote, Voyage.mark, LastBit.edge_snoc, Bool.toNat_true, Nat.cast_one, one_mul,
-    Voyage.logbook]
+theorem segment_readingPair {σ} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) :
+    segment M w p = LastBit.spacing p.length + (ReadingPair.readingPair M w p).2 - (ReadingPair.readingPair M w p).1 := by
+  simp only [segment, logEstimate, ReadingPair.mark, LastBit.edge_snoc, Bool.toNat_true, Nat.cast_one, one_mul,
+    ReadingPair.readingPair]
   ring
 
 theorem segment_charge {σ} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) :
     segment M w p = LastBit.spacing p.length + w p.length (state M p) true := by
-  rw [segment_logbook, Voyage.next_reading]
+  rw [segment_readingPair, ReadingPair.next_reading]
   ring
 
 theorem merged_segment {σ} {M : Machine σ} (w : Reader.Charge σ) {p q : List Bool}
@@ -32,7 +33,7 @@ theorem merged_segment {σ} {M : Machine σ} (w : Reader.Charge σ) {p q : List 
 
 theorem translated_segment (first last c : ℝ) : (last + c) - (first + c) = last - first := by ring
 
-/-- On pulse one the receiver reads its initial value. Later pulses read only the preceding update. -/
+/-- Pulse one reads the initial value. Later pulses read only the preceding update. -/
 def word {X : Type*} (step : X → Bool × X) : ℕ → X → List Bool
   | 0, _ => []
   | k + 1, x => let s := step x; s.1 :: word step k s.2
@@ -123,26 +124,26 @@ theorem word_floor {z : ℝ} (hz : z ∈ Set.Ico 0 1) (k : ℕ) :
     (word doubleStep k z).length = k ∧ Reader.address (word doubleStep k z) = ⌊2 ^ k * z⌋₊ :=
   ⟨word_length .., ((Nat.floor_eq_iff (mul_nonneg (by positivity) hz.1)).mpr (phase_interval hz k)).symm⟩
 
-/-- A real segment is received as a phase on the log-circle. A full turn is one unit. -/
-noncomputable def receive (k : ℕ) (length : ℝ) : List Bool := word doubleStep k (Int.fract length)
+/-- The first k doubling pulses of a real length taken as a phase on the log-circle. A full turn is one unit. -/
+noncomputable def phaseWord (k : ℕ) (length : ℝ) : List Bool := word doubleStep k (Int.fract length)
 
-theorem receive_normalized {z : ℝ} (hz : z ∈ Set.Ico 0 1) (k : ℕ) :
-    receive k z = word doubleStep k z := by rw [receive, Int.fract_eq_self.mpr hz]
+theorem phaseWord_normalized {z : ℝ} (hz : z ∈ Set.Ico 0 1) (k : ℕ) :
+    phaseWord k z = word doubleStep k z := by rw [phaseWord, Int.fract_eq_self.mpr hz]
 
-/-- A receiver can equivalently initialize a significand from the handed-over phase
-and square on every pulse. Its only inputs are the length and the clock. -/
-theorem receive_by_squaring (k : ℕ) (length : ℝ) :
-    word squareStep k ((2 : ℝ) ^ Int.fract length) = receive k length := by
+/-- Equivalently, initialize a significand from the phase and square on every pulse.
+The only inputs are the length and the clock. -/
+theorem phaseWord_by_squaring (k : ℕ) (length : ℝ) :
+    word squareStep k ((2 : ℝ) ^ Int.fract length) = phaseWord k length := by
   have norm : (2 : ℝ) ^ Int.fract length ∈ Set.Ico 1 2 :=
     ⟨Real.one_le_rpow (by norm_num) (Int.fract_nonneg _), by
       simpa using Real.rpow_lt_rpow_of_exponent_lt (by norm_num : (1 : ℝ) < 2) (Int.fract_lt_one length)⟩
-  rw [square_word_eq_double norm, Real.logb_rpow (by norm_num) (by norm_num), receive]
+  rw [square_word_eq_double norm, Real.logb_rpow (by norm_num) (by norm_num), phaseWord]
 
-theorem receive_of_interval {z : ℝ} (hz : z ∈ Set.Ico 0 1) (k : ℕ) (bits : List Bool)
+theorem phaseWord_of_interval {z : ℝ} (hz : z ∈ Set.Ico 0 1) (k : ℕ) (bits : List Bool)
     (len : bits.length = k)
     (cell : (Reader.address bits : ℝ) ≤ 2 ^ k * z ∧ 2 ^ k * z < (Reader.address bits : ℝ) + 1) :
-    receive k z = bits := by
-  rw [receive_normalized hz]
+    phaseWord k z = bits := by
+  rw [phaseWord_normalized hz]
   apply Reader.address_injective_at_length ((word_length ..).trans len.symm)
   rw [(word_floor hz k).2]
   exact (Nat.floor_eq_iff (mul_nonneg (by positivity) hz.1)).mpr cell
@@ -150,8 +151,8 @@ theorem receive_of_interval {z : ℝ} (hz : z ∈ Set.Ico 0 1) (k : ℕ) (bits :
 noncomputable def nativeRatio (n : ℕ) : ℝ := (2 * (n : ℝ) + 1) / (2 * n)
 
 theorem ratio_at_marks (p : List Bool) :
-    Voyage.mark (p ++ [true]) / Voyage.mark p = nativeRatio (2 ^ p.length + Reader.address p) := by
-  simp [Voyage.mark, Reader.address_snoc, Eve.edge, nativeRatio, pow_succ]
+    ReadingPair.mark (p ++ [true]) / ReadingPair.mark p = nativeRatio (2 ^ p.length + Reader.address p) := by
+  simp [ReadingPair.mark, Reader.address_snoc, SquareCarry.edge, nativeRatio, pow_succ]
   field_simp
   ring
 
@@ -164,17 +165,17 @@ noncomputable def reference (k : ℕ) (p : List Bool) : List Bool :=
   word squareStep k (nativeRatio (2 ^ p.length + Reader.address p))
 
 theorem reference_log (k : ℕ) (p : List Bool) :
-    reference k p = receive k (Real.logb 2 (Voyage.mark (p ++ [true]) / Voyage.mark p)) := by
+    reference k p = phaseWord k (Real.logb 2 (ReadingPair.mark (p ++ [true]) / ReadingPair.mark p)) := by
   have h := ratio_normalized (show 0 < 2 ^ p.length + Reader.address p by positivity)
-  rw [ratio_at_marks, receive_normalized (log_normalized h)]
+  rw [ratio_at_marks, phaseWord_normalized (log_normalized h)]
   exact square_word_eq_double h k
 
 def Agrees {σ} (M : Machine σ) (w : Reader.Charge σ) (p : List Bool) (k : ℕ) : Prop :=
-  receive k (segment M w p) = reference k p
+  phaseWord k (segment M w p) = reference k p
 
 theorem agrees_shorter {σ} {M : Machine σ} {w : Reader.Charge σ} {p : List Bool} {i k : ℕ}
     (h : i ≤ k) (fit : Agrees M w p k) : Agrees M w p i := by
-  simpa only [Agrees, receive, reference, take_word _ h] using congrArg (List.take i) fit
+  simpa only [Agrees, phaseWord, reference, take_word _ h] using congrArg (List.take i) fit
 
 /-- Integer powers cross-multiplied at a phase endpoint. The lower edge includes equality. -/
 theorem powers_le_iff (a b N d : ℕ) (ha : 0 < a) (hb : 0 < b) :

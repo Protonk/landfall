@@ -5,7 +5,7 @@ import Arithmetic.PulseHorizon
 namespace Landfall.Suffix
 
 open Departure (translatedMark coordinate chart_coordinate)
-open FrameReceipt (turn)
+open TurnedMarks (turn)
 
 abbrev Tail (m : ℕ) := Fin (2 ^ m)
 abbrev Address (m : ℕ) := Fin (2 ^ (m + 1))
@@ -17,10 +17,11 @@ def pack {m : ℕ} (b : Bool) (s : Tail m) : Address m :=
     rw [pow_succ]
     cases b <;> simp <;> omega⟩
 
-def first {m : ℕ} (j : Address m) := decide (2 ^ m ≤ j.val)
+/-- The most significant address bit, the child taken at the departure parent. -/
+def leadingBit {m : ℕ} (j : Address m) := decide (2 ^ m ≤ j.val)
 
-@[simp] theorem first_pack {m : ℕ} (b : Bool) (s : Tail m) : first (pack b s) = b := by
-  cases b <;> simp [first, pack, s.isLt]
+@[simp] theorem leadingBit_pack {m : ℕ} (b : Bool) (s : Tail m) : leadingBit (pack b s) = b := by
+  cases b <;> simp [leadingBit, pack, s.isLt]
 
 theorem address_cases {m : ℕ} (j : Address m) : ∃ b s, j = pack b s := by
   by_cases lo : j.val < 2 ^ m
@@ -30,14 +31,14 @@ theorem address_cases {m : ℕ} (j : Address m) : ∃ b s, j = pack b s := by
 
 /-- Turn the initial endpoints of the two visited cells in depth order. -/
 noncomputable def observe {m : ℕ} (a : ℝ) (j : Address m) : Marks :=
-  (turn (translatedMark a 1 (first j).toNat), turn (translatedMark a (m + 1) j.val))
+  (turn (translatedMark a 1 (leadingBit j).toNat), turn (translatedMark a (m + 1) j.val))
 
 theorem observe_word {m : ℕ} (a : ℝ) (b : Bool) (tail : Fin m → Bool) :
     let w := b :: List.ofFn tail
     observe a (pack b (PulseHorizon.index tail)) =
       (turn (translatedMark a 1 (Reader.address (w.take 1))),
        turn (translatedMark a (m + 1) (Reader.address w))) := by
-  simp only [observe, first_pack, Pulse.address_cons]
+  simp only [observe, leadingBit_pack, Pulse.address_cons]
   cases b <;> simp [pack, PulseHorizon.index, Reader.address, Bool.toNat]
 
 theorem realized_word {m : ℕ} (a : ℝ) (j : Address m) :
@@ -51,20 +52,20 @@ theorem realized_word {m : ℕ} (a : ℝ) (j : Address m) :
 
 theorem observe_six (a : ℝ) (j : SixBit.Address) :
     observe (m := 5) a j = Departure.observe a j := by
-  have one : ∀ i : Address 5, (first i).toNat = Departure.prefixIndex i 1 := by decide
+  have one : ∀ i : Address 5, (leadingBit i).toNat = Departure.prefixIndex i 1 := by decide
   change (_, turn (translatedMark a 6 j.val)) =
     (turn (translatedMark a 1 (Departure.prefixIndex j 1)), turn (translatedMark a 6 _))
   rw [← one j, show Departure.prefixIndex j 6 = j.val from SixBit.bits_address j]
 
 theorem coordinates {m : ℕ} (a : ℝ) (j : Address m) :
-    coordinate (observe a j).1 = 2 * a + (first j).toNat ∧
+    coordinate (observe a j).1 = 2 * a + (leadingBit j).toNat ∧
     coordinate (observe a j).2 = 2 ^ (m + 1) * a + j.val := by
   simp [observe, chart_coordinate]
 
 theorem suffix_coordinate {m : ℕ} (a : ℝ) (b : Bool) (s : Tail m) :
     let z := observe a (pack b s)
     coordinate z.2 - 2 ^ m * coordinate z.1 = s.val := by
-  simp only [(coordinates a (pack b s)).1, (coordinates a (pack b s)).2, first_pack]
+  simp only [(coordinates a (pack b s)).1, (coordinates a (pack b s)).2, leadingBit_pack]
   cases b <;> simp [pack, pow_succ] <;> ring
 
 noncomputable def decodeSuffix (m : ℕ) (z : Marks) : Tail m :=
@@ -78,9 +79,9 @@ noncomputable def decodeSuffix (m : ℕ) (z : Marks) : Tail m :=
 /-- These are equalities of the two complex points themselves, before any readout. -/
 theorem collision {m : ℕ} (a : ℝ) (s : Tail m) :
     observe a (pack true s) = observe (a + 1/2) (pack false s) := by
-  simp only [observe, first_pack]
+  simp only [observe, leadingBit_pack]
   apply Prod.ext <;> apply congrArg turn <;> apply Complex.ext <;>
-    simp [pack, translatedMark, FrameReceipt.mark, pow_succ]
+    simp [pack, translatedMark, TurnedMarks.mark, pow_succ]
   field_simp
   ring
 
@@ -96,7 +97,7 @@ theorem mark_fiber {m : ℕ} (a c : ℝ) (s : Tail m) (j : Address m) :
     simp only [reads_suffix] at same
     subst t
     have p := congrArg (fun z : Marks => coordinate z.1) eq
-    simp only [(coordinates ..).1, first_pack] at p
+    simp only [(coordinates ..).1, leadingBit_pack] at p
     cases b
     · exact Or.inl ⟨by linarith, rfl⟩
     · exact Or.inr ⟨by norm_num at p; linarith, rfl⟩
@@ -104,11 +105,12 @@ theorem mark_fiber {m : ℕ} (a c : ℝ) (s : Tail m) (j : Address m) :
     · rfl
     · rw [collision, sub_add_cancel]
 
-def Redeemable {m : ℕ} (T : Address m → Bool) : Prop :=
+/-- One rule decides the address event from the two marks at every departure offset. -/
+def DecidedByMarks {m : ℕ} (T : Address m → Bool) : Prop :=
   ∃ read : Marks → Bool, ∀ a j, read (observe a j) = T j
 
-theorem ticket_iff {m : ℕ} (T : Address m → Bool) :
-    Redeemable T ↔ ∀ s, T (pack false s) = T (pack true s) := by
+theorem decidedByMarks_iff {m : ℕ} (T : Address m → Bool) :
+    DecidedByMarks T ↔ ∀ s, T (pack false s) = T (pack true s) := by
   constructor
   · rintro ⟨read, correct⟩ s
     rw [← correct (0 + 1/2) (pack false s), ← collision, correct]
@@ -123,10 +125,10 @@ theorem ticket_iff {m : ℕ} (T : Address m → Bool) :
 
 def secondSixth (j : SixBit.Address) := j.val.testBit 4 == TwoOrders.sixthBit j
 
-theorem six_bit_tickets :
-    Redeemable (m := 5) secondSixth ∧ ¬ Redeemable (m := 5) TwoOrders.event := by
-  refine ⟨(ticket_iff _).mpr (by decide), fun h => ?_⟩
-  have eq := (ticket_iff _).mp h 0
+theorem six_bit_events :
+    DecidedByMarks (m := 5) secondSixth ∧ ¬ DecidedByMarks (m := 5) TwoOrders.event := by
+  refine ⟨(decidedByMarks_iff _).mpr (by decide), fun h => ?_⟩
+  have eq := (decidedByMarks_iff _).mp h 0
   exact (by decide : TwoOrders.event 0 ≠ TwoOrders.event 32) eq
 
 /-- The pushforward of a finite weighted sample, evaluated on every set of observations.
@@ -135,44 +137,44 @@ noncomputable def finiteLaw {ι X : Type*} [Fintype ι] (weight : ι → ℝ) (s
     (A : Set X) : ℝ := by
   classical exact ∑ i, if sample i ∈ A then weight i else 0
 
-noncomputable def ticketPrice {ι : Type*} [Fintype ι] {m : ℕ} (weight : ι → ℝ)
+noncomputable def eventMass {ι : Type*} [Fintype ι] {m : ℕ} (weight : ι → ℝ)
     (address : ι → Address m) (T : Address m → Bool) :=
   finiteLaw weight address {j | T j = true}
 
-private theorem price_as_mass {ι X : Type*} [Fintype ι] {m : ℕ}
+private theorem eventMass_of_read {ι X : Type*} [Fintype ι] {m : ℕ}
     (weight : ι → ℝ) (sample : ι → X) (addr : ι → Address m) (read : X → Bool)
     (T : Address m → Bool) (correct : ∀ i, read (sample i) = T (addr i)) :
-    finiteLaw weight sample {x | read x = true} = ticketPrice weight addr T := by
+    finiteLaw weight sample {x | read x = true} = eventMass weight addr T := by
   apply Finset.sum_congr rfl
   intro i _
   by_cases hit : T (addr i) = true <;> simp [correct, hit]
 
-private theorem price_of_readout {ι κ X : Type*} [Fintype ι] [Fintype κ] {m : ℕ}
+private theorem eventMass_of_readout {ι κ X : Type*} [Fintype ι] [Fintype κ] {m : ℕ}
     {w : ι → ℝ} {v : κ → ℝ} {x : ι → X} {y : κ → X}
     {j : ι → Address m} {k : κ → Address m} (T : Address m → Bool) (read : X → Bool)
     (left : ∀ i, read (x i) = T (j i)) (right : ∀ i, read (y i) = T (k i))
-    (same : finiteLaw w x = finiteLaw v y) : ticketPrice w j T = ticketPrice v k T := by
-  rw [← price_as_mass w x j read T left, same, price_as_mass v y k read T right]
+    (same : finiteLaw w x = finiteLaw v y) : eventMass w j T = eventMass v k T := by
+  rw [← eventMass_of_read w x j read T left, same, eventMass_of_read v y k read T right]
 
-theorem price_of_mark_law {ι κ : Type*} [Fintype ι] [Fintype κ] {m : ℕ}
+theorem eventMass_of_mark_law {ι κ : Type*} [Fintype ι] [Fintype κ] {m : ℕ}
     (w : ι → ℝ) (v : κ → ℝ) (a : ι → ℝ) (c : κ → ℝ) (j : ι → Address m) (k : κ → Address m)
     (T : Address m → Bool) (survives : ∀ s, T (pack false s) = T (pack true s))
     (same : finiteLaw w (fun i => observe (a i) (j i)) = finiteLaw v (fun i => observe (c i) (k i))) :
-    ticketPrice w j T = ticketPrice v k T := by
-  obtain ⟨read, correct⟩ := (ticket_iff T).mpr survives
-  exact price_of_readout T read (fun i => correct (a i) (j i)) (fun i => correct (c i) (k i)) same
+    eventMass w j T = eventMass v k T := by
+  obtain ⟨read, correct⟩ := (decidedByMarks_iff T).mpr survives
+  exact eventMass_of_readout T read (fun i => correct (a i) (j i)) (fun i => correct (c i) (k i)) same
 
 theorem point_mass_counterexample {m : ℕ} (T : Address m → Bool)
     (fails : ¬ ∀ s, T (pack false s) = T (pack true s)) (a : ℝ) :
     ∃ s : Tail m, let high := pack true s; let low := pack false s
       finiteLaw (fun _ : Unit => 1) (fun _ => observe a high) =
         finiteLaw (fun _ : Unit => 1) (fun _ => observe (a + 1/2) low) ∧
-      ticketPrice (fun _ : Unit => 1) (fun _ => high) T ≠
-        ticketPrice (fun _ : Unit => 1) (fun _ => low) T := by
+      eventMass (fun _ : Unit => 1) (fun _ => high) T ≠
+        eventMass (fun _ : Unit => 1) (fun _ => low) T := by
   obtain ⟨s, diff⟩ := Classical.not_forall.mp fails
   refine ⟨s, by simp only [collision], ?_⟩
   cases lo : T (pack false s) <;> cases hi : T (pack true s) <;>
-    simp_all [ticketPrice, finiteLaw]
+    simp_all [eventMass, finiteLaw]
 
 /-- At depth zero the physical input is g(a+i). -/
 noncomputable def endpoint (a : ℝ) := turn (translatedMark a 0 0)
@@ -197,7 +199,7 @@ theorem opposite_departure_parity (a : ℝ) : keep (endpoint (a + 1/2)) = !keep 
     Int.floor_add_one, parity_succ]
 
 theorem first_floor {m : ℕ} (a : ℝ) (j : Address m) :
-    ⌊coordinate (observe a j).1⌋ = ⌊2 * a⌋ + (first j).toNat := by
+    ⌊coordinate (observe a j).1⌋ = ⌊2 * a⌋ + (leadingBit j).toNat := by
   rw [(coordinates a j).1, Int.floor_add_natCast]
 
 noncomputable def readAddress (m : ℕ) (saved : Bool) (z : Marks) : Address m :=
@@ -206,7 +208,7 @@ noncomputable def readAddress (m : ℕ) (saved : Bool) (z : Marks) : Address m :
 @[simp] theorem recovers_address {m : ℕ} (a : ℝ) (j : Address m) :
     readAddress m (keep (endpoint a)) (observe a j) = j := by
   obtain ⟨b, s, rfl⟩ := address_cases j
-  simp only [readAddress, reads_suffix, first_floor, first_pack, departure_parity]
+  simp only [readAddress, reads_suffix, first_floor, leadingBit_pack, departure_parity]
   cases b <;> simp [parity_succ]
 
 theorem record_necessary {σ : Type*} (m : ℕ) (record : ℝ → σ) (read : σ → Marks → Address m)
@@ -214,15 +216,15 @@ theorem record_necessary {σ : Type*} (m : ℕ) (record : ℝ → σ) (read : σ
   intro h
   have left := correct a (pack true (0 : Tail m))
   rw [collision, h, correct] at left
-  exact Bool.noConfusion (show false = true by simpa only [first_pack] using congrArg first left)
+  exact Bool.noConfusion (show false = true by simpa only [leadingBit_pack] using congrArg leadingBit left)
 
-theorem price_with_parity {ι κ : Type*} [Fintype ι] [Fintype κ] {m : ℕ}
+theorem eventMass_with_parity {ι κ : Type*} [Fintype ι] [Fintype κ] {m : ℕ}
     (w : ι → ℝ) (v : κ → ℝ) (a : ι → ℝ) (c : κ → ℝ) (j : ι → Address m) (k : κ → Address m)
     (T : Address m → Bool)
     (same : finiteLaw w (fun i => (keep (endpoint (a i)), observe (a i) (j i))) =
       finiteLaw v (fun i => (keep (endpoint (c i)), observe (c i) (k i)))) :
-    ticketPrice w j T = ticketPrice v k T := by
-  apply price_of_readout T (fun z : Bool × Marks => T (readAddress m z.1 z.2)) _ _ same <;>
+    eventMass w j T = eventMass v k T := by
+  apply eventMass_of_readout T (fun z : Bool × Marks => T (readAddress m z.1 z.2)) _ _ same <;>
     intro i <;> simp
 
 end Landfall.Suffix
