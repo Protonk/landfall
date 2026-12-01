@@ -181,7 +181,8 @@ private theorem target_sum (js : List Address) :
     rw [ih (fun x hx => pos x (by simp [hx]))]
     ring
 
-private theorem target_gap {p q : List Address} {ratio : ℚ}
+/-- Equal affine totals leave the logarithm of the ratio of the point products. -/
+theorem target_gap {p q : List Address} {ratio : ℚ}
     (scale : (p.map point).prod / (q.map point).prod = ratio)
     (shift : (p.map offset).sum = (q.map offset).sum) :
     (p.map target).sum - (q.map target).sum = Real.logb 2 ratio := by

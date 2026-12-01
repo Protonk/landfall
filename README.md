@@ -2,7 +2,9 @@
 
 Can a finite machine trying to approximate the logarithm be forced, by the information it has to carry, to trace the exponential curve? This repository is a companion to the [published *Landfall*](https://adampunk.com/documents/landfall.pdf).
 
-Start with the **[audit handoff](AUDIT-HANDOFF.md)**. It opens with Dido reversing a piece of rope, then gives a short route through the proofs, the information each navigator receives, and the controls that change the answer. The mathematical research pass closed at [`042b9b62d5af5fcdc65f3825f8f511c00e71c1b9`](https://github.com/Protonk/landfall/commit/042b9b62d5af5fcdc65f3825f8f511c00e71c1b9).
+The first research pass follows Dido’s reversed piece of rope through the machines and observers that can certify its use. [First-pass audit handoff](AUDIT-HANDOFF.md#dido-reverses-voyage-b) · [First mathematical checkpoint](https://github.com/Protonk/landfall/commit/042b9b62d5af5fcdc65f3825f8f511c00e71c1b9)
+
+The second pass prices a receipt for equal first and sixth child bits. A change of preferred end preserves its payout on each marked voyage. Matching the weighted tickets preserves its price, while two fair wire reports alone admit prices one and zero. [Six-bit experiment and checked declarations](AUDIT-HANDOFF.md#one-receipt-on-four-histories) · [The geometric handoff](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling)
 
 The Landfall permalinks open with repository access on GitHub. In a clone, the same proof is at the path after the SHA, at the indicated line under `formal/Arithmetic/`.
 
@@ -22,7 +24,7 @@ lake env leanchecker -v Arithmetic
 
 At the research checkpoint the two inventory lists each had 339 names, with four names missing their counterpart. Fable independently reproduced the first-pass closeout at `84f3432` from a fresh clone. That revision’s selected inventory had **341 paired declarations**. The reported axioms across them were `propext`, `Classical.choice`, and `Quot.sound`. The kernel replay covered all 33 project modules including the import root, using mathlib’s compiled artifacts from the pinned cache. The inventory includes selected public results and controls. [Audited inventory](https://github.com/Protonk/landfall/blob/84f343248a72fe15abfb8ff5543bc05b46b855a5/formal/Audit.lean) · [Independent reproduction and appendices](https://github.com/Protonk/landfall/blob/6f5ffc8dfb0d8b630261f77c92d752621b2a1a34/audits/FABLE-FIRST-PASS.md#1-reproduction) · [Current inventory](formal/Audit.lean)
 
-To compare the two name sets yourself, run this from `formal/` with Python 3.
+The receipt installment has 365 paired inventory entries and 35 project modules including the import root. Use the script below from `formal/` to compare the two name sets. [Statement and axiom inventory](formal/Audit.lean) · [Project imports](formal/Arithmetic.lean)
 
 ```sh
 python3 - <<'PY'

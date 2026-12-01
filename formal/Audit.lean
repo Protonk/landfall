@@ -771,3 +771,50 @@ open Landfall.LastBit
 #print axioms WaitingLaw.coupled_waits
 #print axioms WaitingLaw.waiting_fractions
 #print axioms WaitingLaw.wire_marginals
+
+-- Two bit orders, the receipt on the actual passage, and its geometric handoff.
+#check SixBit.target_gap
+#check TwoOrders.layer_law
+#check TwoOrders.score_mean
+#check TwoOrders.summed_mean
+#check TwoOrders.target_mean_gap
+#check TwoOrders.summed_error_lower_bound
+#check TwoOrders.original_forward
+#check TwoOrders.original_odd_counterexample
+#check TwoOrders.reads_event
+#check TwoOrders.receipt_masses
+#check TwoOrders.wire_marginals
+#check TwoOrders.phase_from_marks
+#check TwoOrders.phase_means
+#check FrameReceipt.turn_coordinate
+#check FrameReceipt.turn_mark_index
+#check FrameReceipt.transported_port
+#check FrameReceipt.rereads_event
+#check FrameReceipt.honor
+#check FrameReceipt.matched_price
+#check FrameReceipt.turned_masses
+#check FrameReceipt.same_wire_reports
+#check FrameReceipt.no_wire_price
+
+#print axioms SixBit.target_gap
+#print axioms TwoOrders.layer_law
+#print axioms TwoOrders.score_mean
+#print axioms TwoOrders.summed_mean
+#print axioms TwoOrders.target_mean_gap
+#print axioms TwoOrders.summed_error_lower_bound
+#print axioms TwoOrders.original_forward
+#print axioms TwoOrders.original_odd_counterexample
+#print axioms TwoOrders.reads_event
+#print axioms TwoOrders.receipt_masses
+#print axioms TwoOrders.wire_marginals
+#print axioms TwoOrders.phase_from_marks
+#print axioms TwoOrders.phase_means
+#print axioms FrameReceipt.turn_coordinate
+#print axioms FrameReceipt.turn_mark_index
+#print axioms FrameReceipt.transported_port
+#print axioms FrameReceipt.rereads_event
+#print axioms FrameReceipt.honor
+#print axioms FrameReceipt.matched_price
+#print axioms FrameReceipt.turned_masses
+#print axioms FrameReceipt.same_wire_reports
+#print axioms FrameReceipt.no_wire_price

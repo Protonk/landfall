@@ -4,7 +4,9 @@ Leave the question here with the observation that prompted it and what an answer
 
 ## Who carries the relation?
 
-**What entitles a later navigator to inherit the relation between the wires?** Dido can record which piece she reversed. In a change of preferred direction, who carries that record, the calibrated peg, and the restrictions on the joint completions? Must a later navigator preserve a joint sampling law? The answer determines which verdicts and waiting probabilities the chase can transport. [The reversal experiment](AUDIT-HANDOFF.md#dido-reverses-voyage-b) · [Finite waiting laws](AUDIT-HANDOFF.md#what-the-finite-waiting-laws-establish) · [The proposed transport in §6](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling)
+The receipt settles one case. Dido can preserve the comparison of two actual child choices under the half-plane turn $z\mapsto-1/z$. A ship forwarding the same tickets with their issuance weights preserves the price of that event. The two separate wire laws have identical reports for sources with opposite payouts. [Matched tickets](formal/Arithmetic/FrameReceipt.lean#L65) · [Indistinguishable reports](formal/Arithmetic/FrameReceipt.lean#L90)
+
+**What in the chase would bind a newly sampled voyage at the turned root to the issuance population?** A rule that pairs samples with the same payout and the required sampling weights would extend the price beyond redemption of the original tickets. Without such a rule the price applies to the specified manifest. For the splice and reversal, who carries the relation between the pieces and the calibrated peg? Their waiting probabilities need their own sampling argument. [Receipt handoff in §6](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling) · [Reversal](AUDIT-HANDOFF.md#dido-reverses-voyage-b) · [Finite waiting laws](AUDIT-HANDOFF.md#what-the-finite-waiting-laws-establish)
 
 ## The next decision about Alice and Eve
 

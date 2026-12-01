@@ -26,3 +26,4 @@ import Arithmetic.SplicePrecision
 import Arithmetic.CarryStop
 import Arithmetic.Reversal
 import Arithmetic.WaitingLaw
+import Arithmetic.FrameReceipt

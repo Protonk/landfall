@@ -42,6 +42,33 @@ The words-only navigator at any positive starting depth can stop on the first eq
 
 Feed that same reader $t$ extra pairs. Under independent fair words, exactly $2^t$ of the $4^t$ transcripts still wait, so the waiting fraction is $2^{-t}$. Draw one fair word and give the other wire its complement, and the fraction is one. **Each specified whole $t$-bit word on either specified wire** has probability $2^{-t}$ under both laws. This is a finite count for every natural $t$. In both experiments the reader sees only the pulses. [Landfall.WaitingLaw.independent_counts](https://github.com/Protonk/landfall/blob/042b9b62d5af5fcdc65f3825f8f511c00e71c1b9/formal/Arithmetic/WaitingLaw.lean#L42) · [Landfall.WaitingLaw.waiting_fractions](https://github.com/Protonk/landfall/blob/042b9b62d5af5fcdc65f3825f8f511c00e71c1b9/formal/Arithmetic/WaitingLaw.lean#L53) · [Landfall.WaitingLaw.wire_marginals](https://github.com/Protonk/landfall/blob/042b9b62d5af5fcdc65f3825f8f511c00e71c1b9/formal/Arithmetic/WaitingLaw.lean#L92)
 
-The proofs linked here are fixed at the research checkpoint. Rebuild and replay them using the README. The proposed change of preferred direction is the live §6 question. [Research checkpoint](https://github.com/Protonk/landfall/commit/042b9b62d5af5fcdc65f3825f8f511c00e71c1b9) · [Reproduction guide](README.md#reproduce-the-lean-passes) · [Proposed transport](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling) · [Open question](OPEN-QUESTIONS.md#who-carries-the-relation)
+## One receipt on four histories
 
-**What entitles a later navigator to inherit the relation between the wires?**
+Eve draws a fair coin. Under $P$ its two faces select addresses $0,53$, and under $Q$ they select $5,48$. Number bits from the most significant. Both orders $123456$ and $135246$ read the same address $j$ and owe the same $F_6(j)=\log_2(1+j/64)-j/64$. The two marked transitions read $b_1$ and $b_6$ on the actual passage. [TwoOrders.input](formal/Arithmetic/TwoOrders.lean#L14) · [TwoOrders.P and Q](formal/Arithmetic/TwoOrders.lean#L26) · [SixBit.target](formal/Arithmetic/SixBit.lean#L20)
+
+| Source | Address | Word | $(b_1,b_6)$ | Units due | Final circle pointer |
+| --- | ---: | --- | --- | ---: | --- |
+| $P$ | 0 | 000000 | $(0,0)$ | 1 | $1$ |
+| $P$ | 53 | 110101 | $(1,1)$ | 1 | $-1$ |
+| $Q$ | 5 | 000101 | $(0,1)$ | 0 | $v$ |
+| $Q$ | 48 | 110000 | $(1,0)$ | 0 | $v$ |
+
+**Additive score.** At each tick Alice sees the layer, the residue before the transition, and the incoming bit. The residue starts at zero and updates to $(2r+b)\bmod 3$. A real edge charge goes into a write-only total. Lean checks that at each of the six layers, in each order, the two equally weighted $(r,b)$ observations under $P$ are a permutation of those under $Q$. Their expected charge agrees for every table. The recipient may use the final total as a prediction, or sum the totals of two independently weighted readers on the same address. The two laws give every such prediction the same mean. [TwoOrders.edge](formal/Arithmetic/TwoOrders.lean#L33) · [TwoOrders.layer_law](formal/Arithmetic/TwoOrders.lean#L42) · [TwoOrders.score_mean](formal/Arithmetic/TwoOrders.lean#L63) · [TwoOrders.summed_mean](formal/Arithmetic/TwoOrders.lean#L67)
+
+The target gives $Q$ the larger mean. The affine offsets cancel because $5+48=0+53$. The log terms give
+
+$$
+\mathbb E_Q F_6-\mathbb E_P F_6
+=\tfrac12\log_2\frac{69\cdot112}{64\cdot117}
+=\tfrac12\log_2(161/156)>0.
+$$
+
+A uniform error $\tau$ allows the equal score means to lie at most $\tau$ from each target mean. Hence $\tau\ge\tfrac14\log_2(161/156)$ for the summed reader on all 64 addresses. This is a lower bound. A recipient with a whole ordered transcript can reconstruct $j$. Even a forward score with positional charges can emit $j$ itself. Equality of score means allows different score distributions and a nonlinear decoder can use them. [SixBit.target_gap](formal/Arithmetic/SixBit.lean#L185) · [TwoOrders.target_mean_gap](formal/Arithmetic/TwoOrders.lean#L75) · [TwoOrders.summed_error_lower_bound](formal/Arithmetic/TwoOrders.lean#L87) · [SixBit.bits_address](formal/Arithmetic/SixBit.lean#L11)
+
+**Change-of-order control.** The original quartet obeys $C(0)+C(63)=C(15)+C(48)$ for every forward table. In the odd-first order, charge one only on the second transition out of residue zero on bit zero. The two sides are then 1 and 0. [TwoOrders.original_forward](formal/Arithmetic/TwoOrders.lean#L98) · [TwoOrders.original_odd_counterexample](formal/Arithmetic/TwoOrders.lean#L103)
+
+**Receipt.** A one-bit register saves the first bit until the sixth and then replaces it with the result of the comparison. The recipient gets that verdict for one identified voyage. The one-unit payout for $E=\{b_1=b_6\}$ has mean one under $P$ and zero under $Q$. Each wire on its own reports a fair bit under either law. [TwoOrders.reads_event](formal/Arithmetic/TwoOrders.lean#L124) · [TwoOrders.receipt_masses](formal/Arithmetic/TwoOrders.lean#L129) · [TwoOrders.wire_marginals](formal/Arithmetic/TwoOrders.lean#L136)
+
+**Circle.** Start at $1$ and multiply by $v=i$ on a marked 1. The phase recipient gets the final pointer on each voyage. The real endpoints $1,-1$ both redeem, and the quarter-turn $v$ expires. An ensemble observer gets the complex mean, which is $0$ under $P$ and $v$ under $Q$ because $v^2=-1$. The phase calculation works in either order. [TwoOrders.phase_from_marks](formal/Arithmetic/TwoOrders.lean#L147) · [TwoOrders.phase_means](formal/Arithmetic/TwoOrders.lean#L153)
+
+In the tiling the first navigator can reserve the unit before changing frame. The marks, the receipt, and the sampling rule play different roles in paying it out. [Geometric handoff and the remaining sampling question](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling) · [Build, audit, and replay](README.md#reproduce-the-lean-passes)
