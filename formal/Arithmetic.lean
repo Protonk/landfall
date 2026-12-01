@@ -28,3 +28,5 @@ import Arithmetic.Reversal
 import Arithmetic.WaitingLaw
 import Arithmetic.FrameReceipt
 import Arithmetic.Departure
+import Arithmetic.Suffix
+import Arithmetic.SuffixResidual

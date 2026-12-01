@@ -90,7 +90,7 @@ theorem square_word_eq_double {x : ℝ} (hx : x ∈ Set.Ico 1 2) (k : ℕ) :
   | succ k ih =>
     simp only [word, log_step (lt_of_lt_of_le zero_lt_one hx.1), ih (square_normalized hx)]
 
-private theorem address_cons (b : Bool) (w : List Bool) :
+theorem address_cons (b : Bool) (w : List Bool) :
     Reader.address (b :: w) = b.toNat * 2 ^ w.length + Reader.address w := by
   induction w using List.reverseRecOn with
   | nil => cases b <;> rfl

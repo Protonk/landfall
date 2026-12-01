@@ -867,3 +867,81 @@ open Landfall.LastBit
 #print axioms Departure.earns_bit
 #print axioms Departure.earned_redemption
 #print axioms Departure.must_distinguish
+
+-- Known depths, arbitrary translated departures, finite ticket laws and the earned parity bit.
+#check Pulse.address_cons
+#check PulseHorizon.index_bijective
+#check Suffix.first_pack
+#check Suffix.address_cases
+#check Suffix.observe_word
+#check Suffix.realized_word
+#check Suffix.observe_six
+#check Suffix.coordinates
+#check Suffix.suffix_coordinate
+#check Suffix.reads_suffix
+#check Suffix.collision
+#check Suffix.mark_fiber
+#check Suffix.ticket_iff
+#check Suffix.six_bit_tickets
+#check Suffix.price_of_mark_law
+#check Suffix.point_mass_counterexample
+#check Suffix.endpoint_coordinate
+#check Suffix.departure_parity
+#check Suffix.opposite_departure_parity
+#check Suffix.first_floor
+#check Suffix.recovers_address
+#check Suffix.record_necessary
+#check Suffix.price_with_parity
+
+#print axioms Pulse.address_cons
+#print axioms PulseHorizon.index_bijective
+#print axioms Suffix.first_pack
+#print axioms Suffix.address_cases
+#print axioms Suffix.observe_word
+#print axioms Suffix.realized_word
+#print axioms Suffix.observe_six
+#print axioms Suffix.coordinates
+#print axioms Suffix.suffix_coordinate
+#print axioms Suffix.reads_suffix
+#print axioms Suffix.collision
+#print axioms Suffix.mark_fiber
+#print axioms Suffix.ticket_iff
+#print axioms Suffix.six_bit_tickets
+#print axioms Suffix.price_of_mark_law
+#print axioms Suffix.point_mass_counterexample
+#print axioms Suffix.endpoint_coordinate
+#print axioms Suffix.departure_parity
+#print axioms Suffix.opposite_departure_parity
+#print axioms Suffix.first_floor
+#print axioms Suffix.recovers_address
+#print axioms Suffix.record_necessary
+#print axioms Suffix.price_with_parity
+
+-- Sharp uniform residual quotes from the ordered pair, including the forced quote at zero.
+#check SuffixResidual.residual_formula
+#check SuffixResidual.six_bit_residual
+#check SuffixResidual.paired_gap
+#check SuffixResidual.gap_decreases
+#check SuffixResidual.tolerance_pos
+#check SuffixResidual.gap_endpoints
+#check SuffixResidual.midpoint_chord_defect
+#check SuffixResidual.gap_bound
+#check SuffixResidual.midpoint_fits
+#check SuffixResidual.origin_targets
+#check SuffixResidual.attainable_iff
+#check SuffixResidual.forced_origin
+#check SuffixResidual.exact_with_parity
+
+#print axioms SuffixResidual.residual_formula
+#print axioms SuffixResidual.six_bit_residual
+#print axioms SuffixResidual.paired_gap
+#print axioms SuffixResidual.gap_decreases
+#print axioms SuffixResidual.tolerance_pos
+#print axioms SuffixResidual.gap_endpoints
+#print axioms SuffixResidual.midpoint_chord_defect
+#print axioms SuffixResidual.gap_bound
+#print axioms SuffixResidual.midpoint_fits
+#print axioms SuffixResidual.origin_targets
+#print axioms SuffixResidual.attainable_iff
+#print axioms SuffixResidual.forced_origin
+#print axioms SuffixResidual.exact_with_parity

@@ -171,10 +171,10 @@ private theorem adjacent_bucket (m j : ℕ) (hj : j + 1 < 2 ^ m) :
 def Separates (m k : ℕ) : Prop :=
   Function.Injective (fun j : Fin (2 ^ m) => bucket m k j.val)
 
-private def index {m} (p : Fin m → Bool) : Fin (2 ^ m) :=
+def index {m} (p : Fin m → Bool) : Fin (2 ^ m) :=
   ⟨Reader.address (List.ofFn p), by simpa using Eve.address_lt (List.ofFn p)⟩
 
-private theorem index_bijective (m : ℕ) : Function.Bijective (index (m := m)) := by
+theorem index_bijective (m : ℕ) : Function.Bijective (index (m := m)) := by
   apply (Fintype.bijective_iff_injective_and_card _).mpr
   exact ⟨fun p q h => List.ofFn_injective (Reader.address_injective_at_length (by simp) (congrArg Fin.val h)), by simp⟩
 
