@@ -1124,3 +1124,68 @@ open Landfall.LastBit
 #print axioms FreshDraw.same_preDraw
 #print axioms FreshDraw.preDraw_insufficient
 #print axioms FreshDraw.first_child_control
+
+-- One logarithmic rule at two departures, through measurement and reuse.
+#check FreshDraw.descend_image
+#check DepartureMass.departure_total
+#check DepartureMass.rooted_intervals
+#check DepartureMass.interval_masses
+#check DepartureMass.ordinary_share
+#check DepartureMass.share_logs
+#check DepartureMass.share_separation
+#check DepartureMass.subtree_mark
+#check DepartureMass.edge_coordinates
+#check DepartureMass.same_geometry
+#check DepartureMass.geometry_child
+#check DepartureMass.descend_geometry
+#check DepartureMass.record_distinguishes
+#check DepartureMass.no_geometry_decoder
+#check DepartureMass.parent_marks
+#check DepartureMass.parent_bit_share
+#check DepartureMass.native_mass_lt
+#check DepartureMass.weight_pos
+#check DepartureMass.weights_sum
+#check DepartureMass.weight_refinement
+#check DepartureMass.split_weights
+#check DepartureMass.turned_event_mass
+#check DepartureMass.turned_left_probability
+#check DepartureMass.reference_mass
+#check DepartureMass.reference_two
+#check DepartureMass.gate_sound
+#check DepartureMass.measured_release
+#check DepartureMass.splice_release
+#check DepartureMass.merged_two
+#check DepartureMass.forgotten_release
+#check DepartureMass.zero_charge_one
+
+#print axioms FreshDraw.descend_image
+#print axioms DepartureMass.departure_total
+#print axioms DepartureMass.rooted_intervals
+#print axioms DepartureMass.interval_masses
+#print axioms DepartureMass.ordinary_share
+#print axioms DepartureMass.share_logs
+#print axioms DepartureMass.share_separation
+#print axioms DepartureMass.subtree_mark
+#print axioms DepartureMass.edge_coordinates
+#print axioms DepartureMass.same_geometry
+#print axioms DepartureMass.geometry_child
+#print axioms DepartureMass.descend_geometry
+#print axioms DepartureMass.record_distinguishes
+#print axioms DepartureMass.no_geometry_decoder
+#print axioms DepartureMass.parent_marks
+#print axioms DepartureMass.parent_bit_share
+#print axioms DepartureMass.native_mass_lt
+#print axioms DepartureMass.weight_pos
+#print axioms DepartureMass.weights_sum
+#print axioms DepartureMass.weight_refinement
+#print axioms DepartureMass.split_weights
+#print axioms DepartureMass.turned_event_mass
+#print axioms DepartureMass.turned_left_probability
+#print axioms DepartureMass.reference_mass
+#print axioms DepartureMass.reference_two
+#print axioms DepartureMass.gate_sound
+#print axioms DepartureMass.measured_release
+#print axioms DepartureMass.splice_release
+#print axioms DepartureMass.merged_two
+#print axioms DepartureMass.forgotten_release
+#print axioms DepartureMass.zero_charge_one

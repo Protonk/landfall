@@ -4,6 +4,8 @@ The ambition is to carry Dido’s equality condition onto the log-circle, starti
 
 Read the opening of [the plan](LANDFALL-LEAN-PLAN.md) for the question and the source manuscripts. For the completed experiments, start with [the audit handoff](AUDIT-HANDOFF.md). It identifies the exact declarations and what each observer receives. The old build order is historical. Use the [README](README.md#reproduce-the-lean-passes) to reproduce the checked results.
 
+The `origin` remote is the private GitHub repository `Protonk/landfall`. Keep it up to date by committing completed work and pushing the working branch to `origin`.
+
 ## Questions for the owner
 
 **Use [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) for any kind of question for the owner.** Requests for a paper, a problem in a proof, the intended meaning of a term, a design decision, and an implementation question all belong there. An agent coming from a future thread should be able to tell what prompted the question and what an answer would change. Incorporate an answer into the relevant guidance or argument when it arrives. Other work can proceed wherever it is independent of that answer.

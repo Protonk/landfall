@@ -215,6 +215,35 @@ After the draw the receiver gets the two exact turned marks from this run, at de
 
 **What evidence available before the draw establishes which conditional rule Eve will actually follow?**
 
+### One logarithmic rule at two departures
+
+Fix $P_a=[a,a+1)$ for $a=0,1/2$, the shared interval $J=[1/2,1)$ and its left half $I=[1/2,3/4)$. Use $M_a([u,v))=\log_2((1+v-a)/(1+u-a))$ throughout. Each departure has total mass one. If $p$ is the one-bit word entering $J$, `ReleaseMass.rooted p` gives $M_a(J)$ and `ReleaseMass.rooted (p ++ [false])` gives $M_a(I)$. This follows from the ratio of the cylinder’s endpoint coordinates in the definition of `rooted`. The earlier `rooted_cylinder_mass` sums a prefix-free family of completed words. [Rooted intervals and their values](formal/Arithmetic/DepartureMass.lean#L18) · [Earlier summation](formal/Arithmetic/ReleaseMass.lean#L98)
+
+| Departure | Position of $J$ in its parent | $M_a(I)$ | $M_a(J)$ | $q_a=M_a(I)/M_a(J)$ |
+| --- | --- | --- | --- | --- |
+| $[0,1)$ | Second half, $p=[\mathtt{true}]$ | $\log_2(7/6)$ | $\log_2(4/3)$ | $\ln(7/6)/\ln(4/3)$ |
+| $[1/2,3/2)$ | First half, $p=[\mathtt{false}]$ | $\log_2(5/4)$ | $\log_2(3/2)$ | $\ln(5/4)/\ln(3/2)$ |
+
+**The exact separator is $q_0<6/11<q_{1/2}$.** Both denominators are positive. Monotonicity of $\log_2$ reduces the comparison to $(7/6)^{11}<(4/3)^6$ and $(3/2)^6<(5/4)^{11}$. Multiplication by $6^{11}$ and $4^{11}$, respectively, gives
+
+$$
+7^{11}=1\,977\,326\,743 < 2^{23}3^5=2\,038\,431\,744,
+\qquad
+2^{16}3^6=47\,775\,744 < 5^{11}=48\,828\,125.
+$$
+
+Lean checks the power inequalities by exact arithmetic. Ordinary length gives $|I|/|J|=(1/4)/(1/2)=1/2$ at both departures. [Ordinary-length control](formal/Arithmetic/DepartureMass.lean#L32) · [Logarithmic shares and strict bounds](formal/Arithmetic/DepartureMass.lean#L38)
+
+Alice can query **every oriented edge below and including $J$**. A query $(n,k)$ specifies relative depth $n$ and local index $0\le k<2^n$. It returns both exact turned endpoints at absolute depth $n+1$. The children in order have indices $2k,2k+1$ at the next level. Before turning, the chart indices $2^n+k$ and $k$ give the same point $1/2+k/2^{n+1}+i/2^{n+1}$. Replacing $k$ by $k+1$ gives the terminal endpoint. The child construction and descent from the shared turned edge agree with this table for every finite path. [All-depth endpoint identity](formal/Arithmetic/DepartureMass.lean#L68) · [Geometry and ordered descent](formal/Arithmetic/DepartureMass.lean#L90)
+
+The observation withholds the attachment to the parent of $J$, ancestor tiles, exterior neighbours, root-relative labels, departure records, mass labels and weighted samples. The two entire tables agree, so even an adaptive choice of the next edge gets the same answer. No function of the table can return both required shares. Every sufficient additional record must distinguish the two cases. Looking at an incident part of the parent is an extra inspection, even at the boundary of $J$. The parent’s turned initial endpoint is $i$ or $-2/5+4i/5$. The reading $-\Re(w)/\Im(w)$ is $0$ or $1/2$, so one Boolean selects the appropriate entry in a supplied table of the two exact shares. This is a mathematical selection. Generating those constants by permitted arithmetic would need its own construction. An exact native mass of $I$ would itself distinguish the departures after the name was erased. [Necessity and parent-bit control](formal/Arithmetic/DepartureMass.lean#L126) · [Parent coordinate](formal/Arithmetic/Departure.lean#L168) · [Native mass comparison](formal/Arithmetic/DepartureMass.lean#L150)
+
+For the local descendant $K_{n,k}$, keep $a$ in the assignment $\nu_{a,n}(k)=M_a(K_{n,k})/M_a(J)$. Adjacent increments are differences of the same endpoint logarithms. They telescope to $M_a(J)$ across a level and add to the parent increment at every split. The normalized weights are positive and sum to one. The first vectors are $(q_0,1-q_0)$ and $(q_{1/2},1-q_{1/2})$. The event of drawing the turned left edge has probabilities $q_0$ and $q_{1/2}$ on the common geometric support. For each fixed departure, carrying the weight of each cell through the turn preserves every finite-level event probability. The matching of weights is an explicit hypothesis, as in the matched-ticket theorem. The earlier equal joint law used sixteen uniform outcomes. [Refinement and normalization](formal/Arithmetic/DepartureMass.lean#L161) · [Transport and the left-edge event](formal/Arithmetic/DepartureMass.lean#L194) · [Matched tickets](formal/Arithmetic/TurnedMarks.lean#L66) · [Uniform experiment](formal/Arithmetic/Departure.lean#L130)
+
+The two readings at release bracket $I$ in the input interval. The promised horizon compares the pulse word of their measured difference with that of $M_a(I)$. At horizon two, the measured lengths $1/8$ and $3/8$ meet their respective promises. The existing splice takes the delivered lengths and adds them. Its inputs already contain the numerical information for that addition. Certifying pulses of the sum from words requires further evidence about their completions. [Release and merge controls](AUDIT-HANDOFF.md#measuring-at-two-departures) · [Sum certificate](formal/Arithmetic/Join.lean#L96)
+
+For the proposed Bowen application, §6 still needs a single invariant probability on the specified tiling space. These finite laws retain the departure. An earlier obligation is to derive from catching Eve a permitted operation that **both** discards the distinguishing information **and** subsequently needs the original conditional mass. Sampling a child with that original probability, or demanding its reconstruction from unweighted geometry, would impose such a requirement. Adding released lengths supplies no such step. [Open obligation](OPEN-QUESTIONS.md#source-relative-normalization-after-release)
+
 ## Coda
 
 *Landfall* takes its title from Paintapu, a navigator of the Gilbert Islands. David Lewis describes her lying in the canoe “giving orders when to tack, for the wind was contrary”. After her companions threw her overboard, the last canoe picked her up. She guided it to Abemama. [The author’s passage and Lewis (1994), p. 285](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L172-L177)

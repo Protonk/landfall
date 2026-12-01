@@ -38,7 +38,7 @@ noncomputable def descend (d : ℕ) (w : ℂ) : List Bool → ℂ
   | [] => w
   | b :: rest => descend (d+1) (child d w b) rest
 
-private theorem descend_image (a : ℝ) (pre rest : List Bool) :
+theorem descend_image (a : ℝ) (pre rest : List Bool) :
     descend pre.length (turn (translatedMark a pre.length (Reader.address pre))) rest =
       turn (translatedMark a (pre ++ rest).length (Reader.address (pre ++ rest))) := by
   induction rest generalizing pre with
