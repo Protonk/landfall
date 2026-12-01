@@ -4,7 +4,7 @@
 
 *Landfall* was a human-readable bridge from the affine coordinate in a floating-point number to the cost of correcting its logarithm. This project asks whether a second bridge can be made formal. Start from Dido’s isoperimetric equality on the circle and Day’s coarse approximation and refinement. Lift the equality to the log-circle with its defect. Among the finite ways Alice might approximate the logarithm while trying to catch Eve, could even a succession of lucky wrong inputs succeed along only one curve? Does the equality condition force that curve to be the exponential? [Published *Landfall*](https://adampunk.com/documents/landfall.pdf) · [Day’s paper](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/sources/day_generalize_frsr.pdf)
 
-The second pass is complete at `8632cdb`. Two turned marks can come from a run where Alice’s affine approximation is exact and a run where it needs a positive correction. The same loss of the child choice at the departure parent reappears when the clock advances and when a path is read in a translated tiling. In §6 the marks decide an event after a draw. Its probability before the draw depends on how Eve chooses a child at each parent. [Forced correction](formal/Arithmetic/SuffixResidual.lean#L123) · [Second-pass handoff](AUDIT-HANDOFF.md) · [Geometry and sampling](#6-bring-the-rooted-chase-back-to-the-tiling)
+The earlier second pass closed at `8632cdb` with the forced correction at the origin and the open question of Eve’s sampling rule. The leg from `bb6f645` through `3347e89` followed departure information through measurement and reuse. Its controls show what the receiver can do with a length, a promised word or a known catalogue. The next investigation asks whether a legal move binds a reading and what timed mark success would require. [Second-pass checkpoint](https://github.com/Protonk/landfall/commit/8632cdbdfbe826462afb86b75c9d43ddf461c8d7) · [Departure and reuse closeout](AUDIT-HANDOFF.md#departure-information-measured-releases-and-reuse) · [Chase handoff](CHASE-HANDOFF.md)
 
 ## Literary motivation
 
@@ -299,6 +299,10 @@ $$
 $$
 
 With unrestricted real charges, `exact_real_table` **does** satisfy every $R_{L,k}$ by installing the exact $x,y$ in advance. Its component gate still offers two pulses. The general finite and rational repetition arguments here are on paper. Applying the repetition argument requires Eve to be able to test the numerical sum of copies of the committed rational length. An obligation to report the native reference would allow the catalogue receiver above whenever its rational arithmetic is permitted. [Checked exact-real control](formal/Arithmetic/ReleaseReuse.lean#L246) · [The repetition question](ABYSSAL-DOUBTS.md#who-chooses-the-repetition-count-after-alice-fixes-her-table)
+
+### Return to the chase
+
+The §6 experiments end with a receiver answering a specified query. Applying Dido’s equality requires a further step from a successful legal history to a figure with marks at specified times. The chase handoff follows an existing release to the point where placing a mark from committed lengths and computing its native reference can give different answers. Which operation success entails is the open connection. [One release and its later uses](CHASE-HANDOFF.md#follow-one-release-on-input-01) · [Paper comparison of clocks](#paper-derivation-of-the-marked-clock)
 
 ## Coda
 
