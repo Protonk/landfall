@@ -196,7 +196,7 @@ theorem single_prices_iff {e : ℕ} (μ ν : Cell e → ℝ) (total : ∑ k, μ 
 noncomputable def cellMass {ι : Type*} [Fintype ι] (e : ℕ) (w : ι → ℝ) (phase : ι → ℝ) (k : Cell e) :=
   Suffix.finiteLaw w (fun i => phaseCell e (phase i)) {k}
 
-private theorem group_price {ι X : Type*} [Fintype ι] [Fintype X] (w : ι → ℝ) (x : ι → X) (hit : X → Bool) :
+theorem group_price {ι X : Type*} [Fintype ι] [Fintype X] (w : ι → ℝ) (x : ι → X) (hit : X → Bool) :
     price w (fun i => hit (x i)) = price (fun k => Suffix.finiteLaw w x {k}) hit := by
   classical
   unfold price

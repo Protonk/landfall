@@ -1013,3 +1013,114 @@ open Landfall.LastBit
 #print axioms PegSettlement.settlement_from_word
 #print axioms PegSettlement.named_readings
 #print axioms PegSettlement.named_settlement
+
+-- Eight-pulse reports and the last two ordinary bits.
+#check Registered.read_address
+#check PegLaw.group_price
+#check ClockReports.ordinary_word
+#check ClockReports.registered_word
+#check ClockReports.pulse_at
+#check ClockReports.three_reports
+#check ClockReports.named_publication
+#check ClockReports.pair_reconstruction
+#check ClockReports.control_prices
+#check ClockReports.control_reports
+#check ClockReports.control_last_three
+
+#print axioms Registered.read_address
+#print axioms PegLaw.group_price
+#print axioms ClockReports.ordinary_word
+#print axioms ClockReports.registered_word
+#print axioms ClockReports.pulse_at
+#print axioms ClockReports.three_reports
+#print axioms ClockReports.named_publication
+#print axioms ClockReports.pair_reconstruction
+#print axioms ClockReports.control_prices
+#print axioms ClockReports.control_reports
+#print axioms ClockReports.control_last_three
+
+-- Doubling, finite reconstruction and the suffix on a physical pulse-driven walk.
+#check ClockFold.clock_word
+#check ClockFold.clock_address
+#check ClockFold.fold_pack
+#check ClockFold.doubling_fold
+#check ClockFold.registered_tail
+#check ClockFold.initial_peg_index
+#check ClockFold.registered_drop
+#check ClockFold.doubled_mass
+#check ClockFold.reconstruct_step
+#check ClockFold.levels_reconstruct
+#check ClockFold.walk_observation
+#check ClockFold.turned_fold
+#check ClockFold.log_walk
+
+#print axioms ClockFold.clock_word
+#print axioms ClockFold.clock_address
+#print axioms ClockFold.fold_pack
+#print axioms ClockFold.doubling_fold
+#print axioms ClockFold.registered_tail
+#print axioms ClockFold.initial_peg_index
+#print axioms ClockFold.registered_drop
+#print axioms ClockFold.doubled_mass
+#print axioms ClockFold.reconstruct_step
+#print axioms ClockFold.levels_reconstruct
+#print axioms ClockFold.walk_observation
+#print axioms ClockFold.turned_fold
+#print axioms ClockFold.log_walk
+
+-- The local child rule, pre-draw prices and settlement from the arriving marks.
+#check FreshDraw.shared_edge_charts
+#check FreshDraw.child_image
+#check FreshDraw.child_reading
+#check FreshDraw.local_image
+#check FreshDraw.local_fold
+#check FreshDraw.sampler_walk
+#check FreshDraw.selected_children
+#check FreshDraw.seed_price
+#check FreshDraw.word_weights
+#check FreshDraw.four_fair_reports
+#check FreshDraw.fresh_price
+#check FreshDraw.fair_transport
+#check FreshDraw.cell_one_prices
+#check FreshDraw.actual_prefix
+#check FreshDraw.cell_one_from_rule
+#check FreshDraw.path_weight_sound
+#check FreshDraw.quote_sound
+#check FreshDraw.programs_govern
+#check FreshDraw.second_child_odds
+#check FreshDraw.second_given_first
+#check FreshDraw.public_quotes
+#check FreshDraw.transport_from_rule
+#check FreshDraw.folded_injective
+#check FreshDraw.possible_suffixes
+#check FreshDraw.same_briefing
+#check FreshDraw.no_briefing_price
+#check FreshDraw.first_child_control
+
+#print axioms FreshDraw.shared_edge_charts
+#print axioms FreshDraw.child_image
+#print axioms FreshDraw.child_reading
+#print axioms FreshDraw.local_image
+#print axioms FreshDraw.local_fold
+#print axioms FreshDraw.sampler_walk
+#print axioms FreshDraw.selected_children
+#print axioms FreshDraw.seed_price
+#print axioms FreshDraw.word_weights
+#print axioms FreshDraw.four_fair_reports
+#print axioms FreshDraw.fresh_price
+#print axioms FreshDraw.fair_transport
+#print axioms FreshDraw.cell_one_prices
+#print axioms FreshDraw.actual_prefix
+#print axioms FreshDraw.cell_one_from_rule
+#print axioms FreshDraw.path_weight_sound
+#print axioms FreshDraw.quote_sound
+#print axioms FreshDraw.programs_govern
+#print axioms FreshDraw.second_child_odds
+#print axioms FreshDraw.second_given_first
+#print axioms FreshDraw.public_quotes
+#print axioms FreshDraw.transport_from_rule
+#print axioms FreshDraw.folded_injective
+#print axioms FreshDraw.possible_suffixes
+#print axioms FreshDraw.same_briefing
+#print axioms FreshDraw.no_briefing_price
+#print axioms FreshDraw.first_child_control

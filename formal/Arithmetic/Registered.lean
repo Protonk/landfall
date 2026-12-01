@@ -152,4 +152,8 @@ theorem read_from_word (e : ℕ) (j : Fin (2^(e+1))) (z : ℝ) :
     read 1 (e+1) j z = [wordAnswer e j (receive (e+1) z)] := by
   rw [read, first_bit, shifted_cell, wordAnswer, address_receive]
 
+theorem read_address (d : ℕ) (j : Fin (2^d)) (z : ℝ) :
+    Reader.address (read d d j z) = (Reader.address (receive d z) + j.val) % 2^d := by
+  rw [read, address_receive, shifted_cell, address_receive]
+
 end Landfall.Registered
