@@ -6,6 +6,8 @@ The first research pass follows Dido’s reversed piece of rope through the mach
 
 The second pass prices a receipt for equal first and sixth child bits. A change of preferred end preserves its payout on each marked voyage. Matching the weighted tickets preserves its price, while two fair wire reports alone admit prices one and zero. [Six-bit experiment and checked declarations](AUDIT-HANDOFF.md#one-receipt-on-four-histories) · [The geometric handoff](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling)
 
+Two voyages, one from each of two translated departure tiles, can produce identical ordered mark pairs and earn opposite payouts. Observing the departure tile supplies the one bit needed to redeem in either chart. [Collision and fresh sampling laws](AUDIT-HANDOFF.md#exact-marks-with-a-private-departure) · [Reading the departure endpoint](LANDFALL-LEAN-PLAN.md#which-parent-names-the-first-child)
+
 The Landfall permalinks open with repository access on GitHub. In a clone, the same proof is at the path after the SHA, at the indicated line under `formal/Arithmetic/`.
 
 The [research plan](LANDFALL-LEAN-PLAN.md) holds the literary motivation, paper arguments, recorded experiments and historical build order. [Open questions](OPEN-QUESTIONS.md) collects the decisions still owed by the chase. [AGENTS.md](AGENTS.md) is the contributor guide.
@@ -24,7 +26,7 @@ lake env leanchecker -v Arithmetic
 
 At the research checkpoint the two inventory lists each had 339 names, with four names missing their counterpart. Fable independently reproduced the first-pass closeout at `84f3432` from a fresh clone. That revision’s selected inventory had **341 paired declarations**. The reported axioms across them were `propext`, `Classical.choice`, and `Quot.sound`. The kernel replay covered all 33 project modules including the import root, using mathlib’s compiled artifacts from the pinned cache. The inventory includes selected public results and controls. [Audited inventory](https://github.com/Protonk/landfall/blob/84f343248a72fe15abfb8ff5543bc05b46b855a5/formal/Audit.lean) · [Independent reproduction and appendices](https://github.com/Protonk/landfall/blob/6f5ffc8dfb0d8b630261f77c92d752621b2a1a34/audits/FABLE-FIRST-PASS.md#1-reproduction) · [Current inventory](formal/Audit.lean)
 
-The receipt installment has 365 paired inventory entries and 35 project modules including the import root. Use the script below from `formal/` to compare the two name sets. [Statement and axiom inventory](formal/Audit.lean) · [Project imports](formal/Arithmetic.lean)
+The first receipt installment at [9ca632d](https://github.com/Protonk/landfall/commit/9ca632ddf662fb6c374dc2a5280e59242d86ba0d) had 365 paired entries and 35 project modules. The translated-departure installment has **388 paired entries and 36 project modules** including the import root. Use the script below from `formal/` to compare the two name sets. [Statement and axiom inventory](formal/Audit.lean) · [Project imports](formal/Arithmetic.lean)
 
 ```sh
 python3 - <<'PY'

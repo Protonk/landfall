@@ -6,6 +6,8 @@ Leave the question here with the observation that prompted it and what an answer
 
 The receipt settles one case. Dido can preserve the comparison of two actual child choices under the half-plane turn $z\mapsto-1/z$. A ship forwarding the same tickets with their issuance weights preserves the price of that event. The two separate wire laws have identical reports for sources with opposite payouts. [Matched tickets](formal/Arithmetic/FrameReceipt.lean#L65) · [Indistinguishable reports](formal/Arithmetic/FrameReceipt.lean#L90)
 
+For the two translated departures, even the full joint law of the paired physical marks agrees under fresh samplers with opposite prices. Inspecting the departure tile identifies the parent for this six-bit event. A comparison based on the marks must say which parent each navigator uses. [Translated departures in §6](LANDFALL-LEAN-PLAN.md#which-parent-names-the-first-child)
+
 **What in the chase would bind a newly sampled voyage at the turned root to the issuance population?** A rule that pairs samples with the same payout and the required sampling weights would extend the price beyond redemption of the original tickets. Without such a rule the price applies to the specified manifest. For the splice and reversal, who carries the relation between the pieces and the calibrated peg? Their waiting probabilities need their own sampling argument. [Receipt handoff in §6](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling) · [Reversal](AUDIT-HANDOFF.md#dido-reverses-voyage-b) · [Finite waiting laws](AUDIT-HANDOFF.md#what-the-finite-waiting-laws-establish)
 
 ## The next decision about Alice and Eve

@@ -818,3 +818,52 @@ open Landfall.LastBit
 #print axioms FrameReceipt.turned_masses
 #print axioms FrameReceipt.same_wire_reports
 #print axioms FrameReceipt.no_wire_price
+
+-- Two translated departures, the joint law of exact marks, and the observed root bit.
+#check Departure.zero_observation
+#check Departure.chart_coordinate
+#check Departure.relative_index
+#check Departure.known_root_address
+#check Departure.known_root_ticket
+#check Departure.witness_words
+#check Departure.witness_marks
+#check Departure.collision
+#check Departure.no_pair_redemption
+#check Departure.children_bijective
+#check Departure.fresh_bits
+#check Departure.fresh_addresses
+#check Departure.fresh_pairs
+#check Departure.fresh_events
+#check Departure.same_joint_law
+#check Departure.fresh_atom
+#check Departure.independent_agreement
+#check Departure.fresh_prices
+#check Departure.no_joint_law_price
+#check Departure.departure_coordinate
+#check Departure.earns_bit
+#check Departure.earned_redemption
+#check Departure.must_distinguish
+
+#print axioms Departure.zero_observation
+#print axioms Departure.chart_coordinate
+#print axioms Departure.relative_index
+#print axioms Departure.known_root_address
+#print axioms Departure.known_root_ticket
+#print axioms Departure.witness_words
+#print axioms Departure.witness_marks
+#print axioms Departure.collision
+#print axioms Departure.no_pair_redemption
+#print axioms Departure.children_bijective
+#print axioms Departure.fresh_bits
+#print axioms Departure.fresh_addresses
+#print axioms Departure.fresh_pairs
+#print axioms Departure.fresh_events
+#print axioms Departure.same_joint_law
+#print axioms Departure.fresh_atom
+#print axioms Departure.independent_agreement
+#print axioms Departure.fresh_prices
+#print axioms Departure.no_joint_law_price
+#print axioms Departure.departure_coordinate
+#print axioms Departure.earns_bit
+#print axioms Departure.earned_redemption
+#print axioms Departure.must_distinguish
