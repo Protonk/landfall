@@ -144,4 +144,12 @@ theorem held_all_eight_pegs (u : Bool) (j : Fin (2^8)) :
       read 1 8 j (nativeLength u) := by
   exact (registered_iff _ _ 1 8 (by decide)).mpr ((PulseVoyages.held_eight u).trans (native_word u 8).symm) j
 
+/-- One registered answer computed from a stored ordinary word on the same grid. -/
+def wordAnswer (e : ℕ) (j : Fin (2^(e+1))) (bits : List Bool) : Bool :=
+  decide (2^e ≤ (Reader.address bits + j.val) % 2^(e+1))
+
+theorem read_from_word (e : ℕ) (j : Fin (2^(e+1))) (z : ℝ) :
+    read 1 (e+1) j z = [wordAnswer e j (receive (e+1) z)] := by
+  rw [read, first_bit, shifted_cell, wordAnswer, address_receive]
+
 end Landfall.Registered

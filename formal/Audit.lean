@@ -945,3 +945,71 @@ open Landfall.LastBit
 #print axioms SuffixResidual.attainable_iff
 #print axioms SuffixResidual.forced_origin
 #print axioms SuffixResidual.exact_with_parity
+
+-- One-peg prices, same-phase tickets and the depth-d cell law.
+#check Registered.read_from_word
+#check PegLaw.challenge_involutive
+#check PegLaw.phase_cell_iff
+#check PegLaw.cell_at_peg
+#check PegLaw.read_window
+#check PegLaw.read_yes_iff
+#check PegLaw.answer_window
+#check PegLaw.vector_iff
+#check PegLaw.opposite_window
+#check PegLaw.leaves_window
+#check PegLaw.compound_cell
+#check PegLaw.settle_from_word
+#check PegLaw.adjacent_price
+#check PegLaw.opposite_prices
+#check PegLaw.single_prices_iff
+#check PegLaw.total_cell_mass
+#check PegLaw.registered_price
+#check PegLaw.source_single_iff
+#check PegLaw.compound_price
+#check PegLaw.compound_prices_iff
+#check PegLaw.compound_law_iff
+
+#print axioms Registered.read_from_word
+#print axioms PegLaw.challenge_involutive
+#print axioms PegLaw.phase_cell_iff
+#print axioms PegLaw.cell_at_peg
+#print axioms PegLaw.read_window
+#print axioms PegLaw.read_yes_iff
+#print axioms PegLaw.answer_window
+#print axioms PegLaw.vector_iff
+#print axioms PegLaw.opposite_window
+#print axioms PegLaw.leaves_window
+#print axioms PegLaw.compound_cell
+#print axioms PegLaw.settle_from_word
+#print axioms PegLaw.adjacent_price
+#print axioms PegLaw.opposite_prices
+#print axioms PegLaw.single_prices_iff
+#print axioms PegLaw.total_cell_mass
+#print axioms PegLaw.registered_price
+#print axioms PegLaw.source_single_iff
+#print axioms PegLaw.compound_price
+#print axioms PegLaw.compound_prices_iff
+#print axioms PegLaw.compound_law_iff
+
+-- Independent and bound four-cell controls, earned pegs and named releases.
+#check PegSettlement.four_cell_masses
+#check PegSettlement.four_single_prices
+#check PegSettlement.four_independent
+#check PegSettlement.four_bound_prices
+#check PegSettlement.earned_pegs
+#check PegSettlement.cell_four_pegs
+#check PegSettlement.calibrated_cell_four
+#check PegSettlement.settlement_from_word
+#check PegSettlement.named_readings
+#check PegSettlement.named_settlement
+
+#print axioms PegSettlement.four_cell_masses
+#print axioms PegSettlement.four_single_prices
+#print axioms PegSettlement.four_independent
+#print axioms PegSettlement.four_bound_prices
+#print axioms PegSettlement.earned_pegs
+#print axioms PegSettlement.cell_four_pegs
+#print axioms PegSettlement.calibrated_cell_four
+#print axioms PegSettlement.settlement_from_word
+#print axioms PegSettlement.named_readings
+#print axioms PegSettlement.named_settlement
