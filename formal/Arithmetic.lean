@@ -37,3 +37,4 @@ import Arithmetic.ClockFold
 import Arithmetic.FreshDraw
 import Arithmetic.DepartureMass
 import Arithmetic.ReleaseReuse
+import Arithmetic.SourceCatalogue

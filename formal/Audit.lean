@@ -1264,3 +1264,42 @@ open Landfall.LastBit
 #print axioms ReleaseReuse.equal_pair_witnesses
 #print axioms ReleaseReuse.words_do_not_certify
 #print axioms ReleaseReuse.exact_real_table
+
+-- Native reference pulses from the words and a fixed source catalogue.
+#check SourceCatalogue.word_of_sound
+#check SourceCatalogue.singleton_entry
+#check SourceCatalogue.singleton_word
+#check SourceCatalogue.lookup_release
+#check SourceCatalogue.installed_lookups
+#check SourceCatalogue.read_pair
+#check SourceCatalogue.original_two_01
+#check SourceCatalogue.counted_pulses
+#check SourceCatalogue.counted_releases
+#check SourceCatalogue.deep_entry
+#check SourceCatalogue.deep_power_tests
+#check SourceCatalogue.deep_words
+#check SourceCatalogue.deep_triple
+#check SourceCatalogue.deep_sound
+#check SourceCatalogue.deep_release
+#check SourceCatalogue.deep_word
+#check SourceCatalogue.no_deep_word_decoder
+#check SourceCatalogue.retained_triple
+
+#print axioms SourceCatalogue.word_of_sound
+#print axioms SourceCatalogue.singleton_entry
+#print axioms SourceCatalogue.singleton_word
+#print axioms SourceCatalogue.lookup_release
+#print axioms SourceCatalogue.installed_lookups
+#print axioms SourceCatalogue.read_pair
+#print axioms SourceCatalogue.original_two_01
+#print axioms SourceCatalogue.counted_pulses
+#print axioms SourceCatalogue.counted_releases
+#print axioms SourceCatalogue.deep_entry
+#print axioms SourceCatalogue.deep_power_tests
+#print axioms SourceCatalogue.deep_words
+#print axioms SourceCatalogue.deep_triple
+#print axioms SourceCatalogue.deep_sound
+#print axioms SourceCatalogue.deep_release
+#print axioms SourceCatalogue.deep_word
+#print axioms SourceCatalogue.no_deep_word_decoder
+#print axioms SourceCatalogue.retained_triple
