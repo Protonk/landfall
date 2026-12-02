@@ -1303,3 +1303,129 @@ open Landfall.LastBit
 #print axioms SourceCatalogue.deep_word
 #print axioms SourceCatalogue.no_deep_word_decoder
 #print axioms SourceCatalogue.retained_triple
+
+#check MarkedLayers.mark_nat
+#check MarkedLayers.mark_reindex
+#check MarkedLayers.layer_eq_iff
+#check MarkedLayers.edge_reindex
+#check MarkedLayers.child_reindex
+#check MarkedLayers.half_shift
+#check MarkedLayers.shared_layers
+#check MarkedLayers.parent_layers_differ
+#check MarkedLayers.parent_attachment
+#check MarkedLayers.observed_edge
+#check MarkedLayers.shared_observation
+
+#print axioms MarkedLayers.mark_nat
+#print axioms MarkedLayers.mark_reindex
+#print axioms MarkedLayers.layer_eq_iff
+#print axioms MarkedLayers.edge_reindex
+#print axioms MarkedLayers.child_reindex
+#print axioms MarkedLayers.half_shift
+#print axioms MarkedLayers.shared_layers
+#print axioms MarkedLayers.parent_layers_differ
+#print axioms MarkedLayers.parent_attachment
+#print axioms MarkedLayers.observed_edge
+#print axioms MarkedLayers.shared_observation
+
+#check RootedTurn.inversion_domain
+#check RootedTurn.inversion_ratio
+#check RootedTurn.beta_semicircle
+#check RootedTurn.beta_turn
+#check RootedTurn.scaled_coordinate
+#check RootedTurn.height_one
+#check RootedTurn.root_values
+#check RootedTurn.observed_endpoints
+#check RootedTurn.observed_ratio
+#check RootedTurn.observed_mass
+#check RootedTurn.normalizer_pos
+#check RootedTurn.turned_weight_eq
+#check RootedTurn.four_ratios
+#check RootedTurn.shared_left_weights
+#check RootedTurn.rooted_event_mass
+
+#print axioms RootedTurn.inversion_domain
+#print axioms RootedTurn.inversion_ratio
+#print axioms RootedTurn.beta_semicircle
+#print axioms RootedTurn.beta_turn
+#print axioms RootedTurn.scaled_coordinate
+#print axioms RootedTurn.height_one
+#print axioms RootedTurn.root_values
+#print axioms RootedTurn.observed_endpoints
+#print axioms RootedTurn.observed_ratio
+#print axioms RootedTurn.observed_mass
+#print axioms RootedTurn.normalizer_pos
+#print axioms RootedTurn.turned_weight_eq
+#print axioms RootedTurn.four_ratios
+#print axioms RootedTurn.shared_left_weights
+#print axioms RootedTurn.rooted_event_mass
+
+#check BoundaryLaw.measurable_translate
+#check BoundaryLaw.measurable_double
+#check BoundaryLaw.measurable_turn
+#check BoundaryLaw.cell_mass_eq
+#check BoundaryLaw.real_line_null
+#check BoundaryLaw.translate_eq_dirac
+#check BoundaryLaw.turn_dirac_infinity
+#check BoundaryLaw.no_common_invariant
+#check BoundaryLaw.no_equivariant_probability
+#check BoundaryLaw.two_atoms_probability
+#check BoundaryLaw.doubling_turn_control
+
+#print axioms BoundaryLaw.measurable_translate
+#print axioms BoundaryLaw.measurable_double
+#print axioms BoundaryLaw.measurable_turn
+#print axioms BoundaryLaw.cell_mass_eq
+#print axioms BoundaryLaw.real_line_null
+#print axioms BoundaryLaw.translate_eq_dirac
+#print axioms BoundaryLaw.turn_dirac_infinity
+#print axioms BoundaryLaw.no_common_invariant
+#print axioms BoundaryLaw.no_equivariant_probability
+#print axioms BoundaryLaw.two_atoms_probability
+#print axioms BoundaryLaw.doubling_turn_control
+
+#check CatalogueControls.deep_segment_any
+#check CatalogueControls.layer_two_entry
+#check CatalogueControls.layer_two_words
+#check CatalogueControls.deep_sound_unrestricted
+#check CatalogueControls.layer_two_triple
+#check CatalogueControls.retained_triple_fails_on_10
+#check CatalogueControls.no_table_retains_on_latest
+#check CatalogueControls.zero_deep_sound
+#check CatalogueControls.zero_deep_triple_fails
+#check CatalogueControls.reference_one
+#check CatalogueControls.gate_one_sound
+#check CatalogueControls.one_pulse_word
+#check CatalogueControls.pair_first_pulse
+#check CatalogueControls.no_one_pulse_decoder
+#check CatalogueControls.five_segment
+#check CatalogueControls.five_reference
+#check CatalogueControls.five_sound
+#check CatalogueControls.five_words_differ
+#check CatalogueControls.mixed_triple_fails
+#check CatalogueControls.mixed_release
+#check CatalogueControls.mixed_sound
+#check CatalogueControls.mixed_triples
+
+#print axioms CatalogueControls.deep_segment_any
+#print axioms CatalogueControls.layer_two_entry
+#print axioms CatalogueControls.layer_two_words
+#print axioms CatalogueControls.deep_sound_unrestricted
+#print axioms CatalogueControls.layer_two_triple
+#print axioms CatalogueControls.retained_triple_fails_on_10
+#print axioms CatalogueControls.no_table_retains_on_latest
+#print axioms CatalogueControls.zero_deep_sound
+#print axioms CatalogueControls.zero_deep_triple_fails
+#print axioms CatalogueControls.reference_one
+#print axioms CatalogueControls.gate_one_sound
+#print axioms CatalogueControls.one_pulse_word
+#print axioms CatalogueControls.pair_first_pulse
+#print axioms CatalogueControls.no_one_pulse_decoder
+#print axioms CatalogueControls.five_segment
+#print axioms CatalogueControls.five_reference
+#print axioms CatalogueControls.five_sound
+#print axioms CatalogueControls.five_words_differ
+#print axioms CatalogueControls.mixed_triple_fails
+#print axioms CatalogueControls.mixed_release
+#print axioms CatalogueControls.mixed_sound
+#print axioms CatalogueControls.mixed_triples

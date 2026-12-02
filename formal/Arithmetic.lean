@@ -38,3 +38,7 @@ import Arithmetic.FreshDraw
 import Arithmetic.DepartureMass
 import Arithmetic.ReleaseReuse
 import Arithmetic.SourceCatalogue
+import Arithmetic.MarkedLayers
+import Arithmetic.RootedTurn
+import Arithmetic.BoundaryLaw
+import Arithmetic.CatalogueControls
