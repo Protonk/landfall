@@ -1429,3 +1429,157 @@ open Landfall.LastBit
 #print axioms CatalogueControls.mixed_release
 #print axioms CatalogueControls.mixed_sound
 #print axioms CatalogueControls.mixed_triples
+
+-- Rooted readings, fitted vertices, and the registered marginal observer.
+#check CoordinateReading.same_releases
+#check CoordinateReading.same_soundness
+#check CoordinateReading.zero_step
+#check CoordinateReading.zero_padding
+#check CoordinateReading.same_mark_iff_padding
+#check CoordinateReading.consistent_iff_padding
+#check CoordinateReading.lifted_iff
+#check CoordinateReading.phase_iff
+#check CoordinateReading.consistent_installation
+#check CoordinateReading.evaluate_dyadic
+#check CoordinateReading.finite_mark_range
+#check CoordinateReading.moveFirst_consistent
+#check CoordinateReading.unarmed_initial
+#check CoordinateReading.moved_tie
+#check FittedMarks.saturated
+#check FittedMarks.cell_errors
+#check FittedMarks.midpoint_loss
+#check FittedMarks.midpoint_discrepancy
+#check FittedMarks.diagonal_sample
+#check FittedMarks.uncovered_right
+#check FittedMarks.optimal_errors
+#check FittedMarks.vertex_readings
+#check FittedMarks.relative_vertices
+#check FittedMarks.relative_midpoints
+#check ReadingControls.accuracy_changes
+#check ReadingControls.probe_fit_changes
+#check AnchoredFit.midpoint_mean
+#check AnchoredFit.midpoint_labels_can_differ
+#check AnchoredFit.capacity_eq
+#check AnchoredFit.necessary
+#check AnchoredFit.tight_cell
+#check AnchoredFit.attain
+#check AnchoredFit.admits_iff
+#check AnchoredFit.least_tolerance
+#check AnchoredFit.placed_vertex
+#check AnchoredFit.placed_midpoint
+#check ThreeCellClock.D_increasing
+#check ThreeCellClock.solution_exists
+#check ThreeCellClock.ratios
+#check ThreeCellClock.unique_partition
+#check ThreeCellClock.minimax
+#check ThreeCellClock.solution_unique
+#check ThreeCellClock.increasing_fitted_vertices
+#check ThreeCellClock.fitted_phases
+#check ThreeCellClock.every_optimal_reading
+#check ThreeCellClock.unequal_outer_arcs
+#check ThreeCellClock.rational_beats_geometric
+#check ClockIdentification.normalized
+#check ClockIdentification.increasing
+#check ClockIdentification.negated_error
+#check ClockIdentification.negated_fit
+#check ClockIdentification.same_partition_tolerances
+#check ClockIdentification.reflected_anchors
+#check ClockIdentification.reflected_vertices
+#check ClockIdentification.halfway
+#check ClockIdentification.signed_grid
+#check ClockIdentification.signed_identifies
+#check HalfGrid.twice_half
+#check HalfGrid.upper_pack
+#check HalfGrid.opposite_answer
+#check HalfGrid.supplies_levels
+#check HalfGrid.reconstructs
+#check HalfGrid.first_designated
+#check HalfGrid.initial_registration
+#check HalfGrid.starting_reports_reconstruct
+#check HalfGrid.settings_count
+#check HalfGrid.distinct_pegs
+#check HalfGrid.complete_word_at_peg
+#check PegWitness.antipodal_tail
+#check PegWitness.first_report
+#check PegWitness.later_reports
+#check PegWitness.omitted_pair
+#check PegWitness.two_cell_laws
+#check PegWitness.peg_lower_bound
+#check PegWitness.different_laws
+#check PegWitness.reconstruction_lower_bound
+#print axioms CoordinateReading.same_releases
+#print axioms CoordinateReading.same_soundness
+#print axioms CoordinateReading.zero_step
+#print axioms CoordinateReading.zero_padding
+#print axioms CoordinateReading.same_mark_iff_padding
+#print axioms CoordinateReading.consistent_iff_padding
+#print axioms CoordinateReading.lifted_iff
+#print axioms CoordinateReading.phase_iff
+#print axioms CoordinateReading.consistent_installation
+#print axioms CoordinateReading.evaluate_dyadic
+#print axioms CoordinateReading.finite_mark_range
+#print axioms CoordinateReading.moveFirst_consistent
+#print axioms CoordinateReading.unarmed_initial
+#print axioms CoordinateReading.moved_tie
+#print axioms FittedMarks.saturated
+#print axioms FittedMarks.cell_errors
+#print axioms FittedMarks.midpoint_loss
+#print axioms FittedMarks.midpoint_discrepancy
+#print axioms FittedMarks.diagonal_sample
+#print axioms FittedMarks.uncovered_right
+#print axioms FittedMarks.optimal_errors
+#print axioms FittedMarks.vertex_readings
+#print axioms FittedMarks.relative_vertices
+#print axioms FittedMarks.relative_midpoints
+#print axioms ReadingControls.accuracy_changes
+#print axioms ReadingControls.probe_fit_changes
+#print axioms AnchoredFit.midpoint_mean
+#print axioms AnchoredFit.midpoint_labels_can_differ
+#print axioms AnchoredFit.capacity_eq
+#print axioms AnchoredFit.necessary
+#print axioms AnchoredFit.tight_cell
+#print axioms AnchoredFit.attain
+#print axioms AnchoredFit.admits_iff
+#print axioms AnchoredFit.least_tolerance
+#print axioms AnchoredFit.placed_vertex
+#print axioms AnchoredFit.placed_midpoint
+#print axioms ThreeCellClock.D_increasing
+#print axioms ThreeCellClock.solution_exists
+#print axioms ThreeCellClock.ratios
+#print axioms ThreeCellClock.unique_partition
+#print axioms ThreeCellClock.minimax
+#print axioms ThreeCellClock.solution_unique
+#print axioms ThreeCellClock.increasing_fitted_vertices
+#print axioms ThreeCellClock.fitted_phases
+#print axioms ThreeCellClock.every_optimal_reading
+#print axioms ThreeCellClock.unequal_outer_arcs
+#print axioms ThreeCellClock.rational_beats_geometric
+#print axioms ClockIdentification.normalized
+#print axioms ClockIdentification.increasing
+#print axioms ClockIdentification.negated_error
+#print axioms ClockIdentification.negated_fit
+#print axioms ClockIdentification.same_partition_tolerances
+#print axioms ClockIdentification.reflected_anchors
+#print axioms ClockIdentification.reflected_vertices
+#print axioms ClockIdentification.halfway
+#print axioms ClockIdentification.signed_grid
+#print axioms ClockIdentification.signed_identifies
+#print axioms HalfGrid.twice_half
+#print axioms HalfGrid.upper_pack
+#print axioms HalfGrid.opposite_answer
+#print axioms HalfGrid.supplies_levels
+#print axioms HalfGrid.reconstructs
+#print axioms HalfGrid.first_designated
+#print axioms HalfGrid.initial_registration
+#print axioms HalfGrid.starting_reports_reconstruct
+#print axioms HalfGrid.settings_count
+#print axioms HalfGrid.distinct_pegs
+#print axioms HalfGrid.complete_word_at_peg
+#print axioms PegWitness.antipodal_tail
+#print axioms PegWitness.first_report
+#print axioms PegWitness.later_reports
+#print axioms PegWitness.omitted_pair
+#print axioms PegWitness.two_cell_laws
+#print axioms PegWitness.peg_lower_bound
+#print axioms PegWitness.different_laws
+#print axioms PegWitness.reconstruction_lower_bound

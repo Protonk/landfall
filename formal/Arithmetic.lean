@@ -42,3 +42,11 @@ import Arithmetic.MarkedLayers
 import Arithmetic.RootedTurn
 import Arithmetic.BoundaryLaw
 import Arithmetic.CatalogueControls
+import Arithmetic.CoordinateReading
+import Arithmetic.FittedMarks
+import Arithmetic.ReadingControls
+import Arithmetic.AnchoredFit
+import Arithmetic.ThreeCellClock
+import Arithmetic.ClockIdentification
+import Arithmetic.HalfGrid
+import Arithmetic.PegWitness
