@@ -72,8 +72,8 @@ theorem combine_piece : read4 (oldEnd/C0) + read4 deltaFactor = read4 (newEnd/C1
   rw [decoded_old,decoded_new,decoded_correction.1]
   ring
 
-private def gate : Release.Gate Bool := fun i _ => if i < 2 then some 3 else none
-private noncomputable def charge : Reader.Charge Bool := fun i _ b =>
+def gate : Release.Gate Bool := fun i _ => if i < 2 then some 3 else none
+noncomputable def charge : Reader.Charge Bool := fun i _ b =>
   read4 (tickFactor i b) - b.toNat * LastBit.spacing i
 
 /-- A zero on this run preserves the actual tie, for any initial bias. -/
@@ -337,7 +337,7 @@ theorem binade_endpoints (P : Finset ℝ) : B P 1 = 0 ∧ B P 2 = 1 := by
 theorem relative_reading (P : Finset ℝ) (x bias : ℝ) :
     (bias+B P x) - (bias+B P 1) = B P x := by rw [(binade_endpoints P).1]; ring
 
-private theorem coarse_midpoint : B {3/2} (5/4) = d0 := by
+theorem coarse_midpoint : B {3/2} (5/4) = d0 := by
   norm_num [B,leftKnot,rightKnot,below,above,Finset.filter_singleton,Finset.min'_pair,chord,blend,d0]
   ring
 

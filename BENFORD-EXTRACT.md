@@ -1,8 +1,8 @@
 # What to extract from benford
 
-One rational register produces a sharp midpoint fit on a supplied partition and sound three-pulse releases on the native histories `1` and `01`. After `01` releases `010`, its measured piece reads `0100` at four pulses. Dido can earn the native `0101` from the same issue if she retained the physical endpoints, or construct a new segment by adding an explicit correction. Which object may place the later mark depends on the chase's commitment. [Original fit](experiments/benford-extract/EXPERIMENT.md) · [Post-release experiment](experiments/benford-extract/REFINEMENT.md)
+One rational register produces a sharp midpoint fit on a supplied partition and sound three-pulse releases on the native histories `1` and `01`. After `01` releases `010`, its measured piece reads `0100` at four pulses. Dido can earn the native `0101` from the same issue if she retained the physical endpoints, or construct a new segment by adding an explicit correction. A later contact can even use the frozen piece as its actual departure if Dido retains the arrival and has time to append a forward correction. [Original fit](experiments/benford-extract/EXPERIMENT.md) · [Post-release experiment](experiments/benford-extract/REFINEMENT.md) · [Timed contact](experiments/benford-extract/RENDEZVOUS.md)
 
-Landfall rooted-clock base `a26a0f693d78ad04c0225db491222b64067d9da1`. The post-release work starts from `cfc31727bd53918869fd14f192675cb892ad20d3` on `benford-extract`. Frozen Protonk/benford source `d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94` in `../benford/`. [Rooted-clock handoff](CHASE-HANDOFF.md) · [Archive README](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/README.md) · [Project synthesis index](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/SYNTHESIS-INDEX.md) · [Literature and internal uplifts](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/UPLIFTS-INDEX.md)
+Landfall rooted-clock base `a26a0f693d78ad04c0225db491222b64067d9da1`. On `benford-extract`, the post-release work starts from `cfc31727bd53918869fd14f192675cb892ad20d3` and the timed-mark experiment from `6593f35cca597966cd7d7e4c2289c567a4bc6b00`. Frozen Protonk/benford source `d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94` in `../benford/`. [Rooted-clock handoff](CHASE-HANDOFF.md) · [Archive README](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/README.md) · [Project synthesis index](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/SYNTHESIS-INDEX.md) · [Literature and internal uplifts](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/UPLIFTS-INDEX.md)
 
 ## The experiment
 
@@ -15,6 +15,12 @@ The gate offers a horizon before either of the first two bits. On `1` it measure
 The new experiment runs `01` once and saves the issued record. One receiver verifies `010` against the identified physical endpoints $1,5/4$ and squares its saved rational remainder to obtain `0101`. Another receiver keeps the issued piece and computes $\delta=\tfrac12\log_2(25/24)$ from the split cell. Adding $\delta$ gives a new represented segment with the native fourth pulse. Using the sharp refined endpoint with the old saved root still gives `0100`. Keeping the old bias *throughout* gives the right displacement and meets the older four-probe tolerance. Its vertex error exceeds the refined optimum. [Trace, references and required operations](experiments/benford-extract/REFINEMENT.md#which-root-was-subtracted)
 
 Scratch Lean proves that every nested refinement preserves `010` at $5/4$ after subtracting that version's actual root. Inserting $5/4$ makes this reading exact at every later refinement that retains the vertex. A frozen piece and a corrected piece still give different three-pulse sums on duplication and different one-pulse readings at the supplied peg $3/16$. Both preserve the two-pulse sum certificate `10`. A later move must specify what Dido retained and what Eve tests. [Stability and decreasing right-half control](experiments/benford-extract/REFINEMENT.md#why-the-extension-is-stable-at-this-endpoint) · [Observation controls](experiments/benford-extract/REFINEMENT.md#which-later-observations-are-certified) · [Owner’s question](OPEN-QUESTIONS.md#the-midpoint-on-01)
+
+## When Eve takes the mark
+
+Fix Eve's outer peg at $T=\log_2(3/2)$ and let the chosen partition supply the motion from $5/4$ to $3/2$. Immediate contact forces the departure $T-r$ for that motion $r$. The original coarse motion requires the frozen mark $d_0$. The physical endpoint ratio requires the native $d_1$. Running a correction on either side of departure gives identical final certificates and different actual arrivals. For this known two-layer gate, the ordinary wire `010` itself identifies the releasing prefix on every finite tape. The extra permission is to use the known producer and its ratio rule. [Receiver and timing witness](experiments/benford-extract/RENDEZVOUS.md#fix-the-meeting-before-choosing-a-midpoint)
+
+There is a continuation that keeps the original departure even when Eve hides her partition. Retain the actual arrival and the peg and append their forward difference **before** the test. Scratch Lean proves this reaches the peg for every nested refinement with a sharp movement budget of $d_1-d_0$. If Dido can choose a departure that still reads `010` and can move in either direction afterwards, the optimal budget falls to $(d_1-d_0)/2$. One pulse selects the correction for the two extremal motions. A genuine intermediate refinement proves one bit insufficient for the whole family. The first-release runner stops before these proposed moves. [Forward construction](experiments/benford-extract/RENDEZVOUS.md#a-forward-correction-from-the-actual-arrival) · [One-pulse limit](experiments/benford-extract/RENDEZVOUS.md#what-one-pulse-buys-and-when) · [Reachable next-tick control](experiments/benford-extract/RENDEZVOUS.md#a-checkpoint-the-tape-actually-visits)
 
 ## What the archive supplied
 
@@ -31,9 +37,11 @@ python3 -B experiments/benford-extract/rational_fit.py
 python3 -B experiments/benford-extract/paired_controls.py
 python3 -B experiments/benford-extract/refinement.py
 python3 -B experiments/benford-extract/test_refinement.py -v
+python3 -B experiments/benford-extract/refined_travel.py
+sh experiments/benford-extract/check-rendezvous.sh
 cd formal
 lake env lean ../experiments/benford-extract/MidpointRelease.lean
 lake env lean -DwarningAsError=true ../experiments/benford-extract/AfterRelease.lean
 ```
 
-All six commands passed, including six exact post-release tests. Both Lean files were checked as scratch against the pinned library. The 726-pair, 59-module replay belongs to the earlier rooted-clock checkpoint. [Checkpoint verification](audits/ROOTED-CLOCK-REPAIR.md#verification)
+All eight checks passed, including the six post-release unit tests and both new exact traces. The shell script builds and kernel-replays three scratch modules against the pinned library. The 726-pair, 59-module replay belongs to the earlier rooted-clock checkpoint. [Scratch build and replay](experiments/benford-extract/check-rendezvous.sh) · [Checkpoint verification](audits/ROOTED-CLOCK-REPAIR.md#verification)
