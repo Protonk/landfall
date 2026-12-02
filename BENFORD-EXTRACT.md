@@ -1,8 +1,8 @@
 # What to extract from benford
 
-One rational register produces a sharp midpoint fit on a supplied partition and sound three-pulse releases on both native histories `1` and `01`. The fourth pulse exposes a conflict between those obligations. [Experiment and derivation](experiments/benford-extract/EXPERIMENT.md)
+One rational register produces a sharp midpoint fit on a supplied partition and sound three-pulse releases on the native histories `1` and `01`. After `01` releases `010`, its measured piece reads `0100` at four pulses. Dido can earn the native `0101` from the same issue if she retained the physical endpoints, or construct a new segment by adding an explicit correction. Which object may place the later mark depends on the chase's commitment. [Original fit](experiments/benford-extract/EXPERIMENT.md) · [Post-release experiment](experiments/benford-extract/REFINEMENT.md)
 
-Landfall base `a26a0f693d78ad04c0225db491222b64067d9da1`. Frozen Protonk/benford source `d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94` in `../benford/`. [Rooted-clock handoff](CHASE-HANDOFF.md) · [Archive README](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/README.md) · [Project synthesis index](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/SYNTHESIS-INDEX.md) · [Literature and internal uplifts](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/UPLIFTS-INDEX.md)
+Landfall rooted-clock base `a26a0f693d78ad04c0225db491222b64067d9da1`. The post-release work starts from `cfc31727bd53918869fd14f192675cb892ad20d3` on `benford-extract`. Frozen Protonk/benford source `d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94` in `../benford/`. [Rooted-clock handoff](CHASE-HANDOFF.md) · [Archive README](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/README.md) · [Project synthesis index](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/SYNTHESIS-INDEX.md) · [Literature and internal uplifts](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/UPLIFTS-INDEX.md)
 
 ## The experiment
 
@@ -10,7 +10,11 @@ Install the vertices $1,3/2,2$. Start a register at $25/24$, a bias computed fro
 
 The gate offers a horizon before either of the first two bits. On `1` it measures from $1$ to $3/2$, and on `01` from $1$ to $5/4$. At four pulses `1` still agrees, but `01` delivers `0100` where native squaring requires `0101`. A single-valued additive midpoint table forces the endpoint displacement to be twice the midpoint displacement. The required four-bit intervals are disjoint after doubling. Scratch Lean proves the three-pulse gate is sound for matching sharp readings and rules out four for **every** matching additive table, even with a common reference shift. [Native gate, correspondence and proofs](experiments/benford-extract/MidpointRelease.lean)
 
-Refine $5/4$ from midpoint to vertex. The native `0101` now extends the promised `010`, but the displacement moves by $\tfrac12\log_2(25/24)$ even after subtracting each run’s own root. Does the original length bind the mark, or do its three promised bits suffice? The partition, reference arithmetic and timing of commitment are still experimental permissions. [Refinement witness](experiments/benford-extract/EXPERIMENT.md#reuse-and-signed-information) · [Owner’s question register](OPEN-QUESTIONS.md#the-midpoint-on-01)
+## After the release
+
+The new experiment runs `01` once and saves the issued record. One receiver verifies `010` against the identified physical endpoints $1,5/4$ and squares its saved rational remainder to obtain `0101`. Another receiver keeps the issued piece and computes $\delta=\tfrac12\log_2(25/24)$ from the split cell. Adding $\delta$ gives a new represented segment with the native fourth pulse. Using the sharp refined endpoint with the old saved root still gives `0100`. Keeping the old bias *throughout* gives the right displacement and meets the older four-probe tolerance. Its vertex error exceeds the refined optimum. [Trace, references and required operations](experiments/benford-extract/REFINEMENT.md#which-root-was-subtracted)
+
+Scratch Lean proves that every nested refinement preserves `010` at $5/4$ after subtracting that version's actual root. Inserting $5/4$ makes this reading exact at every later refinement that retains the vertex. A frozen piece and a corrected piece still give different three-pulse sums on duplication and different one-pulse readings at the supplied peg $3/16$. Both preserve the two-pulse sum certificate `10`. A later move must specify what Dido retained and what Eve tests. [Stability and decreasing right-half control](experiments/benford-extract/REFINEMENT.md#why-the-extension-is-stable-at-this-endpoint) · [Observation controls](experiments/benford-extract/REFINEMENT.md#which-later-observations-are-certified) · [Owner’s question](OPEN-QUESTIONS.md#the-midpoint-on-01)
 
 ## What the archive supplied
 
@@ -20,13 +24,16 @@ Refine $5/4$ from midpoint to vertex. The native `0101` now extends the promised
 
 ## Reproduce
 
-Run from the Landfall root with Python 3.9+ and the pinned Lean dependencies built. The scripts use the standard library and print the probe, release, refinement and pairing witnesses.
+Run from the Landfall root with Python 3.9+ and the pinned Lean dependencies built. The Python programs use the standard library.
 
 ```sh
 python3 -B experiments/benford-extract/rational_fit.py
 python3 -B experiments/benford-extract/paired_controls.py
+python3 -B experiments/benford-extract/refinement.py
+python3 -B experiments/benford-extract/test_refinement.py -v
 cd formal
 lake env lean ../experiments/benford-extract/MidpointRelease.lean
+lake env lean -DwarningAsError=true ../experiments/benford-extract/AfterRelease.lean
 ```
 
-All three commands passed on this branch. The Lean command checks the new scratch file against the built dependencies. The 726-pair, 59-module replay belongs to the earlier checkpoint. [Checkpoint verification](audits/ROOTED-CLOCK-REPAIR.md#verification)
+All six commands passed, including six exact post-release tests. Both Lean files were checked as scratch against the pinned library. The 726-pair, 59-module replay belongs to the earlier rooted-clock checkpoint. [Checkpoint verification](audits/ROOTED-CLOCK-REPAIR.md#verification)

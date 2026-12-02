@@ -11,7 +11,13 @@ Leave the question here with the observation that prompted it and what an answer
 
 ### The midpoint on `01`
 
-**When $5/4$ becomes a vertex, can Eve test a fourth pulse of the displacement Dido originally tied on `01`, or may Dido use the refined reading if it preserves the promised `010`?** A fixed midpoint fit passes three pulses on both `01` and `1`. Requiring four on both histories rules out every single-valued additive midpoint table on $[1,3/2]$. Refinement gives the native fourth bit while changing the tied displacement. The answer determines which record can place the later mark. [Experiment and witnesses](experiments/benford-extract/EXPERIMENT.md#put-those-registers-behind-a-native-gate)
+**When Dido issues `010` on `01`, what may the receiver keep, what may Eve test next, and at which move does the mark bind?** The experiment follows the original release when $5/4$ later becomes a vertex. Three possible rules now have different executable consequences.
+
+- If issuance binds the measured piece, its fourth pulse is zero. With a second copy its three-pulse sum is `100`. A supplied peg $3/16$ gives one registered pulse `0`. Does Eve get either later operation on the delivered length?
+- If issuance binds certified bits about the native displacement between *identified* endpoints, Dido can keep those coordinates and a rational remainder. A later square earns `0101` about the same endpoints. May the receiver use that word for a reference query while the original piece stays available for measurement?
+- If the later mark binds only at placement, may Dido retain the half-cell record and compose the original piece with $\tfrac12\log_2(25/24)$ before then? The combined piece gives `101` on duplication and `1` at the supplied peg. Preserving the original `010` also preserves the two-pulse sum certificate `10`. Permission to use the combined piece in a splice would change that splice's operands. [Trace and alternative receivers](experiments/benford-extract/REFINEMENT.md#three-continuations-from-that-issue) · [Later tests and certificate](experiments/benford-extract/REFINEMENT.md#which-later-observations-are-certified)
+
+The pre-bit tie and the delivery on the armed `1` are specified. An answer would determine whether later reference computation or a separate correction can place the timed mark, and whether the original coarse table must continue to bind across $[1,3/2]$. Requiring its same additive readings on `1` and `01` retains the four-pulse obstruction. [Chronology](CHASE-HANDOFF.md#follow-one-release-on-input-01) · [Original obstruction](experiments/benford-extract/MidpointRelease.lean#L134)
 
 ## Questions for later applications
 
