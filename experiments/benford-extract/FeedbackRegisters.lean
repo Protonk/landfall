@@ -121,7 +121,7 @@ private def above (P : Finset ℚ) := insert 2 (P.filter (5/4≤·))
 def leftVertex (P : Finset ℚ) := (below P).max' (Finset.insert_nonempty ..)
 def rightVertex (P : Finset ℚ) := (above P).min' (Finset.insert_nonempty ..)
 
-private theorem brackets (P : Finset ℚ) :
+theorem brackets (P : Finset ℚ) :
     1 ≤ leftVertex P ∧ leftVertex P ≤ 5/4 ∧ 5/4 ≤ rightVertex P := by
   refine ⟨Finset.le_max' _ _ (Finset.mem_insert_self ..),?_,?_⟩
   · apply Finset.max'_le
@@ -135,7 +135,7 @@ private theorem brackets (P : Finset ℚ) :
     · norm_num
     · exact (Finset.mem_filter.mp mem).2
 
-private theorem actual_chord (P : Finset ℚ) :
+theorem actual_chord (P : Finset ℚ) :
     B (realKnots P) (5/4) = chord (leftVertex P) (rightVertex P) (5/4) := by
   let cast := fun r : ℚ => (r:ℝ)
   have left : insert 1 ((realKnots P).filter (·≤5/4)) = (below P).image cast := by

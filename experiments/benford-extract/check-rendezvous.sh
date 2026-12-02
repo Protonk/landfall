@@ -7,11 +7,12 @@ exec lake env sh -eu -c '
   objects="$PWD/.lake/build/benford-extract"
   mkdir -p "$objects"
   export LEAN_PATH="$objects:$LEAN_PATH"
-  modules="AfterRelease Rendezvous RefinedTravel FeedbackRange ReportDeadline PulseFeedback FeedbackRegisters"
+  modules="AfterRelease Rendezvous RefinedTravel FeedbackRange ReportDeadline PulseFeedback FeedbackRegisters ContactCriterion SymbolicMotion PrefixContact ActuatorContact"
   for module in $modules; do
     lean -DwarningAsError=true -R "$src" -o "$objects/$module.olean" "$src/$module.lean"
   done
   leanchecker -v $modules
   lean -DwarningAsError=true --run "$src/RendezvousTrace.lean"
   lean -DwarningAsError=true --run "$src/FeedbackTrace.lean"
+  lean -DwarningAsError=true --run "$src/ContactTrace.lean"
 '

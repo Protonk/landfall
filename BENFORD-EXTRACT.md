@@ -28,6 +28,10 @@ Before Eve chooses a motion, Dido can double the measured `01` register to obtai
 
 For a pulse deadline the answer changes. A constant advance of $1/128$ earns the five-pulse target word, including on a run that overshoots. No common rotation guarantees six pulses. For any announced finite horizon, the new receiver requests enough gap pulses to select a dyadic advance from below. Its depth comes from squaring the measured peg. Lean checks the actual issue, motion, report, correction and scored result for every finite rational refinement retaining $3/2$. The experiment grants a stationary observation interval and time to apply the selected rotation. [Finite protocol and exact controls](experiments/benford-extract/FEEDBACK.md#the-finite-report-continuation) · [Score order](experiments/benford-extract/FEEDBACK.md#a-scoring-event-on-one-run)
 
+## What exact contact requires
+
+The continuation from `0a0741df993953b2c382e0a999f5a5517e2bb677` fixes the same issue and varies the verdict and the permitted action. For a terminal translation, executions with the same observation must require the same rotation modulo one, and the actuator must be able to supply it. The two rational knots bracketing $5/4$ suffice. Sending them from the installation that moved the marker lets a fixed receiver decode the exact logarithmic correction. Each binary message is finite and self-delimiting. A receiver that stops on ordinary gap pulses alone misses some rational refinement, even with no uniform limit on how many pulses it may read. If crossing a stationary peg counts, the fixed sweep of length $\delta$ succeeds without a report. [Proofs, transfers and separating executions](experiments/benford-extract/EXACT-CONTACT-INTERFACES.md) · [What the chase must specify](OPEN-QUESTIONS.md#the-midpoint-on-01)
+
 ## What the archive supplied
 
 - **Full state before projection.** CIRCLES C7 and D3 and the ensemble synthesis explain why addition needs magnitude information discarded by a mantissa. In the archive’s example $1$ and $10$ have the same decimal phase, and adding one separates them. Its walker stores a float64 log-mantissa, int32 decade and sign, freezes or snaps at extreme relative scales, and resets exact cancellation to the signed increment. The Landfall register is a new exact construction. It uses base two, where doubling makes a whole turn. [CIRCLES C7 and D3](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/uplifts/CIRCLES-UPLIFT.md#L31-L84) · [Full-state synthesis](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/synthesis/substrate/THE-ENSEMBLE.md#L92-L123) · [Base dependence](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/synthesis/substrate/BASE-DEPENDENCE.md#L271-L289) · [Walker kernel](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/sim/_lib/walkers/bs1k.py#L142-L205) · [Kernel tests](https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/sim/tests/primitives/test_bs1k.py#L106-L159)
@@ -46,10 +50,12 @@ python3 -B experiments/benford-extract/test_refinement.py -v
 python3 -B experiments/benford-extract/refined_travel.py
 python3 -B experiments/benford-extract/pulse_feedback.py
 python3 -B experiments/benford-extract/test_pulse_feedback.py -v
+python3 -B experiments/benford-extract/contact_interfaces.py
+python3 -B experiments/benford-extract/test_contact_interfaces.py -v
 sh experiments/benford-extract/check-rendezvous.sh
 cd formal
 lake env lean ../experiments/benford-extract/MidpointRelease.lean
 lake env lean -DwarningAsError=true ../experiments/benford-extract/AfterRelease.lean
 ```
 
-All ten checks passed, including six original post-release unit tests and seven feedback tests. The shell script builds and kernel-replays seven scratch modules against the pinned library and executes both Lean traces. The 726-pair, 59-module replay belongs to the earlier rooted-clock checkpoint. [Scratch build and replay](experiments/benford-extract/check-rendezvous.sh) · [Checkpoint verification](audits/ROOTED-CLOCK-REPAIR.md#verification)
+All twelve checks passed, including six post-release tests, seven feedback tests and eight exact-contact interface tests. The shell script builds and kernel-replays eleven scratch modules against the pinned library and executes three Lean traces. The 726-pair, 59-module replay belongs to the earlier rooted-clock checkpoint. [Scratch build and replay](experiments/benford-extract/check-rendezvous.sh) · [Checkpoint verification](audits/ROOTED-CLOCK-REPAIR.md#verification)
