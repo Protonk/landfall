@@ -62,6 +62,8 @@ The first unresolved event is the tick when Eve takes the intermediate point. Ca
 
 ## Reproduce
 
+The follow-up constructs the numerical peg by doubling the issued piece, accounts for the observer separately from the actuator, and tests a correction driven solely by a finite word. The interval of required corrections and the five- and six-pulse controls are proved for the same frozen departure. [Feedback after the right motion](FEEDBACK.md)
+
 From the Landfall root with the pinned dependencies built, run
 
 ```sh
@@ -69,4 +71,4 @@ sh experiments/benford-extract/check-rendezvous.sh
 python3 -B experiments/benford-extract/refined_travel.py
 ```
 
-The script compiles `AfterRelease.lean`, `Rendezvous.lean` and `RefinedTravel.lean` with warnings as errors, kernel-replays the three compiled modules, and runs the rational Lean trace. The continuation, both optimal budgets and the one-bit impossibility each report `propext`, `Classical.choice` and `Quot.sound`. The reviewable `.olean` files are in `formal/.lake/build/benford-extract/`. The Python command exercises the same post-departure intervals in the rational register. This scratch pass starts at Landfall `6593f35cca597966cd7d7e4c2289c567a4bc6b00` with Lean `4.33.1` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The earlier 726-pair inventory covers the audited library. [Build and replay](check-rendezvous.sh) · [Lean trace](RendezvousTrace.lean) · [Earlier experiment commands](../../BENFORD-EXTRACT.md#reproduce)
+At the rendezvous checkpoint the script compiled `AfterRelease.lean`, `Rendezvous.lean` and `RefinedTravel.lean` with warnings as errors, kernel-replayed those three modules, and ran the rational Lean trace. The current script includes the subsequent feedback proofs and trace. The continuation, both optimal budgets and the one-bit impossibility each report `propext`, `Classical.choice` and `Quot.sound`. The reviewable `.olean` files are in `formal/.lake/build/benford-extract/`. The Python command exercises the same post-departure intervals in the rational register. This scratch pass starts at Landfall `6593f35cca597966cd7d7e4c2289c567a4bc6b00` with Lean `4.33.1` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The earlier 726-pair inventory covers the audited library. [Build and replay](check-rendezvous.sh) · [Lean trace](RendezvousTrace.lean) · [Branch reproduction commands](../../BENFORD-EXTRACT.md#reproduce)
