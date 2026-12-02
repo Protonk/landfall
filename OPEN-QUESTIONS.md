@@ -9,6 +9,10 @@ Leave the question here with the observation that prompted it and what an answer
 - **Which sum can Eve test, and when is the request known?** Two original `01` deliveries add to a length reading `11`, while the catalogue gives native sum word `10`. Must Dido form the next mark from the committed pieces, or can a computed reference supply it? Can Eve choose arbitrarily many copies after installation, and what growth in counts or exact arithmetic may the receiver use? [Alternative receivers](CHASE-HANDOFF.md#later-uses-of-that-piece) · [The repetition doubt](ABYSSAL-DOUBTS.md#which-numerical-commitment-can-a-later-move-test)
 - **What counts as catching Eve through all depths?** Does exhibiting a compatible history suffice? Is success judged on the realized history, on every legal continuation, by a probability under a specified law, or by a completion signal from readable state? Which criterion supplies Dido’s marks and their clock? [Where Dido needs a timed mark](CHASE-HANDOFF.md#where-dido-needs-a-timed-mark)
 
+### The midpoint on `01`
+
+**When $5/4$ becomes a vertex, can Eve test a fourth pulse of the displacement Dido originally tied on `01`, or may Dido use the refined reading if it preserves the promised `010`?** A fixed midpoint fit passes three pulses on both `01` and `1`. Requiring four on both histories rules out every single-valued additive midpoint table on $[1,3/2]$. Refinement gives the native fourth bit while changing the tied displacement. The answer determines which record can place the later mark. [Experiment and witnesses](experiments/benford-extract/EXPERIMENT.md#put-those-registers-behind-a-native-gate)
+
 ## Questions for later applications
 
 - Does the rooted chase serve the intended application, or must it survive a change of root? Which legal computation would supply one normalized, countably additive law invariant under translation and the turn, on the boundary or on an observer space with a measurable equivariant endpoint? [§6 and the missing implication](LANDFALL-LEAN-PLAN.md#6-bring-the-rooted-chase-back-to-the-tiling)
