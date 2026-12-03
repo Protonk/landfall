@@ -5,9 +5,8 @@ Run from the repository root with Python 3.9+:
     python3 -B experiments/counting-extract/carry_clock.py
 
 Eve multiplies a coordinate on [1, 2) by 3/2 and halves it when it leaves. The
-positions and halvings are exact rationals and integers. No logarithm is used
-to produce them. Floating point appears only in the final table of long-run
-mean squares, which is labelled as such.
+positions, halvings, stride brackets and register comparisons use exact
+arithmetic. Decimal displays and the final long-run simulation use floating point.
 """
 
 import math
@@ -16,7 +15,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benford-extract"))
-from rational_fit import MidpointFit, Reading, native_word  # noqa: E402
+from rational_fit import MidpointFit, Reading, first_release, native_word  # noqa: E402
 
 FACTOR = Q(3, 2)
 PINNED_FIRST = [7, 17, 53, 94, None, 17, None]  # recorded from the first exact run
@@ -120,7 +119,8 @@ def main():
 
     # A finite window does not rank readings by the sum of squares.
     four = sum(s * s for s in affine_strides[:4])
-    assert four == Q(5289, 4096) and float(four) < 4 * math.log2(1.5) ** 2 - 0.07
+    assert four == Q(5289, 4096)
+    assert FACTOR**12 > 2**7 and four < 4 * Q(7, 12)**2
     print("affine sum of squares over four ticks: %s, below the logarithm's %.6f"
           % (four, 4 * math.log2(1.5) ** 2))
 
@@ -131,11 +131,18 @@ def main():
 
     # The midpoint-fit installation with one split at 3/2, read at native addresses.
     fit = MidpointFit([1, Q(3, 2), 2])
-    at = [installed_reading(fit, positions[k]) for k in range(3)]
-    assert (at[0].power, at[0].scale) == (1, 4)
-    assert at[1].at_scale(4) == Q(81, 16) and at[2].at_scale(4) == Q(3, 2)
-    first_stride = at[1].minus(at[0])
-    second_stride = plus(at[2].minus(at[1]), turn(4))
+    issue = first_release(fit, "1", 3)
+    assert issue is not None and issue.first == fit.root and issue.last.x == positions[1]
+    assert first_release(fit, "001", 3) is None
+    cursor = fit.root
+    for layer, bit in enumerate("001"):
+        cursor = fit.native_tick(cursor, layer, bit)
+    assert cursor.x == positions[2] and fit.root.reading == Reading(Q(25, 24), 4)
+    at_001 = cursor.reading.minus(fit.root.reading)
+    assert at_001 == installed_reading(fit, positions[2])
+    assert at_001.at_scale(4) == Q(3, 2)
+    first_stride = issue.measured()
+    second_stride = plus(at_001.minus(first_stride), turn(4))
     assert first_stride.at_scale(4) == Q(81, 16)
     assert second_stride.at_scale(4) == Q(128, 27)
     witness = first_stride.minus(second_stride)
@@ -144,9 +151,9 @@ def main():
     print("  difference (2187/2048 @ 4), about %.6f turn" % (math.log2(2187 / 2048) / 4))
 
     # The same comparison in release form: two copies of the piece on input 1
-    # against one turn and the piece from the root to 9/8.
+    # against one turn and the root-relative cursor reading at 9/8.
     doubled = plus(first_stride, first_stride)
-    assert doubled.minus(plus(turn(4), at[2])).at_scale(4) == Q(2187, 2048)
+    assert doubled.minus(plus(turn(4), at_001)).at_scale(4) == Q(2187, 2048)
 
     # A release tied away from the root. Arm the gate only after the first bit.
     # On input 11 the tie is at 3/2 and the reference squares 7/6.
