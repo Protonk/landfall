@@ -11,7 +11,9 @@ Leave the question here with the observation that prompted it and what an answer
 
 ### What may consume the digit kept at `011`?
 
-**Which legal move, if any, requires Dido to use Alice’s `0` from `011` as the first digit of the logarithm at a value Eve still gets to choose? When is that entry scored, and can Alice’s reply to the new prefix count?** If Dido keeps $11/8$ with the digit, Eve’s `1` leaves the historical answer correct and certifies `1` on the new cell. Two zeros keep the same point and certify `0`. A score on the old entry would bind Alice before Eve’s choice. A fresh reply would pass on both branches. Requiring eventual issuance on the path to $\sqrt2$ would be a further decision. [Exact play and boundary control](POINT-VS-CONTINUATION.md)
+**Provisional owner answer.** Dido keeps the `0` about $11/8$. Alice’s fresh reply counts for a new point. A continuation promise has to be issued separately, and at `011` the uniform answer is `?`. Scoring the old digit against a later point would change the subject. An issued piece keeps its identity when a new point answer is computed. [Exact play and boundary control](POINT-VS-CONTINUATION.md)
+
+**Does catching Eve use the displacement measured from that very mark, and what move applies it to the marker?** In the proposed five-bit test on `01100`, tying $14/32$ makes the correct arrival cell unreachable by any update in the correct displacement cell. Tying the interior mark $59/128$ on the actual prefix permits a $5/256$ update satisfying both reports. This settles the numerical extension for the displayed play. Identifying an operation on the marker would determine whether that extension can serve a scored encounter. [The two measurements](EXTENDING-THE-READING.md#measure-from-the-mark-dido-tied)
 
 ### The midpoint on `01`
 

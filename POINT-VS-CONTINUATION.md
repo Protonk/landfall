@@ -1,6 +1,6 @@
 # What did Dido retain at `011`?
 
-**When Dido retains Alice’s `0` at `011`, does it belong to the identified point $11/8$, or must it remain correct whatever Eve writes next?** The point answer is already correct. Eve can make a continuation answer of `0` fail with her very next bit.
+**When Dido retains Alice’s `0` at `011`, does it belong to the identified point $11/8$, or must it remain correct whatever Eve writes next?** The owner’s provisional answer is that it belongs to $11/8$. Dido keeps that assertion with its subject. Alice’s fresh reply counts at the next point. A promise for every continuation must be issued as such, and at `011` its answer is `?`. [Owner’s answer](OPEN-QUESTIONS.md#what-may-consume-the-digit-kept-at-011)
 
 ## One bit at a time
 
@@ -37,7 +37,7 @@ On the original `01` run the gate offers two pulses after `0`. Dido ties Alice�
 
 In one proposed test Dido receives just $(11/8,0)$ and one more input bit `1`, with instructions to **advance the point**. From `011` she should reach $23/16$ and report `1`. From `01100` she should reach $89/64$ at `011001` and report `0`, since $89/64<45/32<\sqrt2$. The same record and next bit require different replies. Alice already keeps the depth $n$ needed to add $2^{-(n+1)}$ on that move.
 
-In a second proposal the scorer must **use the digit already kept at `011`** for the branch Eve next chooses. An old `0` loses on `0111`. An old `1` loses on `01100`, with Alice getting her ordinary turn between the zeros. Both verdicts are visible at finite prefixes. If a fresh reply may serve, one fixed program can pass both tests and Dido can keep the original point answer. Retaining the subject explains the apparent revision. A chase rule would have to identify the move that uses the earlier digit for the unresolved continuation. [Question for the owner](OPEN-QUESTIONS.md#what-may-consume-the-digit-kept-at-011)
+Scoring the digit from `011` on Eve’s later choice would change its subject. The owner settled this point for the present investigation. A different commitment is possible when Dido has actually tied a mark. On `01100` followed by `1` a fresh five-bit point answer can be correct even when the displacement from the old mark misses its own five-bit target. The follow-up traces who has the scale and gives a numerical update that passes both checks. [Extending a retained reading](EXTENDING-THE-READING.md)
 
 ## Sources and checks
 
