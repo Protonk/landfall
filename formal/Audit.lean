@@ -1583,3 +1583,52 @@ open Landfall.LastBit
 #print axioms PegWitness.peg_lower_bound
 #print axioms PegWitness.different_laws
 #print axioms PegWitness.reconstruction_lower_bound
+
+-- Rational grid endpoints, signed command counts, forward travel, and dyadic approximation.
+#check RotationGrid.turn
+#check RotationGrid.grid
+#check RotationGrid.mem_iff_residue
+#check RotationGrid.mem_iff_integer
+#check RotationGrid.card_grid
+#check RotationGrid.mem_iff_nsmul
+#check RotationGrid.mem_iff_den_dvd
+#check RotationGrid.grid_le_iff
+#check RotationGrid.grid_inf
+#check RotationGrid.signedCounts
+#check RotationGrid.signed_lift
+#check RotationGrid.grid_sup
+#check RotationGrid.grid_add
+#check RotationGrid.union_grid
+#check RotationGrid.mem_union_iff_rational
+#check RotationGrid.inverse_by_repetition
+#check RotationGrid.eighths_twelfths
+#check RotationGrid.twenty_fourth_outside
+#check RotationGrid.signed_example
+#check RotationGrid.forward_example
+#check RotationGrid.third_not_dyadic
+#check RotationGrid.thirds
+#check RotationGrid.dyadic_approximation
+
+#print axioms RotationGrid.turn
+#print axioms RotationGrid.grid
+#print axioms RotationGrid.mem_iff_residue
+#print axioms RotationGrid.mem_iff_integer
+#print axioms RotationGrid.card_grid
+#print axioms RotationGrid.mem_iff_nsmul
+#print axioms RotationGrid.mem_iff_den_dvd
+#print axioms RotationGrid.grid_le_iff
+#print axioms RotationGrid.grid_inf
+#print axioms RotationGrid.signedCounts
+#print axioms RotationGrid.signed_lift
+#print axioms RotationGrid.grid_sup
+#print axioms RotationGrid.grid_add
+#print axioms RotationGrid.union_grid
+#print axioms RotationGrid.mem_union_iff_rational
+#print axioms RotationGrid.inverse_by_repetition
+#print axioms RotationGrid.eighths_twelfths
+#print axioms RotationGrid.twenty_fourth_outside
+#print axioms RotationGrid.signed_example
+#print axioms RotationGrid.forward_example
+#print axioms RotationGrid.third_not_dyadic
+#print axioms RotationGrid.thirds
+#print axioms RotationGrid.dyadic_approximation

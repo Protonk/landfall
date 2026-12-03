@@ -18,6 +18,14 @@ class IssuedOrbit(unittest.TestCase):
         for count in range(2, 101):
             with self.subTest(count=count):
                 cert = gap_certificate(step, count)
+                self.assertEqual((cert.step, cert.count), (step, count))
+                a, b = cert.lower.as_integer_ratio()
+                c, d = cert.upper.as_integer_ratio()
+                self.assertEqual(cert.determinant, 1)
+                self.assertLess(max(b, d), count)
+                self.assertGreaterEqual(b + d, count)
+                self.assertGreater(step.power**b, turn**a)
+                self.assertLess(step.power**d, turn**c)
                 points = sorted_endpoints(step, count)
                 histogram = Counter()
                 for (x, k), (y, j) in zip(points, points[1:] + [(turn, 0)]):
@@ -36,6 +44,14 @@ class IssuedOrbit(unittest.TestCase):
         target = peg.minus(arrival).power
         self.assertEqual(target, Q(625, 576))
         turn = 2**step.scale
+        cert = gap_certificate(step, 100)
+        self.assertEqual((cert.comparisons, cert.lower, cert.upper),
+                         (9, Q(19, 65), Q(12, 41)))
+        self.assertEqual([n for _, n in cert.gaps()], [35, 59, 6])
+        largest = max(power for power, n in cert.gaps() if n)
+        self.assertEqual(largest, step.power**24 / turn**7)
+        self.assertLess(largest**32, turn)
+        self.assertGreater(largest**64, turn)
         points = sorted_endpoints(step, 100)
         (lo, i), (hi, j) = target_bracket(points, target, turn)
         self.assertEqual((i, j), (24, 89))
@@ -61,6 +77,8 @@ class IssuedOrbit(unittest.TestCase):
     def test_repeated_third(self):
         third = Reading(Q(2), 3)
         self.assertEqual(sorted_endpoints(third, 3), [(1, 0), (2, 1), (4, 2)])
+        cert = gap_certificate(third, 3)
+        self.assertEqual([cert.successor(k) for k in range(3)], [1, 2, 0])
         self.assertEqual(sorted_endpoints(third, 4)[1], (1, 3))
         with self.assertRaisesRegex(ValueError, "repeats"):
             gap_certificate(third, 4)
@@ -76,6 +94,9 @@ class ArchiveControls(unittest.TestCase):
         self.assertEqual({(x+y) % 1 for x, y in product(eighths, twelfths)}, grid(24))
         self.assertNotIn(Q(1, 24), eighths | twelfths)
         self.assertEqual(Q(1, 8) - Q(1, 12), Q(1, 24))
+        travel = sum([Q(1, 8)] + [Q(1, 12)] * 11)
+        self.assertEqual(travel, Q(25, 24))
+        self.assertEqual(travel % 1, Q(1, 24))
         self.assertNotIn(Q(1, 3), eighths)
         self.assertIn(Q(1, 3), twelfths)
 
