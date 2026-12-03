@@ -9,6 +9,10 @@ Leave the question here with the observation that prompted it and what an answer
 - **Which sum can Eve test, and when is the request known?** Two original `01` deliveries add to a length reading `11`, while the catalogue gives native sum word `10`. Must Dido form the next mark from the committed pieces, or can a computed reference supply it? Can Eve choose arbitrarily many copies after installation, and what growth in counts or exact arithmetic may the receiver use? [Alternative receivers](CHASE-HANDOFF.md#later-uses-of-that-piece) · [The repetition doubt](ABYSSAL-DOUBTS.md#which-numerical-commitment-can-a-later-move-test)
 - **What counts as catching Eve through all depths?** Does exhibiting a compatible history suffice? Is success judged on the realized history, on every legal continuation, by a probability under a specified law, or by a completion signal from readable state? Which criterion supplies Dido’s marks and their clock? [Where Dido needs a timed mark](CHASE-HANDOFF.md#where-dido-needs-a-timed-mark)
 
+### What may consume the digit kept at `011`?
+
+**Which legal move, if any, requires Dido to use Alice’s `0` from `011` as the first digit of the logarithm at a value Eve still gets to choose? When is that entry scored, and can Alice’s reply to the new prefix count?** If Dido keeps $11/8$ with the digit, Eve’s `1` leaves the historical answer correct and certifies `1` on the new cell. Two zeros keep the same point and certify `0`. A score on the old entry would bind Alice before Eve’s choice. A fresh reply would pass on both branches. Requiring eventual issuance on the path to $\sqrt2$ would be a further decision. [Exact play and boundary control](POINT-VS-CONTINUATION.md)
+
 ### The midpoint on `01`
 
 **When Dido issues `010` on `01`, what may the receiver keep, what may Eve test next, and at which move does the mark bind?** The experiment follows the original release when $5/4$ later becomes a vertex. Three possible rules now have different executable consequences.
