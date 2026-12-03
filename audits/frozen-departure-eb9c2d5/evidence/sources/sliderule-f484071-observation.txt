@@ -1,0 +1,8 @@
+# SlideRule f484071d8f1e3323ba36beec2e19222b0e84bef8 landfall/LANDFALL.md lines 148-154
+148: The demon wins if it can do two things, chained. First: establish an information asymmetry across the boundary between the absolutely continuous class and the singular class. Second: aggregate what it learns. Without asymmetry there is nothing to exploit. With asymmetry but without aggregation, the demon knows something it cannot use.
+149: 
+150: *Phase 1.* The demon generates a smooth hallucination ε̃: a function on [0,1] with the right general shape and the right first few Fourier modes. The hallucination is absolutely continuous. It lives on the smooth continent. Its generation cost is O(1) — independent of precision, independent of the depth of the tree.
+151: 
+152: *Phase 2.* The demon feeds ε̃ into a process that interacts with ε. Not a comparison — the demon does not ask "how far is ε̃ from ε?" That question costs as much as computing ε. Instead, the process performs its own work: rounding, correction, evaluation — whatever engages with log₂ at the points where it must. The cost of the response is borne by the process, not by the demon.
+153: 
+154: *Phase 3.* The demon reads the response. Not the full computation — a partial, noisy, stochastic reading. On which side of a rounding boundary did the evaluation fall? Which narrow passage was threaded, and in which direction? One bit, a few bits, recovered at cost O(n). The demon is eavesdropping, not recomputing.

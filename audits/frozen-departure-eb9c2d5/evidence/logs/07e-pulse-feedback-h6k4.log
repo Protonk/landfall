@@ -1,0 +1,7 @@
+issue=010, peg=81/16 at scale 4, target=100101, clearance witness=10010101, h=8
+t=1, gap report=00000000, rotate 0/256, score=100101, contact=True, at or below=True
+t=9/8, gap report=00000100, rotate 4/256, score=100101, contact=False, at or below=True
+t=7/6, gap report=00000101, rotate 5/256, score=100101, contact=False, at or below=True
+t=19/16, gap report=00000101, rotate 5/256, score=100101, contact=False, at or below=True
+t=5/4, gap report=00000111, rotate 7/256, score=100101, contact=False, at or below=True
+score before correction=100011, later position=100101, original piece=0100

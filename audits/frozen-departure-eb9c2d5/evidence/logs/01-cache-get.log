@@ -1,0 +1,31 @@
+✔ [4/26] Built Cache.Cli (373ms)
+✔ [5/26] Built Cache.Lean (413ms)
+✔ [6/26] Built Cache.Infra (409ms)
+✔ [7/26] Built Cache.Cli:c.o (190ms)
+✔ [8/26] Built Cache.Lean:c.o (150ms)
+✔ [9/26] Built Cache.Infra:c.o (141ms)
+✔ [10/26] Built Batteries.Tactic.OpenPrivate (619ms)
+✔ [11/26] Built Batteries.Tactic.OpenPrivate:c.o (439ms)
+✔ [12/26] Built Cache.IO (606ms)
+✔ [13/26] Built Cache.Hashing (382ms)
+✔ [14/26] Built Cache.IO:c.o (539ms)
+✔ [15/26] Built Cache.Hashing:c.o (157ms)
+✔ [16/26] Built Cache.Requests (751ms)
+✔ [17/26] Built Cache.Marker (304ms)
+✔ [18/26] Built Cache.Marker:c.o (53ms)
+✔ [19/26] Built Cache.Query (330ms)
+✔ [20/26] Built Cache.Query:c.o (111ms)
+✔ [21/26] Built Cache.Warning (321ms)
+✔ [22/26] Built Cache.Requests:c.o (935ms)
+✔ [23/26] Built Cache.Warning:c.o (99ms)
+✔ [24/26] Built Cache.Main (484ms)
+✔ [25/26] Built Cache.Main:c.o (329ms)
+ℹ [26/26] Built cache:exe (1.0s)
+info: stderr:
+ld64.lld: warning: directory not found for option -L/usr/local/lib
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 2170 already-cached file(s) (1 already decompressed)
+Attempting to download 1 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+uncaught exception: operation not permitted (error code: 1)
+  file: /Users/raccoon/.cache/mathlib/curl.cfg

@@ -1,0 +1,11 @@
+test_cell_ratio_recovery_and_rejected_updates (__main__.AfterRelease) ... ok
+test_issued_and_transported_registers (__main__.AfterRelease) ... ok
+test_later_observations_and_join (__main__.AfterRelease) ... ok
+test_native_extension_justifies_same_target (__main__.AfterRelease) ... ok
+test_nested_root_readings_and_right_half (__main__.AfterRelease) ... ok
+test_old_bias_on_every_refined_probe (__main__.AfterRelease) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

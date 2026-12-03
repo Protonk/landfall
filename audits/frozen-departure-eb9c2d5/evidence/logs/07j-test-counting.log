@@ -1,0 +1,13 @@
+test_first_vertical_repeat_away_from_half (__main__.ArchiveControls) ... ok
+test_grid_intersection_and_composition (__main__.ArchiveControls) ... ok
+test_integer_midpoint_raster (__main__.ArchiveControls) ... ok
+test_triangle_fixed_square_rotated (__main__.ArchiveControls) ... ok
+test_bracket_for_the_actual_peg (__main__.IssuedOrbit) ... ok
+test_neighbours_and_multiplicities (__main__.IssuedOrbit) ... ok
+test_one_dyadic_traversal (__main__.IssuedOrbit) ... ok
+test_repeated_third (__main__.IssuedOrbit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.050s
+
+OK

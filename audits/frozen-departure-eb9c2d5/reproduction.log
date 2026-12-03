@@ -1,0 +1,40 @@
+Producer reproduction at eb9c2d59410d7de29d8f8074ed598f6b012f34be, 2026-12-03 UTC.
+The detached checkout started clean. The installed Lake packages matched lake-manifest.json.
+Only the pinned package trees and their dependency caches were reused. The Landfall build products were made in this checkout.
+
+Working directory: /private/tmp/berman-closeout.gmzt58TN/repro/formal
+Command: lake build
+Exit: 0
+Last output: Build completed successfully (2248 jobs).
+
+Working directory: /private/tmp/berman-closeout.gmzt58TN/repro
+Command: sh experiments/benford-extract/check-rendezvous.sh
+Exit: 0
+Recompiled and replayed eleven experiment modules, then ran three traces.
+
+Working directory: /private/tmp/berman-closeout.gmzt58TN/repro
+Command: sh experiments/counting-extract/check-rotation.sh
+Started: 2026-12-03T15:57:01.591100+00:00
+Elapsed: 6.615 s
+Exit: 0
+Compiled and replayed IssuedRotation.
+
+Working directory: /private/tmp/berman-closeout.gmzt58TN/repro
+Command: sh /private/tmp/berman-closeout.gmzt58TN/frozen-departure-eb9c2d5/evidence/scripts/check_scratch.sh /private/tmp/berman-closeout.gmzt58TN/repro /private/tmp/berman-closeout.gmzt58TN/frozen-departure-eb9c2d5/evidence/scratch FrozenDeparture
+Started: 2026-12-03T15:57:08.206138+00:00
+Elapsed: 5.797 s
+Exit: 0
+Compiled with warnings as errors. All 24 printed declarations match the scratch source in order; each reports only propext, Classical.choice, Quot.sound. leanchecker replayed FrozenDeparture.
+Complete output matches evidence/logs/09-scratch-frozen-departure.log byte for byte.
+Output SHA-256: 271c98f9c0ede6e4108b8afec27c6d1fdb977a625962f28276f4bb0f3349b202
+
+Working directory: /private/tmp/berman-closeout.gmzt58TN/repro
+Command: python3 -B /private/tmp/berman-closeout.gmzt58TN/frozen-departure-eb9c2d5/evidence/scripts/frozen_departure_trace.py /private/tmp/berman-closeout.gmzt58TN/repro
+Started: 2026-12-03T15:57:14.000721+00:00
+Elapsed: 32.911 s
+Exit: 0
+Trace sections A–G completed. All assertions passed.
+Complete output matches evidence/logs/10-frozen-departure-trace.log byte for byte.
+Output SHA-256: 8885056b93f28e649ec48b43dc20ceea1cb94a0143ba199e5d501652bfd2d3fd
+
+Inventory cross-check: paired_names.py on the pinned formal/Audit.lean and the preserved first-sitting inventory log returned 749 paired declarations. Its complete output matched evidence/logs/03b-paired-names-and-axioms.txt. The full maintained inventory and replay logs are from the first sitting.

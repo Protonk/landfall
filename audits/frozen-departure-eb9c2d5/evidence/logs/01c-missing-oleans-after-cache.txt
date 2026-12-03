@@ -1,0 +1,7 @@
+modules in closure by top-level name: {'ActuatorContact': 1, 'Aesop': 132, 'AfterRelease': 1, 'Arithmetic': 60, 'Batteries': 62, 'ContactCriterion': 1, 'FeedbackRange': 1, 'FeedbackRegisters': 1, 'ImportGraph': 4, 'Mathlib': 1815, 'PrefixContact': 1, 'PulseFeedback': 1, 'Qq': 14, 'RefinedTravel': 1, 'Rendezvous': 1, 'ReportDeadline': 1, 'SymbolicMotion': 1}
+unresolved non-core imports: ['statements']
+missing .olean count: 64
+  missing: Mathlib.Data.PNat.Prime
+  missing: Mathlib.NumberTheory.Padics.PadicVal.Basic
+  missing: Mathlib.Topology.Algebra.Group.SubmonoidClosure
+  missing: Mathlib.Topology.Instances.AddCircle.DenseSubgroup

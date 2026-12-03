@@ -1,0 +1,12 @@
+label: 01-cache-get
+command: lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.MeasureTheory.Measure.Dirac Mathlib.MeasureTheory.Constructions.BorelSpace.Real Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime
+workdir: /Users/raccoon/Desktop/Math/landfall-episode-01/formal
+revision: eb9c2d59410d7de29d8f8074ed598f6b012f34be
+git_status_short_lines: 0
+LEAN_NUM_THREADS: <unset>
+ulimit_n_soft: 1048576
+start_utc: 2026-12-03T03:00:31Z
+end_utc: 2026-12-03T03:00:47Z
+elapsed_seconds: 16
+exit_status: 1
+log_lines: 31

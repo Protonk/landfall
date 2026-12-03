@@ -1,0 +1,12 @@
+label: 02-lake-build
+command: lake build
+workdir: /Users/raccoon/Desktop/Math/landfall-episode-01/formal
+revision: eb9c2d59410d7de29d8f8074ed598f6b012f34be
+git_status_short_lines: 0
+LEAN_NUM_THREADS: <unset>
+ulimit_n_soft: 1048576
+start_utc: 2026-12-03T03:02:53Z
+end_utc: 2026-12-03T03:03:40Z
+elapsed_seconds: 47
+exit_status: 0
+log_lines: 62

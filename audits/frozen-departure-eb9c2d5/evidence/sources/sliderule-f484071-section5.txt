@@ -1,0 +1,8 @@
+# SlideRule f484071d8f1e3323ba36beec2e19222b0e84bef8 landfall/LANDFALL.md lines 132-138
+132: § 5. So you want to compute
+133: 
+134: **Surreal §5.** Project the tree onto a tape. Descend left: write −, advance. Descend right: write +, advance. Ascend: retract. The walker is a Turing machine. The sign expansion is the tape.
+135: 
+136: We chose a base in §0, asking what finite procedure could flatten ε. The walker was computing the whole time. Make that explicit. The admissible class is the class of one-pass binary-digit-reading correctors with signaled completion. A machine in this class reads significand bits from left to right and, at some point of its own choosing, declares its output final. If the stop is imposed from outside, the machine has not halted; it has been interrupted. If the machine itself signals completion, no halting input can be a prefix of another halting input. The halting domain is prefix-free.
+137: 
+138: This is Chaitin's setting (2004, Chapter 6). A depth-p halt claims one dyadic cylinder of width 2^{−p}. At precision p there are 2^p such cylinders, each carrying weight 2^{−p}. The same bookkeeping that measures program size measures the floating-point grid. Kraft is the arithmetic of the tree we have been descending since §0. Any prefix-free family of halts sums to at most one — that is the unit budget from which every computation in the class is paid. To spend a few prefix bits choosing among finitely many correctors, to splice one corrector on one subtree and another on the next, to refine a partition, to simulate one machine inside another, to mix strategies across scales — these are ordinary self-delimiting constructions in Chaitin's sense. They are moves inside the architecture, paid in Kraft's arithmetic.

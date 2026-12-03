@@ -1,0 +1,47 @@
+'Landfall.AuditScratch.FrozenDeparture.arrival_contact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.inserted_arrival_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.sweep_contact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.fixed_sweep_crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.overshoot_endpoint_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.coarse_contact_only_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.inserted_contact_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.no_common_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.rational_tick_never_sees' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.contact_instant_irrational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.capped_rational_never_crosses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.capped_rational_travel_never_meets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.dyadic_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.dyadic_sweep_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.real_sweep_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.one_32nd_every_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.gap_register' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.replay_crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.undo_and_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.undo_and_replay_ledger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.no_open_loop_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.open_loop_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.retained_records_common_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Landfall.AuditScratch.FrozenDeparture.braked_final' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FrozenDeparture

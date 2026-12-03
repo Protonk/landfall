@@ -1,0 +1,61 @@
+replaying ActuatorContact
+replaying PrefixContact
+replaying SymbolicMotion
+replaying ContactCriterion
+replaying FeedbackRegisters
+replaying PulseFeedback
+replaying ReportDeadline
+replaying FeedbackRange
+replaying RefinedTravel
+replaying Rendezvous
+replaying AfterRelease
+'Landfall.RefinedTravel.continue_issued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.RefinedTravel.frozen_refinements_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.RefinedTravel.all_refinements_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.RefinedTravel.one_bit_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+issued 01: root=25/24, endpoint=75/32, scale-four release=9/4, wire=010
+parent ratio=3/2, outer peg=81/16 at scale four
+fitted half: right=9/4, pulse against issued piece=false
+  insertion before departure: 625/256 -> 5625/1024
+  insertion after departure:  9/4 -> 81/16
+  final desk words=0101, 0101
+  scale eight: depart 5625/1024, arrive 455625/16384, below peg=false, multiply by 576/625, finish 6561/256
+physical ratio: right=1296/625, pulse against issued piece=true
+  insertion before departure: 625/256 -> 81/16
+  insertion after departure:  9/4 -> 2916/625
+  final desk words=0101, 0101
+  scale eight: depart 5625/1024, arrive 59049/2500, below peg=true, multiply by 625/576, finish 6561/256
+next input 1: coordinate=11/8, motion ratio=11/10
+  frozen arrival=131769/40000, corrected=14641/4096, target=14641/4096
+'Landfall.FeedbackRange.attained_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.FeedbackRange.no_finite_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ReportDeadline.open_loop_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ReportDeadline.no_open_loop_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.PulseFeedback.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.PulseFeedback.every_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.FeedbackRegisters.issued_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.FeedbackRegisters.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+issued power 9/4, doubled peg 81/16, target 100101, feedback depth 8
+t=1, report 00000000, rotate 0/256, score 100101
+t=9/8, report 00000100, rotate 4/256, score 100101
+t=5/4, report 00000111, rotate 7/256, score 100101
+same midpoint motion scored before correction: 100011
+'Landfall.ContactCriterion.allowed_translations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ContactCriterion.forward_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ContactCriterion.sweep_at_peg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ContactCriterion.sweep_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ContactCriterion.no_common_sweep_tick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ContactCriterion.brake_behavior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ContactCriterion.braked_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.SymbolicMotion.delivered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.SymbolicMotion.terminal_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.SymbolicMotion.recovers_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.SymbolicMotion.unbounded_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.PrefixContact.no_terminating_pulse_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.PrefixContact.finite_family_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.ActuatorContact.no_finite_dyadic_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+t=1, payload=199, bits=17, adjustment=1 at scale 4, terminal=true, sweep final=false
+t=9/8, payload=9716, bits=29, adjustment=2187/2048 at scale 6, terminal=true, sweep final=false
+t=5/4, payload=1224, bits=23, adjustment=25/24 at scale 2, terminal=true, sweep final=true
+t=1, ordinary gap prefix=00000000, positive=false
+t=65/64, ordinary gap prefix=00000000, positive=true

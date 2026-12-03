@@ -1,0 +1,9 @@
+baseline test_contact_interfaces.py: exit 0 (OK)
+baseline test_pulse_feedback.py: exit 0 (OK)
+baseline test_refinement.py: exit 0 (OK)
+detected: sweep ignores a contact at the first instant [contact_interfaces.py] -> test_contact_interfaces.py exit 1 (FAILED (failures=1))
+detected: controller advances twice the reported address [pulse_feedback.py] -> test_pulse_feedback.py exit 1 (FAILED (failures=1))
+detected: half-cell correction stored at the wrong scale [refinement.py] -> test_refinement.py exit 1 (FAILED (failures=3))
+detected: gate armed at layer 0 only [rational_fit.py] -> test_refinement.py exit 1 (FAILED (errors=1))
+detected: peg is one copy of the piece instead of two [pulse_feedback.py] -> test_pulse_feedback.py exit 1 (FAILED (errors=5))
+5 of 5 mutations detected

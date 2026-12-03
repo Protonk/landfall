@@ -1,0 +1,13 @@
+test_bracket_can_forget_a_traversed_vertex (__main__.ExactContactInterfaces) ... ok
+test_finite_prefix_hides_a_positive_gap (__main__.ExactContactInterfaces) ... ok
+test_finitely_many_dyadic_advances (__main__.ExactContactInterfaces) ... ok
+test_fixed_sweep_scores_different_events (__main__.ExactContactInterfaces) ... ok
+test_frame_stops_at_its_own_end (__main__.ExactContactInterfaces) ... ok
+test_known_bound_and_its_removal (__main__.ExactContactInterfaces) ... ok
+test_message_from_a_different_execution (__main__.ExactContactInterfaces) ... ok
+test_symbolic_motion_on_the_actual_issue (__main__.ExactContactInterfaces) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.180s
+
+OK

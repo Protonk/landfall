@@ -1,0 +1,9 @@
+source modules (import root + formal/Arithmetic/*.lean): 60
+replayed modules: 60 (distinct 60)
+replayed == expected: True
+other lines in replay log: 0 []
+project modules built: 60; built == expected: True
+non-project modules compiled locally by `lake build`: ['Mathlib.Data.PNat.Prime']
+modules imported directly by Arithmetic.lean: 53
+project modules reached only transitively: ['Arithmetic.Merge', 'Arithmetic.Probes', 'Arithmetic.RatioRecord', 'Arithmetic.Reader', 'Arithmetic.SixBitFactors', 'Arithmetic.TwoOrders']
+last build line: Build completed successfully (2248 jobs).

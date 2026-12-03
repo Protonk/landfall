@@ -1,0 +1,7 @@
+issued 01: raw 25/24 -> 75/32, piece=9/4, promise=010, native remainder=390625/262144
+native extension: target 1 -> 5/4, word=0101, remainder=152587890625/137438953472
+relative correction=625/576, bias transport=243/250, new raw 81/80 -> 10125/4096, word=0101
+new endpoint / old root=1215/512, words=010, 0100
+old bias throughout: raw endpoint=15625/6144, relative=625/256, words=010, 0101
+frozen=9/4, words=010, 0100, two-copy words=10, 100, peg 3/16=0
+corrected=625/256, words=010, 0101, two-copy words=10, 101, peg 3/16=1

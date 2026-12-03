@@ -1,0 +1,10 @@
+issued 9/4 at scale 4, halfway 5625/1024 at scale 8
+  right 3/2 at scale 2
+    frozen: forward 1 at scale 4, contact
+    halfway: pulse 0, adjust by 576/625 at scale 8, contact
+  right 16/9 at scale 3
+    frozen: forward 4782969/4194304 at scale 12, contact
+    halfway: pulse 1, adjust by 16677181699666569/16384000000000000 at scale 24, contact
+  right 6/5 at scale 1
+    frozen: forward 625/576 at scale 4, contact
+    halfway: pulse 1, adjust by 625/576 at scale 8, contact

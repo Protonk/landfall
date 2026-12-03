@@ -1,0 +1,12 @@
+label: 08a-midpoint-release
+command: lake env lean ../experiments/benford-extract/MidpointRelease.lean
+workdir: /Users/raccoon/Desktop/Math/landfall-episode-01/formal
+revision: eb9c2d59410d7de29d8f8074ed598f6b012f34be
+git_status_short_lines: 0
+LEAN_NUM_THREADS: <unset>
+ulimit_n_soft: 1048576
+start_utc: 2026-12-03T03:17:26Z
+end_utc: 2026-12-03T03:17:28Z
+elapsed_seconds: 2
+exit_status: 0
+log_lines: 0

@@ -1,0 +1,9 @@
+issue 010, scale 4, step 9/4, arrival 2916/625, peg 81/16, required 625/576
+100 endpoints, 9 mediant comparisons, Farey neighbours 19/65, 12/41
+determinant 65*12 - 19*41 = 1
+both denominators < 100 <= 106 = 65+41
+step bounds: (9/4)^65 > 16^19 and (9/4)^41 < 16^12
+multiplicities A, B, A+B: 35 59 6
+largest gap power M satisfies M^32 < 16 < M^64. Largest gap strictly between 1/64 and 1/32 turn.
+target lies between copies 24 and 89. Copy 89 is nearest, above by strictly between 1/1024 and 1/512 turn after 26 complete turns.
+error power E = (power of copy 89 modulo one)/(625/576) satisfies E^512 < 16 < E^1024

@@ -1,0 +1,12 @@
+test_boundary_control (__main__.ReportProtocol) ... ok
+test_bracketing_formula_on_a_subdivided_right_motion (__main__.ReportProtocol) ... ok
+test_exact_records_and_one_report (__main__.ReportProtocol) ... ok
+test_finite_deadlines_and_schedule (__main__.ReportProtocol) ... ok
+test_measured_peg_and_clearance (__main__.ReportProtocol) ... ok
+test_open_loop_five_and_six (__main__.ReportProtocol) ... ok
+test_rational_knots_require_distinct_adjustments (__main__.ReportProtocol) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.478s
+
+OK

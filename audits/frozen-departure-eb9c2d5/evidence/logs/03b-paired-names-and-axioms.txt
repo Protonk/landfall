@@ -1,0 +1,13 @@
+749 paired declarations
+axiom reports with a dependency list: 745
+axiom reports with no axioms: 4
+total axiom reports: 749
+distinct axioms reported: {'Classical.choice': 690, 'Quot.sound': 720, 'propext': 745}
+   690 x ['Classical.choice', 'Quot.sound', 'propext']
+    30 x ['Quot.sound', 'propext']
+    25 x ['propext']
+no-axiom declarations: ['Landfall.Division.final_residue', 'Landfall.Division.step_residue', 'Landfall.LastBit.word_address', 'Landfall.RotationGrid.signedCounts']
+printed reports in file order match written names: True (749 printed, 749 written)
+order mismatches: [] 0
+distinct fully qualified names printed: 749
+lines mentioning error/warning/sorryAx: 0

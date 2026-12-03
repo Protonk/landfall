@@ -1,0 +1,211 @@
+== A. One play in execution order ==
+delta = (625/576 @ 4) ~0.029447   d0 = (9/4 @ 4) ~0.292481   T = (81/16 @ 4) ~0.584963
+--- trace on Eve's choice coarse {3/2}, policy: sweep 1/32 (dyadic)
+  1 install   Alice's midpoint fit on ('1', '3/2', '2'); root register 25/24 @ 4; gate offers 3 pulses before bits 0 and 1
+  2 tie       Dido ties the reading 25/24 at x=1 before the bit
+  3 bits 0,1  the armed 1 moves the cursor to x=5/4, reading 75/32
+  4 release   (9/4 @ 4, horizon 3); promise 010; four-pulse reread 0100; the runner stops
+    ......... supported prefix ends; every later line uses an experimental grant
+  5 peg       double the issued register: 81/16 @ 4 (ratio 3/2); six-pulse target 100101; held stationary
+  6 policy    fixed now, before the partition: sweep 1/32 (dyadic) (needs: dyadic actuator)
+  7 Eve       installs ('1', '3/2', '2'); right motion 5/4 -> 3/2 from the issued mark
+              arrival (81/16 @ 4) ~0.584963; forward gap to peg (1 @ 4) ~0.000000
+  8 decision  read by the controller: ('010', '9/4', '4', '3', '81/16', '4')
+  9 move      forward  (2 @ 32) ~0.031250 in one continuous slot
+ 10 score     contact at arrival=yes contact in closed slot=yes (initial, after travel (1 @ 4) ~0.000000)
+              occupancy at final tick=no  ends past peg=yes six-pulse before/after=100101/100111 (target 100101)
+              ledger: commands=1 commanded travel (2 @ 32) ~0.031250 within delta=no  travel to contact within delta=yes
+--- trace on Eve's choice inserted {5/4, 3/2}, policy: sweep 1/32 (dyadic)
+  1 install   Alice's midpoint fit on ('1', '3/2', '2'); root register 25/24 @ 4; gate offers 3 pulses before bits 0 and 1
+  2 tie       Dido ties the reading 25/24 at x=1 before the bit
+  3 bits 0,1  the armed 1 moves the cursor to x=5/4, reading 75/32
+  4 release   (9/4 @ 4, horizon 3); promise 010; four-pulse reread 0100; the runner stops
+    ......... supported prefix ends; every later line uses an experimental grant
+  5 peg       double the issued register: 81/16 @ 4 (ratio 3/2); six-pulse target 100101; held stationary
+  6 policy    fixed now, before the partition: sweep 1/32 (dyadic) (needs: dyadic actuator)
+  7 Eve       installs ('1', '5/4', '3/2', '2'); right motion 5/4 -> 3/2 from the issued mark
+              arrival (2916/625 @ 4) ~0.555516; forward gap to peg (625/576 @ 4) ~0.029447
+  8 decision  read by the controller: ('010', '9/4', '4', '3', '81/16', '4')
+  9 move      forward  (2 @ 32) ~0.031250 in one continuous slot
+ 10 score     contact at arrival=no  contact in closed slot=yes (interior, after travel (625/576 @ 4) ~0.029447)
+              occupancy at final tick=no  ends past peg=yes six-pulse before/after=100011/100101 (target 100101)
+              ledger: commands=1 commanded travel (2 @ 32) ~0.031250 within delta=no  travel to contact within delta=yes
+the controller's reading at the decision is identical on both runs
+
+== B. Each policy against every listed choice of Eve ==
+columns: A contact at arrival | C contact somewhere in the closed slot | O0 same, slot open at its start
+         O1 same, slot open at its end | E occupancy at the final tick | W six-pulse word at the final tick
+         cmd commanded travel <= delta | hit travel up to first contact <= delta
+policy: none (score at the arrival)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=yes W=yes cmd=yes hit=yes contact=initial travel~0.000000
+   {65/64, 3/2}             gap~0.002110 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.000000
+   {9/8, 3/2}               gap~0.015790 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+   {7/6, 3/2}               gap~0.020554 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+   {19/16, 3/2}             gap~0.022853 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+   {11/8, 3/2}              gap~0.013806 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.000000
+policy: sweep 1/128 (FEEDBACK open loop)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=yes cmd=yes hit=yes contact=initial travel~0.007812
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.007812
+   {9/8, 3/2}               gap~0.015790 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.007812
+   {7/6, 3/2}               gap~0.020554 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.007812
+   {19/16, 3/2}             gap~0.022853 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.007812
+   {11/8, 3/2}              gap~0.013806 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.007812
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.007812
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.007812
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.007812
+policy: sweep 1/64 (dyadic, below delta)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=no  cmd=yes hit=yes contact=initial travel~0.015625
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.015625
+   {9/8, 3/2}               gap~0.015790 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.015625
+   {7/6, 3/2}               gap~0.020554 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.015625
+   {19/16, 3/2}             gap~0.022853 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.015625
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.015625
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.015625
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.015625
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=no  cmd=yes hit=no  contact=- travel~0.015625
+policy: sweep 120/2^12 (largest depth-12 dyadic <= delta)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=no  cmd=yes hit=yes contact=initial travel~0.029297
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029297
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029297
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.029297
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.029297
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029297
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.029297
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.029297
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.029297
+policy: sweep delta = (625/576 @ 4)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=no  cmd=yes hit=yes contact=initial travel~0.029447
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029447
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029447
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029447
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.029447
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=yes hit=yes contact=interior travel~0.029447
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=yes hit=yes contact=interior travel~0.029447
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.029447
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.029447
+policy: sweep 121/2^12 (least depth-12 dyadic > delta)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=no  cmd=no  hit=yes contact=initial travel~0.029541
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.029541
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.029541
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.029541
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.029541
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.029541
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.029541
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.029541
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.029541
+policy: sweep 1/32 (dyadic)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=no  cmd=no  hit=yes contact=initial travel~0.031250
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.031250
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.031250
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.031250
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.031250
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.031250
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.031250
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.031250
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=yes O0=yes O1=yes E=no  W=yes cmd=no  hit=yes contact=interior travel~0.031250
+policy: replay the issued piece once (9/4 @ 4)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=no  W=no  cmd=no  hit=yes contact=initial travel~0.292481
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=yes O0=yes O1=yes E=no  W=no  cmd=no  hit=yes contact=interior travel~0.292481
+policy: compose reversed arrival with peg
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=yes W=yes cmd=yes hit=yes contact=initial travel~0.000000
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.002110
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.015790
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.020554
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.022853
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.013806
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.022197
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.029447
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=yes hit=yes contact=final travel~0.029447
+policy: undo the motion that ran, then replay the piece
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=yes W=yes cmd=no  hit=yes contact=initial travel~0.584963
+   {65/64, 3/2}             gap~0.002110 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.582853
+   {9/8, 3/2}               gap~0.015790 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.569173
+   {7/6, 3/2}               gap~0.020554 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.564409
+   {19/16, 3/2}             gap~0.022853 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.562109
+   {11/8, 3/2}              gap~0.013806 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.571156
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.562765
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.555516
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=yes O0=yes O1=no  E=yes W=yes cmd=no  hit=no  contact=final travel~0.555516
+policy: 8-pulse gap report -> dyadic advance (FEEDBACK)
+   coarse {3/2}             gap~0.000000 A=yes C=yes O0=no  O1=yes E=yes W=yes cmd=yes hit=yes contact=initial travel~0.000000
+   {65/64, 3/2}             gap~0.002110 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.000000
+   {9/8, 3/2}               gap~0.015790 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.015625
+   {7/6, 3/2}               gap~0.020554 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.019531
+   {19/16, 3/2}             gap~0.022853 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.019531
+   {11/8, 3/2}              gap~0.013806 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.011719
+   {9/8, 11/8, 3/2, 7/4}    gap~0.022197 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.019531
+   {9/8, 5/4, 3/2}          gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.027344
+   inserted {5/4, 3/2}      gap~0.029447 A=no  C=no  O0=no  O1=no  E=no  W=yes cmd=yes hit=no  contact=- travel~0.027344
+
+wins on every listed choice (all = yes):
+   policy                                                         A   C   O0  O1  E   W   cmd hit
+   none (score at the arrival)                                    no  no  no  no  no  no  yes no 
+   sweep 1/128 (FEEDBACK open loop)                               no  no  no  no  no  no  yes no 
+   sweep 1/64 (dyadic, below delta)                               no  no  no  no  no  no  yes no 
+   sweep 120/2^12 (largest depth-12 dyadic <= delta)              no  no  no  no  no  no  yes no 
+   sweep delta = (625/576 @ 4)                                    no  yes no  no  no  no  yes yes
+   sweep 121/2^12 (least depth-12 dyadic > delta)                 no  yes no  yes no  no  no  yes
+   sweep 1/32 (dyadic)                                            no  yes no  yes no  no  no  yes
+   replay the issued piece once (9/4 @ 4)                         no  yes no  yes no  no  no  yes
+   compose reversed arrival with peg                              no  yes no  no  yes yes yes yes
+   undo the motion that ran, then replay the piece                no  yes no  no  yes yes no  no 
+   8-pulse gap report -> dyadic advance (FEEDBACK)                no  no  no  no  no  yes yes no 
+
+== C. Smallest witness: the coarse and inserted runs ==
+required terminal displacement: coarse (1 @ 4) ~0.000000, inserted (625/576 @ 4) ~0.029447
+depth-10 dyadic displacements landing on the peg in both runs: 0; in the inserted run: 0
+sweep delta: ticks k/64 at which the marker is on the peg: coarse ['0'], inserted ['1']
+sweep 1/32: ticks k/64 at which the marker is on the peg: coarse ['0'], inserted []
+8-pulse gap reports: coarse 00000000, {65/64, 3/2} 00000000 (equal words, different required displacements)
+
+== D. One dyadic forward command chosen before P, crossing verdict, stationary peg ==
+   h   largest m/2^h <= delta: crosses on every listed P?   least m/2^h > delta: crosses on every listed P?   excess over delta
+   5   0/2^5: no                                1/2^5: yes                              ~1.803e-03 < 2^-5
+   6   1/2^6: no                                2/2^6: yes                              ~1.803e-03 < 2^-6
+   7   3/2^7: no                                4/2^7: yes                              ~1.803e-03 < 2^-7
+   8   7/2^8: no                                8/2^8: yes                              ~1.803e-03 < 2^-8
+   9   15/2^9: no                                16/2^9: yes                              ~1.803e-03 < 2^-9
+  10   30/2^10: no                                31/2^10: yes                              ~8.266e-04 < 2^-10
+  11   60/2^11: no                                61/2^11: yes                              ~3.383e-04 < 2^-11
+  12   120/2^12: no                                121/2^12: yes                              ~9.417e-05 < 2^-12
+  13   241/2^13: no                                242/2^13: yes                              ~9.417e-05 < 2^-13
+  14   482/2^14: no                                483/2^14: yes                              ~3.314e-05 < 2^-14
+  15   964/2^15: no                                965/2^15: yes                              ~2.618e-06 < 2^-15
+  16   1929/2^16: no                                1930/2^16: yes                              ~2.618e-06 < 2^-16
+
+== E. Same endpoint, different travel ==
+  1/8 forward, 1/12 backward         commands= 2 lifted net=1/24 endpoint mod 1=1/24 travel=5/24
+  1/8 forward, eleven 1/12 forward   commands=12 lifted net=25/24 endpoint mod 1=1/24 travel=25/24
+  on the 01 play, from the actual arrival of each run:
+   coarse {3/2}             compose: travel~0.000000 | undo+replay: travel~0.584963 | forward replacement of the undo: travel~1.000000 | one replay: contact after ~0.000000, overrun ~0.292481
+   {65/64, 3/2}             compose: travel~0.002110 | undo+replay: travel~0.582853 | forward replacement of the undo: travel~1.002110 | one replay: contact after ~0.002110, overrun ~0.290371
+   {9/8, 3/2}               compose: travel~0.015790 | undo+replay: travel~0.569173 | forward replacement of the undo: travel~1.015790 | one replay: contact after ~0.015790, overrun ~0.276692
+   {7/6, 3/2}               compose: travel~0.020554 | undo+replay: travel~0.564409 | forward replacement of the undo: travel~1.020554 | one replay: contact after ~0.020554, overrun ~0.271928
+   {19/16, 3/2}             compose: travel~0.022853 | undo+replay: travel~0.562109 | forward replacement of the undo: travel~1.022853 | one replay: contact after ~0.022853, overrun ~0.269628
+   {11/8, 3/2}              compose: travel~0.013806 | undo+replay: travel~0.571156 | forward replacement of the undo: travel~1.013806 | one replay: contact after ~0.013806, overrun ~0.278675
+   {9/8, 11/8, 3/2, 7/4}    compose: travel~0.022197 | undo+replay: travel~0.562765 | forward replacement of the undo: travel~1.022197 | one replay: contact after ~0.022197, overrun ~0.270284
+   {9/8, 5/4, 3/2}          compose: travel~0.029447 | undo+replay: travel~0.555516 | forward replacement of the undo: travel~1.029447 | one replay: contact after ~0.029447, overrun ~0.263034
+   inserted {5/4, 3/2}      compose: travel~0.029447 | undo+replay: travel~0.555516 | forward replacement of the undo: travel~1.029447 | one replay: contact after ~0.029447, overrun ~0.263034
+
+== F. Six-pulse score before and after the correction (repository functions) ==
+  inserted run, report 00000111: scored before 100011, after 100101, target 100101; same final position: True; exact contact after: False
+  sweep delta on coarse {3/2}         six-pulse word at start 100101, at end 100111
+  sweep delta on inserted {5/4, 3/2}  six-pulse word at start 100011, at end 100101
+  sweep 1/32  on coarse {3/2}         six-pulse word at start 100101, at end 100111
+  sweep 1/32  on inserted {5/4, 3/2}  six-pulse word at start 100011, at end 100101
+
+== G. Seeded random rational refinements (denominators up to 32) ==
+  300 refinements: every gap lies in [0, delta]; largest seen ~0.029447 (delta ~0.029447)
+  sweeps delta, 1/32, 121/2^12 and one replay each crossed the peg on all 300; the three longer ones ended off the peg on all 300
+  the capped dyadic 120/2^12 failed to reach the peg on 19 of 300
+all assertions passed

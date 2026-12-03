@@ -1,0 +1,5 @@
+t=1 payload=199 bits=17 correction=1 scale=4 terminal=True sweep crosses=True sweep final=False
+t=9/8 payload=9716 bits=29 correction=2187/2048 scale=6 terminal=True sweep crosses=True sweep final=False
+t=5/4 payload=1224 bits=23 correction=25/24 scale=2 terminal=True sweep crosses=True sweep final=True
+8 zero pulses on the coarse gap and on t=65/64, positive gap=True
+known sixteenth-grid family: 5 knots, separating depth 8, 5 exact settings; original piece=0100

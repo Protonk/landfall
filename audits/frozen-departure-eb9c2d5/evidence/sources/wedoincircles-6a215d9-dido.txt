@@ -1,0 +1,17 @@
+# wedoincircles 6a215d98692fc066fc6683216d93f06f3f2a497a iso/DIDOS-PREROGATIVE.md lines 6-21
+6: **The matter, in its older form.** Among plane figures of fixed
+7: perimeter `L`, the one of greatest area `A` is the circle, with
+8: `4 pi A <= L^2`, equality only for the circle. Stated this way the
+9: inequality predates Jordan curves, predates rectifiability, predates
+10: measure theory — it lives in the Greek geometric register of
+11: Zenodorus (c. 200 BCE), with Virgil giving the named case: Queen
+12: Dido's oxhide cut into thin strips and laid out against the Carthaginian
+13: coast to enclose the maximum land. The polygonal sub-statement is
+14: equally pre-modern: among `n`-gons of fixed perimeter the regular
+15: `n`-gon has the greatest area, and the regular `n`-gon's gap to the
+16: optimal disk closes as `n -> infinity`. Both statements live entirely
+17: inside elementary geometry; no analytic completion is required to ask
+18: them or to verify them on examples. *Dido's prerogative* is the right
+19: to that maximum — and the program inherits the question in exactly her
+20: form, not in the Jordan-curve completion that came eighteen centuries
+21: later.

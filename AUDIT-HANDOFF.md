@@ -1,5 +1,9 @@
 # Audit handoff
 
+## Frozen departure on midpoint-fit `01`
+
+At `eb9c2d5`, Fable found no theorem-to-prose mismatch in the assigned sections. After a cache write failed, the maintained build completed from the pinned dependencies, 749 audit pairs matched and all 60 project modules replayed. Separately checked scratch controls locate where the outcome depends on the scored event, the charged travel and the operands Dido retains. The closeout reproduces those controls. [First-sitting report](audits/frozen-departure-eb9c2d5/report.md) · [Evidence manifest](audits/frozen-departure-eb9c2d5/MANIFEST.sha256) · [Producer’s response](audits/frozen-departure-eb9c2d5/CLOSEOUT.md)
+
 ## Rational rotation grids
 
 `Arithmetic.RotationGrid` adds 23 paired entries. They cover the finite addresses on the circle of one turn, the zero-multiple and reduced-denominator tests, grid inclusion, intersection by gcd, and both pointwise sum and generated subgroup by lcm. `signedCounts` computes Bézout command counts and `signed_lift` proves their lifted displacement. The remaining controls cover the rational union, forward inverses, eighths and twelfths, thirds, and the error of lower dyadic approximations. [Maintained proofs](formal/Arithmetic/RotationGrid.lean) · [Paired declarations](formal/Audit.lean#L1588)

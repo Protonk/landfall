@@ -1,0 +1,12 @@
+label: 07c-refined-travel
+command: python3 -B experiments/benford-extract/refined_travel.py
+workdir: /Users/raccoon/Desktop/Math/landfall-episode-01
+revision: eb9c2d59410d7de29d8f8074ed598f6b012f34be
+git_status_short_lines: 0
+LEAN_NUM_THREADS: <unset>
+ulimit_n_soft: 1048576
+start_utc: 2026-12-03T03:17:22Z
+end_utc: 2026-12-03T03:17:22Z
+elapsed_seconds: 0
+exit_status: 0
+log_lines: 10

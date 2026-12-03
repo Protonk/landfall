@@ -1,0 +1,9 @@
+✔ [1903/1905] Built Mathlib.Topology.Algebra.Group.SubmonoidClosure (1.3s)
+✔ [1904/1905] Built Mathlib.NumberTheory.Padics.PadicVal.Basic (1.5s)
+✔ [1905/1905] Built Mathlib.Topology.Instances.AddCircle.DenseSubgroup (1.3s)
+Build completed successfully (1905 jobs).
+'Landfall.IssuedRotation.forward_copies_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.IssuedRotation.copies_plus_rational_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.IssuedRotation.budgeted_rational_traversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Landfall.IssuedRotation.crossing_with_one_32nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying IssuedRotation
