@@ -102,7 +102,7 @@ theorem turns_eq {m : ℝ} (hm : m ∈ Set.Ico 1 2) {n c : ℕ}
 as a whole turn. -/
 noncomputable def stride (f : ℝ → ℝ) (m x : ℝ) : ℝ := f (step m x) - f x + carry m x
 
-/-- The strides telescope. Their whole part is the clock-free turn count. -/
+/-- The strides telescope to the change in reading plus the clock-free halving count. -/
 theorem sum_stride (f : ℝ → ℝ) (m : ℝ) (n : ℕ) :
     ∑ k ∈ range n, stride f m (orbit m k) = f (orbit m n) - f 1 + turns m n := by
   induction n with

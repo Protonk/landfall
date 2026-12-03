@@ -5,11 +5,11 @@ import FeedbackRegisters
 /-! Competing clocks on the midpoint-fit `01` record. Experiment scratch, checked
 by `check-rendezvous.sh` and separate from the maintained library.
 
-It imports the maintained library and the `benford-extract` experiment
-objects unchanged. Every statement keeps the physical coordinates
-`1, 5/4, 3/2, 2`, the input histories `01` and `1`, the gate, the horizon and the
-pulse reader fixed, and varies only the clock: the map from a physical coordinate
-in the binade to a phase on the circle of circumference one.
+The root-tied controls compare clocks at fixed physical coordinates, histories,
+gate and pulse horizon in the midpoint-fit installation. The final control changes
+the gate: input `11` now releases away from the root, at `3/2`. Compare the zero
+and chord tables under that same new gate. Both controls use the same pulse reader
+as the original releases.
 
 Notation carried from the repository:
 * `L = log₂`, `reflected x = 2(x-1) - log₂ x` (`ClockIdentification.reflected`);

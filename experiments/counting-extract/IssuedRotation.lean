@@ -75,8 +75,8 @@ theorem copies_plus_rational_miss (m : ℤ) (q : ℚ) :
   unfold gap d0 at winding
   linear_combination -2 * winding - refined_balance.1
 
-/-- Even intermediate positions of a forward traversal cannot reach the
-inserted peg if the entire rational command fits the original sharp budget. -/
+/-- Under an imposed cap of `gap` on the entire rational forward command,
+every point of its traversal misses the peg on the inserted run. -/
 theorem budgeted_rational_traversal {q : ℚ} (budget : (q : ℝ) ≤ gap)
     {v : ℝ} (along : v ∈ Set.Icc 0 (q : ℝ)) :
     ¬ Meets d0 (right inserted + v) outer := by
