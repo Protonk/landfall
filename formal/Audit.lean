@@ -1632,3 +1632,96 @@ open Landfall.LastBit
 #print axioms RotationGrid.third_not_dyadic
 #print axioms RotationGrid.thirds
 #print axioms RotationGrid.dyadic_approximation
+
+-- A multiplicative walk, its counted halvings, and readings with equal strides.
+#check CarryClock.step
+#check CarryClock.carry
+#check CarryClock.orbit
+#check CarryClock.turns
+#check CarryClock.stride
+#check CarryClock.Rooted
+#check CarryClock.step_mem
+#check CarryClock.orbit_mem
+#check CarryClock.step_carry
+#check CarryClock.orbit_pow
+#check CarryClock.log_mem
+#check CarryClock.log_orbit
+#check CarryClock.turns_floor
+#check CarryClock.turns_eq
+#check CarryClock.sum_stride
+#check CarryClock.log_stride
+#check CarryClock.spread
+#check CarryClock.energy
+#check CarryClock.energy_eq_iff
+#check CarryClock.rate_unique
+#check CarryClock.log_passes
+#check CarryClock.counted_bound
+#check CarryClock.log_energy
+#check CarryClock.window
+#check CarryClock.equal_strides
+#check CarryClock.wrong_figure_exposed
+#check CarryClock.rational_factor
+#check CarryClock.dense_orbit
+#check CarryClock.monotone_reading
+#check CarryClock.clock_identified
+#check CarryClock.any_rational_figure
+#check CarryClock.first_strides
+#check CarryClock.two_ticks
+#check CarryClock.affine_unequal
+#check CarryClock.log_nine_eighths
+#check CarryClock.reflected_unequal
+#check CarryClock.chord_unequal
+#check CarryClock.twelve_ticks
+#check CarryClock.seven_twelfths_fails
+#check CarryClock.dyadic_marks_force_affine
+#check CarryClock.relation_closes
+#check CarryClock.never_returns
+#check CarryClock.turns_add
+#check CarryClock.periodic_carries
+#check CarryClock.finite_machine_merges
+
+#print axioms CarryClock.step
+#print axioms CarryClock.carry
+#print axioms CarryClock.orbit
+#print axioms CarryClock.turns
+#print axioms CarryClock.stride
+#print axioms CarryClock.Rooted
+#print axioms CarryClock.step_mem
+#print axioms CarryClock.orbit_mem
+#print axioms CarryClock.step_carry
+#print axioms CarryClock.orbit_pow
+#print axioms CarryClock.log_mem
+#print axioms CarryClock.log_orbit
+#print axioms CarryClock.turns_floor
+#print axioms CarryClock.turns_eq
+#print axioms CarryClock.sum_stride
+#print axioms CarryClock.log_stride
+#print axioms CarryClock.spread
+#print axioms CarryClock.energy
+#print axioms CarryClock.energy_eq_iff
+#print axioms CarryClock.rate_unique
+#print axioms CarryClock.log_passes
+#print axioms CarryClock.counted_bound
+#print axioms CarryClock.log_energy
+#print axioms CarryClock.window
+#print axioms CarryClock.equal_strides
+#print axioms CarryClock.wrong_figure_exposed
+#print axioms CarryClock.rational_factor
+#print axioms CarryClock.dense_orbit
+#print axioms CarryClock.monotone_reading
+#print axioms CarryClock.clock_identified
+#print axioms CarryClock.any_rational_figure
+#print axioms CarryClock.first_strides
+#print axioms CarryClock.two_ticks
+#print axioms CarryClock.affine_unequal
+#print axioms CarryClock.log_nine_eighths
+#print axioms CarryClock.reflected_unequal
+#print axioms CarryClock.chord_unequal
+#print axioms CarryClock.twelve_ticks
+#print axioms CarryClock.seven_twelfths_fails
+#print axioms CarryClock.dyadic_marks_force_affine
+#print axioms CarryClock.relation_closes
+#print axioms CarryClock.never_returns
+#print axioms CarryClock.turns_add
+#print axioms CarryClock.periodic_carries
+#print axioms CarryClock.finite_machine_merges
