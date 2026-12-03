@@ -24,6 +24,8 @@ Which rotations can Dido actually reach before Eve scores? Eighths and twelfths 
 
 Where could the logarithm come from, if no one supplies it? On the midpoint-fit `01` record the root-tied three-pulse release test also accepts the table with every charge zero. In a proposed test Eve repeatedly multiplies by a fixed $1\le m<2$ and halves whenever the product is at least two. If one rooted reading in $[0,1]$ has equal lifted strides at every tick, counting each halving as a turn forces the reading to be logarithmic wherever Eve stands. For rational $1<m<2$, monotonicity extends the conclusion to $[1,2)$. A different test assigns a lifted phase to every dyadic grid mark at every depth. Assigning $j/2^n$ to $1+j/2^n$ forces a monotone reading to be $x-1$. Which ticks and readings does the chase actually score? [Counted halvings and equal strides](CARRY-CLOCK.md) · [Integration review](audits/astra-benford-integration/README.md) · [Owner question](OPEN-QUESTIONS.md#does-eves-scored-motion-multiply)
 
+With permission to replay one fixed midpoint-fit cursor at Eve’s arrivals, a receiver can decide the first two strides from rational registers. Two installations with identical gate releases give opposite answers. Sending only lifted cells at depth $p$ gives an error of at most $2^{-p}$ in the window’s stride standard deviation. [Encounter and finite guarantee](CARRY-CLOCK.md#scoring-a-replayed-cursor) · [Permission at a silent gate](OPEN-QUESTIONS.md#may-dido-report-the-cursor-at-a-silent-gate)
+
 ## Reproduce the Lean passes
 
 Use a fresh checkout of the revision being audited, with Git and Elan on the path. Run these commands in order from the repository root. Let the build finish successfully before inspecting or replaying its output. The project pins Lean `4.33.1` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Lake reads the committed dependency manifest. [Toolchain](formal/lean-toolchain) · [Manifest](formal/lake-manifest.json) · [Contributor guide](AGENTS.md)
@@ -53,6 +55,8 @@ The rooted-clock checkpoint has **726 paired declarations and 59 project modules
 At the rotation-grid checkpoint the maintained inventory reached **749 paired declarations and 60 project modules**, including the import root. That integration added 20 theorems and three definitions. The bounded orbit calculation and issued-piece replay have their own reproduction commands. [Grid audit and replay coverage](AUDIT-HANDOFF.md#rational-rotation-grids) · [Counting experiment](COUNTING-EXTRACT.md#provenance-and-reproduction)
 
 The carry-clock integration brings the maintained inventory to **794 paired declarations and 61 project modules**, including the import root. It adds 39 theorems and six definitions in one new module, and two mathlib files to the cache list above. The exact walk trace and the twelve-module scratch build have their own commands. [Audit coverage](AUDIT-HANDOFF.md#counted-halvings-and-equal-strides) · [Account and reproduction](CARRY-CLOCK.md#reproduce) · [Branch merge handoff](audits/BENFORD-MERGE-HANDOFF.md)
+
+The stride-report experiment brings the maintained inventory to **801 paired declarations and 62 project modules**. `Arithmetic.StrideVariance` adds two definitions and five theorems. The register decoder and the original release-only obstruction have a separate scratch replay. [Verification record](AUDIT-HANDOFF.md#stride-reports-from-the-replayed-cursor) · [Experiment commands](CARRY-CLOCK.md#reproduce)
 
 ```sh
 python3 - <<'PY'

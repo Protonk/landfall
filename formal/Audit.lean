@@ -1725,3 +1725,19 @@ open Landfall.LastBit
 #print axioms CarryClock.turns_add
 #print axioms CarryClock.periodic_carries
 #print axioms CarryClock.finite_machine_merges
+
+#check StrideVariance.mean
+#check StrideVariance.variance
+#check StrideVariance.variance_nonneg
+#check StrideVariance.variance_eq_zero_iff
+#check StrideVariance.sqrt_variance_stable
+#check StrideVariance.endpoint_cell_bound
+#check StrideVariance.cells_certify_positive
+
+#print axioms StrideVariance.mean
+#print axioms StrideVariance.variance
+#print axioms StrideVariance.variance_nonneg
+#print axioms StrideVariance.variance_eq_zero_iff
+#print axioms StrideVariance.sqrt_variance_stable
+#print axioms StrideVariance.endpoint_cell_bound
+#print axioms StrideVariance.cells_certify_positive

@@ -52,3 +52,4 @@ import Arithmetic.HalfGrid
 import Arithmetic.PegWitness
 import Arithmetic.RotationGrid
 import Arithmetic.CarryClock
+import Arithmetic.StrideVariance

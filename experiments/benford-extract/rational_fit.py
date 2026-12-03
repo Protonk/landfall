@@ -26,16 +26,19 @@ class Reading:
         scale = lcm(self.scale, tied.scale)
         return Reading(self.at_scale(scale) / tied.at_scale(scale), scale)
 
+    def lifted_cell(self, depth):
+        """The signed index floor(2**depth * reading), including whole turns."""
+        value = self.power ** (1 << depth)
+        e = value.numerator.bit_length() - value.denominator.bit_length()
+        if value < Q(2)**e:
+            e -= 1
+        return e // self.scale
+
     def word(self, horizon):
         """Locate the phase in a half-open binary cell by integer comparisons."""
         if horizon == 0:
             return ""
-        bins = 1 << horizon
-        value = self.power**bins
-        e = value.numerator.bit_length() - value.denominator.bit_length()
-        if value < Q(2)**e:
-            e -= 1
-        index = (e // self.scale) % bins
+        index = self.lifted_cell(horizon) % (1 << horizon)
         return format(index, f"0{horizon}b")
 
 

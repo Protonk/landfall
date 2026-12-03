@@ -50,6 +50,39 @@ The fitted and zero-charge tables both pass the root-tied three-pulse promises a
 
 When $\log_2m$ is irrational, the long-run mean square of the strides of a monotone rooted reading exists and is at least $(\log_2m)^2$, with equality only for the logarithm. This is a **paper derivation** using irrational rotation. For $m=3/2$ the affine reading has the closed form $\log_2(3/2)-1/(6\ln2)\approx0.344513$ against $0.342181$. A floating-point run over 200,000 ticks reproduces it and gives excesses $0.000198$ for the chord clock and $0.009328$ for the reflected clock. [Mean-square argument and endpoint conditions](audits/astra-benford-integration/README.md#energy-and-machines) · [Recorded run](experiments/counting-extract/carry_clock.py)
 
+## Scoring a replayed cursor
+
+The original gate can issue on `1` and `01`. Even its complete record of optional real lengths and horizons on every tape admits opposite two-tick verdicts. The following experiment adds a report from the represented cursor **on the same installation**. Its internal replays take place between scored ticks. [Release-only obstruction](audits/astra-benford-integration/ReleaseObserver.lean) · [Producer and two decoders](experiments/counting-extract/stride_reports.py)
+
+1. Install one rational `MidpointFit` partition before the walk. Its root cursor carries a bias. Dido retains that cursor and access to the fixed native transition. Eve starts at 1. Each time she multiplies by $3/2$, her walk supplies its actual normalized arrival and halving bit to Dido. The score gives each halving one whole turn.
+2. At $3/2$, the existing three-pulse gate on `1` issues the measured difference from the retained root. Dido sends its rational register and carry 0. Publishing this representation is an extra permission. At $9/8$, with carry 1, the same gate is silent on `001`. Dido replays those three native inputs from the saved root, subtracts its stored reading from the arrival register and sends the difference. For a longer window she repeats this operation at the shortest terminating native address of each arrival, including past a prefix where the old gate would stop. All these addresses exist because the walk by $3/2$ stays dyadic.
+3. The receiver gets ordered integer rows $(c,a,b,D)$ with $c\in\{0,1\}$ and $a,b,D>0$. A row represents the root-relative **lift** $u=\log_2(a/b)/D$ at arrival. Starting with $u_0=0$, the receiver subtracts successive registers and adds the transmitted carry. For registers $(R,D),(S,E)$ it tests $R^E=S^D$ by integer arithmetic. After the second row this decides $2u_1=1+u_2$. All operands come from the reports. The partition, absolute bias, native endpoint ratios and analytic logarithm stay outside the decoder. Each packet is finite and integer sizes can grow across runs. [Register operations](experiments/benford-extract/FeedbackRegisters.lean) · [Replay and score equivalence](experiments/counting-extract/StrideReport.lean)
+
+Traversing a fraction $t$ of a cell $[a,b]$ adds $t\log_2(b/a)$ to the cursor through `Reading.advance`. The native steps move forward to the specified arrival, so their shares add to the fraction actually covered in each cell. Subtracting the retained root cancels the initial bias. This computes the piecewise-linear chord reading $f(x)$ on that partition, including at intermediate points. The protocol trusts Dido to send reports in order from this execution. [Cursor transition and gate](experiments/benford-extract/rational_fit.py)
+
+The matched trials use the existing refined partition $P_1=(1,5/4,3/2,7/4,2)$ and a separate installation with $9/8$ inserted before play. Both live releases end at vertices and measure $\log_2(3/2)$ or $\log_2(5/4)$ after subtracting that run’s root. Every input starts with `1`, starts with `01`, or gives no issue. Thus discarding the new reading restores identical releases on **every** input, at every common promised horizon. The receiver of the exact reports can distinguish them.
+
+| Installation | Measured $u_1$ | Replayed $u_2$ | Exact two-tick verdict |
+| --- | --- | --- | --- |
+| $P_1$ | $\log_2(3/2)$ | $\tfrac12\log_2(5/4)$ | Unequal. The first stride exceeds the second by $\tfrac12\log_2(81/80)$. |
+| $P_1$ with $9/8$ | $\log_2(3/2)$ | $\log_2(9/8)$ | Equal. The same fixed installation fails at tick three, $27/16$. |
+
+This measures the Python cursor on both trials. A certificate computed by squaring $9/8$ would give the same native answer on both. Correcting a piece before placement would change the operand again. The earlier literal Lean charge table has its own off-gate reading. The separate finite-window controls still pass 12 and 100 ticks on different fixed interpolants and fail at the next tick. [Matched executions](experiments/counting-extract/test_stride_reports.py) · [Measured piece, certificate and correction](experiments/benford-extract/REFINEMENT.md) · [Historical finite windows](audits/astra-benford-integration/finite_windows.py)
+
+### Accuracy from lifted cells
+
+On the same measurements Dido can send only a depth $p\ge0$ and $(c_k,j_{k+1})$ rows, where $j_i=\lfloor 2^p u_i\rfloor$ and $j_0=0$. An endpoint at one whole turn has index $2^p$. Put $B=2^p$. For $u=\log_2 R/D$, membership in cell $j$ is exactly $2^{jD}\le R^B<2^{(j+1)D}$. The producer finds $\lfloor\log_2 R^B\rfloor$ by comparing the numerator and denominator with powers of two, then divides by $D$ rounding down. The verifier can check these inequalities against the private register. The receiver gets only the signed indices and exact carry bits. [Integer cell calculation](experiments/benford-extract/rational_fit.py) · [Half-open cell certificate](experiments/counting-extract/StrideReport.lean)
+
+For $N>0$ the receiver constructs $\tilde s_k=(j_{k+1}-j_k)/B+c_k$ and computes its centered population variance $W$ as a rational. Let $V$ be the variance of the actual strides. Each endpoint remainder $u_i-j_i/B$ lies in $[0,1/B)$ relative to the same root. Subtracting consecutive remainders gives $|s_k-\tilde s_k|\le1/B$. The maintained `sqrt_variance_stable` bounds the change in the standard deviation by the uniform stride error. Applied here, it gives
+
+$$
+\max(0,\sqrt W-1/B)\ \le\ \sqrt V\ \le\ \sqrt W+1/B .
+$$
+
+The exact certificate consists of the two rationals $W$ and $1/B$. For $N\ge2$ the cell decoder returns **unequal** if $W>1/B^2$ and **unresolved** otherwise. A single stride is trivially constant. Zero variance for $N>0$ is equivalent to equality of all observed strides by `energy_eq_iff`. The common limiting mean $\log_2 m$ follows for every bounded rooted reading from `sum_stride` and the halving count. Centering retains variation that this mean loses and allows each finite trace its own total advance. [Stability and positive-variance certificate](formal/Arithmetic/StrideVariance.lean) · [Four-tick raw-energy control](experiments/counting-extract/carry_clock.py)
+
+At depth 3 both matched installations send `(0,4), (1,1)`. Their opposite exact answers witness genuine ambiguity. At depth 9, $P_1$ sends `(0,299), (1,82)`. The receiver gets $W=1/65536$ and certifies $1/512\le\sqrt V\le3/512$. The inserted installation sends `(0,299), (1,87)` and the cell verdict remains unresolved. Exact equality there comes from the register report. If Dido can refine the reports from one retained window, every strictly positive $\sqrt V$ is detected once $2/B<\sqrt V$. Whether the scorer can request that refinement before its deadline matters even after replay is permitted. [Trace and tests](experiments/counting-extract/test_stride_reports.py) · [Question for the owner](OPEN-QUESTIONS.md#may-dido-report-the-cursor-at-a-silent-gate)
+
 ## The machine’s own marks give the other answer
 
 The address test assigns the exact lifted value $j/2^n$ to $1+j/2^n$ at every depth, including the right endpoint $j=2^n$. Monotonicity then forces $f(x)=x-1$ on $[1,2]$. The finite address words themselves name points below 2. The multiplicative test generates its positions by iterating $m$ on $[1,2)$ and compares successive lifted increments after counting the halvings. At $3/2$ the address test prescribes $1/2$, while equal strides for the walk by $3/2$ force $\log_2(3/2)$. On the separate `01` record the signed midpoint comparison involves $(5/4)^2=25/16$ and $1\cdot3/2=24/16$, giving the ratio $25/24$. Dido’s static area and perimeter are the same with either parametrization. [`dyadic_marks_force_affine`](formal/Arithmetic/CarryClock.lean#L436) · [Range of finite marks](formal/Arithmetic/CoordinateReading.lean#L83) · [The frozen departure](AUDIT-HANDOFF.md#frozen-departure-on-midpoint-fit-01)
@@ -73,9 +106,19 @@ Premise 1 is the ratio rule for a single ratio. The earlier identifications need
 
 ## Reproduce
 
-Build the maintained library with the README procedure. Then run from the repository root. The first command checks the exact walk, brackets, exposures and installation registers. The second replays twelve scratch modules, including the competing clocks. [Library verification](README.md#reproduce-the-lean-passes) · [Audit coverage](AUDIT-HANDOFF.md#counted-halvings-and-equal-strides)
+Build the maintained library with the README procedure. From the repository root, the carry-clock trace checks the walk, brackets, exposures and original installation registers. The rendezvous script replays twelve scratch modules, including the competing clocks. These commands include the file limit and thread count used for verification. [Library verification](README.md#reproduce-the-lean-passes) · [Audit coverage](AUDIT-HANDOFF.md#counted-halvings-and-equal-strides)
 
 ```sh
+ulimit -n 16384
+export LEAN_NUM_THREADS=3
 python3 -B experiments/counting-extract/carry_clock.py
 sh experiments/benford-extract/check-rendezvous.sh
+sh experiments/counting-extract/check-stride-reports.sh
+python3 -B experiments/counting-extract/stride_reports.py
+python3 -B -m unittest discover -s experiments/counting-extract
+python3 -B -m unittest discover -s experiments/benford-extract
+python3 -B experiments/benford-extract/rational_fit.py
+python3 -B audits/astra-benford-integration/finite_windows.py
 ```
+
+The stride-report shell script compiles and kernel-replays `ReleaseObserver` and `StrideReport` against the rendezvous objects. The Python assertions exercise the actual midpoint-fit producer, the release-only control, both report formats and the rational certificate. [Verification and coverage](AUDIT-HANDOFF.md#stride-reports-from-the-replayed-cursor)

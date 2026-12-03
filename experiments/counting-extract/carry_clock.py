@@ -22,19 +22,24 @@ PINNED_FIRST = [7, 17, 53, 94, None, 17, None]  # recorded from the first exact 
 PINNED_LATER = [359, 665]                       # 31/53 and 599/1024, same run
 
 
-def walk(factor, ticks):
-    """Positions, halvings and cumulative turns from multiply, compare, halve."""
-    x, turns = Q(1), 0
-    positions, carries, totals = [x], [], [0]
+def walk_ticks(factor, ticks):
+    """Yield each actual arrival and its halving bit."""
+    x = Q(1)
     for _ in range(ticks):
         x *= factor
         carry = int(x >= 2)
         if carry:
             x /= 2
-        turns += carry
+        yield x, carry
+
+
+def walk(factor, ticks):
+    """Positions, halvings and cumulative turns from multiply, compare, halve."""
+    positions, carries, totals = [Q(1)], [], [0]
+    for x, carry in walk_ticks(factor, ticks):
         positions.append(x)
         carries.append(carry)
-        totals.append(turns)
+        totals.append(totals[-1] + carry)
     return positions, carries, totals
 
 
