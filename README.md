@@ -20,6 +20,8 @@ What a release buys depends on its catalogue, promise and later test. One promis
 
 A release process has an installation with the same real outputs and coordinate-consistent readings on all finite native dyadics. In the separate partition experiment, an optimal logarithmic fit puts the same positive bias at every covered vertex. Subtracting its first fitted reading recovers the timed phases $k/N$. Requiring exact **raw** endpoints changes the minimax problem. For three cells the unique optimal partition has two equal, smaller boundary ratios and a larger interior ratio. The increasing clock $2(x-1)-\log_2 x$ has the same unsigned fitting tolerances as the logarithm. Which readings may Dido retain and use to place the marks? [Fitted readings and controls](audits/ROOTED-CLOCK-REPAIR.md) · [Chase handoff](CHASE-HANDOFF.md#where-dido-needs-a-timed-mark)
 
+Which rotations can Dido actually reach before Eve scores? Eighths and twelfths compose to give every twenty-fourth. Replaying the measured `01` piece after the inserted motion gives dense endpoints and still misses the peg. The grid theorems and the bounded replay calculation give separate accounts of resolution, travel and crossing. [Attainable rotations and bounded replay](COUNTING-EXTRACT.md)
+
 ## Reproduce the Lean passes
 
 Use a fresh checkout of the revision being audited, with Git and Elan on the path. Run these commands in order from the repository root. Let the build finish successfully before inspecting or replaying its output. The project pins Lean `4.33.1` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Lake reads the committed dependency manifest. [Toolchain](formal/lean-toolchain) · [Manifest](formal/lake-manifest.json) · [Contributor guide](AGENTS.md)
@@ -45,6 +47,8 @@ The investigation of one logarithmic rule at two departures reached **537 paired
 The loopback repair adds **59 named pairs** to the 591 at the audited baseline, for **650 paired declarations and 51 project modules** including the import-only root. The earlier 46 implementation files and their import graph are identical to the baseline. The response records the added names, actual axiom reports, fresh build and kernel coverage. Fable’s pinned files remain separate from this inventory. [Response and name comparison](audits/ASTRA-LOOPBACK-RESPONSE.md#verification) · [Historical audit](audits/FABLE-LOOPBACK.md)
 
 The rooted-clock checkpoint has **726 paired declarations and 59 project modules** including the import-only root. Its eight new modules add 76 audited theorems. The verification record compares the names, signatures and axiom reports with `d942242` and identifies the kernel coverage. [Evidence and reproduction](audits/ROOTED-CLOCK-REPAIR.md#verification)
+
+The rotation-grid integration brings the maintained inventory to **749 paired declarations and 60 project modules**, including the import root. It adds 20 theorems and three definitions. The bounded orbit calculation and issued-piece replay have their own reproduction commands. [Grid audit and replay coverage](AUDIT-HANDOFF.md#rational-rotation-grids) · [Counting experiment](COUNTING-EXTRACT.md#provenance-and-reproduction)
 
 ```sh
 python3 - <<'PY'

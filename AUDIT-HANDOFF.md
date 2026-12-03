@@ -1,5 +1,13 @@
 # Audit handoff
 
+## Rational rotation grids
+
+`Arithmetic.RotationGrid` adds 23 paired entries. They cover the finite addresses on the circle of one turn, the zero-multiple and reduced-denominator tests, grid inclusion, intersection by gcd, and both pointwise sum and generated subgroup by lcm. `signedCounts` computes Bézout command counts and `signed_lift` proves their lifted displacement. The remaining controls cover the rational union, forward inverses, eighths and twelfths, thirds, and the error of lower dyadic approximations. [Maintained proofs](formal/Arithmetic/RotationGrid.lean) · [Paired declarations](formal/Audit.lean#L1588)
+
+The fresh build at `5a94b96` completed 2,248 jobs against the README pins. Its 749 signatures and axiom reports begin with the byte-identical output for all 726 earlier entries at `00c9329`. The 58 earlier implementation files are identical. One kernel replay covered all 59 implementation modules and the import root. Of the 23 additions, `signedCounts` reports no axioms and the other 22 report only `propext`, `Classical.choice` and `Quot.sound`. [Checked source revision](https://github.com/Protonk/landfall/commit/5a94b9654a5f87d8aed1e857435778786dabba67) · [README procedure](README.md#reproduce-the-lean-passes)
+
+Separate scratch verification replayed the eleven rendezvous modules and ran all three traces, then compiled and kernel-replayed `IssuedRotation`. Its four reported theorems cover forward density, exact exclusion for signed copies plus rational turns, traversal within budget, and crossing at $1/32$. The two contact controls and eight counting tests passed. The hundred-endpoint Three Distance certificate uses a paper derivation and exact Python replay. [Scratch proofs](experiments/counting-extract/IssuedRotation.lean#L55) · [Counting reproduction](COUNTING-EXTRACT.md#provenance-and-reproduction)
+
 ## Rooted readings and fitted marks
 
 The current entry point follows the actual `01` tie and its possible later uses. The rooted-clock report locates the coordinate consistency criterion, the conversion of fitted readings into relative marks, the anchored three-cell optimizer and the sharp marginal peg count. [Chase handoff](CHASE-HANDOFF.md) · [Proofs and verification](audits/ROOTED-CLOCK-REPAIR.md)
