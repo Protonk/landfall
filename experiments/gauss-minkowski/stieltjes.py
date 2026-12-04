@@ -20,8 +20,8 @@ Two certificates are produced.
 * `exact`: P_n^2 = D_(n+1) / (2 D_n^2), where D_n is the product of the Stern
   numbers s(m), 2^n <= m < 2^(n+1). The integers are exact and grow with n.
 * `streaming`: the same products kept as integer enclosures of fixed width with
-  directed rounding and a counter of halvings. Two consecutive Stern numbers,
-  a counter and the enclosure are the whole state.
+  directed rounding and a counter of halvings. The stream also tracks its row
+  index, two consecutive Stern numbers, the largest factor and a row-sum checksum.
 
 The printed ends of every bracket are decimals rounded outward by integer
 arithmetic. Floating point appears only in the timing column and in the two
@@ -241,7 +241,8 @@ def streaming_certificate(n, precision=192, fraction_bits=48):
         "halvings": (row.exponent, next_row.exponent),
         "register_bits": max(row.widest, next_row.widest),
         "stern_bits": max(largest, next_largest).bit_length(),
-        "counter_bits": max(n + 2, row.exponent.bit_length(), next_row.exponent.bit_length()),
+        "counter_bits": max(n + 2, row.exponent.bit_length(), next_row.exponent.bit_length(),
+                            (3**(n + 1)).bit_length()),
         "seconds": time.perf_counter() - started,
     }
 

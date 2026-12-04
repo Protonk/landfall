@@ -746,6 +746,7 @@ class Integration(unittest.TestCase):
         self.assertGreater(low, Q("0.571613"))
         # Two 192-bit halves and one Stern number of at most 15 bits before each cut.
         self.assertEqual(result["stern_bits"], 15)
+        self.assertEqual(result["counter_bits"], (3**21).bit_length())
         self.assertLessEqual(result["register_bits"], 2 * 192 + 15)
         self.assertGreater(result["register_bits"], 2 * 192)
 
