@@ -212,6 +212,8 @@ class Codings(unittest.TestCase):
             return symbols.replace("L", "0").replace("R", "1")
 
         self.assertEqual(itinerary("11"), "RL")
+        self.assertEqual(orbit_itinerary(cell("11").mediant, 2), "RL")
+        self.assertEqual(orbit_itinerary(cell("11").left, 2), "RR")
         mistaken = cell(relabel(itinerary("11")))
         self.assertEqual((cell("11").left, cell("11").right), (Q(2, 3), 1))
         self.assertEqual((mistaken.left, mistaken.right), (Q(1, 2), Q(2, 3)))
@@ -390,20 +392,24 @@ class Online(unittest.TestCase):
                                   "01111111", "011111111", "0111111111"])
 
     def test_point_answer_and_continuation_promise(self):
-        # The word 01 names 1/3. Its fractional-part digit is 3. Every continuation has 2.
+        # The same half-open cell contains two different fractional-part digits.
+        named, inner = cell("01").left, cell("01").mediant
+        self.assertEqual((named, inner), (Q(1, 3), Q(2, 5)))
+        self.assertEqual((gauss_floor(named)[0], gauss_floor(inner)[0]), (3, 2))
         self.assertEqual(floor_digits_of_named_point("01"), [3])
+        # Every address extension retains the closed run, even the address of the named point.
         self.assertEqual(identified_digits("01"), (2,))
         for tail in all_words(7):
             self.assertEqual(blocks("01" + tail).completed[0], 2)
         self.assertEqual(zero_padded_digits("01"), [2, 1])
         self.assertEqual(blocks("011").completed + (blocks("011").run,), (2, 2))
-        # The source convention at the point named by 011 reports the digits 2, 1, 1.
-        # Every continuation of 011 has second digit at least 2.
+        # The source convention emits 2, 1 and then a terminal step with no digit.
         self.assertEqual([row[0] for row in accelerated_orbit(cell("011").left, "source")],
                          [2, 1, None])
         self.assertEqual(open_digit_range("011"), 2)
+        self.assertEqual((identified_digits("0110"), cell("0110").left), ((2, 2), Q(2, 5)))
         # Whenever a word ends in exactly one 1, the fractional-part digits of the named
-        # point contradict the last digit that every continuation shares.
+        # point contradict the last closed address run.
         for word in all_words(11):
             state = blocks(word)
             floor = floor_digits_of_named_point(word)
@@ -494,8 +500,15 @@ class Measures(unittest.TestCase):
             self.assertEqual(return_to_binade(y), (digit, image))
         # The half-open choice of the binade is the endpoint convention of the accelerated
         # map: [1, 2) gives the fractional-part map and (1, 2] gives the source's.
-        for y in samples + [Q(1)]:
+        for y in samples:
             self.assertEqual(return_to_binade(y, "(1,2]"), gauss_source(y))
+        # At the included endpoint of either section the orbit goes to zero and never returns.
+        self.assertEqual(return_to_binade(Q(0)), (None, 0))
+        self.assertEqual(return_to_binade(Q(1), "(1,2]"), (None, 0))
+        with self.assertRaises(ValueError):
+            return_to_binade(Q(1))
+        with self.assertRaises(ValueError):
+            return_to_binade(Q(0), "(1,2]")
         self.assertEqual((return_to_binade(Q(1, 3)), return_to_binade(Q(1, 3), "(1,2]")),
                          ((3, 0), (2, 1)))
         differing = [y for y in samples if return_to_binade(y) != return_to_binade(y, "(1,2]")]
@@ -647,8 +660,9 @@ class Integration(unittest.TestCase):
                 self.assertGreaterEqual(stream["sum_high"], Q(cell_index, 2**10))
 
     def test_printed_ends_are_rounded_outward(self):
-        for value in (Q(1, 3), Q(2, 3), Q(1198760, 2**21), Q(1198763, 2**21), Q(1, 8), Q(0)):
-            for digits in (1, 3, 12):
+        for value in (Q(-5, 3), Q(-1, 8), Q(-1, 1000), Q(0), Q(1, 8), Q(1, 3), Q(2, 3),
+                      Q(1198760, 2**21), Q(1198763, 2**21)):
+            for digits in (0, 1, 3, 12):
                 low, high = Q(below(value, digits)), Q(above(value, digits))
                 self.assertTrue(low <= value <= high)
                 self.assertLessEqual(high - low, Q(1, 10**digits))
@@ -656,6 +670,25 @@ class Integration(unittest.TestCase):
         self.assertEqual((below(Q(2, 3), 4), above(Q(2, 3), 4)), ("0.6666", "0.6667"))
         self.assertEqual((below(Q(1198760, 2**21), 10), above(Q(1198763, 2**21), 10)),
                          ("0.5716133117", "0.5716147423"))
+
+    def test_coarse_mantissas_bound_the_exact_product(self):
+        # At n=7, precision=1 used to give I >= 1247/2048, above the exact upper bound 37/64.
+        # Eliminate logs from both comparisons, even when a bound is negative.
+        for n in (0, 1, 4, 7, 8):
+            product = lower_product_from_cells(n)
+            for precision in (1, 2, 8, 32):
+                for bits in (0, 4):
+                    stream = streaming_certificate(n, precision, bits)
+                    scale = 2**(bits + 1)
+                    low, high = stream["sum_low"] * scale, stream["sum_high"] * scale
+                    self.assertEqual((low.denominator, high.denominator), (1, 1))
+                    exact = product**scale
+                    self.assertLessEqual(Q(2)**low.numerator, exact)
+                    self.assertLessEqual(exact, Q(2)**high.numerator)
+        coarse = streaming_certificate(0)
+        self.assertLessEqual(coarse["low"], 0)
+        with self.assertRaises(ValueError):
+            dimension_bracket(coarse["low"], coarse["high"])
 
     def test_brackets_share_a_point(self):
         published = 1 / (2 * Q(DIMENSION_ALKAUSKAS))

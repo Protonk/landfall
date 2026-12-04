@@ -147,12 +147,12 @@ def elementary_steps_to_zero(x):
 # What a finite prefix determines.
 
 def identified_digits(word):
-    """Digits shared by every infinite continuation of the word."""
+    """Closed runs retained by every address extension, including eventually constant ones."""
     return blocks(word).completed
 
 
 def open_digit_range(word):
-    """The next digit over all continuations: every value from the open run upward occurs."""
+    """Least length of the open address run. Any larger length can also be issued."""
     return blocks(word).run
 
 
@@ -178,7 +178,7 @@ def main():
         print(f"  {'':{len(str(x)) + 4}}  source {accelerated_orbit(x, 'source')}"
               f"  Farey steps to 0: {elementary_steps_to_zero(x)}")
     print()
-    print("Prefix   identified  next digit   named point   its floor digits  its zero-padded digits")
+    print("Address  closed runs  open length   named point   its floor digits  its zero-padded digits")
     for word in ("0", "00", "000", "01", "011", "0110", "1"):
         named = cell(word).left
         print(f"  {word:6} {str(identified_digits(word)):11} >= {open_digit_range(word):<9}"

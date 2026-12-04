@@ -132,9 +132,11 @@ def verify_exact(n, halvings, row, next_row):
 # Fixed-width enclosures with directed rounding.
 
 class Enclosure:
-    """low * 2^exponent <= value <= high * 2^exponent, with low and high of bounded width."""
+    """Enclose a product of positive integers between low and high times 2^exponent."""
 
     def __init__(self, precision):
+        if not isinstance(precision, int) or precision < 1:
+            raise ValueError("precision must be a positive integer")
         self.precision = precision
         self.low = 1
         self.high = 1
@@ -154,12 +156,18 @@ class Enclosure:
 
     def log2_bounds(self, fraction_bits):
         """Rationals below and above log2 of the enclosed value."""
-        return (self.exponent + _log2_below(self.low, self.precision, fraction_bits),
-                self.exponent + _log2_above(self.high, self.precision, fraction_bits))
+        # A shared shift can round the lower mantissa to zero. The unscaled
+        # integer product is still at least one, irrespective of the shift.
+        low = (self.exponent + _log2_below(self.low, self.precision, fraction_bits)
+               if self.low else Q(0))
+        high = self.exponent + _log2_above(self.high, self.precision, fraction_bits)
+        return low, high
 
 
 def _mantissa(value, precision, round_up):
-    """value = mantissa / 2^precision * 2^exponent with mantissa in [2^precision, 2^(precision+1)]."""
+    """Normalize a positive integer, rounding the scaled mantissa in the requested direction."""
+    if value <= 0:
+        raise ValueError("a logarithm bound needs a positive integer")
     exponent = value.bit_length() - 1
     if exponent <= precision:
         return value << (precision - exponent), exponent
@@ -213,6 +221,8 @@ def row_enclosure(n, precision):
 
 def streaming_certificate(n, precision=192, fraction_bits=48):
     """Certificate from fixed-width enclosures: log2 P_n = (log2 D_(n+1) - 1)/2 - log2 D_n."""
+    if not isinstance(fraction_bits, int) or fraction_bits < 0:
+        raise ValueError("fraction_bits must be a nonnegative integer")
     started = time.perf_counter()
     row, largest = row_enclosure(n, precision)
     next_row, next_largest = row_enclosure(n + 1, precision)
@@ -236,22 +246,31 @@ def streaming_certificate(n, precision=192, fraction_bits=48):
     }
 
 
+def _decimal(scaled, digits):
+    if digits == 0:
+        return str(scaled)
+    whole, fraction = divmod(abs(scaled), 10**digits)
+    return f"{'-' if scaled < 0 else ''}{whole}.{fraction:0{digits}d}"
+
+
 def below(value, digits=12):
-    """A decimal string that does not exceed the nonnegative rational `value`."""
+    """The rational rounded down to the requested number of decimal places."""
     value = Q(value)
     scaled = (value.numerator * 10**digits) // value.denominator
-    return f"{scaled // 10**digits}.{scaled % 10**digits:0{digits}d}"
+    return _decimal(scaled, digits)
 
 
 def above(value, digits=12):
-    """A decimal string that is not below the nonnegative rational `value`."""
+    """The rational rounded up to the requested number of decimal places."""
     value = Q(value)
     scaled = -((-value.numerator * 10**digits) // value.denominator)
-    return f"{scaled // 10**digits}.{scaled % 10**digits:0{digits}d}"
+    return _decimal(scaled, digits)
 
 
 def dimension_bracket(low, high):
-    """Kinney's identity in this normalization: dimension = 1/(2I)."""
+    """Apply Kinney's identity to an ordered, strictly positive integral bracket."""
+    if not 0 < low <= high:
+        raise ValueError("a two-sided reciprocal needs positive ordered bounds")
     return 1 / (2 * high), 1 / (2 * low)
 
 
@@ -292,14 +311,17 @@ def main(argv):
               f"    {result['register_bits']:6}        {result['stern_bits']:4}      {result['seconds']:.1f}")
         best = (low, high, n)
     low, high, n = best
-    d_low, d_high = dimension_bracket(low, high)
     print()
     print(f"At n = {n}: {below(low)} <= I <= {above(high)}, width below {above(high - low, 15)}")
     print(f"  integral of log2(1+x) - x against dQ lies in"
           f" [{below(low - Q(1, 2))}, {above(high - Q(1, 2))}]")
-    print(f"  1/(2I) lies in [{below(d_low)}, {above(d_high)}]")
-    print("  the published dimension lies in that bracket:",
-          d_low <= Q(DIMENSION_ALKAUSKAS) <= d_high)
+    if low > 0:
+        d_low, d_high = dimension_bracket(low, high)
+        print(f"  1/(2I) lies in [{below(d_low)}, {above(d_high)}]")
+        print("  the published dimension lies in that bracket:",
+              d_low <= Q(DIMENSION_ALKAUSKAS) <= d_high)
+    else:
+        print(f"  the positive integral gives 1/(2I) >= {below(1 / (2 * high))}")
     implied = 1 / (2 * Q(DIMENSION_ALKAUSKAS))
     print(f"  I implied by the published dimension (display): {float(implied):.13f}; inside the"
           " bracket:", low <= implied <= high)

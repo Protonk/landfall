@@ -419,8 +419,8 @@ part is a single open run, possibly with no additional resolved letters. -/
 def CompleteAt (bit : ℕ → Bool) (N : ℕ) (ds : List ℕ+) : Prop :=
   ∃ h, CarryCells.read bit N = encode ds (List.replicate h false)
 
-/-- Feed the existing open-run quotient to the evaluator. Only the completed digits, base
-denominators and physical horizon enter the numerical output. Nat division floors at zero. -/
+/-- Feed the open-run quotient using completed digits, base denominators and the physical
+horizon. Natural subtraction truncates at zero before integer division. -/
 theorem evaluate_report {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) {bit : ℕ → Bool}
     (bits : CarryCells.Produces θ bit) {N : ℕ} {ds : List ℕ+} (report : CompleteAt bit N ds) :
     let P := ofDigits ds
@@ -568,5 +568,19 @@ theorem fixed_precision_control :
     constructor <;> apply Int.floor_eq_iff.mpr <;>
       norm_num [digit, Action.apply, sign, weight] <;> constructor <;> linarith [ht.1, ht.2]
   · norm_num [digit, Action.apply, sign, weight]
+
+/-- At a common physical tick, the exact action of all digits issued so far determines the
+entire resolved rate address, including the unfinished run, across valid carry streams. -/
+theorem same_complete_action {θ φ : ℝ} (unit : θ ∈ Set.Ico 0 1) (unit' : φ ∈ Set.Ico 0 1)
+    {bit bit' : ℕ → Bool} (bits : CarryCells.Produces θ bit) (bits' : CarryCells.Produces φ bit')
+    {N : ℕ} {ds es : List ℕ+} (left : CompleteAt bit N ds) (right : CompleteAt bit' N es)
+    (same : ofDigits ds = ofDigits es) : CarryCells.read bit N = CarryCells.read bit' N := by
+  obtain rfl := ofDigits_injective same
+  have len := (evaluate_report unit bits left).2.trans (evaluate_report unit' bits' right).2.symm
+  obtain ⟨h, hw⟩ := left
+  obtain ⟨h', hw'⟩ := right
+  rw [hw, hw'] at len ⊢
+  simp only [encode_length, List.length_replicate, Nat.add_right_inj] at len
+  rw [len]
 
 end Landfall.ChangeEvaluation

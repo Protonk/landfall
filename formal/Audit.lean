@@ -2116,3 +2116,6 @@ open Landfall.LastBit
 
 #check ChangeEvaluation.fixed_precision_control
 #print axioms ChangeEvaluation.fixed_precision_control
+
+#check ChangeEvaluation.same_complete_action
+#print axioms ChangeEvaluation.same_complete_action

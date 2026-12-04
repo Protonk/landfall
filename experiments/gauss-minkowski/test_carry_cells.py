@@ -95,6 +95,8 @@ class CarryCells(unittest.TestCase):
         self.assertEqual((receiver.word, receiver.next_refinement), ("", 2))
         self.assertEqual(CarryReceiver.from_completed(0, ()), receiver)
         with self.assertRaises(ValueError):
+            CarryReceiver.from_completed(2.5, (1,))
+        with self.assertRaises(ValueError):
             receiver.observe(1)
         with self.assertRaises(ValueError):
             CarryReceiver.from_completed(1, (1,))

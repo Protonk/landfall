@@ -83,8 +83,8 @@ def open_repeats(ticks, completed):
     Only denominators are needed, so a numerical observer can use the same quotient
     without constructing the dyadic address. For the empty list the pair starts at 0,1.
     """
-    if ticks < 0:
-        raise ValueError("ticks must be nonnegative")
+    if not isinstance(ticks, int) or ticks < 0:
+        raise ValueError("ticks must be a nonnegative integer")
     older, fixed = 0, 1
     for digit in completed:
         if not isinstance(digit, int) or digit < 1:

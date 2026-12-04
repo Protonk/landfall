@@ -149,7 +149,7 @@ def return_to_binade(y, binade="[1,2)"):
     reaches 0 first never returns, and the result is (None, 0)."""
     y = Q(y)
     inside = {"[1,2)": lambda x: Q(1, 2) < x <= 1, "(1,2]": lambda x: Q(1, 2) <= x < 1}[binade]
-    if not 0 < y <= 1 or not inside(1 / (1 + y)):
+    if not 0 <= y <= 1 or not inside(1 / (1 + y)):
         raise ValueError("expected a mantissa of the chosen binade")
     x = farey(1 / (1 + y))
     steps = 1
