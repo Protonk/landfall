@@ -44,6 +44,7 @@ theorem older_tie_trace :
     let q₅ := placed 5 (short ++ [true, true])
     (q₃, q₄, q₅) = (59/128, 135/256, 279/512) ∧
       [⌊32*q₃⌋, ⌊32*q₄⌋, ⌊32*q₅⌋] = [14, 16, 17] ∧
+      [ratioIndex (11/8) 5, ratioIndex (23/16) 5, ratioIndex (47/32) 5] = [14, 16, 17] ∧
       [q₄-q₃, q₅-q₄, q₅-q₃] = [17/256, 9/512, 43/512] ∧
       [⌊32*(q₄-q₃)⌋, ⌊32*(q₅-q₄)⌋, ⌊32*(q₅-q₃)⌋] = [2, 0, 2] ∧
       [ratioIndex (23/22) 5, ratioIndex (47/46) 5, ratioIndex (47/44) 5] = [2, 0, 3] ∧
