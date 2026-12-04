@@ -2113,3 +2113,6 @@ open Landfall.LastBit
 #print axioms ChangeEvaluation.origin_units
 #print axioms ChangeEvaluation.duration_of_origin
 #print axioms ChangeEvaluation.same_action_iff
+
+#check ChangeEvaluation.fixed_precision_control
+#print axioms ChangeEvaluation.fixed_precision_control

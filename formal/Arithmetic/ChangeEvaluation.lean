@@ -558,4 +558,15 @@ theorem same_action_iff {ds es : List ℕ+} :
   · rintro ⟨origin, direction⟩
     exact Action.ext origin (duration_of_origin origin) direction
 
+/-- Under the proposed observation floor(2*output), digits 3 and 4 agree on every tail.
+One extra bit already distinguishes their terminal readings. -/
+theorem fixed_precision_control :
+    (∀ t ∈ Set.Icc (0 : ℝ) 1, ⌊2 * (digit 3).apply t⌋ = 0 ∧ ⌊2 * (digit 4).apply t⌋ = 0) ∧
+    ⌊4 * (digit 3).apply 0⌋ = 1 ∧ ⌊4 * (digit 4).apply 0⌋ = 0 := by
+  constructor
+  · intro t ht
+    constructor <;> apply Int.floor_eq_iff.mpr <;>
+      norm_num [digit, Action.apply, sign, weight] <;> constructor <;> linarith [ht.1, ht.2]
+  · norm_num [digit, Action.apply, sign, weight]
+
 end Landfall.ChangeEvaluation

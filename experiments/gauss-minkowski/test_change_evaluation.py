@@ -68,6 +68,13 @@ class ChangeEvaluation(unittest.TestCase):
             self.assertEqual(sum(d is not None for _, _, d, _ in events[:3]), closed)
             self.assertEqual((events[6][2], events[6][3].action.total), (2, later))
 
+    def test_substitution_for_a_fixed_output_precision(self):
+        p, q = DigitAction.digit(3), DigitAction.digit(4)
+        for action in (p, q):
+            # An affine map attains both endpoints on [0,1].
+            self.assertEqual((2 * action.apply(0) // 1, 2 * action.apply(1) // 1), (0, 0))
+        self.assertEqual((4 * p.total // 1, 4 * q.total // 1), (1, 0))
+
     def test_cutting_a_live_run_is_a_different_operation(self):
         # Two resolved ones on one tape leave the second digit open. Independently interpreting
         # each one from the root instead supplies two completed copies of digit 1.
