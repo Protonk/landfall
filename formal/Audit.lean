@@ -2500,3 +2500,39 @@ open Landfall.LastBit
 #print axioms PrefixParity.exists_gap_query
 #print axioms PrefixParity.fixed_handoff_iff
 #print axioms PrefixParity.orientation_three
+
+#check ParityMenu.state
+#check ParityMenu.state_zero
+#check ParityMenu.state_succ
+#check ParityMenu.gaps
+#check ParityMenu.state_gaps
+#check ParityMenu.gaps_state
+#check ParityMenu.state_flip
+#check ParityMenu.menu_surjective
+#check ParityMenu.handoff_iff
+#check ParityScan.balanced
+#check ParityScan.balanced_eq_scanl
+#check ContinuationMenu.answer_at_gap
+#check ContinuationMenu.answer_menu_surjective
+#check ContinuationMenu.answer_menu_iff
+#check ContinuationMenu.empty_handoff_iff
+#check ContinuationMenu.scanAnswer
+#check ContinuationMenu.scanAnswer_eq_answer
+
+#print axioms ParityMenu.state
+#print axioms ParityMenu.state_zero
+#print axioms ParityMenu.state_succ
+#print axioms ParityMenu.gaps
+#print axioms ParityMenu.state_gaps
+#print axioms ParityMenu.gaps_state
+#print axioms ParityMenu.state_flip
+#print axioms ParityMenu.menu_surjective
+#print axioms ParityMenu.handoff_iff
+#print axioms ParityScan.balanced
+#print axioms ParityScan.balanced_eq_scanl
+#print axioms ContinuationMenu.answer_at_gap
+#print axioms ContinuationMenu.answer_menu_surjective
+#print axioms ContinuationMenu.answer_menu_iff
+#print axioms ContinuationMenu.empty_handoff_iff
+#print axioms ContinuationMenu.scanAnswer
+#print axioms ContinuationMenu.scanAnswer_eq_answer

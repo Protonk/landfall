@@ -64,3 +64,6 @@ import Arithmetic.CarryCellMidpoint
 import Arithmetic.MinimaxReading
 import Arithmetic.CircuitInterface
 import Arithmetic.PrefixParity
+import Arithmetic.ParityMenu
+import Arithmetic.ParityScan
+import Arithmetic.ContinuationMenu
