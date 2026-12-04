@@ -320,4 +320,235 @@ theorem mediant_first {I : Cell} (h : I.Unimodular) {θ ρ : ℝ}
     · exact denominator_bound h hn (ht.1.trans_lt lo) (hi.trans_le hr.2)
     · exact denominator_bound h hn (hr.1.trans_lt lo) (hi.trans_le ht.2)
 
+theorem reduced {I : Cell} (h : I.Unimodular) : I.a.Coprime I.b ∧ I.c.Coprime I.d := by
+  constructor
+  · apply Nat.dvd_one.mp
+    apply (Nat.dvd_add_iff_right (Nat.dvd_mul_right_of_dvd (Nat.gcd_dvd_left I.a I.b) I.d)).mpr
+    rw [← h.1]
+    exact Nat.dvd_mul_right_of_dvd (Nat.gcd_dvd_right I.a I.b) _
+  · apply Nat.dvd_one.mp
+    apply (Nat.dvd_add_iff_right (Nat.dvd_mul_left_of_dvd (Nat.gcd_dvd_right I.c I.d) I.a)).mpr
+    rw [← h.1]
+    exact Nat.dvd_mul_left_of_dvd (Nat.gcd_dvd_left I.c I.d) _
+
+/-- Even for an arbitrary input tape, there are no intermediate address letters. -/
+theorem wait {bit : ℕ → Bool} {N t : ℕ} (start : N ≤ t)
+    (before : t < (cell (read bit N)).b + (cell (read bit N)).d) :
+    read bit t = read bit N := by
+  induction t, start using Nat.le_induction with
+  | base => rfl
+  | succ t _ ih =>
+    rw [read, ih (by omega)]
+    exact if_neg (Nat.ne_of_lt before)
+
+theorem refine {bit : ℕ → Bool} {N : ℕ} (before : N < (cell (read bit N)).b + (cell (read bit N)).d) :
+    let q := (cell (read bit N)).b + (cell (read bit N)).d
+    read bit q = read bit N ++ [bit (q - 1)] := by
+  generalize hq : (cell (read bit N)).b + (cell (read bit N)).d = q at *
+  cases q with
+  | zero => omega
+  | succ t =>
+    simp only [read, Nat.add_one_sub_one]
+    rw [wait (by omega : N ≤ t) (by omega : t < (cell (read bit N)).b + (cell (read bit N)).d)]
+    exact if_pos hq.symm
+
+private theorem bounds_at_depth (w : List Bool) :
+    w.length + 1 ≤ (cell w).b * (cell w).d ∧ (cell w).b + (cell w).d ≤ 2 ^ (w.length + 1) := by
+  induction w using List.reverseRecOn with
+  | nil => decide
+  | append_singleton w bit ih =>
+    obtain ⟨hb, hd⟩ := pos w
+    obtain ⟨area, sum⟩ := ih
+    simp only [List.length_append, List.length_singleton, cell_snoc]
+    rw [pow_succ 2 (w.length + 1)]
+    cases bit <;> simp only [Cell.child] <;> constructor
+    · nlinarith [Nat.mul_pos hb hb]
+    · omega
+    · nlinarith [Nat.mul_pos hd hd]
+    · omega
+
+/-- Positive dyadic arc on arbitrarily small rate cells implies strict increase. -/
+theorem questionMark_strict : StrictMonoOn questionMark (Set.Icc 0 1) := by
+  intro x hx y hy lt
+  obtain ⟨n, hn⟩ := exists_nat_gt (2 / (y - x))
+  have mid : (x + y) / 2 ∈ Set.Icc (0 : ℝ) 1 := ⟨by linarith [hx.1], by linarith [hy.2]⟩
+  obtain ⟨w, len, left, right⟩ := cover mid n
+  have size := (bounds_at_depth w).1
+  rw [len] at size
+  have size' : (n : ℝ) + 1 ≤ (cell w).b * (cell w).d := by exact_mod_cast size
+  have product : (0 : ℝ) < (cell w).b * (cell w).d := by linarith
+  have small := (div_lt_iff₀ (sub_pos.mpr lt)).mp hn
+  have gap : (cell w).right - (cell w).left < (y - x) / 2 := by
+    rw [width, div_lt_iff₀ product]
+    nlinarith [mul_le_mul_of_nonneg_right size' (sub_nonneg.mpr lt.le)]
+  have arc := cell_arc questionMark_equal_children w
+  have gain : questionMark (cell w).left < questionMark (cell w).right := by
+    linarith [show (0 : ℝ) < 1 / 2 ^ w.length by positivity]
+  exact (questionMark_monotone hx (left_mem w) (by linarith)).trans_lt
+    (gain.trans_le (questionMark_monotone (right_mem w) hy (by linarith)))
+
+theorem qmf_enclosure (w : List Bool) {ρ : ℝ} (inCell : ρ ∈ Set.Icc (cell w).left (cell w).right) :
+    questionMark ρ ∈ Set.Icc ((Reader.address w : ℝ) / 2 ^ w.length)
+      (((Reader.address w : ℝ) + 1) / 2 ^ w.length) := by
+  have h := equal_children_force_dyadic questionMark_equal_children w
+  have unit : ρ ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨(left_mem w).1.trans inCell.1, inCell.2.trans (right_mem w).2⟩
+  exact ⟨h.1 ▸ questionMark_monotone (left_mem w) unit inCell.1,
+    h.2 ▸ questionMark_monotone unit (right_mem w) inCell.2⟩
+
+/-- Strict endpoints justify the binary prefix for the actual irrational rate. -/
+theorem qmf_prefix {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) (irr : Irrational θ)
+    {bit : ℕ → Bool} (bits : Produces θ bit) (N : ℕ) :
+    let w := read bit N
+    (Reader.address w : ℝ) < 2 ^ w.length * questionMark θ ∧
+    2 ^ w.length * questionMark θ < (Reader.address w : ℝ) + 1 ∧
+    ⌊2 ^ w.length * questionMark θ⌋ = Reader.address w := by
+  let w := read bit N
+  have inside := interior unit irr bits N
+  have closed : θ ∈ Set.Icc (0 : ℝ) 1 := ⟨unit.1, unit.2.le⟩
+  have l := questionMark_strict (left_mem w) closed inside.1
+  have r := questionMark_strict closed (right_mem w) inside.2
+  obtain ⟨lo, hi⟩ := equal_children_force_dyadic questionMark_equal_children w
+  rw [lo, div_lt_iff₀ (by positivity : (0 : ℝ) < 2 ^ w.length), mul_comm] at l
+  rw [hi, lt_div_iff₀ (by positivity : (0 : ℝ) < 2 ^ w.length), mul_comm] at r
+  exact ⟨l, r, Int.floor_eq_iff.mpr (by exact_mod_cast And.intro l.le r)⟩
+
+/-- A uniform finite horizon for any requested number of letters. -/
+theorem prefix_by {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) {bit : ℕ → Bool} (bits : Produces θ bit)
+    {k N : ℕ} (time : 2 ^ k ≤ N) : k ≤ (read bit N).length := by
+  have cut := (read_cell unit bits N).2.2.2
+  have bound := (bounds_at_depth (read bit N)).2
+  by_contra! short
+  have := Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.succ_le_of_lt short)
+  omega
+
+/-- Cumulative count available directly from the observed bits. -/
+def count (bit : ℕ → Bool) : ℕ → ℤ
+  | 0 => 0
+  | n + 1 => count bit n + (bit n).toNat
+
+theorem count_eq_floor {θ : ℝ} {bit : ℕ → Bool} (bits : Produces θ bit) (n : ℕ) :
+    count bit n = ⌊n * θ⌋ := by
+  induction n with
+  | zero => simp [count]
+  | succ n ih => rw [count, ih, Nat.cast_succ, bits n]
+
+/-- Converse to the invariant. The geometric descent at a fixed horizon gives this very word. -/
+theorem read_of_cell {θ : ℝ} {bit : ℕ → Bool} (bits : Produces θ bit) (w : List Bool)
+    (inside : θ ∈ Set.Ico (cell w).left (cell w).right) {N : ℕ}
+    (reached : max (cell w).b (cell w).d ≤ max 1 N) (before : N < (cell w).b + (cell w).d) :
+    read bit N = w := by
+  induction w using List.reverseRecOn generalizing N with
+  | nil =>
+    change N < 1 + 1 at before
+    interval_cases N <;> rfl
+  | append_singleton w side ih =>
+    let I := cell w
+    let q := I.b + I.d
+    have pu : I.Unimodular := unimodular w
+    have hq : 1 < q := by dsimp [q]; have := pu.2; omega
+    have ends := I.child_ends
+    have mid := pu.mediant_mem
+    simp only [cell_snoc] at inside reached before
+    change θ ∈ Set.Ico (I.child side).left (I.child side).right at inside
+    have parent : θ ∈ Set.Ico I.left I.right := by
+      cases side
+      · exact ⟨ends.1 ▸ inside.1, (ends.2.1 ▸ inside.2).trans mid.2⟩
+      · exact ⟨mid.1.le.trans (ends.2.2.1 ▸ inside.1), ends.2.2.2 ▸ inside.2⟩
+    have prior : read bit (q - 1) = w := ih parent (by
+      have hb := pu.2.1; have hd := pu.2.2
+      change max I.b I.d ≤ max 1 (I.b + I.d - 1)
+      omega) (by change q - 1 < q; omega)
+    have dir := threshold_direction (w := w) bits parent
+      (show q - 1 + 1 = (cell w).b + (cell w).d from Nat.sub_add_cancel (by omega : 1 ≤ q))
+    have selected : bit (q - 1) = side := by
+      cases side
+      · have lt : θ < I.mediant := ends.2.1 ▸ inside.2
+        cases h : bit (q - 1)
+        · rfl
+        · exact (lt.not_ge (dir.mp h)).elim
+      · exact dir.mpr (ends.2.2.1 ▸ inside.1)
+    have atQ : read bit q = w ++ [side] := by
+      conv_lhs => rw [← Nat.sub_add_cancel (by omega : 1 ≤ q), read, prior]
+      rw [update, if_pos (Nat.sub_add_cancel (by omega : 1 ≤ q)), selected]
+    have qN : q ≤ N := by
+      change max (I.child side).b (I.child side).d ≤ max 1 N at reached
+      cases side <;> simp [Cell.child] at reached <;> dsimp [q] at * <;> omega
+    rw [← atQ]
+    apply wait qN
+    simpa only [atQ, cell_snoc] using before
+
+/-- Analytic witness for a possible input stream; the executable receiver takes bits only. -/
+noncomputable def floorBit (θ : ℝ) (n : ℕ) : Bool := decide (⌊n * θ⌋ < ⌊((n : ℝ) + 1) * θ⌋)
+
+theorem floorBit_produces {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) : Produces θ (floorBit θ) := by
+  intro n
+  have lo : ⌊n * θ⌋ ≤ ⌊((n : ℝ) + 1) * θ⌋ := Int.floor_le_floor (by linarith [unit.1])
+  have hi : ⌊((n : ℝ) + 1) * θ⌋ ≤ ⌊n * θ⌋ + 1 := by
+    rw [← Int.floor_add_one]
+    exact Int.floor_le_floor (by linarith [unit.2])
+  by_cases lt : ⌊n * θ⌋ < ⌊((n : ℝ) + 1) * θ⌋ <;> simp [floorBit, lt] <;> omega
+
+/-- For either requested direction there is an irrational witness with precisely the same
+physical bits until the cut. Public time and every prior carry agree. -/
+theorem either_direction {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) {bit : ℕ → Bool}
+    (bits : Produces θ bit) (N : ℕ) (side : Bool) :
+    let I := cell (read bit N)
+    let q := I.b + I.d
+    ∃ x ∈ Set.Ioo I.left I.right, Irrational x ∧
+      (∀ i : ℕ, i + 1 < q → floorBit x i = bit i) ∧ floorBit x (q - 1) = side := by
+  let w := read bit N
+  let I := cell w
+  let q := I.b + I.d
+  have h := unimodular w
+  have hq : 1 < q := by dsimp [q, I]; have := h.2; omega
+  have ht := (read_cell unit bits N).1
+  have mid := mediant_mem w
+  have pick : ∃ x, Irrational x ∧ I.left < x ∧ x < I.right ∧ (side = true ↔ I.mediant ≤ x) := by
+    cases side
+    · obtain ⟨x, irr, lo, hi⟩ := exists_irrational_btwn mid.1
+      exact ⟨x, irr, lo, hi.trans mid.2, by simp [show ¬I.mediant ≤ x from hi.not_ge]⟩
+    · obtain ⟨x, irr, lo, hi⟩ := exists_irrational_btwn mid.2
+      exact ⟨x, irr, mid.1.trans lo, hi, by simp [show I.mediant ≤ x from lo.le]⟩
+  obtain ⟨x, irr, lo, hi, choice⟩ := pick
+  have hx : x ∈ Set.Ico I.left I.right := ⟨lo.le, hi⟩
+  have prod := floorBit_produces (θ := x)
+    (show x ∈ Set.Ico 0 1 from ⟨(left_mem w).1.trans lo.le, hi.trans_le (right_mem w).2⟩)
+  have same (n : ℕ) (small : n < q) : ⌊n * x⌋ = ⌊n * θ⌋ := by
+    rcases Nat.eq_zero_or_pos n with rfl | pos
+    · simp
+    · exact inside_floor h ht hx pos small
+  refine ⟨x, ⟨lo, hi⟩, irr, ?_, ?_⟩
+  · intro i small
+    change i + 1 < q at small
+    have a := prod i
+    have b := bits i
+    have after := same (i + 1) small
+    rw [Nat.cast_succ] at after
+    rw [after, same i (by omega)] at a
+    cases h₁ : floorBit x i <;> cases h₂ : bit i <;> simp_all
+  · have dir := threshold_direction (w := w) prod hx
+      (show q - 1 + 1 = I.b + I.d from Nat.sub_add_cancel (by omega))
+    exact Bool.eq_iff_iff.mpr (dir.trans choice.symm)
+
+/-- No dyadic boundary at any depth can be the true QMF value of this irrational rate. -/
+theorem qmf_not_dyadic {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) (irr : Irrational θ)
+    {bit : ℕ → Bool} (bits : Produces θ bit) (p : ℤ) (k : ℕ) :
+    questionMark θ ≠ p / (2 : ℝ) ^ k := by
+  let w := read bit (2 ^ k)
+  have depth : k ≤ w.length := prefix_by unit bits le_rfl
+  obtain ⟨l, r, _⟩ := qmf_prefix unit irr bits (2 ^ k)
+  change (Reader.address w : ℝ) < 2 ^ w.length * questionMark θ at l
+  change 2 ^ w.length * questionMark θ < (Reader.address w : ℝ) + 1 at r
+  intro dyadic
+  have scale : (2 : ℝ) ^ w.length * questionMark θ = (p * (2 : ℤ) ^ (w.length - k) : ℤ) := by
+    rw [dyadic]
+    push_cast
+    conv_lhs => rw [← Nat.add_sub_of_le depth, pow_add]
+    field_simp
+  rw [scale] at l r
+  have l' : (Reader.address w : ℤ) < p * 2 ^ (w.length - k) := by exact_mod_cast l
+  have r' : p * 2 ^ (w.length - k) < (Reader.address w : ℤ) + 1 := by exact_mod_cast r
+  omega
+
 end Landfall.CarryCells

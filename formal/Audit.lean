@@ -1952,3 +1952,65 @@ open Landfall.LastBit
 #print axioms CarryCells.exposure_iff
 #print axioms CarryCells.first_exposure
 #print axioms CarryCells.mediant_first
+
+#check CarryCells.reduced
+#check CarryCells.wait
+#check CarryCells.refine
+#check CarryCells.questionMark_strict
+#check CarryCells.qmf_enclosure
+#check CarryCells.qmf_prefix
+#check CarryCells.prefix_by
+#check CarryCells.count
+#check CarryCells.count_eq_floor
+#check CarryCells.read_of_cell
+#check CarryCells.floorBit
+#check CarryCells.floorBit_produces
+#check CarryCells.either_direction
+#check CarryCells.qmf_not_dyadic
+
+#print axioms CarryCells.reduced
+#print axioms CarryCells.wait
+#print axioms CarryCells.refine
+#print axioms CarryCells.questionMark_strict
+#print axioms CarryCells.qmf_enclosure
+#print axioms CarryCells.qmf_prefix
+#print axioms CarryCells.prefix_by
+#print axioms CarryCells.count
+#print axioms CarryCells.count_eq_floor
+#print axioms CarryCells.read_of_cell
+#print axioms CarryCells.floorBit
+#print axioms CarryCells.floorBit_produces
+#print axioms CarryCells.either_direction
+#print axioms CarryCells.qmf_not_dyadic
+
+#check CarryRateDigits.run_cell
+#check CarryRateDigits.open_run_length
+#check CarryRateDigits.withTail
+#check CarryRateDigits.nextTail
+#check CarryRateDigits.Stage
+#check CarryRateDigits.Stage.Valid
+#check CarryRateDigits.first
+#check CarryRateDigits.Stage.next
+#check CarryRateDigits.first_valid
+#check CarryRateDigits.Stage.Valid.next
+#check CarryRateDigits.stage
+#check CarryRateDigits.stage_valid
+#check CarryRateDigits.digit_closure
+#check CarryRateDigits.convergent_exposure
+#check CarryRateDigits.counted_fit
+
+#print axioms CarryRateDigits.run_cell
+#print axioms CarryRateDigits.open_run_length
+#print axioms CarryRateDigits.withTail
+#print axioms CarryRateDigits.nextTail
+#print axioms CarryRateDigits.Stage
+#print axioms CarryRateDigits.Stage.Valid
+#print axioms CarryRateDigits.first
+#print axioms CarryRateDigits.Stage.next
+#print axioms CarryRateDigits.first_valid
+#print axioms CarryRateDigits.Stage.Valid.next
+#print axioms CarryRateDigits.stage
+#print axioms CarryRateDigits.stage_valid
+#print axioms CarryRateDigits.digit_closure
+#print axioms CarryRateDigits.convergent_exposure
+#print axioms CarryRateDigits.counted_fit
