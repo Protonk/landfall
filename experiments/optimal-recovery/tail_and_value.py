@@ -309,6 +309,8 @@ def logarithmic_figure(depth=10):
             at_one_tick += max(b1, d1, b2, d2) < min(b1 + d1, b2 + d2)
     assert at_one_tick == 0
     sharing, root_two = sum(len(words) for words in shared), len(by_number[Q(2)])
+    if depth == 10:
+        assert (cells, len(by_number), len(shared), sharing, pairs, root_two) == (2047, 2009, 27, 65, 57, 6)
     print(f"Figure under the reading log2(1+x): irrational for all {cells} cells to depth {depth},")
     print(f"  with {len(by_number)} distinct values. {len(shared)} values are shared, by {sharing} cells")
     print(f"  in {pairs} pairs. {root_two} cells have sqrt(2) - 1, among them the unit cell and")
