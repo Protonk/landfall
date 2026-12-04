@@ -8,17 +8,23 @@ After twelve ticks of Eve’s walk by $3/2$, the reduced fraction $71/120$ lets 
 
 Which requests may Eve or Dido make after Alice has committed, and what can the next receiver still read? To justify forgetting, give a way to answer every such request from the surviving record. To show that something must be kept, give two histories with the same record and one legal continuation requiring different answers. The eventual arithmetic question asks whether a relation $P(e,\ln 2)=0$ would force just such an identification. [The released piece](#the-midpoint-on-01) · [Who holds the tick](#is-the-tick-public-to-the-next-receiver) · [Arithmetic application](#questions-for-later-applications)
 
+On a handoff of the affine-power installation, does the receiver keep the exact issued total and the tick? Together they recover the tape, including every old prefix. At the same depth, `010` and `011` give identical one-bit reports and opposite answers on the next `1`. Losing the tick instead merges `011` with `01100` even at the exact same mark. Which of these two handoffs can a legal continuation actually impose? [Inverse and separating continuations](CHASE-WITNESSES.md#recovering-the-address-from-the-mark)
+
 ## Does the history of a successful chase force the exponential curve?
 
 Let $t=f(x)$ be the reading in turns on $1\le x<2$, with $f(1)=0$ and values in $[0,1]$. In the proposed walk, Eve multiplies by a fixed $1<m<2$ and halves on leaving the binade. If every halving counts as a whole turn and this reading gives equal lifted strides at every tick, Lean identifies $f(x)=\log_2 x$ at every visited position. If the orbit is dense and $f$ is monotone, this gives $x(t)=2^t$ throughout the binade. Separate rational fits already pass windows of 12 and 100 ticks when each horizon is announced before installation. [Equal-stride theorem](CARRY-CLOCK.md#equal-strides-force-the-logarithm) · [Finite lucky fits](CARRY-CLOCK.md#a-succession-of-lucky-wrong-figures)
 
 After Alice has passed a test, may she refine before Eve moves again? Which earlier marks can Eve still call on, and what must hold through all depths on that same history? A successful play that honors its earlier commitments and reaches $x\ne 2^t$ at a scored time $t$ would defeat uniqueness. [Refinement after two ticks](#may-alice-refine-after-a-two-tick-pass) · [Success through refinement](#success-through-refinement)
 
+When a gate reopens, from which mark may Eve demand a count of copies? On the proposed $3/2$ walk one installation passes two exact targets after every pair of consecutive halvings, forever. It reuses the first measured piece from the current held mark each time. A count of that piece running from the original root through the silent ticks forces its rate if it can be checked at unbounded deadlines. Which act keeps that count binding between contacts? [One successful history](CHASE-WITNESSES.md#two-catches-after-two-halvings) · [Consequence of an unbroken count](CHASE-WITNESSES.md#keeping-count-from-the-root)
+
 ## What binds the clock to the chase?
 
 Dido’s equality $L^2=4\pi A$ holds for every increasing clock on one traversal of the unit circle. On Eve’s proposed walk by $3/2$, the first three positions are $1,3/2,9/8$. With the second tick’s halving counted as one turn, equal strides require $2f(3/2)=1+f(9/8)$. Two installations release identical lengths and horizons on every tape. Reading their internal cursors at the silent gate `001` gives opposite verdicts on that equation. [Timed equality](CARRY-CLOCK.md#the-timed-form-of-didos-equality) · [The two installations](CARRY-CLOCK.md#scoring-a-replayed-cursor)
 
 Which legal move, if any, lets Dido compare the piece she actually retained with Eve’s arrival at $9/8$ while the result can still affect contact? Specify who observes the halving, when the mark binds, and whether crossing, arrival at a tick, or detected first contact is scored. This would say whether catching Eve earns the equal-stride test. The owner’s decision about measuring an earlier mark after arrival applies to the fixed-precision diagnostic. [Retained-mark decision](#settled-for-the-fixed-precision-diagnostic) · [Contact on `01`](#the-midpoint-on-01) · [Which marks receive equal arcs](#eves-word-read-through-mediants) · [Access at a silent gate](#may-dido-report-the-cursor-at-a-silent-gate)
+
+Can Eve require occupancy of an earlier peg at a time inside a move? Two traversals give Dido the same exact advance, endpoints and carry at every tick. Both cross her retained root, at different fractions of the same slot. An actuator constrained to uniform speed or a reported crossing time would resolve the verdict. Which operation in the chase supplies either? [The two traversals](CHASE-WITNESSES.md#same-observations-different-timed-verdicts)
 
 ## Supporting questions
 
@@ -57,6 +63,7 @@ Dido keeps the point digit at `011` with its original subject $11/8$. Alice can 
 
 ### Success through refinement
 
+- **Can a fresh arrival demand more precision from an old tie in the wider chase?** After a one-bit commitment of $9/16$ at $3/2$, a correct six-bit point word at any later arrival is incompatible with the six-bit displacement from that tie. If the same old tie can face both tests at unbounded precision, it must already be at its exact logarithmic position. Which move could give Eve this right? [Six-bit failure and general bound](CHASE-WITNESSES.md#recovering-the-address-from-the-mark)
 - **What counts as catching Eve through all depths?** Does exhibiting a compatible history suffice? Is success judged on the realized history, on every legal continuation, by a probability under a specified law, or by a completion signal from readable state? Which criterion supplies Dido’s marks and their clock? [Where Dido needs a timed mark](CHASE-HANDOFF.md#where-dido-needs-a-timed-mark)
 - **Must Alice preserve an exact value at a power of two?** Setting an error budget at the origin changes the sharp worst-case error for one charge table on the six-bit grid. With midpoint probes, exact raw endpoint readings also change the optimal partition. May Dido instead retain the first fitted reading and subtract it before placing the vertices? Which fidelity does the chase require? [Six-bit register](AUDIT-HANDOFF.md#the-six-bit-register-at-the-origin)
 

@@ -1,5 +1,7 @@
 # Abyssal doubts about Landfall
 
+The three owner questions now have concrete trials. An inexact affine-power mark recovers the native coordinate, and the tick restores the entire tape. One earlier piece hits infinitely many pairs of deadlines on a nonexponential history. Even the complete record of whole-tick marks can leave the time of crossing a retained peg undetermined. The decision for our next discussion is which later request the chase itself gives Eve. [Witnesses and separating tests](CHASE-WITNESSES.md) · [Questions for the owner](OPEN-QUESTIONS.md)
+
 <a id="does-catching-eve-require-a-probability-on-complete-tilings"></a>
 
 ## Does successful legal play produce one law invariant under translation and the turn?
