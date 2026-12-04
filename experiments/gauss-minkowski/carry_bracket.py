@@ -13,6 +13,10 @@ the stride with mediants, and reads off the word of that descent.
 Every comparison of the stride log2(m) with a fraction p/q is the integer
 comparison of m^q with 2^p. The carry counts come from the maintained
 carry-clock experiment and are not recomputed here.
+
+One count of fits is one Gauss step on the stride. It replaces the binade [1, 2)
+and the figure m by the binade [1, m) and the figure 2/m^a1. Watched only on its
+visits to [1, m), the first walk is the second one run backwards.
 """
 
 from fractions import Fraction as Q
@@ -96,6 +100,28 @@ def counted_fits(figure, count):
     return digits, ratios
 
 
+def visits_to_first_arc(figure, ticks):
+    """Eve's positions, in order, on her visits to [1, figure) among the first `ticks` arrivals."""
+    figure = Q(figure)
+    positions, _, _ = walk(figure, ticks)
+    return [position for position in positions if position < figure]
+
+
+def smaller_walk_backwards(figure, count):
+    """The walk on the binade [1, figure) by the ratio 2/figure^a1 left over from the first
+    count of fits, run backwards from 1: divide by the ratio and multiply by the figure on
+    falling below one."""
+    figure = Q(figure)
+    ratio = counted_fits(figure, 1)[1][2]
+    position, visits = Q(1), [Q(1)]
+    while len(visits) < count:
+        position /= ratio
+        if position < 1:
+            position *= figure
+        visits.append(position)
+    return visits
+
+
 def word_of_digits(digits):
     """Address letters 0^(a1-1) 1^a2 0^a3 ... of a point whose digits begin with `digits`,
     stopping before the last listed block is known to be closed."""
@@ -130,6 +156,10 @@ def main():
     print("Descent word after 665 ticks:        ", descend(figure, 665)[1])
     print("Question-mark value of the truncated stride [0; 1, 1, 2, 2, 3, 1, 5, 2]:",
           minkowski_from(digits[:8]), "(its binary digits are the descent word)")
+    seen = visits_to_first_arc(figure, 12)
+    assert seen == smaller_walk_backwards(figure, len(seen))
+    print("Visits to [1, 3/2) in twelve ticks:", ", ".join(str(x) for x in seen),
+          "(the walk by 4/3 on [1, 3/2), backwards)")
     print()
     print("Entered figure   first tick exposed   simplest fraction between it and the stride")
     for entered in (Q(1, 2), Q(3, 5), Q(19, 32), Q(29, 50), Q(7, 12), Q(24, 41), Q(31, 53),

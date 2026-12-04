@@ -11,8 +11,8 @@ from itertools import product
 import unittest
 
 import carry_bracket
-from carry_bracket import (counted_fits, descend, simplest_between, stride_sign, survivors,
-                           word_of_digits)
+from carry_bracket import (counted_fits, descend, simplest_between, smaller_walk_backwards,
+                           stride_sign, survivors, visits_to_first_arc, word_of_digits)
 from clocks import (accelerated_orbit, completions_with_digit, doubling, dyadic_floor,
                     dyadic_source, elementary_steps_to_zero, farey, farey_keeping_order,
                     floor_digits_of_named_point, gauss_floor, gauss_source, identified_digits,
@@ -583,12 +583,13 @@ class Measures(unittest.TestCase):
 
     def test_distance_on_finite_partitions_grows_and_stays_below_one(self):
         distances = [partition_distance(0, m) for m in range(1, 13)]
-        self.assertEqual(distances[:2], [0, Q(1, 6)])
+        self.assertEqual(distances[:4], [0, Q(1, 6), Q(1, 4), Q(41, 140)])
         self.assertEqual(distances, sorted(distances))
         self.assertGreater(distances[-1], Q(1, 2))
         self.assertLess(distances[-1], 1)
+        # The level-4 floor passes every test on depth-4 cells and fails one at depth 5.
         self.assertEqual(partition_distance(4, 4), 0)
-        self.assertGreater(partition_distance(4, 5), Q(1, 6))
+        self.assertEqual(partition_distance(4, 5), Q(4087, 22880))
 
     def test_integer_logarithms(self):
         for numerator, denominator in product(range(1, 40), repeat=2):
@@ -756,6 +757,20 @@ class CarryBracket(unittest.TestCase):
             found, _ = counted_fits(figure, 6)
             c, descent = descend(figure, 400)
             self.assertEqual(blocks(descent).completed, tuple(found[:blocks(descent).ticks]))
+
+    def test_a_gauss_step_on_the_stride_is_the_walk_seen_on_its_first_arc(self):
+        # One count of fits replaces the binade [1, 2) and the figure m by the binade [1, m)
+        # and the figure 2/m^a1. Watched only on [1, m), the first walk is the second one
+        # run backwards.
+        for figure in (Q(3, 2), Q(5, 4), Q(4, 3), Q(7, 4), Q(9, 8), Q(11, 8)):
+            seen = visits_to_first_arc(figure, 300)
+            self.assertGreater(len(seen), 50)
+            self.assertEqual(seen, smaller_walk_backwards(figure, len(seen)))
+        self.assertEqual(counted_fits(Q(3, 2), 1), ([1], [2, Q(3, 2), Q(4, 3)]))
+        self.assertEqual(visits_to_first_arc(Q(3, 2), 8),
+                         [1, Q(9, 8), Q(81, 64), Q(729, 512), Q(2187, 2048)])
+        # Forwards, the smaller walk multiplies by 9/8 = (3/2)/(4/3) and divides by 3/2 on leaving.
+        self.assertEqual(Q(9, 8) * Q(4, 3), Q(3, 2))
 
     def test_a_convergent_survives_to_the_sum_of_two_denominators(self):
         figure = Q(3, 2)
