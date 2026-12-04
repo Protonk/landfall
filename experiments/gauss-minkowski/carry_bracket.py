@@ -19,14 +19,68 @@ and the figure m by the binade [1, m) and the figure 2/m^a1. Watched only on its
 visits to [1, m), the first walk is the second one run backwards.
 """
 
+from dataclasses import dataclass
 from fractions import Fraction as Q
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "counting-extract"))
-from carry_clock import bracket, exposed, walk  # noqa: E402
+from carry_clock import bracket, exposed, walk, walk_ticks  # noqa: E402
 
-from farey_dyadic import ROOT, minkowski_from  # noqa: E402
+from farey_dyadic import ROOT, Cell, blocks, cell, minkowski_from, word_from_blocks  # noqa: E402
+
+
+@dataclass(frozen=True)
+class CarryReceiver:
+    """Elapsed physical ticks and the inferred rate cell, including its dyadic address."""
+
+    ticks: int = 0
+    rate_cell: Cell = ROOT
+
+    @property
+    def word(self):
+        c = self.rate_cell
+        return format(c.j, f"0{c.n}b") if c.n else ""
+
+    @property
+    def next_refinement(self):
+        return self.rate_cell.b + self.rate_cell.d
+
+    def observe(self, carry):
+        """Consume one bit. An impossible arrival leaves the prior state available."""
+        if carry not in (0, 1):
+            raise ValueError("expected one carry bit")
+        tick = self.ticks + 1
+        c = self.rate_cell
+        if tick == self.next_refinement:
+            return CarryReceiver(tick, c.child("1" if carry else "0"))
+        # At a silent tick all slopes in [left,right) give the left endpoint's bit.
+        expected = (tick * c.a) // c.b - (self.ticks * c.a) // c.b
+        if carry != expected:
+            raise ValueError(f"incompatible carry at tick {tick}")
+        return CarryReceiver(tick, c)
+
+    def digit_record(self):
+        """Closed digits and current open run of the resolved rate address."""
+        return blocks(self.word)
+
+    @classmethod
+    def from_completed(cls, ticks, completed):
+        """Restore from every digit issued through this physical tick, including silence."""
+        if ticks < 0:
+            raise ValueError("ticks must be nonnegative")
+        completed = tuple(completed)
+        prefix = word_from_blocks(completed, 1)
+        c = cell(prefix)
+        if completed and max(c.b, c.d) > ticks:
+            raise ValueError("digit record reaches beyond the reported tick")
+        # With no further closures, every subsequent resolved letter repeats this side.
+        side = "1" if len(completed) % 2 else "0"
+        fixed, moving = (c.d, c.b) if side == "1" else (c.b, c.d)
+        extra = max(0, (ticks - moving) // fixed)
+        for _ in range(extra):
+            c = c.child(side)
+        return cls(ticks, c)
 
 
 def stride_sign(figure, fraction):
@@ -147,6 +201,16 @@ def main():
         c, word = descend(figure, ticks)
         assert (c.left, c.right) == (low, high)
         print(f"  {ticks:4}  [{low}, {high}]".ljust(34), f"{word:17} {c.determinant}")
+    print()
+    print("tick  bit  rate address   rate width  Q-cell width  completed CF digits  open run")
+    receiver = CarryReceiver()
+    for tick, (_, bit) in enumerate(walk_ticks(figure, 53), 1):
+        receiver = receiver.observe(bit)
+        if tick <= 12 or tick in (17, 29, 41, 52, 53):
+            c = receiver.rate_cell
+            report = receiver.digit_record()
+            print(tick, bit, receiver.word or "empty", c.width, c.dyadic_width,
+                  report.completed, report.run)
     digits, ratios = counted_fits(figure, 9)
     print()
     print("Digits of the stride by counted fits:", digits)

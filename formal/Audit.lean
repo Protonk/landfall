@@ -1909,3 +1909,46 @@ open Landfall.LastBit
 #print axioms SternBrocot.reciprocalFarey_eq
 #print axioms SternBrocot.two_branches
 #print axioms SternBrocot.haar_preimages
+
+-- A rate cell inferred from observed carries.
+#check CarryCells.denominator_bound
+#check CarryCells.slab
+#check CarryCells.endpoint_counts
+#check CarryCells.Produces
+#check CarryCells.update
+#check CarryCells.read
+#check CarryCells.threshold_direction
+#check CarryCells.read_cell
+#check CarryCells.arrival
+#check CarryCells.arrival_produces
+#check CarryCells.Fits
+#check CarryCells.Reproduces
+#check CarryCells.extrema
+#check CarryCells.candidates
+#check CarryCells.interior
+#check CarryCells.silent_bit
+#check CarryCells.Between
+#check CarryCells.exposure_iff
+#check CarryCells.first_exposure
+#check CarryCells.mediant_first
+
+#print axioms CarryCells.denominator_bound
+#print axioms CarryCells.slab
+#print axioms CarryCells.endpoint_counts
+#print axioms CarryCells.Produces
+#print axioms CarryCells.update
+#print axioms CarryCells.read
+#print axioms CarryCells.threshold_direction
+#print axioms CarryCells.read_cell
+#print axioms CarryCells.arrival
+#print axioms CarryCells.arrival_produces
+#print axioms CarryCells.Fits
+#print axioms CarryCells.Reproduces
+#print axioms CarryCells.extrema
+#print axioms CarryCells.candidates
+#print axioms CarryCells.interior
+#print axioms CarryCells.silent_bit
+#print axioms CarryCells.Between
+#print axioms CarryCells.exposure_iff
+#print axioms CarryCells.first_exposure
+#print axioms CarryCells.mediant_first
