@@ -2020,3 +2020,96 @@ open Landfall.LastBit
 
 #print axioms CarryCells.observed_candidates
 #print axioms CarryCells.threshold_power
+
+-- Evaluating completed digit actions and the open carry record.
+#check ChangeEvaluation.weight
+#check ChangeEvaluation.sign
+#check ChangeEvaluation.Action
+#check ChangeEvaluation.Action.apply
+#check ChangeEvaluation.Action.compose
+#check ChangeEvaluation.identity
+#check ChangeEvaluation.digit
+#check ChangeEvaluation.apply_compose
+#check ChangeEvaluation.compose_assoc
+#check ChangeEvaluation.ofDigits
+#check ChangeEvaluation.ofDigits_append
+#check ChangeEvaluation.two_tests
+#check ChangeEvaluation.fraction
+#check ChangeEvaluation.inverse_branch
+#check ChangeEvaluation.conjugate
+#check ChangeEvaluation.terminal
+#check ChangeEvaluation.binary
+#check ChangeEvaluation.prepend
+#check ChangeEvaluation.encode
+#check ChangeEvaluation.encode_length
+#check ChangeEvaluation.address_action
+#check ChangeEvaluation.fraction_cell
+#check ChangeEvaluation.open_cell
+#check ChangeEvaluation.issue_digit
+#check ChangeEvaluation.changeCharge
+#check ChangeEvaluation.remember
+#check ChangeEvaluation.total
+#check ChangeEvaluation.total_snoc
+#check ChangeEvaluation.total_endpoint
+#check ChangeEvaluation.open_total
+#check ChangeEvaluation.carry_update
+#check ChangeEvaluation.carry_enclosure
+#check ChangeEvaluation.ofDigits_injective
+#check ChangeEvaluation.split_terminal
+#check ChangeEvaluation.half_controls
+#check ChangeEvaluation.truncation
+#check ChangeEvaluation.CompleteAt
+#check ChangeEvaluation.evaluate_report
+#check ChangeEvaluation.earned_charge
+#check ChangeEvaluation.weightedDigit
+#check ChangeEvaluation.alternate_weight
+#check ChangeEvaluation.duration_sign
+#check ChangeEvaluation.origin_units
+#check ChangeEvaluation.duration_of_origin
+#check ChangeEvaluation.same_action_iff
+
+#print axioms ChangeEvaluation.weight
+#print axioms ChangeEvaluation.sign
+#print axioms ChangeEvaluation.Action
+#print axioms ChangeEvaluation.Action.apply
+#print axioms ChangeEvaluation.Action.compose
+#print axioms ChangeEvaluation.identity
+#print axioms ChangeEvaluation.digit
+#print axioms ChangeEvaluation.apply_compose
+#print axioms ChangeEvaluation.compose_assoc
+#print axioms ChangeEvaluation.ofDigits
+#print axioms ChangeEvaluation.ofDigits_append
+#print axioms ChangeEvaluation.two_tests
+#print axioms ChangeEvaluation.fraction
+#print axioms ChangeEvaluation.inverse_branch
+#print axioms ChangeEvaluation.conjugate
+#print axioms ChangeEvaluation.terminal
+#print axioms ChangeEvaluation.binary
+#print axioms ChangeEvaluation.prepend
+#print axioms ChangeEvaluation.encode
+#print axioms ChangeEvaluation.encode_length
+#print axioms ChangeEvaluation.address_action
+#print axioms ChangeEvaluation.fraction_cell
+#print axioms ChangeEvaluation.open_cell
+#print axioms ChangeEvaluation.issue_digit
+#print axioms ChangeEvaluation.changeCharge
+#print axioms ChangeEvaluation.remember
+#print axioms ChangeEvaluation.total
+#print axioms ChangeEvaluation.total_snoc
+#print axioms ChangeEvaluation.total_endpoint
+#print axioms ChangeEvaluation.open_total
+#print axioms ChangeEvaluation.carry_update
+#print axioms ChangeEvaluation.carry_enclosure
+#print axioms ChangeEvaluation.ofDigits_injective
+#print axioms ChangeEvaluation.split_terminal
+#print axioms ChangeEvaluation.half_controls
+#print axioms ChangeEvaluation.truncation
+#print axioms ChangeEvaluation.CompleteAt
+#print axioms ChangeEvaluation.evaluate_report
+#print axioms ChangeEvaluation.earned_charge
+#print axioms ChangeEvaluation.weightedDigit
+#print axioms ChangeEvaluation.alternate_weight
+#print axioms ChangeEvaluation.duration_sign
+#print axioms ChangeEvaluation.origin_units
+#print axioms ChangeEvaluation.duration_of_origin
+#print axioms ChangeEvaluation.same_action_iff

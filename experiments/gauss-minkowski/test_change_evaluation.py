@@ -68,6 +68,16 @@ class ChangeEvaluation(unittest.TestCase):
             self.assertEqual(sum(d is not None for _, _, d, _ in events[:3]), closed)
             self.assertEqual((events[6][2], events[6][3].action.total), (2, later))
 
+    def test_cutting_a_live_run_is_a_different_operation(self):
+        # Two resolved ones on one tape leave the second digit open. Independently interpreting
+        # each one from the root instead supplies two completed copies of digit 1.
+        events = list(evaluate_carries(c for _, c in walk_ticks(F(7, 4), 3)))
+        live = events[-1][3]
+        separate = DigitAction.digit(1).compose(DigitAction.digit(1))
+        self.assertEqual([b for _, b, _, _ in events if b is not None], [1, 1])
+        self.assertEqual((live.action.total, live.enclosure), (1, (F(3, 4), 1)))
+        self.assertEqual((separate.apply(0), separate.apply(1)), (F(1, 2), F(3, 4)))
+
     def test_summary_from_public_tick_matches_every_carry_and_exact_cell(self):
         for m in (F(3, 2), F(5, 4), F(4, 3), F(7, 4), F(9, 8), F(11, 8),
                   F(17, 16), F(31, 16), F(33, 32)):
@@ -98,6 +108,10 @@ class ChangeEvaluation(unittest.TestCase):
                          (horizon, 2, -1))
         with self.assertRaises(ValueError):
             OpenEvaluation.from_report(horizon, (horizon,))
+        with self.assertRaises(ValueError):
+            DigitAction.digit(0)
+        with self.assertRaises(ValueError):
+            DigitAction(2, 1, 0)
 
     def test_a_different_weight_on_the_same_changes(self):
         def action(digits, r, tail):

@@ -14,6 +14,12 @@ class DigitAction:
     duration: int = 0
     sign: int = 1
 
+    def __post_init__(self):
+        if not isinstance(self.origin_units, int) or not isinstance(self.duration, int) or self.duration < 0:
+            raise ValueError("expected an integer origin in units of 2**(-duration) and a nonnegative duration")
+        if self.sign not in (-1, 1) or not isinstance(self.sign, int):
+            raise ValueError("expected orientation +1 or -1")
+
     @classmethod
     def digit(cls, a):
         if not isinstance(a, int) or a < 1:
@@ -29,8 +35,8 @@ class DigitAction:
 
     def compose(self, inner):
         """The outer block was observed first. The inner block uses its own origin."""
-        return DigitAction((self.origin_units << inner.duration) + self.sign * inner.origin_units,
-                          self.duration + inner.duration, self.sign * inner.sign)
+        units = (self.origin_units << inner.duration) + self.sign * inner.origin_units
+        return DigitAction(units, self.duration + inner.duration, self.sign * inner.sign)
 
     def apply(self, tail):
         return (self.origin_units + self.sign * Fraction(tail)) / (1 << self.duration)
