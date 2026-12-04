@@ -1,10 +1,10 @@
 # Measuring again from an older mark
 
-**Proposed use.** Dido may measure from any identified mark she kept on this run to the current arrival, at the precision announced for the construction. Two advances have actually occurred between `011` and `01111`. Subtracting the endpoints measures how far those advances together moved the reading. Dido already holds the first operand before either advance. The point digit `0` she kept about $11/8$ retains its original subject. [Point-answer baseline](POINT-VS-CONTINUATION.md) · [Pre-bit tie in the maintained release](CHASE-HANDOFF.md#follow-one-release-on-input-01)
+**Working permission for this diagnostic.** Dido applies Alice’s issued advance to the current mark and records the arrival. She may then choose any identified earlier mark she kept on the same run. She measures from that mark to the committed arrival at the precision announced for the construction. Subtracting these endpoints measures the total of the intervening advances. The point digit `0` she kept about $11/8$ retains its original subject. [Choice after the arrival](#dido-chooses-after-the-arrival) · [Point-answer baseline](POINT-VS-CONTINUATION.md) · [Pre-bit tie in the maintained release](CHASE-HANDOFF.md#follow-one-release-on-input-01)
 
 ## Two moves from the same tie
 
-Use five fractional bits, with the lower endpoint included in each cell. Alice keeps the address and depth from the known root, with growing finite integer arithmetic and no additional deadline. Dido keeps the actual dyadic marks and their native point identities. After **each** bit Alice issues an advance, Dido adds it to the preceding mark, and Eve may choose again. The verifier follows the bits and computes reference words from the native ratios. The maintained release stops on the first accepted offer. Continuing with a live tie across further moves is the proposal here.
+Use five fractional bits, with the lower endpoint included in each cell. Alice keeps the address and depth from the known root, with growing finite integer arithmetic and no additional deadline. Dido keeps the actual dyadic marks and their native point identities. After **each** bit Alice issues an advance, Dido adds it to the preceding mark, and Eve may choose again. The verifier follows the bits and computes reference words from the native ratios. The maintained release stops on the first accepted offer. Here the retained ties remain available across further moves.
 
 | History | Native point | Placed mark | Arrival word | Word from preceding mark | Word from `011` |
 | --- | --- | --- | --- | --- | --- |
@@ -63,13 +63,37 @@ $$
 \qquad(1\le x\le y<2).
 $$
 
-Since $A_p(1)=0$, taking $x=1$ also gives every point word at this precision. The placement error is $\log_2 x-A_p(x)=\varepsilon(r-1)/M$. For example $A_1(3/2)=9/16<\log_2(3/2)$ since $3^{16}>2^{25}$. The construction uses potentially very fine dyadic advances. A later, finer native point query can be answered independently. Measuring the placed dyadic at finer precision can expose its residual. Copying a piece into an unrelated join and moving a physical marker each require their own operation. [Finite native queries](EXTENDING-THE-READING.md#what-alice-can-compute-on-request) · [Question for the owner](OPEN-QUESTIONS.md#what-may-consume-the-digit-kept-at-011)
+Since $A_p(1)=0$, taking $x=1$ also gives every point word at this precision. The placement error is $\log_2 x-A_p(x)=\varepsilon(r-1)/M$. For example $A_1(3/2)=9/16<\log_2(3/2)$ since $3^{16}>2^{25}$. The construction uses potentially very fine dyadic advances. A later, finer native point query can be answered independently. Measuring the placed dyadic at finer precision can expose its residual. Copying a piece into an unrelated join and moving a physical marker each require their own operation. [Finite native queries](EXTENDING-THE-READING.md#what-alice-can-compute-on-request) · [Owner’s working permission](OPEN-QUESTIONS.md#what-may-consume-the-digit-kept-at-011)
+
+## Dido chooses after the arrival
+
+Let $R$ identify the repaired run. When Dido retains a mark, she records $(R,w,x_w,q_w)$. The run and prefix identify the **occurrence**, $x_w$ names its native point, and $q_w$ is the actual placed dyadic from which she can later subtract. At the root and after `0` she records two occurrences of the same held mark. The separately initialized affine run has its own records.
+
+1. At `01111` Dido holds $285/512$. Eve writes `1`, Alice issues $7/512$, and Dido records $73/128$ at `011111`. It reads `10010`. At this point Dido has kept every occurrence from the root through `011111`.
+2. Eve writes the next `1`, giving $y=191/128$. Alice takes the midpoint of the allowable arrival interval $[37/64,75/128)$ and issues **one advance**, $149/256-73/128=3/256$. Dido adds it to $73/128$ and records $q'=149/256$ at `0111111`. The arrival again reads `10010`. Alice’s update is complete before Dido names a reference.
+3. Seeing the repeated word, Dido chooses `01`, where the marker first moved. Her retained $21/64$ gives $149/256-21/64=65/256$, which reads **`01000`**. The verifier gets the same word for $\log_2(191/160)$ by checking $2^8\,160^{32}\le191^{32}<2^9\,160^{32}$. The measured $65/256$ is also the sum of the five issued advances since `01`, namely $17/128+17/256+15/512+7/512+3/256$.
+
+The measured word belongs to the ordered pair of occurrences `01` to `0111111` on $R$. Dido measures that one displacement. To cover any choice she could make at step 3, Alice’s single advance must work for every row below at the same committed $149/256$. The last column gives both the measured word and the independently computed native word.
+
+| Earlier occurrence on $R$ | Native $x_w$ | Held $q_w$ | Measured $q'-q_w$ | Native ratio $y/x_w$ | Five bits |
+| --- | --- | --- | --- | --- | --- |
+| root | $1$ | $0$ | $149/256$ | $191/128$ | `10010` |
+| `0` | $1$ | $0$ | $149/256$ | $191/128$ | `10010` |
+| **`01` (chosen)** | $5/4$ | $21/64$ | $65/256$ | $191/160$ | `01000` |
+| `011` | $11/8$ | $59/128$ | $31/256$ | $191/176$ | `00011` |
+| `0111` | $23/16$ | $135/256$ | $7/128$ | $191/184$ | `00001` |
+| `01111` | $47/32$ | $285/512$ | $13/512$ | $191/188$ | `00000` |
+| `011111` | $95/64$ | $73/128$ | $3/256$ | $191/190$ | `00000` |
+
+**This gives a satisfactory local account of extending the same numerical construction.** Dido witnesses the addition to the preceding mark. Her later choice identifies the start of a particular sequence of those additions, and the committed arrival fixes its end. An isolated correct point word leaves that history undetermined. The repaired procedure chooses an arrival compatible with *every* saved tie, so its insertion argument covers a choice based on what Dido sees. The affine-power procedure has the same guarantee from its own marks by the all-pairs theorem, even with a nonzero placement error. The working permission and this conclusion concern measurement on one run at its fixed precision.
 
 ## Verification
 
-This pass starts at `d47ec88ff5ccc1bf2568d9dab39c5c219f109adc` on the discussion branch. Its verified `main` base is `ee703a7e57e7767ccd567e2ee9df40e9552ac655`. The owner supplied the two-step witness, its repair, and the affine-power argument. The maintained rational squaring reader supplies an independent reference. [Maintained ratio theorem](formal/Arithmetic/RatioRecord.lean#L96)
+The two-step repair and affine-power investigation started at `d47ec88ff5ccc1bf2568d9dab39c5c219f109adc` on the discussion branch. Its verified `main` base is `ee703a7e57e7767ccd567e2ee9df40e9552ac655`. The owner supplied the two-step witness, its repair, and the affine-power argument. The maintained rational squaring reader supplies an independent reference. [Maintained ratio theorem](formal/Arithmetic/RatioRecord.lean#L96)
 
 The scratch theorems `older_tie_trace`, `retained_windows` and `repaired_order` check the midpoint, its repair, the further histories and the ordering of the repaired ties. `matching_difference_iff` and `all_pairs` prove the comparison criterion and affine-power identity. `mark_eq_reading` and `mark_displacement` connect the executable dyadic program to that proof. `native_step`, `apply_advance` and `advance_zero` check its bit update. The insertion induction from the repaired ties is a paper argument. [Trace source](experiments/retained-reading/Extension.lean) · [Affine-power proof and executable](experiments/retained-reading/AffinePower.lean)
+
+For the play with a choice after commitment, the branch was read at `c1e2a9406a1780e8a03aac778bdc5c6c59376f65`, with the same verified `main` base. The new scratch theorem `choice_after_arrival` computes the issued advance, applies it, and then selects the old occurrence from the observed word comparison. It checks the chosen result and the native comparison for every earlier depth on this tape. [Checked late choice](experiments/retained-reading/Extension.lean#L185)
 
 Both scratch modules compiled with warnings treated as errors against the base’s built imports and passed kernel replay. The executable matched the squaring reader on all 2,080 pairs $x\le y$ at depth six for each $p=1,\ldots,6$, including the diagonal, for 12,480 comparisons. To check the proofs and run the grid after the maintained build, use the following commands from `formal/`. [Build instructions](README.md#reproduce-the-lean-passes)
 

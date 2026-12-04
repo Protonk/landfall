@@ -15,7 +15,7 @@ Leave the question here with the observation that prompted it and what an answer
 
 At `01100`, tying $14/32$ makes the correct arrival cell unreachable by an update in the correct displacement cell. Tying $59/128$ permits a $5/256$ update satisfying both reports. The owner asked to pursue the numerical lifetime of a tie before choosing a physical operation on the marker. [The two measurements](EXTENDING-THE-READING.md#measure-from-the-mark-dido-tied)
 
-**May Dido use any identified mark she retained on this run for a later measurement at the announced precision?** The proposed use measures the total of actual advances since that tie. At `01111` the two individual advances pass, while their total from `011` misses a carry. An alternative last advance and subsequent moves meet all the retained comparisons. A separately initialized affine reading meets them for every pair. Adopting this use would keep the first identified endpoint available across intervening replies. Applying an advance to a physical marker remains an open question. [Older tie, repair and affine construction](RETAINED-MARKS.md)
+**Owner’s working permission for this diagnostic.** Dido may choose any identified earlier mark she retained on the same run, after the arrival is committed, to measure the displacement at the announced precision. The missed carry from `011` prompted the question. On the repaired run Alice commits $149/256$ at `0111111`. Dido then names `01` and reads `01000` from its held $21/64$. This settles the local use of the retained operand. Applying an advance to a physical marker remains a question for the wider chase. [Choice after the arrival](RETAINED-MARKS.md#dido-chooses-after-the-arrival)
 
 ### The midpoint on `01`
 

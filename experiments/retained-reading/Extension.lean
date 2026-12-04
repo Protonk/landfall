@@ -180,4 +180,33 @@ theorem repaired_order :
     (keys ++ [2]).Pairwise (· < ·) ∧ offsets = [0, 1/2, 3/4, 13/16, 7/8] := by
   decide +kernel
 
+/-- On this one run a retained occurrence is indexed by its depth. Commit the
+advance before selecting the reference. Depths zero and one keep distinct entries. -/
+theorem choice_after_arrival :
+    let tape := short ++ [true, true, true, true]
+    let point (depth : ℕ) : ℚ :=
+      let w := tape.take depth
+      1 + (Reader.address w : ℚ) / 2 ^ w.length
+    let throughFour := (List.range 5).map fun d => (point d, placed 5 (tape.take d))
+    let q₅ := midpoint (window 5 (point 5) throughFour)
+    let throughFive := throughFour ++ [(point 5, q₅)]
+    let q₆ := midpoint (window 5 (point 6) throughFive)
+    let kept := throughFive ++ [(point 6, q₆)]
+    let y := point 7
+    let advance := midpoint (window 5 y kept) - q₆
+    let arrival := q₆ + advance
+    let report (tie : ℚ × ℚ) :=
+      let displacement := arrival - tie.2
+      (displacement, ⌊32 * displacement⌋)
+    -- On a repeated point word Dido asks for the distance since the first move.
+    let choice : ℕ := if ⌊32 * arrival⌋ = ⌊32 * q₆⌋ then 2 else 6
+    (y, q₅, q₆, advance, arrival) = (191/128, 285/512, 73/128, 3/256, 149/256) ∧
+      (⌊32 * q₆⌋, ⌊32 * arrival⌋, choice) = (18, 18, 2) ∧
+      (kept[choice]?).map report = some (65/256, 8) ∧
+      kept.map report = [(149/256, 18), (149/256, 18), (65/256, 8), (31/256, 3),
+        (7/128, 1), (13/512, 0), (3/256, 0)] ∧
+      ∀ i : Fin kept.length, let tie := kept.get i
+        (report tie).2 = (ratioIndex (y / tie.1) 5 : ℤ) := by
+  decide +kernel
+
 end Landfall.RetainedReading
