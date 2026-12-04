@@ -12,6 +12,8 @@ At an announced precision, Dido can use an older numerical mark. Alice issues an
 
 A later digit can also test the orientation of a retained piece. On the carry walks by $4/3$ and $3/2$, the completed digit lists at tick three are $(2)$ and $(1,1)$. Both give the exact value $1/2$. When each receiver gets the next **digit** 2, the two answers are $3/8$ and $5/8$. The signed affine action of the earlier digits lets the receiver compute the answer for any suffix. For heads of digit sum $S$, let the receiver stop or append 2 and report one bit. When both choices arrive after handoff, the smallest sufficient record has $S-1$ bits. [Common-suffix encounter](CHANGE-EVALUATION.md#which-pieces-compose) · [Boolean task and circuit models](CIRCUIT-INTERFACE.md)
 
+With digit 2 announced in advance, each bit $j$ from 2 to $S+1$ reads the parity of the first $S+1-j$ gap bits. A receiver given only one late index still needs $S-1$ bits from the sender. When the head and query are available together, a shared tree gives linear circuit size and logarithmic depth, both optimal in order for fan-in two. [Bit formulas, circuit bounds and the distinguishing index](PREFIX-PARITY.md)
+
 At a known root, a ticket carries a run identifier and the verdict on whether the child choices at depths one and six agree. Matching the tickets and their weights preserves the event’s probability through the turn. Reporting each bit separately admits probabilities one and zero. [The ticket](formal/Arithmetic/TurnedMarks.lean#L52)
 
 In the clock-report experiment a peg is a stored grid shift. On the 256-cell grid, calibrating on runs $B$ and $A$ earns pegs 124 and 123. Three designated-pulse probabilities at those pegs determine the joint law of the last two bits. For an arbitrary cell law, report one designated pulse probability at a time under the same starting law. The 255 settings using initial pegs 0 through 127 suffice. Any fixed family for this interface needs at least 128 pegs. At one fixed peg the joint distribution of full eight-bit words already determines the law. [Calibrations](formal/Arithmetic/ClockReports.lean) · [Half-grid reconstruction](formal/Arithmetic/HalfGrid.lean) · [Omitted-pair witnesses](formal/Arithmetic/PegWitness.lean)
@@ -90,6 +92,12 @@ The circuit interface brings the inventory to **1151 paired declarations and 72 
 
 ```sh
 python3 -B ../experiments/circuit-interface/circuit.py
+```
+
+The prefix-parity result brings the inventory to **1163 paired declarations and 73 project modules**. Run the following from `formal/` to check both gate netlists against Lean and the independent exact digit evaluator on every mask, selector and encoded index through $S=8$. [Verification](AUDIT-HANDOFF.md#prefix-parities-and-one-late-index) · [Prefix formulas and gate counts](PREFIX-PARITY.md)
+
+```sh
+python3 -B ../experiments/circuit-interface/prefix_parity.py
 ```
 
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
