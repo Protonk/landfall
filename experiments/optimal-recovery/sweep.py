@@ -176,7 +176,7 @@ def carries_to_farey(max_tick=40, window=6):
 
 
 def coarse_packets(max_order=40):
-    first = None
+    earliest = None
     for order in range(1, max_order + 1):
         _, cells = farey_cells(order)
         by_width = {}
@@ -184,9 +184,9 @@ def coarse_packets(max_order=40):
             b, d = cell[0].denominator, cell[1].denominator
             by_width.setdefault(b * d, set()).add(b + d)
         clashes = {w: sorted(s) for w, s in by_width.items() if len(s) > 1}
-        if clashes and first is None:
-            first = (order, clashes)
-    assert first is not None and first[0] == 10 and first[1] == {30: [11, 13]}, first
+        if clashes and earliest is None:
+            earliest = (order, clashes)
+    assert earliest is not None and earliest[0] == 10 and earliest[1] == {30: [11, 13]}, earliest
     _, cells = farey_cells(10)
     same = [cell for cell in cells if cell[0].denominator * cell[1].denominator == 30]
     shown = ", ".join(f"[{c[0]}, {c[1]})" for c in same)
@@ -296,6 +296,47 @@ def composition(max_length=4, largest=6):
     print(f"  itself through costs a factor of at most {top} ({float(top):.4f}) here, always below 2.")
 
 
+def exposure(z, counts):
+    """Earliest tick at which a figure fails the closed test 0 <= n*z - C_n <= 1."""
+    for n in range(1, len(counts)):
+        if not 0 <= n * z - counts[n] <= 1:
+            return n
+    return None
+
+
+def survival(bound=7):
+    """Worst-case earliest failure of a figure, over every slope of its cell."""
+    figures_checked = 0
+    for cell in cells_within_unit(bound):
+        b, d = cell[0].denominator, cell[1].denominator
+        horizon = 3 * (b + d)
+        inside = sorted({Q(k, n) for n in range(1, horizon + 1) for k in range(n + 1)
+                         if cell[0] <= Q(k, n) <= cell[1]})
+        truths = [t for t in inside if t < cell[1]]
+        figures = sorted({f for f in inside if f.denominator <= 2 * (b + d)} | {report(cell)})
+        counts = {t: [floor(n * t) for n in range(horizon + 2)] for t in truths}
+        for z in figures:
+            ticks = [exposure(z, counts[t]) for t in truths]
+            earliest = min(tick for tick in ticks if tick is not None)
+            if z == mediant(cell):
+                assert earliest == b + d + min(b, d), (cell, z, earliest)
+            else:
+                assert earliest == b + d, (cell, z, earliest)
+            figures_checked += 1
+    walks = {m: [0] for m in (Q(3, 2), Q(151, 100))}
+    for m, counts in walks.items():
+        for carry in walk_carries(m, 60):
+            counts.append(counts[-1] + carry)
+    found = {(str(z), str(m)): exposure(z, walks[m]) for z in (Q(71, 120), Q(10, 17)) for m in walks}
+    assert found == {("71/120", "3/2"): 17, ("71/120", "151/100"): 27,
+                     ("10/17", "3/2"): 29, ("10/17", "151/100"): 22}, found
+    print(f"Closed test of the carry-clock note, {figures_checked} figures in cells with denominators at most {bound}:")
+    print("  against the least favourable slope of its cell, every figure but the mediant fails earliest")
+    print("  at tick b+d, and the mediant fails earliest at tick b+d+min(b,d).")
+    print("  In the cell [7/12, 3/5): 71/120 fails earliest at tick 17 on the walk by 3/2 and at tick 27")
+    print("  on the walk by 151/100; the mediant 10/17 fails earliest at ticks 29 and 22.")
+
+
 def two_mark_centres(m=5):
     """Floating point. The midpoint of the two corrections at each suffix of depth m."""
     def residual(j):
@@ -322,6 +363,7 @@ def main():
     coarse_packets()
     packet_growth()
     composition()
+    survival()
     two_mark_centres()
     print("All sweeps passed.")
 

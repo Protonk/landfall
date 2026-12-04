@@ -102,12 +102,12 @@ theorem radius (hb : 0 < b) (hd : 0 < d) (det : b * c - a * d = 1) :
   have detQ : (b : ℚ) * c - a * d = 1 := by exact_mod_cast det
   have den : ((((a : ℚ) / b + c / d) / 2).den : ℚ) = 2 * (b * d) := by
     exact_mod_cast midpoint_den hb hd det
-  have first : ((c : ℚ) / d - a / b) / 2 = 1 / (2 * (b * d)) := by
+  have half : ((c : ℚ) / d - a / b) / 2 = 1 / (2 * (b * d)) := by
     rw [div_sub_div _ _ hd' hb', div_div,
       div_eq_div_iff (mul_ne_zero (mul_ne_zero hd' hb') two_ne_zero)
         (mul_ne_zero two_ne_zero (mul_ne_zero hb' hd'))]
     linear_combination (2 * ((b : ℚ) * d)) * detQ
-  exact ⟨first, by rw [den, first]⟩
+  exact ⟨half, by rw [den, half]⟩
 
 /-- The receiver's decoding returns both ends of the cell. Its only input is the midpoint. -/
 theorem decode_midpoint (hb : 0 < b) (hd : 0 < d) (det : b * c - a * d = 1) :
@@ -294,6 +294,45 @@ theorem count_at_mediant (hb : 0 < b) (hd : 0 < d) (det : b * c - a * d = 1) {ρ
     rw [Int.floor_eq_iff]
     push_cast
     constructor <;> linarith
+
+/-- The closed test of the carry-clock walk at tick `b + d`: the figure times
+the tick, less the count, must lie in `[0, 1]`. A figure passes it against
+every slope of the cell exactly when it is the mediant. -/
+theorem mediant_passes_iff (hb : 0 < b) (hd : 0 < d) (det : b * c - a * d = 1) (z : ℝ) :
+    (∀ ρ : ℝ, (a : ℝ) / b ≤ ρ → ρ < c / d →
+        0 ≤ ((b + d : ℤ) : ℝ) * z - ⌊((b + d : ℤ) : ℝ) * ρ⌋ ∧
+          ((b + d : ℤ) : ℝ) * z - ⌊((b + d : ℤ) : ℝ) * ρ⌋ ≤ 1) ↔
+      z = ((a + c : ℤ) : ℝ) / ((b + d : ℤ) : ℝ) := by
+  have bR : (0 : ℝ) < b := by exact_mod_cast hb
+  have dR : (0 : ℝ) < d := by exact_mod_cast hd
+  have detR : (b : ℝ) * c - a * d = 1 := by exact_mod_cast det
+  have sum : (0 : ℝ) < ((b + d : ℤ) : ℝ) := by
+    push_cast
+    linarith
+  have ends : (a : ℝ) / b < c / d := by
+    rw [div_lt_div_iff₀ bR dR]
+    linarith
+  have above : (a : ℝ) / b < ((a + c : ℤ) : ℝ) / ((b + d : ℤ) : ℝ) := by
+    rw [div_lt_div_iff₀ bR sum]
+    push_cast
+    nlinarith
+  have below : ((a + c : ℤ) : ℝ) / ((b + d : ℤ) : ℝ) < c / d := by
+    rw [div_lt_div_iff₀ sum dR]
+    push_cast
+    nlinarith
+  constructor
+  · intro h
+    have h1 := (h _ le_rfl ends).2
+    have h2 := (h _ above.le below).1
+    rw [count_at_mediant hb hd det le_rfl ends, if_pos above] at h1
+    rw [count_at_mediant hb hd det above.le below, if_neg (lt_irrefl _)] at h2
+    push_cast at h1 h2
+    rw [eq_div_iff sum.ne']
+    push_cast
+    linarith
+  · rintro rfl ρ lo hi
+    rw [count_at_mediant hb hd det lo hi, mul_div_cancel₀ _ sum.ne']
+    split_ifs <;> push_cast <;> constructor <;> linarith
 
 /-- Both children at the mediant are again cells. -/
 theorem children_det (det : b * c - a * d = 1) :
@@ -904,8 +943,8 @@ theorem report_seventeen (z τ : ℝ) :
     · intro h ρ hρ
       exact h ρ ((feasible_seventeen_151 ρ).mp hρ)
 
-/-- The two receivers on the carries of the walk. The first is given the
-twelve carries. The second is given the fraction `71/120` and the tick number
+/-- The two receivers on the carries of the walk. One is given the twelve
+carries. The other is given the fraction `71/120` and the tick number
 12, then the later carries. Its cell at tick 17 is the one the whole record
 gives, on the walk by three halves and on the walk by 151/100. On the walk by
 three halves the cut at tick 17 leaves the fraction `71/120` outside. -/
@@ -955,18 +994,18 @@ theorem counts_control :
   · and_intros <;> exact turns_eq h2 (by norm_num) (by norm_num)
 
 /-- Three things one could hand on at tick 10, tried on the cells of two
-walks. The half-widths agree and the first binary digits of the midpoints
+walks. The half-widths agree and the binary digits of the midpoints just after the point
 agree, while the next cuts come at ticks 13 and 11. The exact midpoints
 differ and each decodes to its own cell. -/
 theorem coarser_handoffs :
-    let first := follow (0, 1) 0 ((List.range 10).map fun k => carry (8/5) (orbit (8/5) k))
-    let second := follow (0, 1) 0 ((List.range 10).map fun k => carry (7/4) (orbit (7/4) k))
-    first = (2/3, 7/10) ∧ second = (4/5, 5/6) ∧
-      (first.2 - first.1) / 2 = 1/60 ∧ (second.2 - second.1) / 2 = 1/60 ∧
-      ⌊2 * report first⌋ = 1 ∧ ⌊2 * report second⌋ = 1 ∧
-      first.1.den + first.2.den = 13 ∧ second.1.den + second.2.den = 11 ∧
-      report first = 41/60 ∧ report second = 49/60 ∧
-      decode (41/60) = first ∧ decode (49/60) = second := by
+    let fifths := follow (0, 1) 0 ((List.range 10).map fun k => carry (8/5) (orbit (8/5) k))
+    let quarters := follow (0, 1) 0 ((List.range 10).map fun k => carry (7/4) (orbit (7/4) k))
+    fifths = (2/3, 7/10) ∧ quarters = (4/5, 5/6) ∧
+      (fifths.2 - fifths.1) / 2 = 1/60 ∧ (quarters.2 - quarters.1) / 2 = 1/60 ∧
+      ⌊2 * report fifths⌋ = 1 ∧ ⌊2 * report quarters⌋ = 1 ∧
+      fifths.1.den + fifths.2.den = 13 ∧ quarters.1.den + quarters.2.den = 11 ∧
+      report fifths = 41/60 ∧ report quarters = 49/60 ∧
+      decode (41/60) = fifths ∧ decode (49/60) = quarters := by
   have c1 : (List.range 10).map (fun k => carry (8/5) (orbit (8/5) k)) =
       [0, 1, 1, 0, 1, 1, 0, 1, 1, 0] := by
     rw [carries_of_counts, counts_control.1]

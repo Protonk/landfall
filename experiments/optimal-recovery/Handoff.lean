@@ -60,7 +60,7 @@ theorem producer_agrees :
       countsVerified (7/4) (produce (7/4) 10) = true := by
   decide +kernel
 
-/-- The loop from carries to a fraction and on to later carries. The second
+/-- The loop from carries to a fraction and on to later carries. The next
 receiver is given the packet and the carries after tick 12. -/
 theorem carries_report_carries :
     let carries := produce (3/2) 17
@@ -82,18 +82,18 @@ theorem carries_report_carries :
   decide +kernel
 
 /-- Three packets tried at tick 10 on the walks by eight fifths and by seven
-quarters. The half-width and the first binary digit of the midpoint are the
+quarters. The half-width and the binary digit of the midpoint just after the point are the
 same on both walks. The exact midpoint differs, and the next cut comes at
 tick 13 on one walk and at tick 11 on the other. -/
 theorem three_packets :
-    let first := receive (produce (8/5) 10)
-    let second := receive (produce (7/4) 10)
-    (first, second) = ((2/3, 7/10), (4/5, 5/6)) ∧
-      (worst first (report first), worst second (report second)) = (1/60, 1/60) ∧
-      (⌊2 * report first⌋, ⌊2 * report second⌋) = (1, 1) ∧
-      (report first, report second) = (41/60, 49/60) ∧
-      ((nextCut (report first)).1, (nextCut (report second)).1) = (13, 11) ∧
-      (decode (41/60), decode (49/60)) = (first, second) := by
+    let fifths := receive (produce (8/5) 10)
+    let quarters := receive (produce (7/4) 10)
+    (fifths, quarters) = ((2/3, 7/10), (4/5, 5/6)) ∧
+      (worst fifths (report fifths), worst quarters (report quarters)) = (1/60, 1/60) ∧
+      (⌊2 * report fifths⌋, ⌊2 * report quarters⌋) = (1, 1) ∧
+      (report fifths, report quarters) = (41/60, 49/60) ∧
+      ((nextCut (report fifths)).1, (nextCut (report quarters)).1) = (13, 11) ∧
+      (decode (41/60), decode (49/60)) = (fifths, quarters) := by
   decide +kernel
 
 /-- The same fraction with the wrong tick. On the walk by 151/100 the report
@@ -160,7 +160,7 @@ def main : IO Unit := do
   IO.println "Receiver of the twelve carries, never given the multiplier"
   let held ← narrate (0, 1) 0 (carries.take 12)
   let packet := handOn (carries.take 12)
-  check "first receiver" (held = (7/12, 3/5) ∧ packet = ⟨71/120, 12⟩)
+  check "receiver of the carries" (held = (7/12, 3/5) ∧ packet = ⟨71/120, 12⟩)
   IO.println s!"  hands on the fraction {frac packet.fraction} and the tick {packet.tick}"
   IO.println "Receiver of the fraction and the tick"
   let z := packet.fraction
@@ -181,7 +181,7 @@ def main : IO Unit := do
     report ended = leftReport)
   IO.println "  the receiver of all seventeen carries holds the same cell"
   IO.println "  carries of ticks 13 to 17 on the walk by 151/100"
-  check "same first twelve carries" (handOn (other.take 12) = packet)
+  check "same carries through tick 12" (handOn (other.take 12) = packet)
   check "exact powers confirm the other counts" (countsVerified (151/100) other)
   let otherEnded ← narrate cell packet.tick (other.drop 12)
   IO.println s!"  report {frac (report otherEnded)}"
@@ -189,17 +189,17 @@ def main : IO Unit := do
     report otherEnded = rightReport)
   IO.println "  the receiver of all seventeen carries holds the same cell"
   IO.println "Three packets at tick 10, walks by 8/5 and 7/4"
-  let first := receive (produce (8/5) 10)
-  let second := receive (produce (7/4) 10)
-  IO.println s!"  cells {cellText first} and {cellText second}"
-  IO.println s!"  half-width alone: {frac (worst first (report first))} and {frac (worst second (report second))}"
-  IO.println s!"  first binary digit of the midpoint: {⌊2 * report first⌋} and {⌊2 * report second⌋}"
-  IO.println s!"  exact midpoint: {frac (report first)} and {frac (report second)}"
-  IO.println s!"  tick of the next cut: {(nextCut (report first)).1} and {(nextCut (report second)).1}"
-  check "three packets" (worst first (report first) = worst second (report second) ∧
-    ⌊2 * report first⌋ = ⌊2 * report second⌋ ∧ report first ≠ report second ∧
-    (nextCut (report first)).1 ≠ (nextCut (report second)).1 ∧
-    decode (report first) = first ∧ decode (report second) = second)
+  let fifths := receive (produce (8/5) 10)
+  let quarters := receive (produce (7/4) 10)
+  IO.println s!"  cells {cellText fifths} and {cellText quarters}"
+  IO.println s!"  half-width alone: {frac (worst fifths (report fifths))} and {frac (worst quarters (report quarters))}"
+  IO.println s!"  binary digit of the midpoint just after the point: {⌊2 * report fifths⌋} and {⌊2 * report quarters⌋}"
+  IO.println s!"  exact midpoint: {frac (report fifths)} and {frac (report quarters)}"
+  IO.println s!"  tick of the next cut: {(nextCut (report fifths)).1} and {(nextCut (report quarters)).1}"
+  check "three packets" (worst fifths (report fifths) = worst quarters (report quarters) ∧
+    ⌊2 * report fifths⌋ = ⌊2 * report quarters⌋ ∧ report fifths ≠ report quarters ∧
+    (nextCut (report fifths)).1 ≠ (nextCut (report quarters)).1 ∧
+    decode (report fifths) = fifths ∧ decode (report quarters) = quarters)
   IO.println "The same fraction with the wrong tick, walk by 151/100"
   let misread := resume ⟨71/120, 16⟩ ((other.drop 12).take 1)
   IO.println s!"  told tick 16, one carry later: {cellText misread}"

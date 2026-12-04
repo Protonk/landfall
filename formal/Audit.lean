@@ -1846,6 +1846,7 @@ open Landfall.LastBit
 #check CellMidpoint.denominator_inside
 #check CellMidpoint.count_determined
 #check CellMidpoint.count_at_mediant
+#check CellMidpoint.mediant_passes_iff
 #check CellMidpoint.children_det
 #check CellMidpoint.children_radius
 #check CellMidpoint.midpoint_sub_mediant
@@ -1905,6 +1906,7 @@ open Landfall.LastBit
 #print axioms CellMidpoint.denominator_inside
 #print axioms CellMidpoint.count_determined
 #print axioms CellMidpoint.count_at_mediant
+#print axioms CellMidpoint.mediant_passes_iff
 #print axioms CellMidpoint.children_det
 #print axioms CellMidpoint.children_radius
 #print axioms CellMidpoint.midpoint_sub_mediant
