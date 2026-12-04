@@ -1,61 +1,46 @@
-# What did Dido retain at `011`?
+# Supporting arguments for retained marks
 
-**When Dido retains Alice’s `0` at `011`, does it belong to the identified point $11/8$, or must it remain correct whatever Eve writes next?** The owner’s provisional answer is that it belongs to $11/8$. Dido keeps that assertion with its subject. Alice’s fresh reply counts at the next point. A promise for every continuation must be issued as such, and at `011` its answer is `?`. [Owner’s answer](OPEN-QUESTIONS.md#what-may-consume-the-digit-kept-at-011)
+The [fixed-precision account](../../RETAINED-MARKS.md) gives the working permission and the plays. The derivations here explain the finite point reader, what the original midpoint can guarantee, and why the repaired marks can be extended one move at a time for any number of moves.
 
-## One bit at a time
+## Finite requests
 
-For this diagnostic, a word $w$ of length $n$ and binary address $j$ names $x_w=1+j/2^n$. Its completions fill $I_w=[x_w,x_w+2^{-n})$ under the proposed convention of terminating expansions at dyadic inputs. Appending $b$ changes the address to $2j+b$ and gives $x_{wb}=x_w+b\,2^{-(n+1)}$.
+For $x=a/2^n\in[1,2)$ and a fresh request for $p\ge1$ fractional digits, put $M=2^p$. The top-bit index of $a^M$, less $nM$, gives the unique integer $0\le k<M$ satisfying $2^{nM+k}\le a^M<2^{nM+k+1}$. Taking logarithms gives $k=\lfloor M\log_2 x\rfloor$. One integer program answers each such request at the named point. The precision of a new point request can vary even though a particular run of placed marks has one announced test precision. [Power comparisons](../../formal/Arithmetic/Pulse.lean#L181)
 
-Grant Alice the exact pair $(j,n)$, one fixed program, growing finite integer arithmetic and no additional computational deadline. The pair distinguishes all finite histories. After each incoming bit Alice replies to the stated request. A **point answer** gives the digit at $x_w$. A **continuation answer** commits a digit for every $y\in I_w$. When neither digit is certified Alice may report `?` and issue no digit. Dido keeps an issued digit with its point or prefix, both identifiable from Alice’s pair. Eve supplies the next bit even after `?`.
+The first-digit play is a paper calculation using the squares of the two endpoints of each completion cell. Along the four histories below the applicable comparisons are $121/64<2$, $529/256>2$ and $2025/1024<2$. The right endpoint is excluded.
 
-Write $d(x)$ for the first fractional binary digit of $\log_2 x$ on $[1,2)$. Use the terminating output $0.1000\ldots{}_2$ at $1/2$. Then $d(x)=0$ exactly when $x^2<2$. Set $a=2^n+j$ and $T=2^{2n+1}$. At every depth the point reads `0` if $a^2<T$ and `1` otherwise. The cell certifies `1` if $a^2\ge T$ and `0` if $(a+1)^2\le T$, since its right endpoint is excluded.
+| History | Completion cell | Point digit | Uniform digit |
+| --- | --- | --- | --- |
+| `011` | $[11/8,3/2)$ | 0 | ? |
+| `0111` | $[23/16,3/2)$ | 1 | 1 |
+| `0110` | $[11/8,23/16)$ | 0 | ? |
+| `01100` | $[11/8,45/32)$ | 0 | 0 |
 
-| History | Named point $x_w$ | Remaining cell $I_w$ | Point digit | Digit for every completion |
-| --- | --- | --- | --- | --- |
-| `011` | $11/8$ | $[11/8,3/2)$ | `0` | `?` |
-| `0111` | $23/16$ | $[23/16,3/2)$ | `1` | `1` |
-| `0110` | $11/8$ | $[11/8,23/16)$ | `0` | `?` |
-| `01100` | $11/8$ | $[11/8,45/32)$ | `0` | `0` |
+On the input for $\sqrt2-1$, each finite cell straddles $\sqrt2$ and its named left endpoint reads 0. At the limit $\log_2\sqrt2=1/2$ has terminating first digit 1. Admitting the other expansion at equality still leaves opposite digits on either side. Numerical enclosures nevertheless converge. The derivative of $\log_2$ on $[1,2)$ is less than 2, so every reading in the depth-$n$ cell is within $2^{1-n}$ of $1/2$. This boundary calculation is a paper argument.
 
-The comparisons are $(11/8)^2=121/64<2$, $(23/16)^2=529/256>2$ and $(45/32)^2=2025/1024<2$. The point $91/64$ lies strictly inside `0110` and its square is $8281/4096>2$. On the right one input bit changes the point and certifies `1`. On the left **two zeros preserve $11/8$ and make `0` certifiable for every completion**. The requested precision stays at one digit however many arithmetic steps Alice takes between input moves.
+With cell width $h=2^{-n}$, the native state $(x,h)$ updates to $(x+bh/2,h/2)$. Zeros at `011` keep the residual $\log_2 x-(x-1)$ fixed. A subsequent 1 needs correction $\log_2(23/22)-1/16$ at `011` and $\log_2(89/88)-1/64$ at `01100`. Alice has the depth in this diagnostic. The maintained coordinate criteria characterize point consistency by zero padding. Removing charges on incoming zeros preserves the gate's releases, even though intermediate readings can differ. [Coordinate and release theorems](../../formal/Arithmetic/CoordinateReading.lean) · [Earlier account of who has the scale](https://github.com/Protonk/landfall/blob/ff9841f148698ebdc68d3a2c39417025dbb17bac/EXTENDING-THE-READING.md#who-has-the-scale)
 
-The all-zero tail completes $w$ at $x_w$, so every uniform digit also answers the point question. A certificate persists on every subcell. At `011` the point digit alone gives no such certificate. Dido can exhibit the true record $(11/8,0)$ after either branch.
+## The preceding mark
 
-## The continuation at the boundary
+The original procedure takes the midpoint of the intersection of the new point cell and the displacement cell translated by the held mark. In units of $1/M$, let $i,j,k$ be the native cell indices for the old point, new point and step. The native readings add, so $j=i+k$ or $j=i+k+1$. With actual held reading $i+t$, the first case gives the interval $[j+t,j+1)$ and the second gives $[j,j+t)$. Both have positive width for $0<t<1$. At the root $t=0$ and the first moving step has $j=k$. Each moving step chooses an interior dyadic mark and each zero holds the mark. Induction on the bits proves the preceding-mark guarantee on paper.
 
-Let Eve write the binary digits of $\sqrt2-1$. Irrationality puts $\sqrt2$ strictly inside every cell along this path. Each finite named point lies below it and reads `0`. Each cell still straddles the boundary, and the limit $\log_2\sqrt2=1/2$ reads `1`. Admitting $0.01111\ldots{}_2$ at equality adds a completed report there. Values strictly on opposite sides still require opposite first digits.
+The interior matters. Suppose Dido ties the lower endpoint $14/32$ at input `01100`. After a 1, the five-bit point word `01111` requires an arrival at least $15/32$, while the displacement word `00000` requires it to be strictly below $15/32$. The actual midpoint run tied $59/128$ and can add $5/256$ to reach $123/256$, satisfying both. The original gate comparison and checks of these two tapes are preserved at the reviewed revision. [Endpoints, release and scratch checks](https://github.com/Protonk/landfall/blob/ff9841f148698ebdc68d3a2c39417025dbb17bac/EXTENDING-THE-READING.md#measure-from-the-mark-dido-tied)
 
-There is even a **uniform numerical answer** along this path. Every $y$ in the depth-$n$ cell lies within $2^{-n}$ of $\sqrt2$. The derivative of $\log_2 x$ on $[1,2)$ is at most $1/\ln 2<2$, so $|\log_2 y-1/2|<2^{1-n}$. Alice can meet any announced positive error tolerance there by answering $1/2$ once the bound suffices. Away from $\sqrt2$ the shrinking cells eventually certify the digit itself. Requiring eventual issuance on *every* play would add a condition that fails on this boundary input.
+## Insertion from a finite record
 
-## What the existing release checks
+Fix $M=2^p$ and keep a table of native keys and actual placed offsets. For native $x_i$, find $k_i=\lfloor M\log_2 x_i\rfloor$ by integers and form the normalized power $r_i=x_i^M/2^{k_i}\in[1,2)$. The issued dyadic $q_i$ has offset $t_i=Mq_i-k_i\in[0,1)$. For the new point with key $r$ and index $k$, the exact borrow criterion requires its offset $t$ to satisfy
 
-By `same_mark_iff_padding`, two finite names give the same native mark exactly when the shorter pads to the longer with zeros. By `consistent_iff_padding`, a reading is a function of the point exactly when appending one zero preserves it. This explains why $d(11/8)$ must agree across all three spellings. Their cells differ. For Alice’s installed lifted estimate, `lifted_iff` characterizes point consistency by zero charge on every reachable incoming `0`. [Finite names and reading criteria](formal/Arithmetic/CoordinateReading.lean#L41)
+$$
+\max(\{0\}\cup\{t_i:r_i\le r\})\ \le t <
+\min(\{1\}\cup\{t_i:r_i>r\}).
+$$
 
-On the original `01` run the gate offers two pulses after `0`. Dido ties Alice’s reading before Eve’s next bit. On the armed `1` the receiver gets the difference and horizon $(3/8,2)$. Soundness compares the segment’s promised pulses with its native reference for every eligible pre-bit prefix. The `011` diagnostic fixes one prefix and varies its future. By `same_releases`, zeroing charges on incoming zeros before play preserves every `Release.run` output for the same machine and gate. The earlier `01` endpoint experiment gives ties $(0,3/8)$ and $(1/2,7/8)$ in two installations with the same delivery. Release observations alone leave the intermediate readings undetermined. [Runner](formal/Arithmetic/Release.lean#L27) · [Soundness](formal/Arithmetic/Release.lean#L157) · [Release preservation](formal/Arithmetic/CoordinateReading.lean#L10) · [Ties on `01`](audits/rooted-clock-d942242/Endpoints.lean#L18) · [Chronology](CHASE-HANDOFF.md#follow-one-release-on-input-01)
+For continuation, use one offset for each equal key and require strict growth between distinct keys. The root supplies $r=1,t=0$. At a repeated key, reuse its offset. At a new key, choose the dyadic midpoint between the offsets immediately below and above it, using 1 above the largest key. At each finite stage the strict order leaves a positive gap. This choice passes the displayed test and preserves the strict order for the next insertion. Alice issues $(k+t)/M-q_{\rm held}$, which Dido adds to the current mark. A zero reuses both the key and the cell index, hence issues zero. Alice can keep the table of all issued marks, so the advance works for any subset Dido retains.
 
-## What later use would bind the digit?
+The repaired five-bit seed satisfies this stronger invariant. Induction gives a continuation after every further finite sequence from that seed, with the past readings as issued. The seed and the borrow criterion have Lean proofs. The general insertion induction here is a paper proof. [Checked seed](Examples.lean#L69) · [Exact criterion](../../formal/Arithmetic/AffinePower.lean#L18)
 
-In one proposed test Dido receives just $(11/8,0)$ and one more input bit `1`, with instructions to **advance the point**. From `011` she should reach $23/16$ and report `1`. From `01100` she should reach $89/64$ at `011001` and report `0`, since $89/64<45/32<\sqrt2$. The same record and next bit require different replies. Alice already keeps the depth $n$ needed to add $2^{-(n+1)}$ on that move.
+## Borel and further reading
 
-Scoring the digit from `011` on Eve’s later choice would change its subject. The owner settled this point for the present investigation. A different commitment is possible when Dido has actually tied a mark. On `01100` followed by `1` a fresh five-bit point answer can be correct even when the displacement from the old mark misses its own five-bit target. The follow-up traces who has the scale and gives a numerical update that passes both checks. [Extending a retained reading](EXTENDING-THE-READING.md)
-
-## Sources and checks
-
-The play and boundary example are paper arguments from the external discussion. The numerical error bound is a paper consequence here. The finite Python 3 check gives the signed square differences $(-7,16),(17,64),(-28,17),(-112,-23)$ in table order.
-
-```python
-for word in ("011", "0111", "0110", "01100"):
-    scale = 2 ** len(word)
-    a = scale + int(word, 2)
-    target = 2 * scale**2
-    print(word, a**2 - target, (a + 1)**2 - target)
-```
-
-**Revisions read.** `main` was `ee703a7e57e7767ccd567e2ee9df40e9552ac655`. The maintained `CoordinateReading.lean` and `Release.lean` and the earlier endpoint experiment typechecked there with `lake env lean` against existing compiled imports. At `discussion/chase-continuation` `1350c65eca3c285073e73554c9650d9953cba0c4` the public multiplier already determines the third arrival when Eve asks to continue. At `011` Eve’s next bit is still hers to choose. Both remote tips matched the earlier discussion. [Two-tick question at the revision read](https://github.com/Protonk/landfall/blob/1350c65eca3c285073e73554c9650d9953cba0c4/OPEN-QUESTIONS.md#may-alice-refine-after-a-two-tick-pass)
-
-### Borel and further reading
-
-Two passages were checked on page images. Borel’s 1921 code prescribes an action in each of finitely many possible circumstances. His 1912 definition of a calculable number asks, given an integer $n>0$, for a rational within $1/n$ of it. Footnote 1 calls for operations executable in finite time by an unambiguous method. The growing register belongs to this diagnostic. Broader interpretations of the 1905 and 1909 probability papers remain provisional. [1921 note, p. 1304, facsimile on Mazliak’s slide 3](https://edmsa.sciencesconf.org/data/pages/presentationMazliak.pdf#page=3) · [Borel, *Le calcul des intégrales définies*, §II, p. 162](https://www.numdam.org/item/JMPA_1912_6_8__159_0.pdf#page=5)
+The original discussion checked two passages on page images. The owner read that account, and this consolidation carries its verification status forward. Borel’s 1921 code prescribes an action in each of finitely many possible circumstances. His 1912 definition of a calculable number asks, given an integer $n>0$, for a rational within $1/n$ of it. Footnote 1 calls for operations executable in finite time by an unambiguous method. The growing register belongs to this diagnostic. Broader interpretations of the 1905 and 1909 probability papers remain provisional. [1921 note, p. 1304, facsimile on Mazliak’s slide 3](https://edmsa.sciencesconf.org/data/pages/presentationMazliak.pdf#page=3) · [Borel, *Le calcul des intégrales définies*, §II, p. 162](https://www.numdam.org/item/JMPA_1912_6_8__159_0.pdf#page=5)
 
 **Secondary readings**
 

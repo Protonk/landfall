@@ -8,6 +8,8 @@ What could Alice have remembered? One bit from the departure tile, the parity of
 
 The chase asks whether the computations that let Alice catch Eve could force the exponential curve. Its geometric model comes from Dido’s isoperimetric equality. In the first pass Dido retains Alice’s reading before Eve supplies the next bit, and on an incoming 1 she measures to Alice’s updated reading. The receiver gets the measured difference and its promised pulse horizon. If Dido reverses a piece and passes the record of reversing that very piece, the receiver can certify a zero sum modulo one before reading either wire. [Published *Landfall*](https://adampunk.com/documents/landfall.pdf) · [Dido’s endpoints](AUDIT-HANDOFF.md#who-supplies-the-mark-at-the-splice) · [Dido’s reversal record](AUDIT-HANDOFF.md#dido-reverses-the-piece-from-run-b) · [Manuscripts and paper arguments](LANDFALL-LEAN-PLAN.md)
 
+At an announced precision, Dido can use an older numerical mark. Alice issues an advance, Dido adds it to the mark held, and only then does Dido choose an identified earlier mark she retained on the same run. An affine logarithm of a powered input gives the correct word for every such difference despite a nonzero placement error. [Measuring from retained marks](RETAINED-MARKS.md)
+
 At a known root, a ticket carries a run identifier and the verdict on whether the child choices at depths one and six agree. Matching the tickets and their weights preserves the event’s probability through the turn. Reporting each bit separately admits probabilities one and zero. [The ticket](formal/Arithmetic/TurnedMarks.lean#L52)
 
 In the clock-report experiment a peg is a stored grid shift. On the 256-cell grid, calibrating on runs $B$ and $A$ earns pegs 124 and 123. Three designated-pulse probabilities at those pegs determine the joint law of the last two bits. For an arbitrary cell law, report one designated pulse probability at a time under the same starting law. The 255 settings using initial pegs 0 through 127 suffice. Any fixed family for this interface needs at least 128 pegs. At one fixed peg the joint distribution of full eight-bit words already determines the law. [Calibrations](formal/Arithmetic/ClockReports.lean) · [Half-grid reconstruction](formal/Arithmetic/HalfGrid.lean) · [Omitted-pair witnesses](formal/Arithmetic/PegWitness.lean)
@@ -57,6 +59,14 @@ At the rotation-grid checkpoint the maintained inventory reached **749 paired de
 The carry-clock integration brings the maintained inventory to **794 paired declarations and 61 project modules**, including the import root. It adds 39 theorems and six definitions in one new module, and two mathlib files to the cache list above. The exact walk trace and the twelve-module scratch build have their own commands. [Audit coverage](AUDIT-HANDOFF.md#counted-halvings-and-equal-strides) · [Account and reproduction](CARRY-CLOCK.md#reproduce) · [Branch merge handoff](audits/BENFORD-MERGE-HANDOFF.md)
 
 The stride-report experiment brings the maintained inventory to **801 paired declarations and 62 project modules**. `Arithmetic.StrideVariance` adds two definitions and five theorems. The register decoder and the original release-only obstruction have a separate scratch replay. [Verification record](AUDIT-HANDOFF.md#stride-reports-from-the-replayed-cursor) · [Experiment commands](CARRY-CLOCK.md#reproduce)
+
+The retained-mark contribution brings the inventory to **813 paired declarations and 63 project modules**. After the build, run the finite encounters and the independent dyadic grid comparison from `formal/` with the command below. [Coverage and disposition](AUDIT-HANDOFF.md#fixed-precision-retained-marks)
+
+```sh
+lake env lean -DwarningAsError=true --run ../experiments/retained-reading/Examples.lean
+```
+
+To compare the two inventory lists in `Audit.lean`, run from `formal/`.
 
 ```sh
 python3 - <<'PY'
