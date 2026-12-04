@@ -1,11 +1,12 @@
 import Arithmetic.Pulse
 
-/-! Fixed-precision displacement words for Landfall's affine logarithm.
-The rational program is `mark`. Real logarithms occur only in its specification. -/
+/-! At a fixed precision, the affine logarithm of the powered input preserves the
+cell of every logarithmic displacement. `mark` and `advance` compute on dyadic
+names using integer powers. `reading` supplies their real specification. -/
 namespace Landfall.AffinePower
 
 /-- A decrease of the fractional part borrows one cell. -/
-theorem floor_difference (i j : ℤ) {u v : ℝ}
+private theorem floor_difference (i j : ℤ) {u v : ℝ}
     (hu : u ∈ Set.Ico 0 1) (hv : v ∈ Set.Ico 0 1) :
     ⌊((j : ℝ) + v) - ((i : ℝ) + u)⌋ = j - i - (if v < u then 1 else 0) := by
   obtain ⟨ul, uh⟩ := hu
@@ -25,7 +26,7 @@ theorem matching_difference_iff (i j : ℤ) {u v held arrival : ℝ}
 
 /-- In cell units, keep the binade index and use the affine mantissa for the
 position within the cell. -/
-noncomputable def lift (z : ℝ) : ℝ := (⌊z⌋ : ℝ) + ((2 : ℝ) ^ Int.fract z - 1)
+private noncomputable def lift (z : ℝ) : ℝ := (⌊z⌋ : ℝ) + ((2 : ℝ) ^ Int.fract z - 1)
 
 private theorem mantissa_range (z : ℝ) : (2 : ℝ) ^ Int.fract z - 1 ∈ Set.Ico 0 1 := by
   have lo := Real.one_le_rpow (by norm_num : (1 : ℝ) ≤ 2) (Int.fract_nonneg z)
@@ -43,10 +44,14 @@ private theorem lift_difference (v u : ℝ) : ⌊lift v - lift u⌋ = ⌊v - u�
       simp only [sub_lt_sub_iff_right, Real.rpow_lt_rpow_left_iff (by norm_num : (1 : ℝ) < 2)]
     _ = ⌊v - u⌋ := by rw [Int.floor_add_fract, Int.floor_add_fract]
 
+/-- For positive `x`, apply the binade's affine logarithm to `x^(2^p)` and divide by `2^p`. -/
 noncomputable def reading (p : ℕ) (x : ℝ) : ℝ :=
   lift (2 ^ p * Real.logb 2 x) / 2 ^ p
 
-/-- In particular this holds for every ordered pair in the native binade. -/
+@[simp] theorem reading_one (p : ℕ) : reading p 1 = 0 := by simp [reading, lift]
+
+/-- All differences have the correct floor at this scale. For `1 ≤ x ≤ y < 2`
+this floor encodes the first `p` fractional bits, with equality at the lower edge. -/
 theorem all_pairs (p : ℕ) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     ⌊(2 : ℝ) ^ p * (reading p y - reading p x)⌋ =
       ⌊(2 : ℝ) ^ p * Real.logb 2 (y / x)⌋ := by
@@ -108,12 +113,14 @@ theorem mark_eq_reading (p a n : ℕ) (ha : 0 < a) :
   field_simp
   ring
 
+/-- Displacement guarantee for two actual outputs of the dyadic program. -/
 theorem mark_displacement (p a n b m : ℕ) (ha : 0 < a) (hb : 0 < b) :
     ⌊(2 : ℝ) ^ p * ((mark p b m : ℝ) - (mark p a n : ℝ))⌋ =
       ⌊(2 : ℝ) ^ p * Real.logb 2 (((b : ℝ) / 2 ^ m) / ((a : ℝ) / 2 ^ n))⌋ := by
   rw [mark_eq_reading _ _ _ hb, mark_eq_reading _ _ _ ha]
   exact all_pairs p (by positivity) (by positivity)
 
+/-- Appending a bit changes the native numerator and halves the width of the cell. -/
 theorem native_step (a n : ℕ) (bit : Bool) :
     ((2 * a + bit.toNat : ℕ) : ℚ) / 2 ^ (n + 1) =
       (a : ℚ) / 2 ^ n + (bit.toNat : ℚ) / 2 ^ (n + 1) := by
@@ -139,26 +146,15 @@ theorem advance_zero (p a n : ℕ) (ha : 0 < a) : advance p a n false = 0 := by
   rw [pow_succ]
   field_simp
 
-theorem residual_example : mark 1 3 1 = 9/16 ∧ 2^25 < (3 : ℕ)^16 := by decide +kernel
-
-theorem affine_tie_at_011 : ⌊32 * mark 5 11 3⌋ = 14 ∧ mark 5 11 3 < 59/128 := by decide +kernel
+/-- The all-pairs guarantee coexists with strictly inexact placement at 3/2. -/
+theorem inexact_at_three_halves :
+    mark 1 3 1 = 9/16 ∧ (mark 1 3 1 : ℝ) < Real.logb 2 (3/2) := by
+  have value : mark 1 3 1 = 9/16 := by decide +kernel
+  have bound := (Pulse.powers_lt_iff 3 2 16 9 (by decide) (by decide)).mp (by decide +kernel)
+  norm_num at bound
+  refine ⟨value, ?_⟩
+  rw [value]
+  push_cast
+  linarith
 
 end Landfall.AffinePower
-
-open Landfall in
-/-- Independent finite check against the maintained rational squaring reader. -/
-def main : IO Unit := do
-  let depth := 6
-  let size := 2 ^ depth
-  let mut count := 0
-  for p in [1:7] do
-    let marks := (Array.range size).map fun j => AffinePower.mark p (size + j) depth
-    for i in [:size] do
-      for j in [i:size] do
-        let ratio := ((size + j : ℕ) : ℚ) / (size + i : ℕ)
-        let expected := Reader.address (Pulse.word Pulse.squareStep p ratio)
-        let measured := ⌊(2 : ℚ)^p * (marks[j]! - marks[i]!)⌋
-        unless measured = (expected : ℤ) do
-          throw <| IO.userError s!"p={p}, addresses {i},{j}: measured {measured}, expected {expected}"
-        count := count + 1
-  IO.println s!"{count} ordered-pair comparisons passed (depth 6, precisions 1 through 6)."

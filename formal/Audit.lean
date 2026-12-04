@@ -1741,3 +1741,30 @@ open Landfall.LastBit
 #print axioms StrideVariance.sqrt_variance_stable
 #print axioms StrideVariance.endpoint_cell_bound
 #print axioms StrideVariance.cells_certify_positive
+
+-- Fixed-precision point and displacement readings, with their executable dyadic update.
+#check AffinePower.matching_difference_iff
+#check AffinePower.reading
+#check AffinePower.reading_one
+#check AffinePower.all_pairs
+#check AffinePower.mark
+#check AffinePower.mark_eq_reading
+#check AffinePower.mark_displacement
+#check AffinePower.native_step
+#check AffinePower.advance
+#check AffinePower.apply_advance
+#check AffinePower.advance_zero
+#check AffinePower.inexact_at_three_halves
+
+#print axioms AffinePower.matching_difference_iff
+#print axioms AffinePower.reading
+#print axioms AffinePower.reading_one
+#print axioms AffinePower.all_pairs
+#print axioms AffinePower.mark
+#print axioms AffinePower.mark_eq_reading
+#print axioms AffinePower.mark_displacement
+#print axioms AffinePower.native_step
+#print axioms AffinePower.advance
+#print axioms AffinePower.apply_advance
+#print axioms AffinePower.advance_zero
+#print axioms AffinePower.inexact_at_three_halves
