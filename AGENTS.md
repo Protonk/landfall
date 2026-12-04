@@ -8,7 +8,7 @@ The `origin` remote is the private GitHub repository `Protonk/landfall`. Keep it
 
 ## Questions for the owner
 
-**Use [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) for any kind of question for the owner.** Requests for a paper, a problem in a proof, the intended meaning of a term, a design decision, and an implementation question all belong there. An agent coming from a future thread should be able to tell what prompted the question and what an answer would change. Incorporate an answer into the relevant guidance or argument when it arrives. Other work can proceed wherever it is independent of that answer.
+**Use [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) for any kind of question for the owner.** Requests for a paper, a problem in a proof, the intended meaning of a term, a design decision, and an implementation question all belong there. Keep narrower questions with the supporting decisions, applications, or sources they concern. Link them to the primary question an answer would advance. An agent coming from a future thread should be able to tell what prompted the question and what an answer would change. Incorporate an answer into the relevant guidance or argument when it arrives. Other work can proceed wherever it is independent of that answer.
 
 ## Local materials
 
