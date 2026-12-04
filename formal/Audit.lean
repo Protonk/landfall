@@ -1741,3 +1741,163 @@ open Landfall.LastBit
 #print axioms StrideVariance.sqrt_variance_stable
 #print axioms StrideVariance.endpoint_cell_bound
 #print axioms StrideVariance.cells_certify_positive
+
+#check SternBrocot.root
+#check SternBrocot.Cell.child
+#check SternBrocot.Cell.descend
+#check SternBrocot.cell
+#check SternBrocot.Cell.left
+#check SternBrocot.Cell.right
+#check SternBrocot.Cell.mediant
+#check SternBrocot.Cell.Unimodular
+#check SternBrocot.cell_snoc
+#check SternBrocot.Cell.Unimodular.child
+#check SternBrocot.Cell.Unimodular.descend
+#check SternBrocot.unimodular
+#check SternBrocot.det
+#check SternBrocot.pos
+#check SternBrocot.Cell.Unimodular.width
+#check SternBrocot.Cell.Unimodular.mediant_mem
+#check SternBrocot.Cell.child_ends
+#check SternBrocot.Cell.Unimodular.nested
+#check SternBrocot.width
+#check SternBrocot.mediant_mem
+#check SternBrocot.child_ends
+#check SternBrocot.left_mem
+#check SternBrocot.right_mem
+#check SternBrocot.one_sided
+#check SternBrocot.EqualChildren
+#check SternBrocot.timed_equality_iff
+#check SternBrocot.equal_children_force_dyadic
+#check SternBrocot.cell_arc
+#check SternBrocot.native_mark
+#check SternBrocot.cover
+#check SternBrocot.equal_children_unique
+#check SternBrocot.value
+#check SternBrocot.value_cons
+#check SternBrocot.value_snoc
+#check SternBrocot.value_mem
+#check SternBrocot.value_le_of_left_le
+#check SternBrocot.questionMark
+#check SternBrocot.questionMark_left
+#check SternBrocot.questionMark_monotone
+#check SternBrocot.questionMark_right
+#check SternBrocot.questionMark_equal_children
+#check SternBrocot.questionMark_unique
+#check SternBrocot.one_sided_lengths
+#check SternBrocot.point_and_continuation
+#check SternBrocot.log_first_cut
+#check SternBrocot.log_not_equal_children
+#check SternBrocot.affine_not_equal_children
+#check SternBrocot.length_share
+#check SternBrocot.count_share
+#check SternBrocot.log_share
+#check SternBrocot.log_weight
+#check SternBrocot.farey
+#check SternBrocot.tent
+#check SternBrocot.farey_iterate
+#check SternBrocot.tent_iterate
+#check SternBrocot.unit_fraction_counts
+#check SternBrocot.Cell.shear
+#check SternBrocot.Cell.flip
+#check SternBrocot.Cell.shear_child
+#check SternBrocot.Cell.flip_child
+#check SternBrocot.Cell.shear_descend
+#check SternBrocot.Cell.flip_descend
+#check SternBrocot.cell_false
+#check SternBrocot.cell_true
+#check SternBrocot.Cell.shear_ends
+#check SternBrocot.Cell.flip_ends
+#check SternBrocot.questionMark_shear
+#check SternBrocot.questionMark_flip
+#check SternBrocot.farey_mem
+#check SternBrocot.questionMark_farey
+#check SternBrocot.questionMark_farey_iterate
+#check SternBrocot.questionMark_unit_fraction
+#check SternBrocot.questionMark_gauss
+#check SternBrocot.equal_children_fail_carry_clock
+#check SternBrocot.questionMark_strides
+#check SternBrocot.reciprocalFarey
+#check SternBrocot.reciprocalFarey_eq
+#check SternBrocot.two_branches
+#check SternBrocot.haar_preimages
+
+#print axioms SternBrocot.root
+#print axioms SternBrocot.Cell.child
+#print axioms SternBrocot.Cell.descend
+#print axioms SternBrocot.cell
+#print axioms SternBrocot.Cell.left
+#print axioms SternBrocot.Cell.right
+#print axioms SternBrocot.Cell.mediant
+#print axioms SternBrocot.Cell.Unimodular
+#print axioms SternBrocot.cell_snoc
+#print axioms SternBrocot.Cell.Unimodular.child
+#print axioms SternBrocot.Cell.Unimodular.descend
+#print axioms SternBrocot.unimodular
+#print axioms SternBrocot.det
+#print axioms SternBrocot.pos
+#print axioms SternBrocot.Cell.Unimodular.width
+#print axioms SternBrocot.Cell.Unimodular.mediant_mem
+#print axioms SternBrocot.Cell.child_ends
+#print axioms SternBrocot.Cell.Unimodular.nested
+#print axioms SternBrocot.width
+#print axioms SternBrocot.mediant_mem
+#print axioms SternBrocot.child_ends
+#print axioms SternBrocot.left_mem
+#print axioms SternBrocot.right_mem
+#print axioms SternBrocot.one_sided
+#print axioms SternBrocot.EqualChildren
+#print axioms SternBrocot.timed_equality_iff
+#print axioms SternBrocot.equal_children_force_dyadic
+#print axioms SternBrocot.cell_arc
+#print axioms SternBrocot.native_mark
+#print axioms SternBrocot.cover
+#print axioms SternBrocot.equal_children_unique
+#print axioms SternBrocot.value
+#print axioms SternBrocot.value_cons
+#print axioms SternBrocot.value_snoc
+#print axioms SternBrocot.value_mem
+#print axioms SternBrocot.value_le_of_left_le
+#print axioms SternBrocot.questionMark
+#print axioms SternBrocot.questionMark_left
+#print axioms SternBrocot.questionMark_monotone
+#print axioms SternBrocot.questionMark_right
+#print axioms SternBrocot.questionMark_equal_children
+#print axioms SternBrocot.questionMark_unique
+#print axioms SternBrocot.one_sided_lengths
+#print axioms SternBrocot.point_and_continuation
+#print axioms SternBrocot.log_first_cut
+#print axioms SternBrocot.log_not_equal_children
+#print axioms SternBrocot.affine_not_equal_children
+#print axioms SternBrocot.length_share
+#print axioms SternBrocot.count_share
+#print axioms SternBrocot.log_share
+#print axioms SternBrocot.log_weight
+#print axioms SternBrocot.farey
+#print axioms SternBrocot.tent
+#print axioms SternBrocot.farey_iterate
+#print axioms SternBrocot.tent_iterate
+#print axioms SternBrocot.unit_fraction_counts
+#print axioms SternBrocot.Cell.shear
+#print axioms SternBrocot.Cell.flip
+#print axioms SternBrocot.Cell.shear_child
+#print axioms SternBrocot.Cell.flip_child
+#print axioms SternBrocot.Cell.shear_descend
+#print axioms SternBrocot.Cell.flip_descend
+#print axioms SternBrocot.cell_false
+#print axioms SternBrocot.cell_true
+#print axioms SternBrocot.Cell.shear_ends
+#print axioms SternBrocot.Cell.flip_ends
+#print axioms SternBrocot.questionMark_shear
+#print axioms SternBrocot.questionMark_flip
+#print axioms SternBrocot.farey_mem
+#print axioms SternBrocot.questionMark_farey
+#print axioms SternBrocot.questionMark_farey_iterate
+#print axioms SternBrocot.questionMark_unit_fraction
+#print axioms SternBrocot.questionMark_gauss
+#print axioms SternBrocot.equal_children_fail_carry_clock
+#print axioms SternBrocot.questionMark_strides
+#print axioms SternBrocot.reciprocalFarey
+#print axioms SternBrocot.reciprocalFarey_eq
+#print axioms SternBrocot.two_branches
+#print axioms SternBrocot.haar_preimages

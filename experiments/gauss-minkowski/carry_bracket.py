@@ -1,0 +1,142 @@
+"""What a finite window of the carry clock knows about its stride, in Stern-Brocot terms.
+
+Run from the repository root with Python 3.9+:
+
+    python3 -B experiments/gauss-minkowski/carry_bracket.py
+
+The carry clock multiplies a coordinate on [1, 2) by a fixed figure m and halves
+it on leaving. Equal strides through N ticks confine the stride to the closed
+interval from max C_n/n to min (C_n + 1)/n over 1 <= n <= N, where C_n counts
+the halvings. This module computes the same interval a second way, by comparing
+the stride with mediants, and reads off the word of that descent.
+
+Every comparison of the stride log2(m) with a fraction p/q is the integer
+comparison of m^q with 2^p. The carry counts come from the maintained
+carry-clock experiment and are not recomputed here.
+"""
+
+from fractions import Fraction as Q
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "counting-extract"))
+from carry_clock import bracket, exposed, walk  # noqa: E402
+
+from farey_dyadic import ROOT, minkowski_from  # noqa: E402
+
+
+def stride_sign(figure, fraction):
+    """Sign of log2(figure) - fraction, by comparing figure^q with 2^p."""
+    fraction = Q(fraction)
+    powered = Q(figure) ** fraction.denominator
+    target = Q(2) ** fraction.numerator
+    return (powered > target) - (powered < target)
+
+
+def descend(figure, ticks):
+    """Compare the stride with mediants while the mediant's denominator is at most `ticks`.
+
+    Returns the final cell and the word of the descent: 1 when the stride lies above the
+    mediant and the lower end rises, 0 when it lies below and the upper end falls.
+    """
+    current, word = ROOT, []
+    while current.b + current.d <= ticks:
+        sign = stride_sign(figure, current.mediant)
+        if sign == 0:
+            raise ValueError("the stride is rational and equals a mediant")
+        bit = "1" if sign > 0 else "0"
+        word.append(bit)
+        current = current.child(bit)
+    return current, "".join(word)
+
+
+def simplest_between(figure, entered):
+    """The fraction of least denominator strictly between an entered rational stride and
+    log2(figure), found by descending from 0/1 and 1/1."""
+    entered = Q(entered)
+    side = stride_sign(figure, entered)      # +1 when the true stride is above the entered one
+    if side == 0:
+        raise ValueError("the entered stride is the true one")
+    current = ROOT
+    while True:
+        mediant = current.mediant
+        above_entered = (mediant > entered) - (mediant < entered)
+        below_true = stride_sign(figure, mediant)
+        if above_entered == side and below_true == side:
+            return mediant
+        # The mediant does not separate them. Move toward the pair.
+        if above_entered == 0:
+            bit = "1" if side > 0 else "0"
+        else:
+            bit = "0" if above_entered > 0 else "1"
+        current = current.child(bit)
+
+
+def counted_fits(figure, count):
+    """Continued-fraction digits of log2(figure) by a Euclidean algorithm on ratios.
+
+    Start with the pair (2, figure). Count how many times the smaller ratio divides into
+    the larger before the quotient drops below one. The quotient left over is the next
+    smaller ratio. Only multiplication, division and comparison with one are used.
+    """
+    larger, smaller = Q(2), Q(figure)
+    if not 1 < smaller < 2:
+        raise ValueError("expected a figure strictly between 1 and 2")
+    digits, ratios = [], [larger, smaller]
+    for _ in range(count):
+        fits = 0
+        while larger >= smaller:
+            larger /= smaller
+            fits += 1
+        if larger == 1:
+            raise ValueError("the figure is multiplicatively dependent on 2")
+        digits.append(fits)
+        larger, smaller = smaller, larger
+        ratios.append(smaller)
+    return digits, ratios
+
+
+def word_of_digits(digits):
+    """Address letters 0^(a1-1) 1^a2 0^a3 ... of a point whose digits begin with `digits`,
+    stopping before the last listed block is known to be closed."""
+    letters = []
+    for index, digit in enumerate(digits):
+        length = digit - 1 if index == 0 else digit
+        letters.append(("0" if index % 2 == 0 else "1") * length)
+    return "".join(letters)
+
+
+def survivors(figure, ticks):
+    """The closed interval of constant strides that stay inside Eve's turn through `ticks`."""
+    _, _, totals = walk(Q(figure), ticks)
+    return bracket(totals, ticks)
+
+
+def main():
+    figure = Q(3, 2)
+    _, _, totals = walk(figure, 1100)
+    print("ticks   bracket from counted halvings   descent word      determinant")
+    for ticks in (1, 2, 3, 5, 7, 12, 17, 29, 41, 53, 94, 100, 359, 665):
+        low, high = bracket(totals, ticks)
+        c, word = descend(figure, ticks)
+        assert (c.left, c.right) == (low, high)
+        print(f"  {ticks:4}  [{low}, {high}]".ljust(34), f"{word:17} {c.determinant}")
+    digits, ratios = counted_fits(figure, 9)
+    print()
+    print("Digits of the stride by counted fits:", digits)
+    print("Successive ratios:", ", ".join(str(r) for r in ratios[:7]))
+    word = word_of_digits(digits[:8])
+    print("Descent word from those digits:      ", word)
+    print("Descent word after 665 ticks:        ", descend(figure, 665)[1])
+    print("Question-mark value of the truncated stride [0; 1, 1, 2, 2, 3, 1, 5, 2]:",
+          minkowski_from(digits[:8]), "(its binary digits are the descent word)")
+    print()
+    print("Entered figure   first tick exposed   simplest fraction between it and the stride")
+    for entered in (Q(1, 2), Q(3, 5), Q(19, 32), Q(29, 50), Q(7, 12), Q(24, 41), Q(31, 53),
+                    Q(599, 1024)):
+        between = simplest_between(figure, entered)
+        print(f"  {str(entered):14}  {exposed(entered, totals)!s:18}   {between}")
+
+
+if __name__ == "__main__":
+    main()
