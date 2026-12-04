@@ -2324,3 +2324,111 @@ open Landfall.LastBit
 #print axioms CellMidpoint.report_omits_tick
 #print axioms CellMidpoint.counts_control
 #print axioms CellMidpoint.coarser_handoffs
+
+-- The midpoint of the carry receiver's cell at every tick: the forced report, the decoder, and continuation from the report.
+#check CarryCellMidpoint.midpoint
+#check CarryCellMidpoint.decodeCell_midpoint_read
+#check CarryCellMidpoint.midpoint_within_iff
+#check CarryCellMidpoint.midpoint_forced
+#check CarryCellMidpoint.reproduces_add
+#check CarryCellMidpoint.follow_midpoint
+#check CarryCellMidpoint.walk_follow_midpoint
+
+#print axioms CarryCellMidpoint.midpoint
+#print axioms CarryCellMidpoint.decodeCell_midpoint_read
+#print axioms CarryCellMidpoint.midpoint_within_iff
+#print axioms CarryCellMidpoint.midpoint_forced
+#print axioms CarryCellMidpoint.reproduces_add
+#print axioms CarryCellMidpoint.follow_midpoint
+#print axioms CarryCellMidpoint.walk_follow_midpoint
+
+-- The forced report in a monotone reading. Mediant cuts, dyadic marks and the arrivals of the walk, each with the reading given and with the marks given. Three readings on one cell, the next cut, and completed digits.
+#check MinimaxReading.reading_within_iff
+#check MinimaxReading.reading_attainable_iff
+#check MinimaxReading.reading_forced
+#check MinimaxReading.figure_within_iff
+#check MinimaxReading.timed_defect
+#check MinimaxReading.arcs_le_mean_iff
+#check MinimaxReading.marks_bound
+#check MinimaxReading.marks_optimal_iff
+#check MinimaxReading.dyadic_forced
+#check MinimaxReading.forced_halvings_unique
+#check MinimaxReading.lifted
+#check MinimaxReading.lifted_succ
+#check MinimaxReading.lifted_log
+#check MinimaxReading.stride_nonneg
+#check MinimaxReading.strides_optimal_iff
+#check MinimaxReading.log_arrivals_optimal
+#check MinimaxReading.optimal_arrivals_force_log
+#check MinimaxReading.log_arrival_forced
+#check MinimaxReading.forced_arrivals_force_log
+#check MinimaxReading.mediant_forced_iff
+#check MinimaxReading.mediant_forced_iff_timed
+#check MinimaxReading.children_attainable_iff
+#check MinimaxReading.equalChildren_iff
+#check MinimaxReading.forced_cuts_unique
+#check MinimaxReading.length_forced
+#check MinimaxReading.mediant_length_within_iff
+#check MinimaxReading.length_cut_forced_iff
+#check MinimaxReading.questionMark_forced
+#check MinimaxReading.questionMark_figure
+#check MinimaxReading.logFigure
+#check MinimaxReading.logFigure_reading
+#check MinimaxReading.logFigure_mem
+#check MinimaxReading.log_forced
+#check MinimaxReading.logFigure_irrational
+#check MinimaxReading.log_cut_not_forced
+#check MinimaxReading.logFigure_shared
+#check MinimaxReading.three_reports
+#check MinimaxReading.passes_iff_forced
+#check MinimaxReading.fits_forced
+#check MinimaxReading.action_forced
+#check MinimaxReading.composed_report
+#check MinimaxReading.fraction_forced
+#check MinimaxReading.fraction_mediant
+#check MinimaxReading.one_digit
+
+#print axioms MinimaxReading.reading_within_iff
+#print axioms MinimaxReading.reading_attainable_iff
+#print axioms MinimaxReading.reading_forced
+#print axioms MinimaxReading.figure_within_iff
+#print axioms MinimaxReading.timed_defect
+#print axioms MinimaxReading.arcs_le_mean_iff
+#print axioms MinimaxReading.marks_bound
+#print axioms MinimaxReading.marks_optimal_iff
+#print axioms MinimaxReading.dyadic_forced
+#print axioms MinimaxReading.forced_halvings_unique
+#print axioms MinimaxReading.lifted
+#print axioms MinimaxReading.lifted_succ
+#print axioms MinimaxReading.lifted_log
+#print axioms MinimaxReading.stride_nonneg
+#print axioms MinimaxReading.strides_optimal_iff
+#print axioms MinimaxReading.log_arrivals_optimal
+#print axioms MinimaxReading.optimal_arrivals_force_log
+#print axioms MinimaxReading.log_arrival_forced
+#print axioms MinimaxReading.forced_arrivals_force_log
+#print axioms MinimaxReading.mediant_forced_iff
+#print axioms MinimaxReading.mediant_forced_iff_timed
+#print axioms MinimaxReading.children_attainable_iff
+#print axioms MinimaxReading.equalChildren_iff
+#print axioms MinimaxReading.forced_cuts_unique
+#print axioms MinimaxReading.length_forced
+#print axioms MinimaxReading.mediant_length_within_iff
+#print axioms MinimaxReading.length_cut_forced_iff
+#print axioms MinimaxReading.questionMark_forced
+#print axioms MinimaxReading.questionMark_figure
+#print axioms MinimaxReading.logFigure
+#print axioms MinimaxReading.logFigure_reading
+#print axioms MinimaxReading.logFigure_mem
+#print axioms MinimaxReading.log_forced
+#print axioms MinimaxReading.logFigure_irrational
+#print axioms MinimaxReading.log_cut_not_forced
+#print axioms MinimaxReading.logFigure_shared
+#print axioms MinimaxReading.three_reports
+#print axioms MinimaxReading.passes_iff_forced
+#print axioms MinimaxReading.fits_forced
+#print axioms MinimaxReading.action_forced
+#print axioms MinimaxReading.composed_report
+#print axioms MinimaxReading.fraction_forced
+#print axioms MinimaxReading.fraction_mediant
+#print axioms MinimaxReading.one_digit

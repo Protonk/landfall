@@ -54,6 +54,14 @@ mean_factor         The factor 2(k+y)/(k+1+y) averaged over the words of one
                     means lie between exact lower and upper sums against the
                     law of fair letters, in which every cell of depth n has
                     weight 1/2^n.
+one_equation        f(x) = (f(l) + f(r))/2 at the cut x of a cell with ends l
+                    and r. With Minkowski's function, computed here from
+                    continued-fraction digits alone, the cut of every cell
+                    satisfies it. By length only the root's cut does.
+                    Completed digits send the tail 1/2 to the figure that
+                    satisfies it for the value. On the walk by 3/2 the
+                    reading of that figure becomes an end of the receiver's
+                    enclosure at each cut.
 """
 
 import itertools
@@ -395,6 +403,75 @@ def mean_factor(depth=12, letter_depth=10, longest_run=40, samples=600, seed=5):
     print(f"  {terms} digits. Display, 2*log2(3/2) = {2 * math.log2(1.5):.4f}.")
 
 
+def question_mark(x):
+    """Minkowski's function at a fraction of [0, 1], as the signed sum over its
+    continued-fraction digits. It uses no cell and no address."""
+    total, position, sign = Q(0), 0, 1
+    for a in digits_of(x):
+        position += a
+        total += sign * Q(2, 2 ** position)
+        sign = -sign
+    return total
+
+
+def one_equation(depth=10, largest_digit=5, longest=3, last_cut=94):
+    cells = 0
+    for n in range(depth + 1):
+        for word in itertools.product((0, 1), repeat=n):
+            a, b, c, d = cell_of_word(word)
+            left, right, mediant = Q(a, b), Q(c, d), Q(a + c, b + d)
+            # Question-mark reading: the cell has arc 1/2^n and its cut is the forced figure.
+            assert question_mark(right) - question_mark(left) == Q(1, 2 ** n)
+            assert question_mark(mediant) == (question_mark(left) + question_mark(right)) / 2
+            # Length: the cut is the forced figure at the root only.
+            assert max(mediant - left, right - mediant) == Q(1, min(b, d) * (b + d))
+            assert (mediant == (left + right) / 2) == (b == d) == (n == 0)
+            cells += 1
+    # Completed digits send the tail 1/2 to the forced figure of the value in the
+    # question-mark reading, and never to the forced figure by distance.
+    lists = 0
+    for length in range(1, longest + 1):
+        for D in itertools.product(range(1, largest_digit + 1), repeat=length):
+            def value(t):
+                for a in reversed(D):
+                    t = 1 / (a + t)
+                return t
+
+            ends, half = (value(Q(0)), value(Q(1))), value(Q(1, 2))
+            marks = (question_mark(ends[0]), question_mark(ends[1]))
+            assert abs(marks[1] - marks[0]) == Q(1, 2 ** sum(D))
+            assert question_mark(half) == (marks[0] + marks[1]) / 2
+            assert half != (ends[0] + ends[1]) / 2
+            lists += 1
+    # The walk by 3/2. At each cut the forced report in the question-mark reading is the
+    # reading of an end of the next cell. The midpoint is an end of the next cell only
+    # at the root.
+    counts = [0]
+    for carry in sweep.walk_carries(Q(3, 2), last_cut):
+        counts.append(counts[-1] + carry)
+    cell, kept = sweep.ROOT, {}
+    for n in range(1, last_cut + 1):
+        new = sweep.cut(cell, n, counts[n])
+        if new != cell:
+            forced = (question_mark(cell[0]) + question_mark(cell[1])) / 2
+            assert forced == question_mark(sweep.mediant(cell))
+            assert forced in (question_mark(new[0]), question_mark(new[1]))
+            assert (sweep.report(cell) in new) == (cell == sweep.ROOT)
+            kept[n] = forced
+            cell = new
+    assert kept[17] == Q(39, 64) and kept[53] == Q(305, 512)
+    twelve = sweep.follow(sweep.ROOT, 0, sweep.walk_carries(Q(3, 2), 12))
+    assert twelve == (Q(7, 12), Q(3, 5))
+    assert (sweep.report(twelve), sweep.worst(twelve, sweep.report(twelve))) == (Q(71, 120), Q(1, 120))
+    assert (question_mark(twelve[0]), question_mark(twelve[1])) == (Q(19, 32), Q(5, 8))
+    assert (1 + twelve[1]) / (1 + twelve[0]) == Q(96, 95)
+    print(f"One equation: on {cells} cells to depth {depth}, Minkowski's function at the cut is midway")
+    print("  between its values at the two ends. By length the cut is midway at the root only.")
+    print(f"  After {lists} lists of digits the value at the tail 1/2 is midway in Minkowski's")
+    print(f"  function and never by length. On the walk by 3/2, at each of {len(kept)} cuts through")
+    print(f"  tick {last_cut}, the value midway is the value at an end of the next cell.")
+
+
 def main():
     figures()
     weights()
@@ -406,6 +483,7 @@ def main():
     walk()
     reversed_digits()
     mean_factor()
+    one_equation()
     print("All tests passed.")
 
 

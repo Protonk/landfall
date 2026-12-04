@@ -60,3 +60,5 @@ import Arithmetic.CarryRateDigits
 import Arithmetic.ChangeEvaluation
 import Arithmetic.MinimaxReport
 import Arithmetic.CellMidpoint
+import Arithmetic.CarryCellMidpoint
+import Arithmetic.MinimaxReading
