@@ -4,16 +4,14 @@ Run from the repository root with Python 3.9+:
 
     python3 -B experiments/gauss-minkowski/carry_bracket.py
 
-The carry clock multiplies a coordinate on [1, 2) by a fixed figure m and halves
-it on leaving. Equal strides through N ticks confine the stride to the closed
-interval from max C_n/n to min (C_n + 1)/n over 1 <= n <= N, where C_n counts
-the halvings. This module computes the same interval a second way, by comparing
-the stride with mediants, and reads off the word of that descent.
+The producer multiplies a rational coordinate on [1, 2) and halves on leaving.
+CarryReceiver.observe takes one carry and knows the elapsed physical tick. Its cell
+gives the closed range test and, excluding the upper endpoint, the slopes which
+reproduce the counts. Its dyadic address reports a prefix of Q of the true
+irrational rate. digit_arrivals reports at every tick, including silent ones.
 
-Every comparison of the stride log2(m) with a fraction p/q is the integer
-comparison of m^q with 2^p. The carry counts come from the maintained
-carry-clock experiment and are not recomputed here.
-
+The separate controls survivors and descend use the multiplier. The first simulates
+all counts; the second compares m^q with 2^p at a rate-cell mediant p/q.
 One count of fits is one Gauss step on the stride. It replaces the binade [1, 2)
 and the figure m by the binade [1, m) and the figure 2/m^a1. Watched only on its
 visits to [1, m), the first walk is the second one run backwards.
@@ -27,7 +25,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "counting-extract"))
 from carry_clock import bracket, exposed, walk, walk_ticks  # noqa: E402
 
-from farey_dyadic import ROOT, Cell, blocks, cell, minkowski_from, word_from_blocks  # noqa: E402
+from farey_dyadic import ROOT, Cell, blocks, minkowski_from  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -70,17 +68,48 @@ class CarryReceiver:
         if ticks < 0:
             raise ValueError("ticks must be nonnegative")
         completed = tuple(completed)
-        prefix = word_from_blocks(completed, 1)
-        c = cell(prefix)
-        if completed and max(c.b, c.d) > ticks:
+        if any(not isinstance(a, int) or a < 1 for a in completed):
+            raise ValueError("continued-fraction digits must be positive integers")
+        if sum(completed) > max(0, ticks - 1):
             raise ValueError("digit record reaches beyond the reported tick")
-        # With no further closures, every subsequent resolved letter repeats this side.
-        side = "1" if len(completed) % 2 else "0"
-        fixed, moving = (c.d, c.b) if side == "1" else (c.b, c.d)
+        c = ROOT
+        for i, digit in enumerate(completed):
+            c = _repeat_child(c, i % 2, digit - int(i == 0))
+        side = len(completed) % 2
+        if completed:
+            c = c.child(str(side))  # The letter which closed the last issued digit.
+            if max(c.b, c.d) > ticks:
+                raise ValueError("digit record reaches beyond the reported tick")
+        fixed, moving = (c.d, c.b) if side else (c.b, c.d)
         extra = max(0, (ticks - moving) // fixed)
-        for _ in range(extra):
-            c = c.child(side)
-        return cls(ticks, c)
+        return cls(ticks, _repeat_child(c, side, extra))
+
+
+def _repeat_child(c, side, length):
+    """Append an entire known run using the endpoint recurrence and binary shifts."""
+    if side:
+        return Cell(c.a + length * c.c, c.b + length * c.d, c.c, c.d,
+                    ((c.j + 1) << length) - 1, c.n + length)
+    return Cell(c.a, c.b, c.c + length * c.a, c.d + length * c.b,
+                c.j << length, c.n + length)
+
+
+def digit_arrivals(carries):
+    """Yield (physical tick, new rate letter or None, newly closed digit or None)."""
+    receiver = CarryReceiver()
+    side, run = 0, 1  # The usual first CF run includes an implicit leading zero.
+    for bit in carries:
+        previous = receiver
+        receiver = receiver.observe(bit)
+        letter, digit = None, None
+        if receiver.ticks == previous.next_refinement:
+            letter = int(bit)
+            if letter == side:
+                run += 1
+            else:
+                digit = run
+                side, run = letter, 1
+        yield receiver.ticks, letter, digit
 
 
 def stride_sign(figure, fraction):
@@ -111,7 +140,13 @@ def descend(figure, ticks):
 def simplest_between(figure, entered):
     """The fraction of least denominator strictly between an entered rational stride and
     log2(figure), found by descending from 0/1 and 1/1."""
-    entered = Q(entered)
+    figure, entered = Q(figure), Q(entered)
+    if not 1 < figure < 2:
+        raise ValueError("expected a figure strictly between 1 and 2")
+    if entered < 0:
+        return Q(0)
+    if entered > 1:
+        return Q(1)
     side = stride_sign(figure, entered)      # +1 when the true stride is above the entered one
     if side == 0:
         raise ValueError("the entered stride is the true one")

@@ -1,9 +1,11 @@
 """Checks of the carry-only receiver and of the permission to emit a rate digit."""
 
 from fractions import Fraction as Q
+from math import gcd
 import unittest
 
-from carry_bracket import CarryReceiver, counted_fits, descend, survivors, walk_ticks
+from carry_bracket import (CarryReceiver, counted_fits, descend, digit_arrivals, simplest_between,
+                           smaller_walk_backwards, stride_sign, survivors, walk_ticks)
 from farey_dyadic import cf_value
 
 
@@ -30,6 +32,9 @@ class CarryCells(unittest.TestCase):
                 c, word = descend(figure, tick)
                 self.assertEqual((receiver.rate_cell, receiver.word), (c, word))
                 self.assertEqual((c.left, c.right), (low, high))
+                self.assertEqual((c.determinant, gcd(c.a, c.b), gcd(c.c, c.d)), (1, 1, 1))
+                self.assertTrue(max(c.b, c.d) <= tick < c.b + c.d)
+                self.assertEqual((stride_sign(figure, c.left), stride_sign(figure, c.right)), (1, -1))
                 self.assertEqual(c.width, Q(1, c.b * c.d))
                 self.assertEqual(c.dyadic_width, Q(1, 2**len(word)))
                 self.assertEqual(c != prior.rate_cell, tick == prior.next_refinement)
@@ -93,6 +98,10 @@ class CarryCells(unittest.TestCase):
             receiver.observe(1)
         with self.assertRaises(ValueError):
             CarryReceiver.from_completed(1, (1,))
+        with self.assertRaises(ValueError):
+            CarryReceiver.from_completed(16, (1, 1, 2, 2))
+        with self.assertRaises(ValueError):
+            CarryReceiver.from_completed(3, (0,))
         for slope in (Q(0), Q(1, 5000), Q(4999, 5000), Q(1, 2), Q(3, 5)):
             receiver = CarryReceiver()
             for tick, bit in enumerate(slope_bits(slope, 1000), 1):
@@ -118,6 +127,66 @@ class CarryCells(unittest.TestCase):
                     issued.append(closed[-1])
             expected, _ = counted_fits(figure, len(issued))
             self.assertEqual(issued, expected)
+
+    def test_digit_events_and_an_omission_at_the_same_physical_tick(self):
+        def stream(figure, horizon):
+            return (b for _, b in walk_ticks(figure, horizon))
+
+        events = list(digit_arrivals(stream(Q(3, 2), 53)))
+        self.assertEqual([(t, a) for t, _, a in events if a is not None],
+                         [(2, 1), (3, 1), (7, 2), (17, 2), (53, 3)])
+        self.assertEqual(sum(letter is not None for _, letter, _ in events), 9)
+        self.assertEqual(events[3], (4, None, None))
+        partial, next_events = [], []
+        for figure in (Q(55, 32), Q(39, 32)):
+            bits = list(stream(figure, 14))
+            r = CarryReceiver()
+            for bit in bits[:-1]:
+                r = r.observe(bit)
+            d = r.digit_record()
+            partial.append((r.ticks, d.depth, len(d.completed), d.completed[-1], d.side, d.run))
+            next_events.append((d.completed, r.word, r.next_refinement, bits[-1],
+                                list(digit_arrivals(bits))[-1]))
+            self.assertEqual(CarryReceiver.from_completed(13, d.completed).observe(bits[-1]),
+                             r.observe(bits[-1]))
+        self.assertEqual(partial, [(13, 5, 3, 1, "1", 1)] * 2)
+        self.assertEqual(next_events, [((1, 3, 1), "11101", 14, 0, (14, 0, 1)),
+                                       ((3, 1, 1), "00101", 18, 0, (14, None, None))])
+
+    def test_first_separators_and_initial_convergents(self):
+        grid = {Q(p, q) for q in range(1, 13) for p in range(q + 1)} | {Q(-1, 8), Q(9, 8)}
+        for figure in (Q(3, 2), Q(5, 4), Q(7, 4), Q(11, 8), Q(31, 16), Q(33, 32)):
+            counts, total = [], 0
+            for _, bit in walk_ticks(figure, 180):
+                total += bit
+                counts.append(total)
+            for rho in grid:
+                least = simplest_between(figure, rho).denominator
+                first = next((n for n, c in enumerate(counts, 1) if not 0 <= n*rho-c <= 1), None)
+                self.assertEqual(first, least if least <= len(counts) else None)
+            digits, _ = counted_fits(figure, 4)
+            for i in range(4):
+                older, newer = cf_value(digits[:i]), cf_value(digits[:i + 1])
+                self.assertEqual(simplest_between(figure, older).denominator,
+                                 older.denominator + newer.denominator)
+        # Irrationality cannot be dropped from strict separation.
+        self.assertEqual(list(slope_bits(Q(1, 2), 2)), [0, 1])
+        self.assertLess(2 * Q(0) - 1, 0)
+        self.assertFalse(any(0 < Q(p, q) < Q(1, 2) for q in (1, 2) for p in range(q + 1)))
+
+    def test_return_times_of_the_reversed_smaller_walk(self):
+        for figure in (Q(3, 2), Q(5, 4), Q(4, 3), Q(7, 4), Q(9, 8), Q(11, 8)):
+            times, points = [0], [Q(1)]
+            digit = counted_fits(figure, 1)[0][0]
+            for t, (x, carry) in enumerate(walk_ticks(figure, 200), 1):
+                self.assertEqual(bool(carry), x < figure)
+                if carry:
+                    times.append(t)
+                    points.append(x)
+                    self.assertIn(times[-1] - times[-2], (digit, digit + 1))
+            self.assertEqual(points, smaller_walk_backwards(figure, len(times)))
+            if figure == Q(3, 2):
+                self.assertEqual(times[:8], [0, 2, 4, 6, 7, 9, 11, 12])
 
 
 if __name__ == "__main__":
