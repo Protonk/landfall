@@ -12,6 +12,6 @@ The `origin` remote is the private GitHub repository `Protonk/landfall`. Keep it
 
 ## Local materials
 
-This repo owns guidance and material for the combined result. The sibling checkouts `../SlideRule/`, `../benford/`, and `../wedoincircles/` own their respective manuscripts, memos, and experiments. Use lowercase `benford` in filesystem paths. The [source map](LANDFALL-LEAN-PLAN.md#pinned-source-manuscripts-and-memos) also works from a standalone clone.
+This repo owns guidance and material for the combined result. The sibling checkouts `../SlideRule/`, `../benford/`, `../wedoincircles/`, and `../BIDDER/` own their respective manuscripts, memos, and experiments. Use lowercase `benford` and uppercase `BIDDER` in filesystem paths. The [source map](LANDFALL-LEAN-PLAN.md#pinned-source-manuscripts-and-memos) pins the four revisions and links to the passages used here. To read a frozen passage locally, use the commit named there, for example `git -C ../BIDDER show cb4cf7d:arguments/MEGA-SPIKE-FOUR-WAYS.md`.
 
 Give a reader enough information to reproduce a comparison. For a machine claim, identify the inputs and operations Alice gets, what survives a merge, what the observer sees, and what counts as success. For a geometric claim, name the curve, its clock, and the quantity attaining equality. Say whether the support is a derivation here, an upstream argument, a recorded experiment, or a Lean-checked theorem. A source memo can guide work while its original is on another machine. Identify the original passage when a conclusion depends on checking it.
