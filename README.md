@@ -28,6 +28,8 @@ Where could the logarithm come from, if no one supplies it? On the midpoint-fit 
 
 With permission to replay one fixed midpoint-fit cursor at Eve’s arrivals, a receiver can decide the first two strides from rational registers. Two installations with identical gate releases give opposite answers. Sending only lifted cells at depth $p$ gives an error of at most $2^{-p}$ in the window’s stride standard deviation. [Encounter and finite guarantee](CARRY-CLOCK.md#scoring-a-replayed-cursor) · [Permission at a silent gate](OPEN-QUESTIONS.md#may-dido-report-the-cursor-at-a-silent-gate)
 
+What can a receiver keep from counted halvings? On the walk by $3/2$ the strides that fit twelve carries are exactly $[7/12,3/5)$. The report with the least worst-case error is the midpoint $71/120$. As one reduced fraction $u/v$ it returns both ends as $(u-1)/v$ and $(u+1)/v$. A receiver given only that fraction and the tick 12 reaches at tick 17 the cell that all seventeen carries give. The same holds for every pair of fractions $a/b<c/d$ with $bc-ad=1$ and every tick below $b+d$. After a continued-fraction prefix the best report on the value is the midpoint of the prefix’s two end values, while the tail’s best report is sent to their mediant. The mediant returns the cell too, and under the carry-clock test it is the safer figure to enter. [When the best approximation is also a record](OPTIMAL-RECOVERY.md) · [Which loss scores a figure](OPEN-QUESTIONS.md#which-loss-scores-a-figure-for-the-stride)
+
 ## Reproduce the Lean passes
 
 Use a fresh checkout of the revision being audited, with Git and Elan on the path. Run these commands in order from the repository root. Let the build finish successfully before inspecting or replaying its output. The project pins Lean `4.33.1` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Lake reads the committed dependency manifest. [Toolchain](formal/lean-toolchain) · [Manifest](formal/lake-manifest.json) · [Contributor guide](AGENTS.md)
@@ -64,6 +66,13 @@ The retained-mark contribution brings the inventory to **813 paired declarations
 
 ```sh
 lake env lean -DwarningAsError=true --run ../experiments/retained-reading/Examples.lean
+```
+
+The optimal-recovery experiment brings the inventory to **899 paired declarations and 65 project modules**. `Arithmetic.MinimaxReport` adds three definitions and 24 theorems. `Arithmetic.CellMidpoint` adds ten definitions and 49 theorems. The integer decoder and its reduction to lowest terms report no axioms, and the other 84 additions report `propext`, `Classical.choice` and `Quot.sound`. After the build, run the hand-over trace and the independent exact sweeps from `formal/`. [Coverage and verification](AUDIT-HANDOFF.md#an-optimal-report-that-the-next-receiver-can-decode) · [Account](OPTIMAL-RECOVERY.md)
+
+```sh
+lake env lean -DwarningAsError=true --run ../experiments/optimal-recovery/Handoff.lean
+python3 -B ../experiments/optimal-recovery/sweep.py
 ```
 
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
