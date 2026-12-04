@@ -1768,3 +1768,179 @@ open Landfall.LastBit
 #print axioms AffinePower.apply_advance
 #print axioms AffinePower.advance_zero
 #print axioms AffinePower.inexact_at_three_halves
+
+-- Minimax reports from two extremes, the two-mark collision in those terms, and a report scored after a continued-fraction prefix.
+#check MinimaxReport.Within
+#check MinimaxReport.within_iff
+#check MinimaxReport.attainable_iff
+#check MinimaxReport.forced_report
+#check MinimaxReport.pair_within_iff
+#check MinimaxReport.Ico_within_iff
+#check MinimaxReport.Icc_within_iff
+#check MinimaxReport.residualTargets
+#check MinimaxReport.residualTargets_eq
+#check MinimaxReport.fits_iff_within
+#check MinimaxReport.marks_within_iff
+#check MinimaxReport.fits_iff_midpoint
+#check MinimaxReport.origin_within_iff
+#check MinimaxReport.targets_differ
+#check MinimaxReport.parity_separates
+#check MinimaxReport.prefixValue
+#check MinimaxReport.denominator_pos
+#check MinimaxReport.transport
+#check MinimaxReport.representative_mem
+#check MinimaxReport.value_at_representative
+#check MinimaxReport.value_at_half
+#check MinimaxReport.output_within_iff
+#check MinimaxReport.output_representative
+#check MinimaxReport.half_within_iff
+#check MinimaxReport.half_optimal_iff
+#check MinimaxReport.half_loss
+#check MinimaxReport.reciprocal_witness
+
+#print axioms MinimaxReport.Within
+#print axioms MinimaxReport.within_iff
+#print axioms MinimaxReport.attainable_iff
+#print axioms MinimaxReport.forced_report
+#print axioms MinimaxReport.pair_within_iff
+#print axioms MinimaxReport.Ico_within_iff
+#print axioms MinimaxReport.Icc_within_iff
+#print axioms MinimaxReport.residualTargets
+#print axioms MinimaxReport.residualTargets_eq
+#print axioms MinimaxReport.fits_iff_within
+#print axioms MinimaxReport.marks_within_iff
+#print axioms MinimaxReport.fits_iff_midpoint
+#print axioms MinimaxReport.origin_within_iff
+#print axioms MinimaxReport.targets_differ
+#print axioms MinimaxReport.parity_separates
+#print axioms MinimaxReport.prefixValue
+#print axioms MinimaxReport.denominator_pos
+#print axioms MinimaxReport.transport
+#print axioms MinimaxReport.representative_mem
+#print axioms MinimaxReport.value_at_representative
+#print axioms MinimaxReport.value_at_half
+#print axioms MinimaxReport.output_within_iff
+#print axioms MinimaxReport.output_representative
+#print axioms MinimaxReport.half_within_iff
+#print axioms MinimaxReport.half_optimal_iff
+#print axioms MinimaxReport.half_loss
+#print axioms MinimaxReport.reciprocal_witness
+
+-- The midpoint of a cell as a record: decoding, the cut at the mediant, continuation from the report, and the walk by three halves handed on at tick 12.
+#check CellMidpoint.decode
+#check CellMidpoint.lowestTerms
+#check CellMidpoint.decodeCell
+#check CellMidpoint.decodeCell_eq
+#check CellMidpoint.decode_spec
+#check CellMidpoint.midpoint_coprime
+#check CellMidpoint.midpoint_num
+#check CellMidpoint.midpoint_den
+#check CellMidpoint.ends_reduced
+#check CellMidpoint.radius
+#check CellMidpoint.decode_midpoint
+#check CellMidpoint.decodeCell_ends
+#check CellMidpoint.decodeCell_midpoint
+#check CellMidpoint.decode_det_iff
+#check CellMidpoint.midpoint_iff
+#check CellMidpoint.cell_within_iff
+#check CellMidpoint.denominator_inside
+#check CellMidpoint.count_determined
+#check CellMidpoint.count_at_mediant
+#check CellMidpoint.children_det
+#check CellMidpoint.children_radius
+#check CellMidpoint.midpoint_sub_mediant
+#check CellMidpoint.cut
+#check CellMidpoint.advance
+#check CellMidpoint.follow
+#check CellMidpoint.report
+#check CellMidpoint.nextCut
+#check CellMidpoint.Settled
+#check CellMidpoint.Yields
+#check CellMidpoint.cut_exact
+#check CellMidpoint.cut_unchanged
+#check CellMidpoint.cut_children
+#check CellMidpoint.advance_unchanged
+#check CellMidpoint.advance_children
+#check CellMidpoint.settled_cell
+#check CellMidpoint.nextCut_midpoint
+#check CellMidpoint.cell_prefix
+#check CellMidpoint.decode_prefix
+#check CellMidpoint.settled_root
+#check CellMidpoint.advance_exact
+#check CellMidpoint.advance_settled
+#check CellMidpoint.follow_exact
+#check CellMidpoint.follow_report
+#check CellMidpoint.walk_yields
+#check CellMidpoint.counts_three_halves
+#check CellMidpoint.counts_151_hundredths
+#check CellMidpoint.carries_three_halves
+#check CellMidpoint.carries_151_hundredths
+#check CellMidpoint.feasible_twelve
+#check CellMidpoint.report_twelve
+#check CellMidpoint.report_twelve_rational
+#check CellMidpoint.feasible_seventeen
+#check CellMidpoint.feasible_seventeen_151
+#check CellMidpoint.report_seventeen
+#check CellMidpoint.handoff
+#check CellMidpoint.report_omits_tick
+#check CellMidpoint.counts_control
+#check CellMidpoint.coarser_handoffs
+
+#print axioms CellMidpoint.decode
+#print axioms CellMidpoint.lowestTerms
+#print axioms CellMidpoint.decodeCell
+#print axioms CellMidpoint.decodeCell_eq
+#print axioms CellMidpoint.decode_spec
+#print axioms CellMidpoint.midpoint_coprime
+#print axioms CellMidpoint.midpoint_num
+#print axioms CellMidpoint.midpoint_den
+#print axioms CellMidpoint.ends_reduced
+#print axioms CellMidpoint.radius
+#print axioms CellMidpoint.decode_midpoint
+#print axioms CellMidpoint.decodeCell_ends
+#print axioms CellMidpoint.decodeCell_midpoint
+#print axioms CellMidpoint.decode_det_iff
+#print axioms CellMidpoint.midpoint_iff
+#print axioms CellMidpoint.cell_within_iff
+#print axioms CellMidpoint.denominator_inside
+#print axioms CellMidpoint.count_determined
+#print axioms CellMidpoint.count_at_mediant
+#print axioms CellMidpoint.children_det
+#print axioms CellMidpoint.children_radius
+#print axioms CellMidpoint.midpoint_sub_mediant
+#print axioms CellMidpoint.cut
+#print axioms CellMidpoint.advance
+#print axioms CellMidpoint.follow
+#print axioms CellMidpoint.report
+#print axioms CellMidpoint.nextCut
+#print axioms CellMidpoint.Settled
+#print axioms CellMidpoint.Yields
+#print axioms CellMidpoint.cut_exact
+#print axioms CellMidpoint.cut_unchanged
+#print axioms CellMidpoint.cut_children
+#print axioms CellMidpoint.advance_unchanged
+#print axioms CellMidpoint.advance_children
+#print axioms CellMidpoint.settled_cell
+#print axioms CellMidpoint.nextCut_midpoint
+#print axioms CellMidpoint.cell_prefix
+#print axioms CellMidpoint.decode_prefix
+#print axioms CellMidpoint.settled_root
+#print axioms CellMidpoint.advance_exact
+#print axioms CellMidpoint.advance_settled
+#print axioms CellMidpoint.follow_exact
+#print axioms CellMidpoint.follow_report
+#print axioms CellMidpoint.walk_yields
+#print axioms CellMidpoint.counts_three_halves
+#print axioms CellMidpoint.counts_151_hundredths
+#print axioms CellMidpoint.carries_three_halves
+#print axioms CellMidpoint.carries_151_hundredths
+#print axioms CellMidpoint.feasible_twelve
+#print axioms CellMidpoint.report_twelve
+#print axioms CellMidpoint.report_twelve_rational
+#print axioms CellMidpoint.feasible_seventeen
+#print axioms CellMidpoint.feasible_seventeen_151
+#print axioms CellMidpoint.report_seventeen
+#print axioms CellMidpoint.handoff
+#print axioms CellMidpoint.report_omits_tick
+#print axioms CellMidpoint.counts_control
+#print axioms CellMidpoint.coarser_handoffs
