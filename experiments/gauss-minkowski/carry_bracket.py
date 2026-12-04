@@ -65,24 +65,35 @@ class CarryReceiver:
     @classmethod
     def from_completed(cls, ticks, completed):
         """Restore from every digit issued through this physical tick, including silence."""
-        if ticks < 0:
-            raise ValueError("ticks must be nonnegative")
         completed = tuple(completed)
-        if any(not isinstance(a, int) or a < 1 for a in completed):
-            raise ValueError("continued-fraction digits must be positive integers")
-        if sum(completed) > max(0, ticks - 1):
-            raise ValueError("digit record reaches beyond the reported tick")
+        extra = open_repeats(ticks, completed)
         c = ROOT
         for i, digit in enumerate(completed):
             c = _repeat_child(c, i % 2, digit - int(i == 0))
         side = len(completed) % 2
         if completed:
             c = c.child(str(side))  # The letter which closed the last issued digit.
-            if max(c.b, c.d) > ticks:
-                raise ValueError("digit record reaches beyond the reported tick")
-        fixed, moving = (c.d, c.b) if side else (c.b, c.d)
-        extra = max(0, (ticks - moving) // fixed)
         return cls(ticks, _repeat_child(c, side, extra))
+
+
+def open_repeats(ticks, completed):
+    """Letters beyond the shortest closure prefix at this public tick.
+
+    At closure the fixed denominator is q_k and the moving one is q_(k-1)+q_k.
+    Only denominators are needed, so a numerical observer can use the same quotient
+    without constructing the dyadic address. For the empty list the pair starts at 0,1.
+    """
+    if ticks < 0:
+        raise ValueError("ticks must be nonnegative")
+    older, fixed = 0, 1
+    for digit in completed:
+        if not isinstance(digit, int) or digit < 1:
+            raise ValueError("continued-fraction digits must be positive integers")
+        older, fixed = fixed, older + digit * fixed
+        if older + fixed > ticks:
+            raise ValueError("digit record reaches beyond the reported tick")
+    moving = older + fixed
+    return max(0, (ticks - moving) // fixed)
 
 
 def _repeat_child(c, side, length):
