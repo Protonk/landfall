@@ -62,7 +62,7 @@ The carry-clock integration brings the maintained inventory to **794 paired decl
 
 The stride-report experiment brings the maintained inventory to **801 paired declarations and 62 project modules**. `Arithmetic.StrideVariance` adds two definitions and five theorems. The register decoder and the original release-only obstruction have a separate scratch replay. [Verification record](AUDIT-HANDOFF.md#stride-reports-from-the-replayed-cursor) · [Experiment commands](CARRY-CLOCK.md#reproduce)
 
-From `ee703a7`, Gauss–Minkowski adds four maintained modules covering the mediant reading, finite carry cells, digit closure and signed change evaluation. The branch inventory has **982 paired declarations and 66 project modules**, including the import root. [Audit coverage](AUDIT-HANDOFF.md#the-mediant-reading-of-eves-word) · [Account and reproduction](GAUSS-MINKOWSKI.md#reproduce)
+From `ee703a7`, Gauss–Minkowski adds four maintained modules covering the mediant reading, finite carry cells, digit closure and signed change evaluation. The branch inventory has **982 paired declarations and 66 project modules**, including the import root. [Branch review](audits/GAUSS-MINKOWSKI-HANDOFF.md) · [Audit coverage](AUDIT-HANDOFF.md#the-mediant-reading-of-eves-word) · [Account and reproduction](GAUSS-MINKOWSKI.md#reproduce)
 
 ```sh
 python3 - <<'PY'

@@ -1,5 +1,7 @@
 # Audit handoff
 
+The Gauss–Minkowski branch review covers the finite carry receiver, the continuation action and the integral certificate. [Reviewer handoff](audits/GAUSS-MINKOWSKI-HANDOFF.md)
+
 ## Evaluating a record of changes
 
 Starting from the fetched `Gauss-Minkowski` tip `47d2826842b728de6af4fa81ba58373caa1ca013`, the new evaluator takes either completed ordinary CF digits in local tail coordinates, or the earlier receiver’s causal events. An exact affine action suffices for concatenating two completed digit lists. Its intercept is a terminal reading. Its signed scale determines the response to every subsequent digit. For an unfinished record the public tick and complete closure list supply the current depth through the existing open-run quotient. [Account and signed transcript](CHANGE-EVALUATION.md) · [Integer evaluator](experiments/gauss-minkowski/change_evaluation.py)
