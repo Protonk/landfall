@@ -40,10 +40,11 @@ open_digit          Against a stride whose open digit is n, the midpoint fails
 separator           The earliest failing tick of a figure is b*(v-u) + d*u,
                     where u/v is the fraction of least denominator strictly
                     between the figure's tail and the stride's tail.
-logarithmic_report  The number whose reading log2(1+x) lies midway between the
+logarithmic_figure  The number whose reading log2(1+x) lies midway between the
                     readings of the two ends is sqrt(N(N+1))/(b*d) - 1 with
                     N = d*(a+b). It is never a fraction, and distinct cells
-                    share it.
+                    share it. No two cells that share it share a tick. The
+                    two integers N and b*d return the cell.
 walk                The walk by 3/2 at each cut through tick 94.
 reversed_digits     Reversing a list of digits leaves unchanged the three
                     numbers that weigh its cylinder under the logarithmic law
@@ -278,8 +279,8 @@ def separator(samples=1500, seed=7):
     print(f"  tick b(v-u)+du for the least-denominator fraction u/v between the tails.")
 
 
-def logarithmic_report(depth=10):
-    seen, shared = {}, []
+def logarithmic_figure(depth=10):
+    by_number, names = {}, set()
     for n in range(depth + 1):
         for word in itertools.product((0, 1), repeat=n):
             a, b, c, d = cell_of_word(word)
@@ -288,20 +289,31 @@ def logarithmic_report(depth=10):
             assert math.isqrt(N * (N + 1)) ** 2 != N * (N + 1)
             square = Q(N * (N + 1), (b * d) ** 2)
             assert square == (1 + Q(a, b)) * (1 + Q(c, d))
-            if square in seen:
-                shared.append((seen[square], word))
-            else:
-                seen[square] = word
-    assert ((), (0, 1)) in shared
-    at_one_tick = 0
-    for one, other in shared:
-        _, b1, _, d1 = cell_of_word(one)
-        _, b2, _, d2 = cell_of_word(other)
-        at_one_tick += max(b1, d1, b2, d2) < min(b1 + d1, b2 + d2)
+            by_number.setdefault(square, []).append(word)
+            # The integers N and b*d say more than the number does. They return the cell.
+            d_back = math.gcd(N, b * d)
+            b_back = b * d // d_back
+            a_back = N // d_back - b_back
+            assert (a_back, b_back, (a_back * d_back + 1) // b_back, d_back) == (a, b, c, d)
+            names.add((N, b * d))
+    cells = sum(len(words) for words in by_number.values())
+    assert len(names) == cells
+    assert by_number[Q(2)][:2] == [(), (0, 1)]
+    shared = [words for words in by_number.values() if len(words) > 1]
+    pairs = at_one_tick = 0
+    for words in shared:
+        for one, other in itertools.combinations(words, 2):
+            _, b1, _, d1 = cell_of_word(one)
+            _, b2, _, d2 = cell_of_word(other)
+            pairs += 1
+            at_one_tick += max(b1, d1, b2, d2) < min(b1 + d1, b2 + d2)
     assert at_one_tick == 0
-    print(f"Report under the reading log2(1+x): irrational for all {len(seen) + len(shared)} cells to")
-    print(f"  depth {depth}. {len(shared)} pairs of cells share it, among them the unit cell and")
-    print(f"  [1/3, 1/2], whose report is sqrt(2) - 1. No pair shares a tick.")
+    sharing, root_two = sum(len(words) for words in shared), len(by_number[Q(2)])
+    print(f"Figure under the reading log2(1+x): irrational for all {cells} cells to depth {depth},")
+    print(f"  with {len(by_number)} distinct values. {len(shared)} values are shared, by {sharing} cells")
+    print(f"  in {pairs} pairs. {root_two} cells have sqrt(2) - 1, among them the unit cell and")
+    print("  [1/3, 1/2]. No two cells that share a value share a tick. The integers N and")
+    print("  b*d return every cell.")
 
 
 def walk(ticks=700, last_cut=94):
@@ -460,11 +472,20 @@ def one_equation(depth=10, largest_digit=5, longest=3, last_cut=94):
             kept[n] = forced
             cell = new
     assert kept[17] == Q(39, 64) and kept[53] == Q(305, 512)
+    # The cell after tick 12, named by the word 10011: its three weights and three figures.
     twelve = sweep.follow(sweep.ROOT, 0, sweep.walk_carries(Q(3, 2), 12))
-    assert twelve == (Q(7, 12), Q(3, 5))
+    assert twelve == (Q(7, 12), Q(3, 5)) and cell_of_word((1, 0, 0, 1, 1)) == (7, 12, 3, 5)
     assert (sweep.report(twelve), sweep.worst(twelve, sweep.report(twelve))) == (Q(71, 120), Q(1, 120))
     assert (question_mark(twelve[0]), question_mark(twelve[1])) == (Q(19, 32), Q(5, 8))
+    assert twelve[1] - twelve[0] == Q(1, 60)
+    assert question_mark(twelve[1]) - question_mark(twelve[0]) == Q(1, 2 ** 5)
     assert (1 + twelve[1]) / (1 + twelve[0]) == Q(96, 95)
+    assert sweep.mediant(twelve) == Q(10, 17)
+    assert (1 + twelve[0]) * (1 + twelve[1]) == Q(38, 15)
+    # After tick 17 the mediant is the upper end, and its reading is the upper end of the enclosure.
+    seventeen = sweep.follow(sweep.ROOT, 0, sweep.walk_carries(Q(3, 2), 17))
+    assert seventeen == (Q(7, 12), Q(10, 17))
+    assert (question_mark(seventeen[0]), question_mark(seventeen[1])) == (Q(19, 32), Q(39, 64))
     print(f"One equation: on {cells} cells to depth {depth}, Minkowski's function at the cut is midway")
     print("  between its values at the two ends. By length the cut is midway at the root only.")
     print(f"  After {lists} lists of digits the value at the tail 1/2 is midway in Minkowski's")
@@ -479,7 +500,7 @@ def main():
     gaps()
     open_digit()
     separator()
-    logarithmic_report()
+    logarithmic_figure()
     walk()
     reversed_digits()
     mean_factor()
