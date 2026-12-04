@@ -2432,3 +2432,45 @@ open Landfall.LastBit
 #print axioms MinimaxReading.fraction_forced
 #print axioms MinimaxReading.fraction_mediant
 #print axioms MinimaxReading.one_digit
+
+#check CircuitInterface.blocks
+#check CircuitInterface.digits
+#check CircuitInterface.cuts
+#check CircuitInterface.cuts_blocks
+#check CircuitInterface.blocks_cuts
+#check CircuitInterface.digit_sum
+#check CircuitInterface.scaled
+#check CircuitInterface.scaled_eq
+#check CircuitInterface.indexWidth
+#check CircuitInterface.answer
+#check CircuitInterface.answer_spec
+#check CircuitInterface.unused_index
+#check CircuitInterface.exists_query
+#check CircuitInterface.Handoff
+#check CircuitInterface.Handoff.Correct
+#check CircuitInterface.record_injective
+#check CircuitInterface.handoff_lower
+#check CircuitInterface.keepMask
+#check CircuitInterface.keepMask_correct
+#check CircuitInterface.two_position_controls
+
+#print axioms CircuitInterface.blocks
+#print axioms CircuitInterface.digits
+#print axioms CircuitInterface.cuts
+#print axioms CircuitInterface.cuts_blocks
+#print axioms CircuitInterface.blocks_cuts
+#print axioms CircuitInterface.digit_sum
+#print axioms CircuitInterface.scaled
+#print axioms CircuitInterface.scaled_eq
+#print axioms CircuitInterface.indexWidth
+#print axioms CircuitInterface.answer
+#print axioms CircuitInterface.answer_spec
+#print axioms CircuitInterface.unused_index
+#print axioms CircuitInterface.exists_query
+#print axioms CircuitInterface.Handoff
+#print axioms CircuitInterface.Handoff.Correct
+#print axioms CircuitInterface.record_injective
+#print axioms CircuitInterface.handoff_lower
+#print axioms CircuitInterface.keepMask
+#print axioms CircuitInterface.keepMask_correct
+#print axioms CircuitInterface.two_position_controls

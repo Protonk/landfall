@@ -62,3 +62,4 @@ import Arithmetic.MinimaxReport
 import Arithmetic.CellMidpoint
 import Arithmetic.CarryCellMidpoint
 import Arithmetic.MinimaxReading
+import Arithmetic.CircuitInterface
