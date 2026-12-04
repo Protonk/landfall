@@ -2014,3 +2014,9 @@ open Landfall.LastBit
 #print axioms CarryRateDigits.digit_closure
 #print axioms CarryRateDigits.convergent_exposure
 #print axioms CarryRateDigits.counted_fit
+
+#check CarryCells.observed_candidates
+#check CarryCells.threshold_power
+
+#print axioms CarryCells.observed_candidates
+#print axioms CarryCells.threshold_power

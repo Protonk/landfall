@@ -489,14 +489,26 @@ theorem floorBit_produces {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) : Produces θ (
     exact Int.floor_le_floor (by linarith [unit.2])
   by_cases lt : ⌊n * θ⌋ < ⌊((n : ℝ) + 1) * θ⌋ <;> simp [floorBit, lt] <;> omega
 
-/-- For either requested direction there is an irrational witness with precisely the same
-physical bits until the cut. Public time and every prior carry agree. -/
+private theorem multiplier_between {l r : ℝ} (lo : 0 ≤ l) (gap : l < r) (hi : r ≤ 1) :
+    ∃ m : ℚ, 1 < m ∧ m < 2 ∧ l < Real.logb 2 m ∧ Real.logb 2 m < r := by
+  have base : (1 : ℝ) < 2 := by norm_num
+  obtain ⟨m, a, b⟩ := exists_rat_btwn (Real.rpow_lt_rpow_of_exponent_lt base gap)
+  have l1 := Real.rpow_le_rpow_of_exponent_le base.le lo
+  have r1 := Real.rpow_le_rpow_of_exponent_le base.le hi
+  rw [Real.rpow_zero] at l1
+  rw [Real.rpow_one] at r1
+  have mp : 0 < (m : ℝ) := by linarith
+  exact ⟨m, by exact_mod_cast l1.trans_lt a, by exact_mod_cast b.trans_le r1,
+    (Real.lt_logb_iff_rpow_lt base mp).mpr a, (Real.logb_lt_iff_lt_rpow base mp).mpr b⟩
+
+/-- Even with the promise of a rational multiplier, either threshold direction is possible
+with exactly the same physical bits until the cut. -/
 theorem either_direction {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) {bit : ℕ → Bool}
     (bits : Produces θ bit) (N : ℕ) (side : Bool) :
     let I := cell (read bit N)
     let q := I.b + I.d
-    ∃ x ∈ Set.Ioo I.left I.right, Irrational x ∧
-      (∀ i : ℕ, i + 1 < q → floorBit x i = bit i) ∧ floorBit x (q - 1) = side := by
+    ∃ m : ℚ, 1 < m ∧ m < 2 ∧
+      (∀ i : ℕ, i + 1 < q → arrival m i = bit i) ∧ arrival m (q - 1) = side := by
   let w := read bit N
   let I := cell w
   let q := I.b + I.d
@@ -504,29 +516,33 @@ theorem either_direction {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) {bit : ℕ → B
   have hq : 1 < q := by dsimp [q, I]; have := h.2; omega
   have ht := (read_cell unit bits N).1
   have mid := mediant_mem w
-  have pick : ∃ x, Irrational x ∧ I.left < x ∧ x < I.right ∧ (side = true ↔ I.mediant ≤ x) := by
+  have pick : ∃ m : ℚ, 1 < m ∧ m < 2 ∧ I.left < Real.logb 2 m ∧ Real.logb 2 m < I.right ∧
+      (side = true ↔ I.mediant ≤ Real.logb 2 m) := by
     cases side
-    · obtain ⟨x, irr, lo, hi⟩ := exists_irrational_btwn mid.1
-      exact ⟨x, irr, lo, hi.trans mid.2, by simp [show ¬I.mediant ≤ x from hi.not_ge]⟩
-    · obtain ⟨x, irr, lo, hi⟩ := exists_irrational_btwn mid.2
-      exact ⟨x, irr, mid.1.trans lo, hi, by simp [show I.mediant ≤ x from lo.le]⟩
-  obtain ⟨x, irr, lo, hi, choice⟩ := pick
+    · obtain ⟨m, h1, h2, lo, hi⟩ := multiplier_between (left_mem w).1 mid.1
+        (mid.2.le.trans (right_mem w).2)
+      exact ⟨m, h1, h2, lo, hi.trans mid.2, by simp [show ¬I.mediant ≤ Real.logb 2 m from hi.not_ge]⟩
+    · obtain ⟨m, h1, h2, lo, hi⟩ := multiplier_between ((left_mem w).1.trans mid.1.le)
+        mid.2 (right_mem w).2
+      exact ⟨m, h1, h2, mid.1.trans lo, hi, by simp [show I.mediant ≤ Real.logb 2 m from lo.le]⟩
+  obtain ⟨m, h1, h2, lo, hi, choice⟩ := pick
+  let x := Real.logb 2 (m : ℝ)
   have hx : x ∈ Set.Ico I.left I.right := ⟨lo.le, hi⟩
-  have prod := floorBit_produces (θ := x)
-    (show x ∈ Set.Ico 0 1 from ⟨(left_mem w).1.trans lo.le, hi.trans_le (right_mem w).2⟩)
+  have prod := arrival_produces (m := (m : ℝ)) ⟨by exact_mod_cast h1.le, by exact_mod_cast h2⟩
   have same (n : ℕ) (small : n < q) : ⌊n * x⌋ = ⌊n * θ⌋ := by
     rcases Nat.eq_zero_or_pos n with rfl | pos
     · simp
     · exact inside_floor h ht hx pos small
-  refine ⟨x, ⟨lo, hi⟩, irr, ?_, ?_⟩
+  refine ⟨m, h1, h2, ?_, ?_⟩
   · intro i small
     change i + 1 < q at small
     have a := prod i
     have b := bits i
     have after := same (i + 1) small
     rw [Nat.cast_succ] at after
+    change ⌊((i : ℝ) + 1) * x⌋ = ⌊i * x⌋ + (arrival m i).toNat at a
     rw [after, same i (by omega)] at a
-    cases h₁ : floorBit x i <;> cases h₂ : bit i <;> simp_all
+    cases h₁ : arrival m i <;> cases h₂ : bit i <;> simp_all
   · have dir := threshold_direction (w := w) prod hx
       (show q - 1 + 1 = I.b + I.d from Nat.sub_add_cancel (by omega))
     exact Bool.eq_iff_iff.mpr (dir.trans choice.symm)
@@ -550,5 +566,28 @@ theorem qmf_not_dyadic {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) (irr : Irrational 
   have l' : (Reader.address w : ℤ) < p * 2 ^ (w.length - k) := by exact_mod_cast l
   have r' : p * 2 ^ (w.length - k) < (Reader.address w : ℤ) + 1 := by exact_mod_cast r
   omega
+
+/-- Both eligibility predicates directly on the cumulative sum of the observed bits. -/
+theorem observed_candidates {θ : ℝ} (unit : θ ∈ Set.Ico 0 1) {bit : ℕ → Bool}
+    (bits : Produces θ bit) {N : ℕ} (positive : 0 < N) (ρ : ℝ) :
+    let I := cell (read bit N)
+    (Fits (count bit) N ρ ↔ ρ ∈ Set.Icc I.left I.right) ∧
+    (Reproduces (count bit) N ρ ↔ ρ ∈ Set.Ico I.left I.right) := by
+  rw [show count bit = fun n : ℕ => ⌊n * θ⌋ from funext (count_eq_floor bits)]
+  exact candidates unit bits positive ρ
+
+/-- A multiplier-aware comparison at this same mediant agrees with its physical threshold bit. -/
+theorem threshold_power {m : ℝ} (hm : m ∈ Set.Ico 1 2) {w : List Bool}
+    (inside : Real.logb 2 m ∈ Set.Ico (cell w).left (cell w).right) {n : ℕ}
+    (cut : n + 1 = (cell w).b + (cell w).d) :
+    arrival m n = true ↔ (2 : ℝ) ^ ((cell w).a + (cell w).c) ≤ m ^ (n + 1) := by
+  rw [threshold_direction (arrival_produces hm) inside cut]
+  have pos : 0 < m := zero_lt_one.trans_le hm.1
+  rw [← Real.logb_le_logb (b := 2) (by norm_num) (pow_pos (by norm_num) _) (pow_pos pos _),
+    Real.logb_pow, Real.logb_pow, Real.logb_self_eq_one (by norm_num), mul_one, cut, Cell.mediant]
+  push_cast
+  have hb : (0 : ℝ) < (cell w).b := Nat.cast_pos.mpr (SternBrocot.pos w).1
+  rw [div_le_iff₀ (by positivity)]
+  rw [mul_comm]
 
 end Landfall.CarryCells
