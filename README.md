@@ -12,7 +12,7 @@ At an announced precision, Dido can use an older numerical mark. Alice issues an
 
 A later digit can also test the orientation of a retained piece. On the carry walks by $4/3$ and $3/2$, the completed digit lists at tick three are $(2)$ and $(1,1)$. Both give the exact value $1/2$. When each receiver gets the next **digit** 2, the two answers are $3/8$ and $5/8$. The signed affine action of the earlier digits lets the receiver compute the answer for any suffix. For heads of digit sum $S$, let the receiver stop or append 2 and report one bit. When both choices arrive after handoff, the smallest sufficient record has $S-1$ bits. [Common-suffix encounter](CHANGE-EVALUATION.md#which-pieces-compose) · [Boolean task and circuit models](CIRCUIT-INTERFACE.md)
 
-With digit 2 announced in advance, each bit $j$ from 2 to $S+1$ reads the parity of the first $S+1-j$ gap bits. A receiver given only one late index still needs $S-1$ bits from the sender. When the head and query are available together, a shared tree gives linear circuit size and logarithmic depth, both optimal in order for fan-in two. [Bit formulas, circuit bounds and the distinguishing index](PREFIX-PARITY.md)
+With digit 2 announced in advance, each bit $j$ from 2 to $S+1$ reads the parity of the first $S+1-j$ gap bits. If Dido announces a menu of $t$ distinct nonempty prefix lengths, then chooses one after the cut, the least sufficient record has $t$ bits when every framed mask is admissible. The oldest and newest states each cost one bit as a singleton. With the empty continuation public, even an unrestricted late index costs only $\max(S-2,0)$ bits. When the head and query are available together, a shared tree gives linear circuit size and logarithmic depth, both optimal in order for fan-in two. [Three menus and their handoff costs](PREFIX-PARITY.md#one-late-prefix-from-a-public-menu) · [Bit formulas and circuit bounds](PREFIX-PARITY.md)
 
 At a known root, a ticket carries a run identifier and the verdict on whether the child choices at depths one and six agree. Matching the tickets and their weights preserves the event’s probability through the turn. Reporting each bit separately admits probabilities one and zero. [The ticket](formal/Arithmetic/TurnedMarks.lean#L52)
 
@@ -99,6 +99,8 @@ The prefix-parity result brings the inventory to **1163 paired declarations and 
 ```sh
 python3 -B ../experiments/circuit-interface/prefix_parity.py
 ```
+
+The menu and balanced-scan results bring the inventory to **1180 paired declarations and 76 project modules**. The same command checks the emitted netlists. Lean separately proves the balanced Boolean scan and its selection rule correct for all inputs. [Owner review and verification](AUDIT-HANDOFF.md#owner-review-of-the-circuit-branch) · [Reusable menu theorem](formal/Arithmetic/ParityMenu.lean#L65) · [Encoded scan theorem](formal/Arithmetic/ContinuationMenu.lean#L149)
 
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
 

@@ -8,7 +8,7 @@ $$
 K=2^{S+1}H_D(e/2),\qquad F_S(x,e,j)=\left\lfloor K/2^j\right\rfloor\bmod 2.
 $$
 
-$K$ is an integer in $[0,2^{S+1}]$ by the recurrence below. Use $W=S+2$ value bits, bit zero least significant. Already at $S=1$, the head $(1)$ gives $K=4$ on $e=0$. The $q=\lceil\log_2 W\rceil$ index wires encode $j=\sum_{i=0}^{q-1}j_i2^i$. Return 0 for $W\le j<2^q$. There are $S+q$ input wires and one output. [Boolean evaluator and correspondence](formal/Arithmetic/CircuitInterface.lean#L116)
+$K$ is an integer in $[0,2^{S+1}]$ by the recurrence below. Use $W=S+2$ value bits, bit zero least significant. Already at $S=1$, the head $(1)$ gives $K=4$ on $e=0$. The $q=\lceil\log_2 W\rceil$ index wires encode $j=\sum_{i=0}^{q-1}j_i2^i$. Return 0 for $W\le j<2^q$. There are $S+q$ input wires and one output. [Boolean evaluator and correspondence](formal/Arithmetic/CircuitInterface.lean#L122)
 
 **Boolean acceptance test.** At $S=2$ the result word represents $4-e$ for $x_0=0$ and $4+e$ for $x_0=1$. To check the table, take the bit of weight four in each displayed word.
 
@@ -34,13 +34,13 @@ Start at the rightmost position. Its head is $(1)$, so the scaled integer is $4-
 | 0 | $v$ |
 | 1 | $M-v$ |
 
-Initially $0\le v\le4$. At each step $v\le M/2$, so both updates are integers in $[0,M]$. Induction gives the range and scale identity. Lean’s executable `scaled` acts directly on gap bits and returns a bounded natural. `answer` reads its selected bit. Theorems `scaled_eq` and `answer_spec` identify that integer and bit with the `ofDigits` action for every input. [Recurrence and proof](formal/Arithmetic/CircuitInterface.lean#L60) · [Bit specification and unused indices](formal/Arithmetic/CircuitInterface.lean#L128)
+Initially $0\le v\le4$. At each step $v\le M/2$, so both updates are integers in $[0,M]$. Induction gives the range and scale identity. Lean’s executable `scaled` acts directly on gap bits and returns a bounded natural. `answer` reads its selected bit. Theorems `scaled_eq` and `answer_spec` identify that integer and bit with the `ofDigits` action for every input. [Recurrence and proof](formal/Arithmetic/CircuitInterface.lean#L60) · [Bit specification and unused indices](formal/Arithmetic/CircuitInterface.lean#L131)
 
 ## Two access rules
 
 **One left-to-right pass, late query.** A deterministic receiver gets all its information about $x$ from one fixed $b$-bit record, including any earlier output it can consult. In the one-way communication matrix, a row is a mask and a column is a query. If two rows agreed, the $W$ valid bits at each $e$ would give equal integers. Cancel the public scale. Equal readings at 0 and $1/2$ imply equal actions by `two_tests`, equal lists by `ofDigits_injective`, and equal masks by the inverse encoding. Thus each pair of distinct masks differs at a *valid binary query*. A shared record would force the same answer there. There are $2^{S-1}$ distinct rows, so $2^b\ge2^{S-1}$. Copying each gap into its own slot as it arrives attains **exactly $S-1$ bits**, including zero at $S=1$. The necessity proof allows arbitrary computation before the cut. [Two probes](formal/Arithmetic/ChangeEvaluation.lean#L68) · [Faithful actions](formal/Arithmetic/ChangeEvaluation.lean#L366) · [Encoded separation and sharp bound](formal/Arithmetic/CircuitInterface.lean#L144)
 
-The same bound holds with digit 2 announced before the head. For masks first differing at gap $i$, the single late index $j=S-i$ reads the parity up to and including that gap. [Bit formula and fixed-selector handoff](PREFIX-PARITY.md)
+The same bound holds with digit 2 announced before the head. For masks first differing at gap $i$, the single late index $j=S-i$ reads the parity up to and including that gap. If Dido first announces a menu $T$ of nonempty prefix lengths, exactly $|T|$ bits must cross the cut. Every answer pattern on that menu is realized by a framed mask. A chase restricting the reachable heads needs its own count of realized patterns. [Bit formula and fixed-selector handoff](PREFIX-PARITY.md) · [Menu theorem and the empty continuation](PREFIX-PARITY.md#one-late-prefix-from-a-public-menu)
 
 **Whole-input circuit.** Supply $x,e,j$ together, with free fan-out. Count each binary AND, binary OR, unary NOT and the shared zero constant once. Inputs and wires are free. Inputs and constants have depth zero. [Gate generator](experiments/circuit-interface/circuit.py#L10)
 
