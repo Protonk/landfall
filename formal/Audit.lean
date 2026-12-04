@@ -1768,3 +1768,381 @@ open Landfall.LastBit
 #print axioms AffinePower.apply_advance
 #print axioms AffinePower.advance_zero
 #print axioms AffinePower.inexact_at_three_halves
+
+#check SternBrocot.root
+#check SternBrocot.Cell.child
+#check SternBrocot.Cell.descend
+#check SternBrocot.cell
+#check SternBrocot.Cell.left
+#check SternBrocot.Cell.right
+#check SternBrocot.Cell.mediant
+#check SternBrocot.Cell.Unimodular
+#check SternBrocot.cell_snoc
+#check SternBrocot.Cell.Unimodular.child
+#check SternBrocot.Cell.Unimodular.descend
+#check SternBrocot.unimodular
+#check SternBrocot.det
+#check SternBrocot.pos
+#check SternBrocot.Cell.Unimodular.width
+#check SternBrocot.Cell.Unimodular.mediant_mem
+#check SternBrocot.Cell.child_ends
+#check SternBrocot.Cell.Unimodular.nested
+#check SternBrocot.width
+#check SternBrocot.mediant_mem
+#check SternBrocot.child_ends
+#check SternBrocot.left_mem
+#check SternBrocot.right_mem
+#check SternBrocot.one_sided
+#check SternBrocot.EqualChildren
+#check SternBrocot.timed_equality_iff
+#check SternBrocot.equal_children_force_dyadic
+#check SternBrocot.cell_arc
+#check SternBrocot.native_mark
+#check SternBrocot.cover
+#check SternBrocot.equal_children_unique
+#check SternBrocot.value
+#check SternBrocot.value_cons
+#check SternBrocot.value_snoc
+#check SternBrocot.value_mem
+#check SternBrocot.value_le_of_left_le
+#check SternBrocot.questionMark
+#check SternBrocot.questionMark_left
+#check SternBrocot.questionMark_monotone
+#check SternBrocot.questionMark_right
+#check SternBrocot.questionMark_equal_children
+#check SternBrocot.questionMark_unique
+#check SternBrocot.one_sided_lengths
+#check SternBrocot.point_and_continuation
+#check SternBrocot.log_first_cut
+#check SternBrocot.log_not_equal_children
+#check SternBrocot.affine_not_equal_children
+#check SternBrocot.length_share
+#check SternBrocot.count_share
+#check SternBrocot.log_share
+#check SternBrocot.log_weight
+#check SternBrocot.fair_weight
+#check SternBrocot.rooted_weight
+#check SternBrocot.log_weight_mass
+#check SternBrocot.three_weights
+#check SternBrocot.farey
+#check SternBrocot.tent
+#check SternBrocot.farey_iterate
+#check SternBrocot.tent_iterate
+#check SternBrocot.unit_fraction_counts
+#check SternBrocot.Cell.shear
+#check SternBrocot.Cell.flip
+#check SternBrocot.Cell.shear_child
+#check SternBrocot.Cell.flip_child
+#check SternBrocot.Cell.shear_descend
+#check SternBrocot.Cell.flip_descend
+#check SternBrocot.cell_false
+#check SternBrocot.cell_true
+#check SternBrocot.Cell.shear_ends
+#check SternBrocot.Cell.flip_ends
+#check SternBrocot.questionMark_shear
+#check SternBrocot.questionMark_flip
+#check SternBrocot.farey_mem
+#check SternBrocot.questionMark_farey
+#check SternBrocot.questionMark_farey_iterate
+#check SternBrocot.questionMark_unit_fraction
+#check SternBrocot.questionMark_gauss
+#check SternBrocot.equal_children_fail_carry_clock
+#check SternBrocot.questionMark_strides
+#check SternBrocot.reciprocalFarey
+#check SternBrocot.reciprocalFarey_eq
+#check SternBrocot.two_branches
+#check SternBrocot.haar_preimages
+
+#print axioms SternBrocot.root
+#print axioms SternBrocot.Cell.child
+#print axioms SternBrocot.Cell.descend
+#print axioms SternBrocot.cell
+#print axioms SternBrocot.Cell.left
+#print axioms SternBrocot.Cell.right
+#print axioms SternBrocot.Cell.mediant
+#print axioms SternBrocot.Cell.Unimodular
+#print axioms SternBrocot.cell_snoc
+#print axioms SternBrocot.Cell.Unimodular.child
+#print axioms SternBrocot.Cell.Unimodular.descend
+#print axioms SternBrocot.unimodular
+#print axioms SternBrocot.det
+#print axioms SternBrocot.pos
+#print axioms SternBrocot.Cell.Unimodular.width
+#print axioms SternBrocot.Cell.Unimodular.mediant_mem
+#print axioms SternBrocot.Cell.child_ends
+#print axioms SternBrocot.Cell.Unimodular.nested
+#print axioms SternBrocot.width
+#print axioms SternBrocot.mediant_mem
+#print axioms SternBrocot.child_ends
+#print axioms SternBrocot.left_mem
+#print axioms SternBrocot.right_mem
+#print axioms SternBrocot.one_sided
+#print axioms SternBrocot.EqualChildren
+#print axioms SternBrocot.timed_equality_iff
+#print axioms SternBrocot.equal_children_force_dyadic
+#print axioms SternBrocot.cell_arc
+#print axioms SternBrocot.native_mark
+#print axioms SternBrocot.cover
+#print axioms SternBrocot.equal_children_unique
+#print axioms SternBrocot.value
+#print axioms SternBrocot.value_cons
+#print axioms SternBrocot.value_snoc
+#print axioms SternBrocot.value_mem
+#print axioms SternBrocot.value_le_of_left_le
+#print axioms SternBrocot.questionMark
+#print axioms SternBrocot.questionMark_left
+#print axioms SternBrocot.questionMark_monotone
+#print axioms SternBrocot.questionMark_right
+#print axioms SternBrocot.questionMark_equal_children
+#print axioms SternBrocot.questionMark_unique
+#print axioms SternBrocot.one_sided_lengths
+#print axioms SternBrocot.point_and_continuation
+#print axioms SternBrocot.log_first_cut
+#print axioms SternBrocot.log_not_equal_children
+#print axioms SternBrocot.affine_not_equal_children
+#print axioms SternBrocot.length_share
+#print axioms SternBrocot.count_share
+#print axioms SternBrocot.log_share
+#print axioms SternBrocot.log_weight
+#print axioms SternBrocot.fair_weight
+#print axioms SternBrocot.rooted_weight
+#print axioms SternBrocot.log_weight_mass
+#print axioms SternBrocot.three_weights
+#print axioms SternBrocot.farey
+#print axioms SternBrocot.tent
+#print axioms SternBrocot.farey_iterate
+#print axioms SternBrocot.tent_iterate
+#print axioms SternBrocot.unit_fraction_counts
+#print axioms SternBrocot.Cell.shear
+#print axioms SternBrocot.Cell.flip
+#print axioms SternBrocot.Cell.shear_child
+#print axioms SternBrocot.Cell.flip_child
+#print axioms SternBrocot.Cell.shear_descend
+#print axioms SternBrocot.Cell.flip_descend
+#print axioms SternBrocot.cell_false
+#print axioms SternBrocot.cell_true
+#print axioms SternBrocot.Cell.shear_ends
+#print axioms SternBrocot.Cell.flip_ends
+#print axioms SternBrocot.questionMark_shear
+#print axioms SternBrocot.questionMark_flip
+#print axioms SternBrocot.farey_mem
+#print axioms SternBrocot.questionMark_farey
+#print axioms SternBrocot.questionMark_farey_iterate
+#print axioms SternBrocot.questionMark_unit_fraction
+#print axioms SternBrocot.questionMark_gauss
+#print axioms SternBrocot.equal_children_fail_carry_clock
+#print axioms SternBrocot.questionMark_strides
+#print axioms SternBrocot.reciprocalFarey
+#print axioms SternBrocot.reciprocalFarey_eq
+#print axioms SternBrocot.two_branches
+#print axioms SternBrocot.haar_preimages
+
+-- A rate cell inferred from observed carries.
+#check CarryCells.denominator_bound
+#check CarryCells.slab
+#check CarryCells.endpoint_counts
+#check CarryCells.Produces
+#check CarryCells.update
+#check CarryCells.read
+#check CarryCells.threshold_direction
+#check CarryCells.read_cell
+#check CarryCells.arrival
+#check CarryCells.arrival_produces
+#check CarryCells.Fits
+#check CarryCells.Reproduces
+#check CarryCells.extrema
+#check CarryCells.candidates
+#check CarryCells.interior
+#check CarryCells.silent_bit
+#check CarryCells.Between
+#check CarryCells.exposure_iff
+#check CarryCells.first_exposure
+#check CarryCells.mediant_first
+
+#print axioms CarryCells.denominator_bound
+#print axioms CarryCells.slab
+#print axioms CarryCells.endpoint_counts
+#print axioms CarryCells.Produces
+#print axioms CarryCells.update
+#print axioms CarryCells.read
+#print axioms CarryCells.threshold_direction
+#print axioms CarryCells.read_cell
+#print axioms CarryCells.arrival
+#print axioms CarryCells.arrival_produces
+#print axioms CarryCells.Fits
+#print axioms CarryCells.Reproduces
+#print axioms CarryCells.extrema
+#print axioms CarryCells.candidates
+#print axioms CarryCells.interior
+#print axioms CarryCells.silent_bit
+#print axioms CarryCells.Between
+#print axioms CarryCells.exposure_iff
+#print axioms CarryCells.first_exposure
+#print axioms CarryCells.mediant_first
+
+#check CarryCells.reduced
+#check CarryCells.wait
+#check CarryCells.refine
+#check CarryCells.questionMark_strict
+#check CarryCells.qmf_enclosure
+#check CarryCells.qmf_prefix
+#check CarryCells.prefix_by
+#check CarryCells.count
+#check CarryCells.count_eq_floor
+#check CarryCells.read_of_cell
+#check CarryCells.floorBit
+#check CarryCells.floorBit_produces
+#check CarryCells.either_direction
+#check CarryCells.qmf_not_dyadic
+
+#print axioms CarryCells.reduced
+#print axioms CarryCells.wait
+#print axioms CarryCells.refine
+#print axioms CarryCells.questionMark_strict
+#print axioms CarryCells.qmf_enclosure
+#print axioms CarryCells.qmf_prefix
+#print axioms CarryCells.prefix_by
+#print axioms CarryCells.count
+#print axioms CarryCells.count_eq_floor
+#print axioms CarryCells.read_of_cell
+#print axioms CarryCells.floorBit
+#print axioms CarryCells.floorBit_produces
+#print axioms CarryCells.either_direction
+#print axioms CarryCells.qmf_not_dyadic
+
+#check CarryRateDigits.run_cell
+#check CarryRateDigits.open_run_length
+#check CarryRateDigits.withTail
+#check CarryRateDigits.nextTail
+#check CarryRateDigits.Stage
+#check CarryRateDigits.Stage.Valid
+#check CarryRateDigits.first
+#check CarryRateDigits.Stage.next
+#check CarryRateDigits.first_valid
+#check CarryRateDigits.Stage.Valid.next
+#check CarryRateDigits.stage
+#check CarryRateDigits.stage_valid
+#check CarryRateDigits.digit_closure
+#check CarryRateDigits.convergent_exposure
+#check CarryRateDigits.counted_fit
+
+#print axioms CarryRateDigits.run_cell
+#print axioms CarryRateDigits.open_run_length
+#print axioms CarryRateDigits.withTail
+#print axioms CarryRateDigits.nextTail
+#print axioms CarryRateDigits.Stage
+#print axioms CarryRateDigits.Stage.Valid
+#print axioms CarryRateDigits.first
+#print axioms CarryRateDigits.Stage.next
+#print axioms CarryRateDigits.first_valid
+#print axioms CarryRateDigits.Stage.Valid.next
+#print axioms CarryRateDigits.stage
+#print axioms CarryRateDigits.stage_valid
+#print axioms CarryRateDigits.digit_closure
+#print axioms CarryRateDigits.convergent_exposure
+#print axioms CarryRateDigits.counted_fit
+
+#check CarryCells.observed_candidates
+#check CarryCells.threshold_power
+
+#print axioms CarryCells.observed_candidates
+#print axioms CarryCells.threshold_power
+
+-- Evaluating completed digit actions and the open carry record.
+#check ChangeEvaluation.weight
+#check ChangeEvaluation.sign
+#check ChangeEvaluation.Action
+#check ChangeEvaluation.Action.apply
+#check ChangeEvaluation.Action.compose
+#check ChangeEvaluation.identity
+#check ChangeEvaluation.digit
+#check ChangeEvaluation.apply_compose
+#check ChangeEvaluation.compose_assoc
+#check ChangeEvaluation.ofDigits
+#check ChangeEvaluation.ofDigits_append
+#check ChangeEvaluation.two_tests
+#check ChangeEvaluation.fraction
+#check ChangeEvaluation.inverse_branch
+#check ChangeEvaluation.conjugate
+#check ChangeEvaluation.terminal
+#check ChangeEvaluation.binary
+#check ChangeEvaluation.prepend
+#check ChangeEvaluation.encode
+#check ChangeEvaluation.encode_length
+#check ChangeEvaluation.address_action
+#check ChangeEvaluation.fraction_cell
+#check ChangeEvaluation.open_cell
+#check ChangeEvaluation.issue_digit
+#check ChangeEvaluation.changeCharge
+#check ChangeEvaluation.remember
+#check ChangeEvaluation.total
+#check ChangeEvaluation.total_snoc
+#check ChangeEvaluation.total_endpoint
+#check ChangeEvaluation.open_total
+#check ChangeEvaluation.carry_update
+#check ChangeEvaluation.carry_enclosure
+#check ChangeEvaluation.ofDigits_injective
+#check ChangeEvaluation.split_terminal
+#check ChangeEvaluation.half_controls
+#check ChangeEvaluation.truncation
+#check ChangeEvaluation.CompleteAt
+#check ChangeEvaluation.evaluate_report
+#check ChangeEvaluation.earned_charge
+#check ChangeEvaluation.weightedDigit
+#check ChangeEvaluation.alternate_weight
+#check ChangeEvaluation.duration_sign
+#check ChangeEvaluation.origin_units
+#check ChangeEvaluation.duration_of_origin
+#check ChangeEvaluation.same_action_iff
+
+#print axioms ChangeEvaluation.weight
+#print axioms ChangeEvaluation.sign
+#print axioms ChangeEvaluation.Action
+#print axioms ChangeEvaluation.Action.apply
+#print axioms ChangeEvaluation.Action.compose
+#print axioms ChangeEvaluation.identity
+#print axioms ChangeEvaluation.digit
+#print axioms ChangeEvaluation.apply_compose
+#print axioms ChangeEvaluation.compose_assoc
+#print axioms ChangeEvaluation.ofDigits
+#print axioms ChangeEvaluation.ofDigits_append
+#print axioms ChangeEvaluation.two_tests
+#print axioms ChangeEvaluation.fraction
+#print axioms ChangeEvaluation.inverse_branch
+#print axioms ChangeEvaluation.conjugate
+#print axioms ChangeEvaluation.terminal
+#print axioms ChangeEvaluation.binary
+#print axioms ChangeEvaluation.prepend
+#print axioms ChangeEvaluation.encode
+#print axioms ChangeEvaluation.encode_length
+#print axioms ChangeEvaluation.address_action
+#print axioms ChangeEvaluation.fraction_cell
+#print axioms ChangeEvaluation.open_cell
+#print axioms ChangeEvaluation.issue_digit
+#print axioms ChangeEvaluation.changeCharge
+#print axioms ChangeEvaluation.remember
+#print axioms ChangeEvaluation.total
+#print axioms ChangeEvaluation.total_snoc
+#print axioms ChangeEvaluation.total_endpoint
+#print axioms ChangeEvaluation.open_total
+#print axioms ChangeEvaluation.carry_update
+#print axioms ChangeEvaluation.carry_enclosure
+#print axioms ChangeEvaluation.ofDigits_injective
+#print axioms ChangeEvaluation.split_terminal
+#print axioms ChangeEvaluation.half_controls
+#print axioms ChangeEvaluation.truncation
+#print axioms ChangeEvaluation.CompleteAt
+#print axioms ChangeEvaluation.evaluate_report
+#print axioms ChangeEvaluation.earned_charge
+#print axioms ChangeEvaluation.weightedDigit
+#print axioms ChangeEvaluation.alternate_weight
+#print axioms ChangeEvaluation.duration_sign
+#print axioms ChangeEvaluation.origin_units
+#print axioms ChangeEvaluation.duration_of_origin
+#print axioms ChangeEvaluation.same_action_iff
+
+#check ChangeEvaluation.fixed_precision_control
+#print axioms ChangeEvaluation.fixed_precision_control
+
+#check ChangeEvaluation.same_complete_action
+#print axioms ChangeEvaluation.same_complete_action
