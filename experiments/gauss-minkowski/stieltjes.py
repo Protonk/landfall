@@ -23,14 +23,16 @@ Two certificates are produced.
   directed rounding and a counter of halvings. Two consecutive Stern numbers,
   a counter and the enclosure are the whole state.
 
-Floating point appears only in printed decimal columns.
+The printed ends of every bracket are decimals rounded outward by integer
+arithmetic. Floating point appears only in the timing column and in the two
+lines marked as displays.
 """
 
 from fractions import Fraction as Q
 import sys
 import time
 
-from farey_dyadic import cell, stern_row, stern_stream, words
+from farey_dyadic import cell, stern_prefix, stern_row, stern_stream, words
 from measures import log2_floor
 
 # Published values compared with the certificate. They are not certified here.
@@ -77,6 +79,28 @@ def bracket(n, floor_scaled, fraction_bits):
     and the right sum is below (m+1)/2^(n+f) + 2^-n."""
     scale = 2**(n + fraction_bits)
     return Q(floor_scaled, scale), Q(floor_scaled + 1, scale) + Q(1, 2**n)
+
+
+def check_rows(n):
+    """Entry-by-entry checks of what both certificates assume about rows n and n+1.
+
+    (a) s(2^(n+1) + i) = s(2^n + i) + s(i) for 0 <= i <= 2^n, so that
+        1 + s(i)/s(2^n + i) = s(2^(n+1) + i)/s(2^n + i).
+    (b) Row n+1 reads the same in both directions and its middle entry is 2. With (a),
+        D_(n+1) = 2 (first half of row n+1)^2 = 2 (P_n D_n)^2.
+    (c) The two-register stream reproduces both rows.
+    (d) The entries of row n before its last add up to 3^n.
+
+    Returns the number of comparisons made.
+    """
+    numerators, row, next_row = stern_prefix(n), stern_row(n), stern_row(n + 1)
+    half = 2**n
+    assert len(numerators) == len(row) == half + 1 and len(next_row) == 2 * half + 1
+    assert all(next_row[i] == row[i] + numerators[i] for i in range(half + 1))
+    assert next_row == next_row[::-1] and next_row[half] == 2
+    assert list(stern_stream(n)) == row and list(stern_stream(n + 1)) == next_row
+    assert sum(row[:-1]) == 3**n
+    return (half + 1) + (2 * half + 1) + (half + 1) + (2 * half + 1) + 1
 
 
 def exact_certificate(n, row=None, next_row=None):
@@ -171,14 +195,19 @@ def _log2_above(value, precision, fraction_bits):
 def row_enclosure(n, precision):
     enclosure = Enclosure(precision)
     largest = 1
-    count = 0
+    count = total = 0
     for value in stern_stream(n):
         count += 1
         if count > 2**n:                 # the stream ends with s(2^(n+1)), which belongs to the next row
+            if value != 1:
+                raise ArithmeticError("the stream did not close the row at 1")
             break
         enclosure.multiply(value)
+        total += value
         if value > largest:
             largest = value
+    if total != 3**n:                    # a checksum on the stream: the row adds up to 3^n
+        raise ArithmeticError("the stream failed its row sum")
     return enclosure, largest
 
 
@@ -207,6 +236,20 @@ def streaming_certificate(n, precision=192, fraction_bits=48):
     }
 
 
+def below(value, digits=12):
+    """A decimal string that does not exceed the nonnegative rational `value`."""
+    value = Q(value)
+    scaled = (value.numerator * 10**digits) // value.denominator
+    return f"{scaled // 10**digits}.{scaled % 10**digits:0{digits}d}"
+
+
+def above(value, digits=12):
+    """A decimal string that is not below the nonnegative rational `value`."""
+    value = Q(value)
+    scaled = -((-value.numerator * 10**digits) // value.denominator)
+    return f"{scaled // 10**digits}.{scaled % 10**digits:0{digits}d}"
+
+
 def dimension_bracket(low, high):
     """Kinney's identity in this normalization: dimension = 1/(2I)."""
     return 1 / (2 * high), 1 / (2 * low)
@@ -227,13 +270,14 @@ def main(argv):
     row = row_product(1)
     for n in range(1, exact_through + 1):
         started = time.perf_counter()
+        check_rows(n)
         next_row = row_product(n + 1)
         result = exact_certificate(n, row, next_row)
         assert verify_exact(n, result["halvings"], row, next_row)
-        seconds = time.perf_counter() - started      # the new row product and the comparison
+        seconds = time.perf_counter() - started      # row checks, the new row product, the comparison
         if n <= 4 or n % 2 == 0:
-            print(f"  {n:2} {result['cells']:7} {result['halvings']:9}     {float(result['low']):.9f}"
-                  f"    {float(result['high']):.9f}    {result['row_bits']:9} {result['next_row_bits']:9}"
+            print(f"  {n:2} {result['cells']:7} {result['halvings']:9}     {below(result['low'], 10)}"
+                  f"   {above(result['high'], 10)}   {result['row_bits']:9} {result['next_row_bits']:9}"
                   f"   {seconds:.2f}")
         row = next_row
     print()
@@ -244,25 +288,25 @@ def main(argv):
             continue
         result = streaming_certificate(n)
         low, high = result["low"], result["high"]
-        print(f"  {n:2} {result['factors']:10}   {float(low):.12f}    {float(high):.12f}"
+        print(f"  {n:2} {result['factors']:10}   {below(low)}    {above(high)}"
               f"    {result['register_bits']:6}        {result['stern_bits']:4}      {result['seconds']:.1f}")
         best = (low, high, n)
     low, high, n = best
     d_low, d_high = dimension_bracket(low, high)
     print()
-    print(f"At n = {n}: {float(low):.12f} <= I <= {float(high):.12f}, width {float(high - low):.3e}")
+    print(f"At n = {n}: {below(low)} <= I <= {above(high)}, width below {above(high - low, 15)}")
     print(f"  integral of log2(1+x) - x against dQ lies in"
-          f" [{float(low - Q(1, 2)):.12f}, {float(high - Q(1, 2)):.12f}]")
-    print(f"  1/(2I) lies in [{float(d_low):.12f}, {float(d_high):.12f}]")
+          f" [{below(low - Q(1, 2))}, {above(high - Q(1, 2))}]")
+    print(f"  1/(2I) lies in [{below(d_low)}, {above(d_high)}]")
     print("  the published dimension lies in that bracket:",
           d_low <= Q(DIMENSION_ALKAUSKAS) <= d_high)
     implied = 1 / (2 * Q(DIMENSION_ALKAUSKAS))
-    print(f"  I implied by the published dimension: {float(implied):.13f}; inside the bracket:",
-          low <= implied <= high)
+    print(f"  I implied by the published dimension (display): {float(implied):.13f}; inside the"
+          " bracket:", low <= implied <= high)
     printed = Q(EXPECTATION_KS)
     if low >= printed + Q(1, 10**6):
         print(f"  the printed expectation {EXPECTATION_KS}... is excluded: the lower end exceeds"
-              f" 0.571613 by {float(low - printed - Q(1, 10**6)):.2e}")
+              f" 0.571613 by more than {below(low - printed - Q(1, 10**6), 9)}")
     else:
         print(f"  the bracket still meets the printed expectation {EXPECTATION_KS}...:",
               contains(low, high, EXPECTATION_KS))

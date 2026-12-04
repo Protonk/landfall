@@ -1793,6 +1793,10 @@ open Landfall.LastBit
 #check SternBrocot.count_share
 #check SternBrocot.log_share
 #check SternBrocot.log_weight
+#check SternBrocot.fair_weight
+#check SternBrocot.rooted_weight
+#check SternBrocot.log_weight_mass
+#check SternBrocot.three_weights
 #check SternBrocot.farey
 #check SternBrocot.tent
 #check SternBrocot.farey_iterate
@@ -1873,6 +1877,10 @@ open Landfall.LastBit
 #print axioms SternBrocot.count_share
 #print axioms SternBrocot.log_share
 #print axioms SternBrocot.log_weight
+#print axioms SternBrocot.fair_weight
+#print axioms SternBrocot.rooted_weight
+#print axioms SternBrocot.log_weight_mass
+#print axioms SternBrocot.three_weights
 #print axioms SternBrocot.farey
 #print axioms SternBrocot.tent
 #print axioms SternBrocot.farey_iterate

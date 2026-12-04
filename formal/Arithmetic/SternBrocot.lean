@@ -1,5 +1,5 @@
 import Arithmetic.CarryClock
-import Arithmetic.ReadingPair
+import Arithmetic.DepartureMass
 
 /-! Eve's address word read a second way. Each letter keeps the left or the
 right child of a cell whose ends are fractions, cut at the mediant. The same
@@ -347,9 +347,10 @@ theorem value_le_of_left_le {I : Cell} (h : I.Unimodular) (v w : List Bool)
       · have := ih (h.child true) w le
         linarith
 
-/-- The reading built from the pairing. Minkowski defined his question-mark function on
-the unit interval by the rule `EqualChildren`, and `questionMark_unique` shows that this
-is the only monotone reading that obeys it. -/
+/-- The reading built from the pairing. The rule `EqualChildren` sends each Farey sum to
+the midpoint of the two values, which is how the question-mark function is constructed
+(Panti, arXiv:0705.0584, §1; Kesseböhmer and Stratmann, arXiv:0706.0453, Remark 3.2).
+`questionMark_unique` shows that this is the only monotone reading that obeys the rule. -/
 noncomputable def questionMark (x : ℝ) : ℝ :=
   sSup {y : ℝ | ∃ w : List Bool, (cell w).left ≤ x ∧ value w = y}
 
@@ -568,6 +569,56 @@ theorem log_weight (w : List Bool) :
         rw [num]
     _ = 1 + 1 / (((cell w).d : ℝ) * ((cell w).a + (cell w).b)) := by
         field_simp
+
+/-! One word names a dyadic cell and a Stern–Brocot cell. Landfall's two laws for Eve's
+word are read on both. -/
+
+/-- Eve's fair weight of a word is the equal-children weight of its cell. -/
+theorem fair_weight (w : List Bool) :
+    ReleaseMass.fair w = questionMark (cell w).right - questionMark (cell w).left := by
+  rw [cell_arc questionMark_equal_children]
+  rfl
+
+/-- The rooted logarithmic weight of a word is the stipulated rule at the unshifted
+departure, applied to the readings of the two ends of its cell. -/
+theorem rooted_weight (w : List Bool) :
+    ReleaseMass.rooted w =
+      DepartureMass.mass false (questionMark (cell w).left) (questionMark (cell w).right) := by
+  rw [questionMark_left, questionMark_right]
+  simp only [ReleaseMass.rooted, DepartureMass.mass, ReadingPair.mark, SquareCarry.edge, value,
+    Departure.offset, Bool.false_eq_true, ↓reduceIte, sub_zero]
+  congr 2
+  push_cast
+  ring
+
+/-- The same rule applied to the two ends themselves is the weight that the law with
+distribution function `log₂ (1 + x)` gives the cell. -/
+theorem log_weight_mass (w : List Bool) :
+    DepartureMass.mass false (cell w).left (cell w).right =
+      L (1 + 1 / (((cell w).d : ℝ) * ((cell w).a + (cell w).b))) := by
+  have lpos : (0 : ℝ) < 1 + (cell w).left := by linarith [(left_mem w).1]
+  have rpos : (0 : ℝ) < 1 + (cell w).right := by linarith [(right_mem w).1]
+  rw [← log_weight w, ← Real.logb_div rpos.ne' lpos.ne']
+  simp only [DepartureMass.mass, Departure.offset, Bool.false_eq_true, ↓reduceIte, sub_zero]
+
+/-- The word `01` under the three rules. It has fair weight `1/4`. The logarithmic rule
+gives `log₂ (6/5)` to its dyadic cell and `log₂ (9/8)` to its Stern–Brocot cell, whose
+length is `1/6`. -/
+theorem three_weights :
+    ReleaseMass.fair [false, true] = 1 / 4 ∧
+      ReleaseMass.rooted [false, true] = L (6 / 5) ∧
+      DepartureMass.mass false (cell [false, true]).left (cell [false, true]).right = L (9 / 8) ∧
+      (cell [false, true]).right - (cell [false, true]).left = 1 / 6 := by
+  have a : Reader.address [false, true] = 1 := by decide
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · norm_num [ReleaseMass.fair]
+  · simp only [ReleaseMass.rooted, ReadingPair.mark, SquareCarry.edge, a, List.length_cons,
+      List.length_nil]
+    norm_num
+  · rw [log_weight_mass]
+    norm_num [cell, Cell.descend, root, Cell.child]
+  · rw [width]
+    norm_num [cell, Cell.descend, root, Cell.child]
 
 /-! The elementary maps and the count of elementary steps in one accelerated step. -/
 

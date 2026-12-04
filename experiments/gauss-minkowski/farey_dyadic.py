@@ -125,9 +125,8 @@ def stern(m):
     return low
 
 
-def stern_row(n):
-    """[s(m) for 2^n <= m <= 2^(n+1)]: the denominators of the depth-n endpoints, in order."""
-    row = [1, 1]
+def _insert_sums(row, n):
+    """Insert the sum of each pair of neighbours, n times over."""
     for _ in range(n):
         longer = []
         for left, right in zip(row, row[1:]):
@@ -138,10 +137,24 @@ def stern_row(n):
     return row
 
 
+def stern_row(n):
+    """[s(m) for 2^n <= m <= 2^(n+1)]: the denominators of the depth-n endpoints, in order."""
+    return _insert_sums([1, 1], n)
+
+
+def stern_prefix(n):
+    """[s(i) for 0 <= i <= 2^n]: the numerators of the depth-n endpoints, in order."""
+    return _insert_sums([0, 1], n)
+
+
 def stern_stream(n):
     """Yield s(2^n), ..., s(2^(n+1)) keeping two consecutive values and a counter.
 
-    Uses s(m+2) = s(m) + s(m+1) - 2 (s(m) mod s(m+1)), checked against `stern` in the tests.
+    Uses s(m+2) = s(m) + s(m+1) - 2 (s(m) mod s(m+1)) for m >= 0. Proof by induction on m,
+    with p = s(k), q = s(k+1), r = s(k+2). For m = 2k the three values are p, p+q, q and
+    p mod (p+q) = p. For m = 2k+1 they are p+q, q, q+r, and the claim at k < m gives
+    r = p + q - 2 (p mod q), which is the claim at m because (p+q) mod q = p mod q.
+    The tests compare the stream with the rows built by inserting sums.
     """
     previous, current = stern(2**n - 1), 1
     for _ in range(2**n + 1):

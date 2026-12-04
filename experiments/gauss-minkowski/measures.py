@@ -140,17 +140,22 @@ def haar_preimage_ratio(low, high):
     return ((high + 1) / (low + 1)) * ((1 + 1 / low) / (1 + 1 / high))
 
 
-def return_to_binade(y):
-    """Follow the Farey map from x = 1/(1+y) until it is next in (1/2, 1].
-    Returns (steps taken, mantissa of the reciprocal at the return)."""
+def return_to_binade(y, binade="[1,2)"):
+    """Follow the Farey map from x = 1/(1+y) until its reciprocal is next in the binade.
+    Returns (steps taken, mantissa of the reciprocal at the return).
+
+    The binade [1, 2) is Landfall's. The other half-open choice (1, 2] differs only when
+    the orbit meets 1/2, and there it changes the count and the mantissa. An orbit that
+    reaches 0 first never returns, and the result is (None, 0)."""
     y = Q(y)
-    if not 0 < y < 1:
-        raise ValueError("expected a mantissa strictly between 0 and 1")
+    inside = {"[1,2)": lambda x: Q(1, 2) < x <= 1, "(1,2]": lambda x: Q(1, 2) <= x < 1}[binade]
+    if not 0 < y <= 1 or not inside(1 / (1 + y)):
+        raise ValueError("expected a mantissa of the chosen binade")
     x = farey(1 / (1 + y))
     steps = 1
-    while not Q(1, 2) < x <= 1:
+    while not inside(x):
         if x == 0:
-            raise ValueError("the orbit reached 0 before returning")
+            return None, Q(0)
         x = farey(x)
         steps += 1
     return steps, 1 / x - 1

@@ -20,17 +20,17 @@ from clocks import (accelerated_orbit, completions_with_digit, doubling, dyadic_
 from farey_dyadic import (START, address, binade_endpoints, blocks, cell, cell_from_blocks,
                           cf_floor, cf_long, cf_value, complement, endpoint_from_stern, forward,
                           itinerary, minkowski, minkowski_from, native_point, one_padded_digits,
-                          orientation, stern, stern_row, stern_stream, word_from_blocks, words,
-                          zero_padded_digits)
+                          orientation, stern, stern_prefix, stern_row, stern_stream,
+                          word_from_blocks, words, zero_padded_digits)
 from measures import (branch_stretch, compare_log2, compare_power, compare_share, digits_cell,
                       equal_children, farey_reciprocal, first_digit_cell, floor_mass,
                       floor_reading, gauss_index, gauss_preimage_ratio, gauss_ratio,
                       haar_preimage_ratio, length, length_stride, log2_cell, log2_ceiling_cell,
                       log2_floor, mean_ticks, minkowski_branch, minkowski_preimage_mass,
                       orbit_factors, partition_distance, return_to_binade, shared_log_digits)
-from stieltjes import (DIMENSION_ALKAUSKAS, bracket, dimension_bracket, exact_certificate,
-                       lower_product_from_cells, lower_product_from_rows, row_product,
-                       streaming_certificate, verify_exact)
+from stieltjes import (DIMENSION_ALKAUSKAS, above, below, bracket, check_rows,
+                       dimension_bracket, exact_certificate, lower_product_from_cells,
+                       lower_product_from_rows, row_product, streaming_certificate, verify_exact)
 
 
 def all_words(deepest):
@@ -492,6 +492,14 @@ class Measures(unittest.TestCase):
         for y in samples:
             digit, image = gauss_floor(y)
             self.assertEqual(return_to_binade(y), (digit, image))
+        # The half-open choice of the binade is the endpoint convention of the accelerated
+        # map: [1, 2) gives the fractional-part map and (1, 2] gives the source's.
+        for y in samples + [Q(1)]:
+            self.assertEqual(return_to_binade(y, "(1,2]"), gauss_source(y))
+        self.assertEqual((return_to_binade(Q(1, 3)), return_to_binade(Q(1, 3), "(1,2]")),
+                         ((3, 0), (2, 1)))
+        differing = [y for y in samples if return_to_binade(y) != return_to_binade(y, "(1,2]")]
+        self.assertEqual(differing, [y for y in samples if y.numerator == 1])
 
     def test_length_clock_is_a_sum_of_binade_readings(self):
         # On one branch, an image length is the length times the binade coordinates of the
@@ -599,6 +607,15 @@ class Integration(unittest.TestCase):
             self.assertEqual(from_cells, lower_product_from_rows(n))
             self.assertEqual(2 * from_cells**2 * row_product(n)**2, row_product(n + 1))
 
+    def test_rows_meet_what_the_certificates_assume(self):
+        for n in range(0, 15):
+            self.assertEqual(check_rows(n), 6 * 2**n + 5)
+        # The numerators and denominators of the depth-n endpoints are the two Stern rows.
+        for n in range(0, 11):
+            cells = [cell(word) for word in words(n)]
+            self.assertEqual([c.a for c in cells] + [1], stern_prefix(n))
+            self.assertEqual([c.b for c in cells] + [1], stern_row(n))
+
     def test_exact_certificate_is_two_integer_comparisons(self):
         for n in range(1, 13):
             row, next_row = row_product(n), row_product(n + 1)
@@ -627,6 +644,17 @@ class Integration(unittest.TestCase):
                 cell_index = log2_floor(power.numerator, power.denominator)
                 self.assertLessEqual(stream["sum_low"], Q(cell_index + 1, 2**10))
                 self.assertGreaterEqual(stream["sum_high"], Q(cell_index, 2**10))
+
+    def test_printed_ends_are_rounded_outward(self):
+        for value in (Q(1, 3), Q(2, 3), Q(1198760, 2**21), Q(1198763, 2**21), Q(1, 8), Q(0)):
+            for digits in (1, 3, 12):
+                low, high = Q(below(value, digits)), Q(above(value, digits))
+                self.assertTrue(low <= value <= high)
+                self.assertLessEqual(high - low, Q(1, 10**digits))
+        self.assertEqual((below(Q(1, 8), 3), above(Q(1, 8), 3)), ("0.125", "0.125"))
+        self.assertEqual((below(Q(2, 3), 4), above(Q(2, 3), 4)), ("0.6666", "0.6667"))
+        self.assertEqual((below(Q(1198760, 2**21), 10), above(Q(1198763, 2**21), 10)),
+                         ("0.5716133117", "0.5716147423"))
 
     def test_brackets_share_a_point(self):
         published = 1 / (2 * Q(DIMENSION_ALKAUSKAS))
