@@ -123,4 +123,61 @@ theorem affine_deliveries :
     rw [affine_tie]
     norm_num [Release.EndpointRecord.output]
 
+/-- Measure both individual advances and their total in the original midpoint run. -/
+theorem older_tie_trace :
+    let q₃ := placed 5 short
+    let q₄ := placed 5 (short ++ [true])
+    let q₅ := placed 5 (short ++ [true, true])
+    (q₃, q₄, q₅) = (59/128, 135/256, 279/512) ∧
+      [⌊32*q₃⌋, ⌊32*q₄⌋, ⌊32*q₅⌋] = [14, 16, 17] ∧
+      [q₄-q₃, q₅-q₄, q₅-q₃] = [17/256, 9/512, 43/512] ∧
+      [⌊32*(q₄-q₃)⌋, ⌊32*(q₅-q₄)⌋, ⌊32*(q₅-q₃)⌋] = [2, 0, 2] ∧
+      [ratioIndex (23/22) 5, ratioIndex (47/46) 5, ratioIndex (47/44) 5] = [2, 0, 3] ∧
+      8 * 44^32 < (47 : ℕ)^32 ∧ (47 : ℕ)^32 < 16 * 44^32 := by decide +kernel
+
+/-- Intersect the arrival cell with the displacement cell from each actual tie.
+A window admits an arrival exactly when its lower bound is below its upper bound. -/
+private def window (p : ℕ) (y : ℚ) (ties : List (ℚ × ℚ)) : ℚ × ℚ :=
+  let unit : ℚ := 1 / 2^p
+  let cell := ratioIndex y p * unit
+  ties.foldl (fun (lo, hi) (x, held) =>
+    let fromTie := held + ratioIndex (y / x) p * unit
+    (max lo fromTie, min hi (fromTie + unit))) (cell, cell + unit)
+
+private def midpoint (bounds : ℚ × ℚ) : ℚ := (bounds.1 + bounds.2) / 2
+
+/-- Start with all distinct earlier ties of the original run. Every later
+midpoint below is taken from the intersection against the very marks issued. -/
+theorem retained_windows :
+    let q₃ := placed 5 short
+    let q₄ := placed 5 (short ++ [true])
+    let earlier := [(1, 0), (5/4, placed 5 [false, true]), (11/8, q₃), (23/16, q₄)]
+    let atFive := window 5 (47/32) earlier
+    let q₅ := midpoint atFive
+    let ties := (47/32, q₅) :: earlier
+    let atSix := window 5 (95/64) ties
+    let q₆ := midpoint atSix
+    let atSeven := window 5 (191/128) ((95/64, q₆) :: ties)
+    -- On the other branch a zero keeps the mark. Its repeated tie adds the same constraint.
+    let afterZeroOne := window 5 (189/128) ((47/32, q₅) :: ties)
+    window 5 (47/32) [(23/16, q₄)] = (272/512, 286/512) ∧
+      (q₃ + 3/32, q₃ + 4/32) = (284/512, 300/512) ∧
+      atFive = (284/512, 286/512) ∧ q₅ = 285/512 ∧
+      (q₅-q₄, q₅-q₃) = (15/512, 49/512) ∧
+      [⌊32*q₅⌋, ⌊32*(q₅-q₄)⌋, ⌊32*(q₅-q₃)⌋] = [17, 0, 3] ∧
+      atSix = (9/16, 37/64) ∧ q₆ = 73/128 ∧
+      atSeven = (37/64, 75/128) ∧ midpoint atSeven = 149/256 ∧
+      afterZeroOne = (143/256, 9/16) ∧ midpoint afterZeroOne = 287/512 := by
+  decide +kernel
+
+/-- The repaired run's distinct ties in order of normalized native powers.
+Their placed offsets in cell units leave room between every two successive keys. -/
+theorem repaired_order :
+    let ties : List (ℚ × ℕ × ℚ) := [(1, 0, 0), (5/4, 10, 21/64), (11/8, 14, 59/128),
+      (47/32, 17, 285/512), (23/16, 16, 135/256)]
+    let keys := ties.map fun (x, k, _) => x^32 / 2^k
+    let offsets := ties.map fun (_, k, q) => 32*q - k
+    (keys ++ [2]).Pairwise (· < ·) ∧ offsets = [0, 1/2, 3/4, 13/16, 7/8] := by
+  decide +kernel
+
 end Landfall.RetainedReading

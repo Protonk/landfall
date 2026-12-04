@@ -13,7 +13,9 @@ Leave the question here with the observation that prompted it and what an answer
 
 **Provisional owner answer.** Dido keeps the `0` about $11/8$. Alice’s fresh reply counts for a new point. A continuation promise has to be issued separately, and at `011` the uniform answer is `?`. Scoring the old digit against a later point would change the subject. An issued piece keeps its identity when a new point answer is computed. [Exact play and boundary control](POINT-VS-CONTINUATION.md)
 
-**Does catching Eve use the displacement measured from that very mark, and what move applies it to the marker?** In the proposed five-bit test on `01100`, tying $14/32$ makes the correct arrival cell unreachable by any update in the correct displacement cell. Tying the interior mark $59/128$ on the actual prefix permits a $5/256$ update satisfying both reports. This settles the numerical extension for the displayed play. Identifying an operation on the marker would determine whether that extension can serve a scored encounter. [The two measurements](EXTENDING-THE-READING.md#measure-from-the-mark-dido-tied)
+At `01100`, tying $14/32$ makes the correct arrival cell unreachable by an update in the correct displacement cell. Tying $59/128$ permits a $5/256$ update satisfying both reports. The owner asked to pursue the numerical lifetime of a tie before choosing a physical operation on the marker. [The two measurements](EXTENDING-THE-READING.md#measure-from-the-mark-dido-tied)
+
+**May Dido use any identified mark she retained on this run for a later measurement at the announced precision?** The proposed use measures the total of actual advances since that tie. At `01111` the two individual advances pass, while their total from `011` misses a carry. An alternative last advance and subsequent moves meet all the retained comparisons. A separately initialized affine reading meets them for every pair. Adopting this use would keep the first identified endpoint available across intervening replies. Applying an advance to a physical marker remains an open question. [Older tie, repair and affine construction](RETAINED-MARKS.md)
 
 ### The midpoint on `01`
 
