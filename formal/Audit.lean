@@ -2474,3 +2474,29 @@ open Landfall.LastBit
 #print axioms CircuitInterface.keepMask
 #print axioms CircuitInterface.keepMask_correct
 #print axioms CircuitInterface.two_position_controls
+
+#check PrefixParity.prefixXor
+#check PrefixParity.empty_mod_eight
+#check PrefixParity.selectors_adjacent
+#check PrefixParity.reflected_bit
+#check PrefixParity.answer_true_prefix
+#check PrefixParity.answer_bit_two
+#check PrefixParity.answer_bits
+#check PrefixParity.queryAtGap
+#check PrefixParity.first_gap_separates
+#check PrefixParity.exists_gap_query
+#check PrefixParity.fixed_handoff_iff
+#check PrefixParity.orientation_three
+
+#print axioms PrefixParity.prefixXor
+#print axioms PrefixParity.empty_mod_eight
+#print axioms PrefixParity.selectors_adjacent
+#print axioms PrefixParity.reflected_bit
+#print axioms PrefixParity.answer_true_prefix
+#print axioms PrefixParity.answer_bit_two
+#print axioms PrefixParity.answer_bits
+#print axioms PrefixParity.queryAtGap
+#print axioms PrefixParity.first_gap_separates
+#print axioms PrefixParity.exists_gap_query
+#print axioms PrefixParity.fixed_handoff_iff
+#print axioms PrefixParity.orientation_three
