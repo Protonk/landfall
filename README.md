@@ -10,7 +10,7 @@ The chase asks whether the computations that let Alice catch Eve could force the
 
 At an announced precision, Dido can use an older numerical mark. Alice issues an advance, Dido adds it to the mark held, and only then does Dido choose an identified earlier mark she retained on the same run. An affine logarithm of a powered input gives the correct word for every such difference despite a nonzero placement error. [Measuring from retained marks](RETAINED-MARKS.md)
 
-A later digit can also test the orientation of a retained piece. On the carry walks by $4/3$ and $3/2$, the completed digit lists at tick three are $(2)$ and $(1,1)$. Both give the exact value $1/2$. When each receiver gets the next **digit** 2, the two answers are $3/8$ and $5/8$. The signed affine action of the earlier digits lets the receiver compute the answer for any suffix. [Common-suffix encounter](CHANGE-EVALUATION.md#which-pieces-compose)
+A later digit can also test the orientation of a retained piece. On the carry walks by $4/3$ and $3/2$, the completed digit lists at tick three are $(2)$ and $(1,1)$. Both give the exact value $1/2$. When each receiver gets the next **digit** 2, the two answers are $3/8$ and $5/8$. The signed affine action of the earlier digits lets the receiver compute the answer for any suffix. For heads of digit sum $S$, let the receiver stop or append 2 and report one bit. When both choices arrive after handoff, the smallest sufficient record has $S-1$ bits. [Common-suffix encounter](CHANGE-EVALUATION.md#which-pieces-compose) · [Boolean task and circuit models](CIRCUIT-INTERFACE.md)
 
 At a known root, a ticket carries a run identifier and the verdict on whether the child choices at depths one and six agree. Matching the tickets and their weights preserves the event’s probability through the turn. Reporting each bit separately admits probabilities one and zero. [The ticket](formal/Arithmetic/TurnedMarks.lean#L52)
 
@@ -84,6 +84,12 @@ The optimal-recovery contribution brings the inventory to **1131 paired declarat
 lake env lean -DwarningAsError=true --run ../experiments/optimal-recovery/Handoff.lean
 python3 -B ../experiments/optimal-recovery/sweep.py
 python3 -B ../experiments/optimal-recovery/tail_and_value.py
+```
+
+The circuit interface brings the inventory to **1151 paired declarations and 72 project modules**. After the build, compare every encoded query for $1\le S\le8$ across Lean, the gate netlist and the exact digit-sum evaluator. Run from `formal/`. [Verification](AUDIT-HANDOFF.md#one-bit-after-a-completed-head) · [Circuit construction and costs](CIRCUIT-INTERFACE.md#two-access-rules)
+
+```sh
+python3 -B ../experiments/circuit-interface/circuit.py
 ```
 
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
