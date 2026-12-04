@@ -73,6 +73,7 @@ The optimal-recovery experiment brings the inventory to **899 paired declaration
 ```sh
 lake env lean -DwarningAsError=true --run ../experiments/optimal-recovery/Handoff.lean
 python3 -B ../experiments/optimal-recovery/sweep.py
+python3 -B ../experiments/optimal-recovery/tail_and_value.py
 ```
 
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
