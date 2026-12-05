@@ -2,6 +2,8 @@
 
 The three owner questions now have concrete trials. An inexact affine-power mark recovers the native coordinate, and the tick restores the entire tape. One earlier piece hits infinitely many pairs of deadlines on a nonexponential history. Even the complete record of whole-tick marks can leave the time of crossing a retained peg undetermined. The decision for our next discussion is which later request the chase itself gives Eve. [Witnesses and separating tests](CHASE-WITNESSES.md) · [Questions for the owner](OPEN-QUESTIONS.md)
 
+Two trials bear on that discussion. A stopwatch scheduled for two known candidate heads can recover their orientation. At digit sum six, one head already receives its next digit at tick 19 and another first closes at tick 21. Who could schedule the handoff with only the information available before play? Conversely, Dido can keep the very first measured piece forever and still accept a nonexponential history if every gate restarts the copy count. Which encounter leaves the old count binding at the next gate? These trials put the proposed clock and the obligation to remember under the same demand to identify a legal move. [Incompatible handoff windows](audits/HANDOFF-CLOCK-COMPARISON.md#when-can-the-handoff-be-scheduled) · [Keeping count from the root](CHASE-WITNESSES.md#keeping-count-from-the-root) · [A standing demand at a halving](SILENT-MOVES.md#a-standing-demand-that-can-actually-fail)
+
 <a id="does-catching-eve-require-a-probability-on-complete-tilings"></a>
 
 ## Does successful legal play produce one law invariant under translation and the turn?

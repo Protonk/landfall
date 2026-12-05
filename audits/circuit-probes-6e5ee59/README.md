@@ -6,7 +6,7 @@ These files questioned `circuit-complexity-handoff` at `6e5ee59`. They are outsi
 
 | File | What it checks | Support |
 | --- | --- | --- |
-| `clock_comparison.py` | Six exact walks, six observations of time on two heads with one empty reading, and two sweeps of the paired-head timing | Exact arithmetic on main’s receiver. It compares its readings with the words Lean’s `answer` prints. |
+| `clock_comparison.py` | Six timing observations on pairs with one empty reading, the carry on the move issuing digit 2, and the window for a scheduled handoff | Exact walks on main’s receiver through $S=8$, checked against Lean’s answer words. Enumeration of continuants through $S=18$. |
 | `ClockControls.lean` | The heads and readings of those walks at digit sums two and three | Lean, by `decide` |
 | `Probe.lean` | Four record-width statements and one statement about a common future, listed below | Lean, standard axioms |
 | `probes.py` | Pattern counts for the four questions of the review and four further ones. The oracle is Lean’s words for $S\le8$, checked against the exact digit evaluator. | Enumeration |
@@ -61,7 +61,9 @@ Q10: 4096 heads of every digit sum 0..12: the digit-2 reading alone is injective
 
 ```text
 Lean's answer words agree with K0 and K1 on all 6 plays listed above
-exact walks: 30 heads with digit sum 2..5 close at q + r and get their digit 2 at 3q + r; in all 15 pairs with one empty reading the waits agree, and the ticks agree only at S = 2
+exact walks: 254 heads with digit sum 2..8 close at q + r and get their digit 2 at 3q + r; in all 127 pairs with one empty reading the waits agree, and the ticks agree only at S = 2
+On all 254 heads the issuing carry gives bit 2. The old word and that flag recover Lean's entire digit-2 word.
+S=6: (6,) receives digit 2 at 19, before (1, 1, 1, 1, 1, 1) closes at 21. No handoff tick serves both.
 continuants: 131071 pairs with one empty reading, digit sums 2..18; mirror heads share both denominators
        0 pairs separated: no observation of time
   131070 pairs separated: root clock; the digit report carries its tick
@@ -106,3 +108,4 @@ The report of 2026-12-04 inferred from the cell count that $S-1$ never exceeds a
 - `ticks.py` labels the two counts of heads “closed by tick” where it said “admissible by tick”, adds the column of heads sharing a wait, and adds `receiver_states`.
 - `Probe.lean` gains `same_future` and its axiom report, and a header with the command.
 - `clock_comparison.py`, `ClockControls.lean` and this file are new.
+- On integration into main, the clock comparison also checks the issuing carry against Lean’s digit-2 word for all heads with $2\le S\le8$. Two exact walks at $S=6$ demonstrate that choosing one handoff tick for every head of a given sum can fail. [Timing audit](../HANDOFF-CLOCK-COMPARISON.md#when-can-the-handoff-be-scheduled)

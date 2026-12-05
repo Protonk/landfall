@@ -9,8 +9,8 @@ on leaving (carry_clock.walk_ticks). Alice is the carry-only receiver: one carry
 tick and the elapsed tick (carry_bracket.digit_arrivals). A head of public digit sum S
 closes on the tick its S-th rate letter arrives. Alice then holds the scaled empty
 reading K0 = 2^(S+1) H_D(0). Dido holds S and K0, is told that the next digit is 2, and
-owes bit 2 of K1 = 2^(S+1) H_D(1/2). She sees no carry and no rate letter. The
-comparison changes only the observation of time that reaches her.
+owes bit 2 of K1 = 2^(S+1) H_D(1/2). The six timing trials hide all carries. A separate
+trial sends the carry that accompanied the issuing of the next digit.
 """
 
 import itertools
@@ -180,7 +180,7 @@ def closures_through(multiplier, ticks):
 
 
 def schedule(ticks):
-    """A common handoff tick with both heads complete, and a common inspection tick."""
+    """Choose the handoff and inspection ticks for the specified pair of heads."""
     h = max(close for close, _ in ticks)
     n = max(digit for _, digit in ticks)
     assert all(close <= h < digit <= n for close, digit in ticks)
@@ -207,7 +207,7 @@ def compare(title, first, second):
               f" closures {' '.join(f'{d}@{t}' for t, d in p.closures)}")
         print(f"    head {p.head} closes at tick {p.close_tick}; digit 2 closes at tick"
               f" {p.digit_tick}; wait {p.digit_tick - p.close_tick}; K1 = {p.k1};"
-              f" bit 2 owed = {p.owed}")
+              f" bit 2 owed = {p.owed}, carry on the digit report = {p.carries[-1]}")
     for name, observe in OBSERVATIONS:
         packets = [observe(p.close_tick, p.digit_tick, h, n) for p in (first, second)]
         verdict = ("packets differ: both plays answered" if packets[0] != packets[1]
@@ -225,8 +225,8 @@ def check_lean(words, plays):
     print(f"Lean's answer words agree with K0 and K1 on all {len(plays)} plays listed above")
 
 
-def exact_walks(limit):
-    """Every head with digit sum 2..limit on its simplest exact walk."""
+def exact_walks(limit, words):
+    """Check the closure ticks and use the issuing carry to recover Lean's digit-2 word."""
     checked = pairs = 0
     for s in range(2, limit + 1):
         for head in heads(s):
@@ -235,6 +235,11 @@ def exact_walks(limit):
             assert p.head == head
             assert (p.close_tick, p.digit_tick) == (q + r, 3 * q + r)
             assert p.owed == (len(head) + 1) % 2     # 1 exactly for an even number of digits
+            # The last multiplication issued the digit. Dido receives its flag on that report.
+            issuing_carry = p.carries[-1]
+            expected_word = words[(s, mask_of(head), 1)]
+            assert issuing_carry == ((expected_word >> 2) & 1)
+            assert p.k0 + (1 if issuing_carry else -1) == expected_word == p.k1
             checked += 1
             if head < alias(head):
                 other = play(simplest_multiplier(alias(head)), s)
@@ -246,6 +251,8 @@ def exact_walks(limit):
     print(f"exact walks: {checked} heads with digit sum 2..{limit} close at q + r and get"
           f" their digit 2 at 3q + r; in all {pairs} pairs with one empty reading the waits"
           f" agree, and the ticks agree only at S = 2")
+    print(f"On all {checked} heads the issuing carry gives bit 2. The old word"
+          " and that flag recover Lean's entire digit-2 word.")
 
 
 def all_lengths(limit):
@@ -281,6 +288,17 @@ def all_lengths(limit):
         print(f"  {count:6} pairs separated: {name}")
 
 
+def check_six_position_schedule():
+    """Both heads have S=6. A handoff must fall at or after closure and before the next digit."""
+    early = play(Q(29, 26), 6)
+    late = play(Q(112, 73), 6)
+    assert (early.head, early.k0, early.close_tick, early.digit_tick) == ((6,), 4, 7, 19)
+    assert (late.head, late.k0, late.close_tick, late.digit_tick) == ((1,) * 6, 84, 21, 47)
+    assert early.digit_tick < late.close_tick
+    print(f"S=6: {early.head} receives digit 2 at {early.digit_tick}, before"
+          f" {late.head} closes at {late.close_tick}. No handoff tick serves both.")
+
+
 def main():
     three = [play(Q(11, 9), 3), play(Q(22, 17), 3)]
     two = [play(Q(4, 3), 2), play(Q(3, 2), 2)]
@@ -306,8 +324,10 @@ def main():
         print(f"  multiplier {str(p.multiplier):6} head {str(p.head):10} K0 {p.k0:2}  K1 {p.k1:2}"
               f"  closes at {p.close_tick}  digit 2 at {p.digit_tick}")
     print()
-    check_lean(lean_words(), three + two + mirrors)
-    exact_walks(5)
+    words = lean_words()
+    check_lean(words, three + two + mirrors)
+    exact_walks(8, words)
+    check_six_position_schedule()
     all_lengths(18)
 
 
