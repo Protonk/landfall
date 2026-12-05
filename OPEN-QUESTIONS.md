@@ -10,6 +10,8 @@ Forgetting is safe if the surviving record answers every legal later request. On
 
 On `01`, doubling the issued piece reads `100`. Doubling its corrected replacement reads `101`. Which piece Eve can name determines what Dido must keep. [The two measured sums](experiments/benford-extract/REFINEMENT.md#which-later-observations-are-certified)
 
+On the $3/2$ walk, may Eve leave a demand for each of the next $L$ multiplications to pay that same piece, and who must honor the remaining calls after a handoff? This is the first permission the schedule game needs. At $27/16$ a silent multiplication gives Dido no new mark. The next halving settles the two-move count. If the order can survive, what would witness that middle reading and bind Alice to the same installation through refinement? [The demand at tick 2](CONSECUTIVE-COPY-TESTS.md#carrying-the-demand-through-the-chase) · [Changing the installation](#may-alice-change-the-installation-that-earned-a-pass-before-eves-next-move)
+
 ## Does the history of a successful chase force the exponential curve?
 
 On the $3/2$ walk one nonexponential installation hits both targets after every double halving when Dido starts counting copies of the first piece afresh at each gate. Passing the copy test from the root at arbitrarily late deadlines forces the piece’s rate to $\log_2(3/2)$. Requiring equality at every tick then forces $x(t)=2^t$ at every arrival, with $t$ the committed reading in turns. [Successful history](CHASE-WITNESSES.md#two-catches-after-two-halvings) · [What the unbroken count forces](CHASE-WITNESSES.md#keeping-count-from-the-root)

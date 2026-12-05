@@ -2552,3 +2552,31 @@ open Landfall.LastBit
 #print axioms ExposureDeadline.figure_gap
 #print axioms ExposureDeadline.figure_deadline
 #print axioms ExposureDeadline.passing_tick_le
+
+#check CarryClock.orbit_phase
+#check CarryClock.dense_multiples
+#check ChaseWitnesses.interval_drift
+#check ChaseWitnesses.long_windows_force_rate
+#check ChaseWitnesses.committed_arrivals
+#check ConsecutiveCopies.firstPiece
+#check ConsecutiveCopies.lifted
+#check ConsecutiveCopies.uniform_rotation_visit
+#check ConsecutiveCopies.long_runs_force_reading
+#check ConsecutiveCopies.bend
+#check ConsecutiveCopies.rival
+#check ConsecutiveCopies.three_arrivals
+#check ConsecutiveCopies.halving_endpoint_counterexample
+
+#print axioms CarryClock.orbit_phase
+#print axioms CarryClock.dense_multiples
+#print axioms ChaseWitnesses.interval_drift
+#print axioms ChaseWitnesses.long_windows_force_rate
+#print axioms ChaseWitnesses.committed_arrivals
+#print axioms ConsecutiveCopies.firstPiece
+#print axioms ConsecutiveCopies.lifted
+#print axioms ConsecutiveCopies.uniform_rotation_visit
+#print axioms ConsecutiveCopies.long_runs_force_reading
+#print axioms ConsecutiveCopies.bend
+#print axioms ConsecutiveCopies.rival
+#print axioms ConsecutiveCopies.three_arrivals
+#print axioms ConsecutiveCopies.halving_endpoint_counterexample
