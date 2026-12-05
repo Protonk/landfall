@@ -40,11 +40,16 @@ def main : IO Unit := do
   let active : Handoff String := ⟨"opening", "GHH closing", bookmark s⟩
   requireTrue (active == saved && active.winner.isNone) "handoff record mismatch"
   IO.println s!"  Handoff ({active.first}, {active.second}): {showPair active}"
+  let p := saved.calculation
+  let afterTag := { p with opening := p.opening.hear .H }
+  let ceiling := |p.b - 1| * afterTag.opening.hi
+  requireTrue (decide (ceiling = 52/729 ∧ p.logSpan.lo = 19/256 ∧ ceiling < p.logSpan.lo ∧
+    afterTag.verdict = .first)) "the fourth tag and the saved log cell must suffice"
+  IO.println s!"  Report 4 (H) with the saved log cell gives native span < {ceiling} < {p.logSpan.lo}, so {saved.first} wins."
   let resumed := saved.hear .H
   requireTrue (resumed == active.hear .H && resumed.winner == some "opening") "resumed answer mismatch"
   IO.println s!"  H after handoff: {showPair resumed}"
-  let ceiling := |resumed.calculation.b - 1| * resumed.calculation.opening.hi
-  requireTrue (decide (ceiling = 52/729 ∧ ceiling < 1/14 ∧ 2 * 243^14 < (256 : ℕ)^14))
+  requireTrue (decide (ceiling < 1/14 ∧ 2 * 243^14 < (256 : ℕ)^14))
     "fourth-report certificate failed"
   IO.println "  x-bx < 52/729 < 1/14 < log2(256/243), since 2*243^14 < 256^14."
   IO.println "Verifier only. Coordinates on the rooted walk:"

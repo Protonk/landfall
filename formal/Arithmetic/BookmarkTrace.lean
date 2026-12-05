@@ -62,4 +62,17 @@ theorem opposite_histories :
     have compare := cut.trans ((Rat.cast_lt (K := ℝ)).mpr affine)
     linarith
 
+/-- At report four, H decides the pair with the eight-bit log cell saved at handoff. -/
+theorem fourth_report_with_saved_log :
+    let p := saved.calculation
+    let next := { p with opening := p.opening.hear .H }
+    |p.b - 1| * next.opening.hi = 52 / 729 ∧
+      (52 / 729 : ℚ) < p.logSpan.lo ∧ p.logSpan.lo = 19 / 256 ∧
+      (p.logSpan.lo : ℝ) ≤ Real.logb 2 (orderedRatio p.b : ℝ) ∧ next.verdict = .first := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, ?_, by decide +kernel⟩
+  let r := orderedRatio saved.calculation.b
+  have cell : saved.calculation.logSpan = logCell r 8 := by decide +kernel
+  rw [cell]
+  exact (logCell_spec (r := r) ⟨by decide +kernel, by decide +kernel⟩ 8).2.1
+
 end Landfall.BookmarkTrace

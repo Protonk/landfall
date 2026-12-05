@@ -2890,3 +2890,6 @@ open Landfall.LastBit
 #print axioms BookmarkTrace.fourth_certificate
 #print axioms BookmarkTrace.publicPrefix
 #print axioms BookmarkTrace.opposite_histories
+
+#check BookmarkTrace.fourth_report_with_saved_log
+#print axioms BookmarkTrace.fourth_report_with_saved_log
