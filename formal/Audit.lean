@@ -2580,3 +2580,91 @@ open Landfall.LastBit
 #print axioms ConsecutiveCopies.rival
 #print axioms ConsecutiveCopies.three_arrivals
 #print axioms ConsecutiveCopies.halving_endpoint_counterexample
+
+#check ConsecutiveCopies.lifted_succ
+#check ConsecutiveCopies.log_lifted
+#check MovePassage.copies
+#check MovePassage.mem_copies
+#check MovePassage.strikes
+#check MovePassage.reached
+#check MovePassage.reached_iff
+#check MovePassage.allReached
+#check MovePassage.allReached_iff
+#check MovePassage.exact_span_iff
+#check MovePassage.forward_lift
+#check MovePassage.oneCopyPeg
+#check MovePassage.moveStrikes
+#check MovePassage.move_reached_iff
+#check MovePassage.ArmedFromEachMark
+#check MovePassage.span_settled_iff
+#check MovePassage.Tag
+#check MovePassage.Tag.moves
+#check MovePassage.HalvingGap
+#check MovePassage.ReturnRecord
+#check MovePassage.ReturnRecord.SpanExact
+#check MovePassage.ReturnRecord.Settles
+#check MovePassage.returnRecord
+#check MovePassage.return_span_iff
+#check MovePassage.return_settled_iff
+#check MovePassage.each_move_of_exact_H
+#check MovePassage.SettledReturn
+#check MovePassage.exact_of_settled_return
+#check MovePassage.settled_blocks_force_reading
+#check SilentPassage.upperBend
+#check SilentPassage.upperReading
+#check SilentPassage.upper_agrees
+#check SilentPassage.upper_installed
+#check SilentPassage.middle_inputs
+#check SilentPassage.actual_returns
+#check SilentPassage.twoCopyPeg
+#check SilentPassage.finish_at_two_copy_peg
+#check SilentPassage.same_span_passages
+#check SilentPassage.common_return
+#check SilentPassage.middle_pegs
+#check SilentPassage.witnessRow
+#check SilentPassage.three_rows
+#check SilentPassage.no_return_decoder
+
+#print axioms ConsecutiveCopies.lifted_succ
+#print axioms ConsecutiveCopies.log_lifted
+#print axioms MovePassage.copies
+#print axioms MovePassage.mem_copies
+#print axioms MovePassage.strikes
+#print axioms MovePassage.reached
+#print axioms MovePassage.reached_iff
+#print axioms MovePassage.allReached
+#print axioms MovePassage.allReached_iff
+#print axioms MovePassage.exact_span_iff
+#print axioms MovePassage.forward_lift
+#print axioms MovePassage.oneCopyPeg
+#print axioms MovePassage.moveStrikes
+#print axioms MovePassage.move_reached_iff
+#print axioms MovePassage.ArmedFromEachMark
+#print axioms MovePassage.span_settled_iff
+#print axioms MovePassage.Tag
+#print axioms MovePassage.Tag.moves
+#print axioms MovePassage.HalvingGap
+#print axioms MovePassage.ReturnRecord
+#print axioms MovePassage.ReturnRecord.SpanExact
+#print axioms MovePassage.ReturnRecord.Settles
+#print axioms MovePassage.returnRecord
+#print axioms MovePassage.return_span_iff
+#print axioms MovePassage.return_settled_iff
+#print axioms MovePassage.each_move_of_exact_H
+#print axioms MovePassage.SettledReturn
+#print axioms MovePassage.exact_of_settled_return
+#print axioms MovePassage.settled_blocks_force_reading
+#print axioms SilentPassage.upperBend
+#print axioms SilentPassage.upperReading
+#print axioms SilentPassage.upper_agrees
+#print axioms SilentPassage.upper_installed
+#print axioms SilentPassage.middle_inputs
+#print axioms SilentPassage.actual_returns
+#print axioms SilentPassage.twoCopyPeg
+#print axioms SilentPassage.finish_at_two_copy_peg
+#print axioms SilentPassage.same_span_passages
+#print axioms SilentPassage.common_return
+#print axioms SilentPassage.middle_pegs
+#print axioms SilentPassage.witnessRow
+#print axioms SilentPassage.three_rows
+#print axioms SilentPassage.no_return_decoder

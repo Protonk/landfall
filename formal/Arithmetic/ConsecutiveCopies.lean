@@ -60,12 +60,12 @@ private theorem sample_intervals {δ : ℝ} (pos : 0 < δ) :
     (by simpa using log_mem (orbit_mem factor_mem (i + j)))).mp phase
   exact ⟨j, hj, by rw [← same]; constructor <;> linarith [hw.1, hw.2]⟩
 
-private theorem lifted_succ (f : ℝ → ℝ) (n : ℕ) :
+theorem lifted_succ (f : ℝ → ℝ) (n : ℕ) :
     lifted f (n + 1) = lifted f n + stride f m (X n) := by
   rw [lifted, lifted, stride, orbit_succ, turns_succ, Nat.cast_add]
   ring
 
-private theorem log_lifted (n : ℕ) : lifted lg n = n * lg m := by
+theorem log_lifted (n : ℕ) : lifted lg n = n * lg m := by
   rw [lifted, log_orbit factor_mem]
   ring
 
