@@ -2726,3 +2726,170 @@ open Landfall.LastBit
 
 #print axioms DenseReturns.settled_returns_force_reading
 #print axioms DenseReturns.settled_openings_force_reading
+
+#check RotationVisits.uniform_rotation_visit
+#check CheckSchedules.HasRun
+#check CheckSchedules.open_dense_hasRun
+#check CheckSchedules.recognizes_of_long_runs
+#check CheckSchedules.recognizing_residual
+#check HalvingVisits.spaced_openings_dense
+#check DenseReturns.alternate_calls_force_reading
+#check FreshWindows.FitsFresh
+#check FreshWindows.fitsFresh_iff_cell
+
+#print axioms RotationVisits.uniform_rotation_visit
+#print axioms CheckSchedules.HasRun
+#print axioms CheckSchedules.open_dense_hasRun
+#print axioms CheckSchedules.recognizes_of_long_runs
+#print axioms CheckSchedules.recognizing_residual
+#print axioms HalvingVisits.spaced_openings_dense
+#print axioms DenseReturns.alternate_calls_force_reading
+#print axioms FreshWindows.FitsFresh
+#print axioms FreshWindows.fitsFresh_iff_cell
+
+#check DependentControl.existsUnique_multiplier
+#check DependentControl.multiplier
+#check DependentControl.multiplier_spec
+#check DependentControl.stride_irrational
+#check DependentControl.relation
+#check DependentControl.polynomial_relation
+#check DependentControl.recognizes_iff_dense
+#check DependentControl.no_carry_predictor
+#check DependentControl.multiplier_bounds
+#check DayComparison.advance_difference
+#check DayComparison.compare_displacement_word
+#check DayComparison.carryAndAdvance
+#check DayComparison.four_bit_stride
+#check DayComparison.two_move_witness
+#check DayComparison.no_carry_advance_judge
+#check DayComparison.return_comparison
+#check DayComparison.silent_decrease_of_HG
+#check DayComparison.retained_decrease
+#check DayComparison.peak
+#check DayComparison.bracket_peak
+#check DayComparison.strict_maximum
+#check DayComparison.exp_half_stride
+
+#print axioms DependentControl.existsUnique_multiplier
+#print axioms DependentControl.multiplier
+#print axioms DependentControl.multiplier_spec
+#print axioms DependentControl.stride_irrational
+#print axioms DependentControl.relation
+#print axioms DependentControl.polynomial_relation
+#print axioms DependentControl.recognizes_iff_dense
+#print axioms DependentControl.no_carry_predictor
+#print axioms DependentControl.multiplier_bounds
+#print axioms DayComparison.advance_difference
+#print axioms DayComparison.compare_displacement_word
+#print axioms DayComparison.carryAndAdvance
+#print axioms DayComparison.four_bit_stride
+#print axioms DayComparison.two_move_witness
+#print axioms DayComparison.no_carry_advance_judge
+#print axioms DayComparison.return_comparison
+#print axioms DayComparison.silent_decrease_of_HG
+#print axioms DayComparison.retained_decrease
+#print axioms DayComparison.peak
+#print axioms DayComparison.bracket_peak
+#print axioms DayComparison.strict_maximum
+#print axioms DayComparison.exp_half_stride
+
+#check BookmarkReceiver.factor
+#check BookmarkReceiver.Opening
+#check BookmarkReceiver.start
+#check BookmarkReceiver.Opening.hear
+#check BookmarkReceiver.orderedRatio
+#check BookmarkReceiver.Cell
+#check BookmarkReceiver.above
+#check BookmarkReceiver.Cell.bisect
+#check BookmarkReceiver.logCell
+#check BookmarkReceiver.Pair
+#check BookmarkReceiver.bookmark
+#check BookmarkReceiver.Pair.hear
+#check BookmarkReceiver.Verdict
+#check BookmarkReceiver.Pair.verdict
+#check BookmarkReceiver.Handoff
+#check BookmarkReceiver.Handoff.hear
+#check BookmarkReceiver.Handoff.winner
+#check BookmarkReceiver.Pair.undecided_iff
+#check BookmarkReceiver.above_iff
+#check BookmarkReceiver.logCell_spec
+#check BookmarkReceiver.signed_difference
+#check HalvingBookmarks.rootAt
+#check HalvingBookmarks.rootAt_cast
+#check HalvingBookmarks.Halves
+#check HalvingBookmarks.report
+#check HalvingBookmarks.report_of_gap
+#check HalvingBookmarks.moveAt
+#check HalvingBookmarks.endpoint
+#check HalvingBookmarks.public_report
+#check HalvingBookmarks.later_bookmark
+#check HalvingBookmarks.openingAt
+#check HalvingBookmarks.opening_spec
+#check HalvingBookmarks.opening_width_tendsto
+#check HalvingBookmarks.pairAt
+#check HalvingBookmarks.pair_record
+#check HalvingBookmarks.distinct_positions
+#check HalvingBookmarks.bookmarked_ratio
+#check HalvingBookmarks.no_tie
+#check HalvingBookmarks.verdict_sound
+#check HalvingBookmarks.verdict_eventually
+#check HalvingBookmarks.compare_bookmarks
+#check BookmarkTrace.hg_bounds
+#check BookmarkTrace.saved
+#check BookmarkTrace.selectAfterGHH
+#check BookmarkTrace.worked_handoff
+#check BookmarkTrace.fourth_certificate
+#check BookmarkTrace.publicPrefix
+#check BookmarkTrace.opposite_histories
+
+#print axioms BookmarkReceiver.factor
+#print axioms BookmarkReceiver.Opening
+#print axioms BookmarkReceiver.start
+#print axioms BookmarkReceiver.Opening.hear
+#print axioms BookmarkReceiver.orderedRatio
+#print axioms BookmarkReceiver.Cell
+#print axioms BookmarkReceiver.above
+#print axioms BookmarkReceiver.Cell.bisect
+#print axioms BookmarkReceiver.logCell
+#print axioms BookmarkReceiver.Pair
+#print axioms BookmarkReceiver.bookmark
+#print axioms BookmarkReceiver.Pair.hear
+#print axioms BookmarkReceiver.Verdict
+#print axioms BookmarkReceiver.Pair.verdict
+#print axioms BookmarkReceiver.Handoff
+#print axioms BookmarkReceiver.Handoff.hear
+#print axioms BookmarkReceiver.Handoff.winner
+#print axioms BookmarkReceiver.Pair.undecided_iff
+#print axioms BookmarkReceiver.above_iff
+#print axioms BookmarkReceiver.logCell_spec
+#print axioms BookmarkReceiver.signed_difference
+#print axioms HalvingBookmarks.rootAt
+#print axioms HalvingBookmarks.rootAt_cast
+#print axioms HalvingBookmarks.Halves
+#print axioms HalvingBookmarks.report
+#print axioms HalvingBookmarks.report_of_gap
+#print axioms HalvingBookmarks.moveAt
+#print axioms HalvingBookmarks.endpoint
+#print axioms HalvingBookmarks.public_report
+#print axioms HalvingBookmarks.later_bookmark
+#print axioms HalvingBookmarks.openingAt
+#print axioms HalvingBookmarks.opening_spec
+#print axioms HalvingBookmarks.opening_width_tendsto
+#print axioms HalvingBookmarks.pairAt
+#print axioms HalvingBookmarks.pair_record
+#print axioms HalvingBookmarks.distinct_positions
+#print axioms HalvingBookmarks.bookmarked_ratio
+#print axioms HalvingBookmarks.no_tie
+#print axioms HalvingBookmarks.verdict_sound
+#print axioms HalvingBookmarks.verdict_eventually
+#print axioms HalvingBookmarks.compare_bookmarks
+#print axioms BookmarkTrace.hg_bounds
+#print axioms BookmarkTrace.saved
+#print axioms BookmarkTrace.selectAfterGHH
+#print axioms BookmarkTrace.worked_handoff
+#print axioms BookmarkTrace.fourth_certificate
+#print axioms BookmarkTrace.publicPrefix
+#print axioms BookmarkTrace.opposite_histories
+
+#check BookmarkTrace.fourth_report_with_saved_log
+#print axioms BookmarkTrace.fourth_report_with_saved_log

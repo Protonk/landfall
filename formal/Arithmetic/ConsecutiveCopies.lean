@@ -1,4 +1,5 @@
 import Arithmetic.ChaseWindows
+import Arithmetic.RotationVisits
 
 /-! Comparing individual multiplications and comparing only post-halving endpoints
 on the same walk, with the same committed reading and the same first piece. -/
@@ -22,21 +23,8 @@ private theorem factor_mem : m ∈ Set.Ico 1 2 := by constructor <;> norm_num
 /-- A single finite waiting bound works for every starting phase on the circle. -/
 theorem uniform_rotation_visit {θ : ℝ} (irr : Irrational θ) {J : Set Circle₁}
     (opn : IsOpen J) (nonempty : J.Nonempty) :
-    ∃ M : ℕ, ∀ s : Circle₁, ∃ k ≤ M, s + k • (θ : Circle₁) ∈ J := by
-  let U (k : ℕ) := (fun s : Circle₁ => s + k • (θ : Circle₁)) ⁻¹' J
-  have cover : Set.univ ⊆ ⋃ k, U k := by
-    intro s _
-    obtain ⟨z, hz⟩ := nonempty
-    have witness : ((fun t : Circle₁ => s + t) ⁻¹' J).Nonempty :=
-      ⟨z - s, by simpa [Set.mem_preimage, add_comm s] using hz⟩
-    obtain ⟨k, hk⟩ := (dense_multiples irr).exists_mem_open
-      (opn.preimage (continuous_const.add continuous_id)) witness
-    exact Set.mem_iUnion.mpr ⟨k, hk⟩
-  obtain ⟨ks, hks⟩ := isCompact_univ.elim_finite_subcover U
-    (fun _ => opn.preimage (continuous_id.add continuous_const)) cover
-  refine ⟨ks.sup id, fun s => ?_⟩
-  obtain ⟨k, hk, hit⟩ := Set.mem_iUnion₂.mp (hks (Set.mem_univ s))
-  exact ⟨k, Finset.le_sup (f := id) hk, hit⟩
+    ∃ M : ℕ, ∀ s : Circle₁, ∃ k ≤ M, s + k • (θ : Circle₁) ∈ J :=
+  RotationVisits.uniform_rotation_visit irr opn nonempty
 
 /-- Translate the start by minus the left endpoint. The same bound then hits every
 interval of width δ inside the unit cell, from any arrival of the physical walk. -/
