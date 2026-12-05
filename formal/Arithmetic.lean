@@ -70,3 +70,4 @@ import Arithmetic.ContinuationMenu
 import Arithmetic.ExposureDeadline
 import Arithmetic.ConsecutiveCopies
 import Arithmetic.SilentPassage
+import Arithmetic.DenseChecks
