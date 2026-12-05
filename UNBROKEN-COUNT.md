@@ -130,7 +130,7 @@ A count of Eve’s completed multiplications says nothing about a position insid
 
 ## Reproduce
 
-Run from the repository root with Python 3.9 or later, without `-O`. The run takes about four seconds, prints 148 lines and stops at the first failed assertion. The last nine lines, headed `Rungs`, belong to the note on the arithmetic question.
+Run from the repository root with Python 3.9 or later, without `-O`. The run takes about four seconds, prints 148 lines and stops at the first failed assertion. The last ten lines, headed `Rungs`, belong to the note on the arithmetic question.
 
 ```sh
 python3 -B experiments/unbroken-count/rows.py
