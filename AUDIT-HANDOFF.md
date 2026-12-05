@@ -1,5 +1,38 @@
 # Audit handoff
 
+## Dense checks and settled returns on one tree
+
+`main` now contains `passage-at-a-silent-move` at `fc00833` and `recognizing-schedules` at `7c4df56`. Both began at the tip of `consecutive-copy-tests` and appended at the same three places. The import root and the audit keep the passage block first and the dense-check block second, and this handoff keeps both sections with the later one above. In the second merge the dense-check section’s inventory link moved to the block’s new line and its two references to “the previous section” were made explicit. Nothing else in either branch changed in the merges. [First merge](https://github.com/Protonk/landfall/commit/b762f15d8259fe62ee9e47f63b5effd5b185a214) · [Second merge](https://github.com/Protonk/landfall/commit/01c09cce835cf9ffae140d733edafe8d8888a4a1)
+
+`Arithmetic.DenseReturns` adds two theorems where the branches meet, on the walk by $3/2$. A return runs from one halving to the next. The receiver of the passage section holds the original piece, the two halving marks, the G or H report and the one published bit, and calls the return settled when the total is exact and the bit is true. `settled_returns_force_reading` says that a rooted nondecreasing reading is the logarithm when the moves covered by its settled returns start at positions dense in $[1,2)$. `settled_openings_force_reading` reduces that to settled returns that open at positions dense in $[1,3/2)$, because a return that opens below $4/3$ is an H whose second move starts at the silent arrival. No two settled returns need be adjacent, so the covered blocks of `settled_blocks_force_reading` are sufficient and not necessary. The dense-check note, the passage note, the consecutive-copy note and the owner questions were adjusted to say so, and to say that a peg rearmed at a silent closure can stand in for the silent reading. [Maintained proofs](formal/Arithmetic/DenseReturns.lean) · [Two paired additions](formal/Audit.lean#L2724) · [Account](DENSE-CHECKS.md#what-this-changes-in-the-chase) · [Passage note](PASSAGE-AT-A-SILENT-MOVE.md#keeping-a-block-binding) · [Checked sources](https://github.com/Protonk/landfall/commit/51d4c11d395882e37a59d80746a8e97daa456e33)
+
+**Verification.** A fresh clone of `51d4c11` started with no project objects and with private copies of the nine manifest-pinned packages, each clean at its pinned revision, so a cold download was not tested. The cache command reported no files to download and 2,174 already decompressed. The build completed 2,273 jobs with no warning. The audit printed 1,270 signatures and 1,270 axiom reports, each for the inventory entry at the same position. The two new entries each report `propext`, `Classical.choice` and `Quot.sound`. The 381,227-byte audit has SHA-256 `13258530e6024ac9eb485d5c1dfcc7b24c75901155e477f58c242424ef5ada4c`. Its first 369,112 bytes reproduce the passage section’s digest, and its first 356,907 bytes the digest of the section on a long span and a long run. The 25 dense-check reports follow the passage block. They are byte-identical to the last 11,063 bytes of the audit recorded in the dense-check section, whose whole-file digest is therefore not a prefix of this one. Seven foreground invocations of `lake env leanchecker -v` on explicit lists of twelve modules, the last of ten, replayed all 82 implementation modules, each with exit status 0, in 21 to 27 seconds and with 5.3 to 6.7 GB peak resident memory. The import root holds import lines alone and was not a target. Five library files and two experiment files passed standalone elaboration with warnings as errors, and the three Python traces passed. [Passage record](#a-peg-at-a-silent-multiplication) · [Dense-check record](#where-the-checked-moves-start)
+
+<details>
+<summary>Commands run in the fresh clone</summary>
+
+```sh
+cd formal
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.MeasureTheory.Measure.Dirac Mathlib.MeasureTheory.Constructions.BorelSpace.Real Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime Mathlib.Topology.Algebra.Group.SubmonoidClosure Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+LEAN_NUM_THREADS=3 lake build
+lake env lean Audit.lean
+ls Arithmetic/*.lean | xargs -n1 basename | sed 's/\.lean//;s/^/Arithmetic./' | split -l 12 - /tmp/landfall-modules.
+for list in /tmp/landfall-modules.*; do (ulimit -n 16384 && LEAN_NUM_THREADS=3 lake env leanchecker -v $(cat "$list")); done
+lake env lean -DwarningAsError=true Arithmetic/ConsecutiveCopies.lean
+lake env lean -DwarningAsError=true Arithmetic/MovePassage.lean
+lake env lean -DwarningAsError=true Arithmetic/SilentPassage.lean
+lake env lean -DwarningAsError=true Arithmetic/DenseChecks.lean
+lake env lean -DwarningAsError=true Arithmetic/DenseReturns.lean
+lake env lean -DwarningAsError=true ../experiments/retained-reading/ChaseWitnesses.lean
+lake env lean -DwarningAsError=true ../experiments/retained-reading/SilentMoves.lean
+cd ..
+python3 -B experiments/retained-reading/passage_at_a_silent_move.py
+python3 -B experiments/retained-reading/silent_moves.py
+python3 -B experiments/retained-reading/chase_witnesses.py
+```
+
+</details>
+
 ## Where the checked moves start
 
 The branch `recognizing-schedules` began at the tip of `consecutive-copy-tests`, `10b5c530e8e9c838503a002bb2dd42f8b9613281`. It does not contain the branch `passage-at-a-silent-move`, which starts from the same commit. [Account](DENSE-CHECKS.md) · [Checked sources](https://github.com/Protonk/landfall/commit/b62b71d1fb85b554acebaded80b88aac3bd5005d)
