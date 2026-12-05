@@ -2580,3 +2580,55 @@ open Landfall.LastBit
 #print axioms ConsecutiveCopies.rival
 #print axioms ConsecutiveCopies.three_arrivals
 #print axioms ConsecutiveCopies.halving_endpoint_counterexample
+
+#check DenseChecks.DenselyChecked
+#check DenseChecks.Recognizes
+#check DenseChecks.irrational_of_dense
+#check DenseChecks.lifted_le
+#check DenseChecks.hops_after
+#check DenseChecks.hops_before
+#check DenseChecks.dense_checks_force_rate
+#check DenseChecks.dense_checks_force_marks
+#check DenseChecks.dense_checks_force_reading
+#check DenseChecks.spaced_runs_dense
+#check DenseChecks.spaced_runs_force_reading
+#check DenseChecks.alternate_checks_force_reading
+#check DenseChecks.wrong_reading_fails_on_interval
+#check DenseChecks.wrong_reading_fails_in_every_window
+#check DenseChecks.tent
+#check DenseChecks.tents
+#check DenseChecks.tentedLog
+#check DenseChecks.tentedLog_stride
+#check DenseChecks.gap_admits_rival
+#check DenseChecks.recognizes_iff_dense
+#check DenseChecks.bounded_runs_admit_rival
+#check DenseChecks.endpoint_tests_admit_rival
+#check DenseChecks.halved_ends_admit_rival
+#check DenseChecks.rival_pays_between_halvings
+#check DenseChecks.halving_pairs_do_not_recognize
+
+#print axioms DenseChecks.DenselyChecked
+#print axioms DenseChecks.Recognizes
+#print axioms DenseChecks.irrational_of_dense
+#print axioms DenseChecks.lifted_le
+#print axioms DenseChecks.hops_after
+#print axioms DenseChecks.hops_before
+#print axioms DenseChecks.dense_checks_force_rate
+#print axioms DenseChecks.dense_checks_force_marks
+#print axioms DenseChecks.dense_checks_force_reading
+#print axioms DenseChecks.spaced_runs_dense
+#print axioms DenseChecks.spaced_runs_force_reading
+#print axioms DenseChecks.alternate_checks_force_reading
+#print axioms DenseChecks.wrong_reading_fails_on_interval
+#print axioms DenseChecks.wrong_reading_fails_in_every_window
+#print axioms DenseChecks.tent
+#print axioms DenseChecks.tents
+#print axioms DenseChecks.tentedLog
+#print axioms DenseChecks.tentedLog_stride
+#print axioms DenseChecks.gap_admits_rival
+#print axioms DenseChecks.recognizes_iff_dense
+#print axioms DenseChecks.bounded_runs_admit_rival
+#print axioms DenseChecks.endpoint_tests_admit_rival
+#print axioms DenseChecks.halved_ends_admit_rival
+#print axioms DenseChecks.rival_pays_between_halvings
+#print axioms DenseChecks.halving_pairs_do_not_recognize
