@@ -18,7 +18,7 @@ The findings are about building on the branch. Two are material for a reorganiza
 5. One definition has two names, and two project definitions called `cell` take the same argument.
 6. Some records have drifted: one "external theorem" is now a consequence of the branch's own Lean, and the handoff's evidence links point at a branch that is not being merged.
 
-Each finding says whether its support is a Lean check added here, a recorded run, or inspection of the source at the reviewed revision. Decisions that belong to the owner are in the questions file. [Lean encounters](gauss-minkowski-reuse/Encounters.lean) · [Lean side of the receiver comparison](gauss-minkowski-reuse/Differential.lean) · [Python side](gauss-minkowski-reuse/compare_with_lean.py) · [Anchor check](gauss-minkowski-reuse/check_anchors.py) · [Author's handoff](GAUSS-MINKOWSKI-HANDOFF.md) · [Owner questions](../OPEN-QUESTIONS.md#before-building-on-the-gaussminkowski-modules)
+Each finding says whether its support is a Lean check added here, a recorded run, or inspection of the source at the reviewed revision. The review recorded its four decisions in the owner questions at that revision. [Lean encounters](gauss-minkowski-reuse/Encounters.lean) · [Lean side of the receiver comparison](gauss-minkowski-reuse/Differential.lean) · [Python side](gauss-minkowski-reuse/compare_with_lean.py) · [Anchor check](gauss-minkowski-reuse/check_anchors.py) · [Author's handoff](GAUSS-MINKOWSKI-HANDOFF.md) · [Questions recorded with the review](https://github.com/Protonk/landfall/blob/7ec8889d5a9dfa91d464b24a78910e00523c17dc/OPEN-QUESTIONS.md#before-building-on-the-gaussminkowski-modules)
 
 ## What held
 

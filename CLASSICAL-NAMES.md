@@ -21,7 +21,7 @@ The carry stream, the carry cells, the rate letters and the deadline for a wrong
 
 **Classical name.** Her position is the significand of $m^n$ in binary floating point, her count of halvings is its exponent, and a carry is one renormalization. *Landfall* began from that coordinate. [The result the plan assesses](LANDFALL-LEAN-PLAN.md#the-result-we-are-trying-to-assess)
 
-**What the chase asks beyond it.** A floating-point number keeps its exponent beside its significand, and nothing in it records how many multiplications produced it. The shared decision is whether the receiver of a handoff holds the exponent, the number of multiplications, both or neither. [The decision the three questions share](OPEN-QUESTIONS.md#the-decision-the-three-questions-share)
+**What the chase asks beyond it.** A floating-point number keeps its exponent beside its significand, and nothing in it records how many multiplications produced it. The shared decision is whether the receiver of a handoff holds the exponent, the number of multiplications, both or neither. [The decision the three questions share](OPEN-QUESTIONS.md)
 
 ## The carry stream is a Sturmian word
 
@@ -51,7 +51,7 @@ The carry stream, the carry cells, the rate letters and the deadline for a wrong
 
 **What it gives.** Both recorded facts at every tick. The cells at tick $n$ are the intervals of the sequence of order $n$, one fewer than its terms. A cell is an interval of exactly the orders from $\max(b,d)$ to $b+d-1$, which are the ticks at which it is held.
 
-**What the chase asks beyond it.** The order of the sequence is the tick, and the classical statements take the order as given. A handoff has to say who holds it. A receiver handed a cell without its tick is left with $\min(b,d)$ continuations, and Lean proves that the best report omits the tick. [`report_omits_tick`](formal/Arithmetic/CellMidpoint.lean#L976) · [Is the tick public to the next receiver?](OPEN-QUESTIONS.md#is-the-tick-public-to-the-next-receiver)
+**What the chase asks beyond it.** The order of the sequence is the tick, and the classical statements take the order as given. A handoff has to say who holds it. A receiver handed a cell without its tick is left with $\min(b,d)$ continuations, and Lean proves that the best report omits the tick. [`report_omits_tick`](formal/Arithmetic/CellMidpoint.lean#L976) · [Is the tick public to the next receiver?](OPEN-QUESTIONS.md)
 
 ## Rate letters, digits and the question-mark reading
 
@@ -109,7 +109,7 @@ The carry stream, the carry cells, the rate letters and the deadline for a wrong
 
 ## Algebraic exactly when a finite machine suffices
 
-**Here.** The eventual arithmetic question is whether an algebraic relation $P(e,\ln2)=0$ would require a machine to identify two histories whose continuations must differ. [Questions for later applications](OPEN-QUESTIONS.md#questions-for-later-applications)
+**Here.** The eventual arithmetic question is whether an algebraic relation $P(e,\ln2)=0$ would require a machine to identify two histories whose continuations must differ. [The arithmetic question on the walk by $e/2$](RELATION-RUNGS.md#rung-two-the-stride-is-algebraic-over-its-figure)
 
 **Classical statement over a finite field.** There the corresponding statement is a theorem. Allouche states it from Christol, Kamae, Mendès France and Rauzy: a series $\sum a_nx^{-n}$ with coefficients in the field of $q$ elements is algebraic over the rational functions exactly when the set of sequences $n\mapsto a_{q^kn+r}$, for $k\ge0$ and $0\le r<q^k$, is finite. Each such sequence is what remains to be read after the last $k$ digits of $n$ in base $q$ are fixed, so the condition says that the series has finitely many continuations. Allouche proves that the analogue of $\pi$ in Carlitz’s theory is transcendental by exhibiting infinitely many. He also uses Cobham’s theorem: a sequence that finite automata generate in two bases $q$ and $r$, and that is not eventually periodic, forces $\log q/\log r$ to be rational. That paper was read in full for this note. [Allouche 1990, pages 105 to 109 and 113](http://www.numdam.org/item?id=JTNB_1990__2_1_103_0)
 
@@ -129,4 +129,4 @@ Each line says how the source was read on 4 December 2026 and what stands on it.
 | Reference pages for the three-gap theorem, the complexity function, Sturmian words, the Farey sequence, Minkowski’s function, periodic continued fractions, the rotation number, the Myhill–Nerode theorem, Baker’s theorem, the Gelfond–Schneider theorem and automatic sequences | The page, as linked in each entry | Every statement the entries attribute to a reference page |
 | Morse and Hedlund 1938 and 1940, Sós 1958, Surányi 1958, Świerczkowski 1959, Minkowski 1904, Poincaré 1885, Nerode 1958, Gelfond 1934, Schneider 1934, Baker 1966, Baker and Wüstholz, Christol, Kamae, Mendès France and Rauzy 1980, Cobham 1969, Davenport | Not read. Cited as the reference pages or the papers above cite them | Nothing beyond the attribution |
 
-The upstream memos of SlideRule and the circle project on $P(e,\ln2)$ and on Lindemann’s theorem are cited at their pinned revisions in the note on the rungs. The originals a later result would lean on are requested from the owner. They are Morse and Hedlund, a bound for two logarithms, and Berthé’s paper on the Carlitz logarithm. [Sources needed](SOURCE-NEEDED.md) · [Source requests](OPEN-QUESTIONS.md#source-requests)
+The upstream memos of SlideRule and the circle project on $P(e,\ln2)$ and on Lindemann’s theorem are cited at their pinned revisions in the note on the rungs. The originals a later result would lean on are requested from the owner. They are Morse and Hedlund, a bound for two logarithms, and Berthé’s paper on the Carlitz logarithm. [Sources needed](SOURCE-NEEDED.md)

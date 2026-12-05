@@ -1,6 +1,6 @@
 # Sources needed
 
-Citation and passage details for source requests recorded in [the owner’s questions](OPEN-QUESTIONS.md). Each entry gives the citation, where the thread looked, the passages wanted, what stands in meanwhile, and what changes once the source is read. Add an entry when a conclusion or a term depends on a source nobody here has read. Remove the entry when the source has been checked and the dependent text updated.
+Each entry gives the citation, where the thread looked, the passages wanted, what stands in meanwhile, and what changes once the source is read. Add an entry when a conclusion or a term depends on a source nobody here has read. Remove the entry when the source has been checked and the dependent text updated.
 
 ## Micchelli and Rivlin, *A Survey of Optimal Recovery* (1977)
 
@@ -45,4 +45,4 @@ Citation and passage details for source requests recorded in [the owner’s ques
 - **Passages wanted.** The main theorems: for which arguments the automaton method proves a value of the Carlitz logarithm transcendental. Whether any statement covers a relation between a value of the Carlitz exponential and a value of the logarithm, or only one value at a time. What the paper says the method does not reach. Whether algebraic independence of such a pair is known over a finite field by any method.
 - **What stands in.** Allouche’s paper of 1990, read in full. It states the criterion of Christol, Kamae, Mendès France and Rauzy as used, proves the analogue of $\pi$ transcendental with it, and lists Wade’s analogues of the Hermite–Lindemann and Gelfond–Schneider theorems for Carlitz’s exponential and logarithm. Its conclusion says that the method needs the expansion to be known explicitly or well enough, and that it could not be applied to every value of Carlitz’s zeta function. [Allouche 1990](http://www.numdam.org/item?id=JTNB_1990__2_1_103_0)
 - **What an answer changes.** Over a finite field an algebraic series is one with finitely many continuations, which is the pattern of the owner’s arithmetic question. Berthé’s paper would say whether that method has been carried to logarithms and to a relation between an exponential and a logarithm, the shape of $P(e,\ln2)=0$. The answer says whether the analogue of the arithmetic question is a theorem over a finite field or is open there as well. No Lean statement depends on the source. [Finite machines and algebraic series](CLASSICAL-NAMES.md#algebraic-exactly-when-a-finite-machine-suffices)
-- **Requested by.** The concordance of classical names. [Questions for later applications](OPEN-QUESTIONS.md#questions-for-later-applications)
+- **Requested by.** The concordance of classical names. [The finite-field comparison](RELATION-RUNGS.md#where-the-pattern-is-already-a-theorem)
