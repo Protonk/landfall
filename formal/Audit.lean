@@ -2536,3 +2536,19 @@ open Landfall.LastBit
 #print axioms ContinuationMenu.empty_handoff_iff
 #print axioms ContinuationMenu.scanAnswer
 #print axioms ContinuationMenu.scanAnswer_eq_answer
+
+#check ExposureDeadline.factor_mem
+#check ExposureDeadline.power_ne
+#check ExposureDeadline.log_apart
+#check ExposureDeadline.log_gap
+#check ExposureDeadline.figure_gap
+#check ExposureDeadline.figure_deadline
+#check ExposureDeadline.passing_tick_le
+
+#print axioms ExposureDeadline.factor_mem
+#print axioms ExposureDeadline.power_ne
+#print axioms ExposureDeadline.log_apart
+#print axioms ExposureDeadline.log_gap
+#print axioms ExposureDeadline.figure_gap
+#print axioms ExposureDeadline.figure_deadline
+#print axioms ExposureDeadline.passing_tick_le

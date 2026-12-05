@@ -106,6 +106,8 @@ python3 -B ../experiments/circuit-interface/prefix_parity.py
 
 The menu and balanced-scan results bring the inventory to **1180 paired declarations and 76 project modules**. The same command checks the emitted netlists. Lean separately proves the balanced Boolean scan and its selection rule correct for all inputs. [Owner review and verification](AUDIT-HANDOFF.md#owner-review-of-the-circuit-branch) · [Reusable menu theorem](formal/Arithmetic/ParityMenu.lean#L65) · [Encoded scan theorem](formal/Arithmetic/ContinuationMenu.lean#L149)
 
+The exposure deadline brings the inventory to **1187 paired declarations and 77 project modules**, including the import root. `Arithmetic.ExposureDeadline` adds seven theorems, no definition and no mathlib file to the cache list. [Coverage and verification](AUDIT-HANDOFF.md#a-deadline-for-a-wrong-figure) · [Account](CARRY-CLOCK.md#a-succession-of-lucky-wrong-figures)
+
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
 
 ```sh
