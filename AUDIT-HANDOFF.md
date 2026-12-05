@@ -1,5 +1,41 @@
 # Audit handoff
 
+## A peg at a silent multiplication
+
+The branch began at the fetched tip of `consecutive-copy-tests`, `10b5c530e8e9c838503a002bb2dd42f8b9613281`. At the H return from tick 2 to tick 4, the lower bend, logarithm and upper bend all pay two copies and give the same passage tally at every fixed peg. Their move-by-move hits are (no, yes), (yes, yes) and (yes, no). A peg copied from the actual middle mark distinguishes the logarithm from the upper bend even though both reach the first peg. [Three-reading note](PASSAGE-AT-A-SILENT-MOVE.md) · [Exact trace](experiments/retained-reading/passage_at_a_silent_move.py) · [Checked sources](https://github.com/Protonk/landfall/commit/8cbe392dda528df0d032ebeafd0a01326407eb0d)
+
+At a return, Dido holds the original piece, the two halving marks and the G/H report. The proposed apparatus sends one additional “all reached” bit. It needs a peg placed from the held marker and a local closure after each multiplication, including a silent one. With an exact span, the bit decides whether every move was exact. On a two-move exact span it decides either individual equality. The logarithm and upper bend require opposite verdicts from identical return records. [Receiver theorem](formal/Arithmetic/MovePassage.lean#L164) · [Limit of the return report](formal/Arithmetic/SilentPassage.lean#L157) · [Silent trigger and handoff](OPEN-QUESTIONS.md#after-alice-refines-may-eve-demand-a-second-copy-of-the-original-piece)
+
+| Lean namespace under `Landfall` | Principal declarations checked |
+| --- | --- |
+| `MovePassage` | `mem_copies`, `reached_iff`, `allReached_iff`, `exact_span_iff`, `forward_lift`, `move_reached_iff`, `span_settled_iff`, `return_span_iff`, `return_settled_iff`, `each_move_of_exact_H`, `exact_of_settled_return`, `settled_blocks_force_reading` |
+| `SilentPassage` | `upper_agrees`, `upper_installed`, `middle_inputs`, `actual_returns`, `finish_at_two_copy_peg`, `same_span_passages`, `common_return`, `middle_pegs`, `three_rows`, `no_return_decoder` |
+| `ConsecutiveCopies` | `lifted_succ` and `log_lifted` are now public. The covered-block corollary invokes the existing `long_runs_force_reading`. |
+
+The paired inventory also checks the event and record definitions used in these statements. The indices and coordinates in the proofs and trace are the verifier’s. The receiver consumes a return record and the Boolean published there. [Inventory](formal/Audit.lean#L2584) · [Receiver inputs](formal/Arithmetic/MovePassage.lean#L134)
+
+**Verification.** A fresh checkout of `8cbe392` started with no project objects and private copies of the nine clean manifest-pinned packages. The cache found 2,174 files already decompressed. The build completed 2,271 jobs. The kernel replayed all 81 project modules, including the import root. All 1,243 distinct inventory entries matched the printed signatures and axiom reports in order. Of the 43 appended reports, 38 name `propext`, `Classical.choice` and `Quot.sound`, one names `propext` and `Quot.sound`, and four use no axioms. The 369,112-byte audit has SHA-256 `af6004b7c36ce1c97ce49fad20800a2deebc892e0eb2ab90bdab419506491d7f`. Its first 356,907 bytes reproduce the base audit digest. The four individual Lean files passed with warnings as errors. Both Python traces passed, including the three readings at H and the one-move G control. [Base verification](#a-long-span-and-a-long-run)
+
+<details>
+<summary>Commands run in the fresh checkout</summary>
+
+```sh
+cd formal
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.MeasureTheory.Measure.Dirac Mathlib.MeasureTheory.Constructions.BorelSpace.Real Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime Mathlib.Topology.Algebra.Group.SubmonoidClosure Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+LEAN_NUM_THREADS=3 lake build
+lake env lean Audit.lean
+ulimit -n 16384 && LEAN_NUM_THREADS=3 lake env leanchecker -v Arithmetic
+lake env lean -DwarningAsError=true Arithmetic/ConsecutiveCopies.lean
+lake env lean -DwarningAsError=true Arithmetic/MovePassage.lean
+lake env lean -DwarningAsError=true Arithmetic/SilentPassage.lean
+lake env lean -DwarningAsError=true ../experiments/retained-reading/SilentMoves.lean
+cd ..
+python3 -B experiments/retained-reading/passage_at_a_silent_move.py
+python3 -B experiments/retained-reading/silent_moves.py
+```
+
+</details>
+
 ## A long span and a long run
 
 The branch began at `5102fe00b5539457edf8f32c6ecaeac01a1ea922` on `origin/main`. The checked merge incorporates the two proofs from `7040f9d` and the Bandle passage-tally example from `3618db9`. The game note applies that example to the peg at the third arrival. [Checked merge](https://github.com/Protonk/landfall/commit/567043a8bdd30e0e8984ab2d17d827941cc9fd0f) · [Game note](CONSECUTIVE-COPY-TESTS.md)
