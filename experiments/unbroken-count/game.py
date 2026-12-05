@@ -22,6 +22,7 @@ import itertools
 import sys
 from dataclasses import dataclass
 from fractions import Fraction as Q
+from math import factorial
 from pathlib import Path
 
 EXPERIMENTS = Path(__file__).resolve().parents[1]
@@ -246,6 +247,20 @@ def stride_digits(figure, count):
         digits.append(digit)
         big, small = small, rest
     return digits
+
+
+def ln2_bounds(terms):
+    """Rationals low < ln 2 < high, from the series of 1 / (k 2^k) with its tail bounded by a
+    geometric series."""
+    low = sum(Q(1, k << k) for k in range(1, terms + 1))
+    return low, low + Q(1, (terms + 1) << terms)
+
+
+def e_bounds(terms):
+    """Rationals low < e < high, from the series of 1 / k! with its tail bounded by twice
+    the next term."""
+    low = sum(Q(1, factorial(k)) for k in range(terms + 1))
+    return low, low + Q(2, factorial(terms + 1))
 
 
 def letters(digits):

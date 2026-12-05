@@ -323,9 +323,38 @@ def periods_of_the_stride():
     assert (latest, closes) == (9, 16266)
     print(f"    every rule 'the digits repeat with period p after the first k', k <= 4 and p <= 4, "
           f"is contradicted by digit {latest} or sooner, and digit {latest} closes at tick {closes}")
+
+    low, high = game.ln2_bounds(200)
+    below, above = 1 / high - 1, 1 / low - 1
+    natural = cf_floor(below)[:23]
+    assert natural == cf_floor(above)[:23]
+    assert natural == [2, 3, 1, 6, 3, 1, 1, 2, 1, 1, 1, 1, 3, 10, 1, 1, 1, 2, 1, 1, 1, 1, 3]
+    print(f"    digits of the stride 1/ln 2 - 1 of the walk by e/2, from two rational bounds on ln 2: "
+          f"{natural[:14]}")
+    e_low, e_high = game.e_bounds(30)
+    under = over = Q(1)
+    for n in range(1, 61):
+        under, over = under * e_low / 2, over * e_high / 2
+        carry = int(under >= 2)
+        assert carry == int(over >= 2) == n * below // 1 - (n - 1) * below // 1
+        assert carry == n * above // 1 - (n - 1) * above // 1
+        if carry:
+            under, over = under / 2, over / 2
+    print("    the first 60 carries of that walk, multiplied out from two rational bounds on e, "
+          "are those of that stride")
+    latest = 0
+    for preperiod in range(5):
+        for period in range(1, 5):
+            latest = max(latest, next(j for j in range(preperiod + period + 1, 24)
+                                      if natural[j - 1] != natural[j - 1 - period]))
+    closes = sum(game.continuants(natural[:latest]))
+    assert (latest, closes) == (9, 2731)
+    print(f"    on the walk by e/2 every such rule is contradicted by digit {latest} or sooner, "
+          f"and digit {latest} closes at tick {closes}")
     lengths = (1, 2, 3, 4, 6, 8, 12)
     for label, stream, expected in (
             ("walk by 3/2", game.letters(digits), (2, 4, 6, 9, 16, 21, 23)),
+            ("walk by e/2", game.letters(natural)[:45], (2, 4, 8, 14, 27, 33, 34)),
             ("stride with every digit 2", game.letters([2] * 23), (2, 4, 4, 4, 4, 4, 4)),
             ("stride with every digit 1", game.letters([1] * 46), (2, 2, 2, 2, 2, 2, 2))):
         counts = tuple(game.situations(stream, length) for length in lengths)

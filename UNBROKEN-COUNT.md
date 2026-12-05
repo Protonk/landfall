@@ -14,7 +14,7 @@ The three questions pull against one another through this count. Forgetting is c
 
 ## How a row is computed
 
-Eve multiplies a coordinate on $[1,2)$ by a fixed rational figure and halves it on leaving. A **history** is that walk seen in one of four ways: at a tick, between two halvings, at the handoff of a completed head, or as a carry tape whose figure is unknown. A **receiver** is described by what reaches her without Alice’s record. A **request** is the table of answers she can still be asked for. The routine groups the histories that give the receiver the same holdings and counts the different answer tables inside each group. Alice knows the history, so she knows the group. Her record has to tell the tables of one group apart, and naming the table does that. The largest count is therefore the exact number of messages a record of fixed width needs, and its logarithm, rounded up, is the width in bits. Two histories of one group with different tables are the witness the owner asks for: one record so far, and a request on which the answers differ. [`owed`](experiments/unbroken-count/game.py#L48) · [What the owner asks of a witness](OPEN-QUESTIONS.md#what-can-alice-forget-about-a-computation-and-still-answer-for-it-later)
+Eve multiplies a coordinate on $[1,2)$ by a fixed rational figure and halves it on leaving. A **history** is that walk seen in one of four ways: at a tick, between two halvings, at the handoff of a completed head, or as a carry tape whose figure is unknown. A **receiver** is described by what reaches her without Alice’s record. A **request** is the table of answers she can still be asked for. The routine groups the histories that give the receiver the same holdings and counts the different answer tables inside each group. Alice knows the history, so she knows the group. Her record has to tell the tables of one group apart, and naming the table does that. The largest count is therefore the exact number of messages a record of fixed width needs, and its logarithm, rounded up, is the width in bits. Two histories of one group with different tables are the witness the owner asks for: one record so far, and a request on which the answers differ. [`owed`](experiments/unbroken-count/game.py#L49) · [What the owner asks of a witness](OPEN-QUESTIONS.md#what-can-alice-forget-about-a-computation-and-still-answer-for-it-later)
 
 ## What Alice may forget
 
@@ -34,7 +34,7 @@ With nothing held the program finds exactly $L+1$ stretches of $L$ carries at ea
 
 ### The stretch is cheap to name and the mark is not
 
-A receiver could hold Eve’s mark in place of a count. The mark is her reading on the circle, $n\log_2m$ modulo one. On a walk by a rational figure no mark recurs, so the exact mark determines the tick. Lean has the case of the root. Cut to $p$ binary digits the mark no longer determines it. The stretches of $L$ carries correspond, in mirror image, to the arcs between the marks of ticks 0 to $L$. A mark cut to $p$ digits confirms a stretch only when its cell of width $2^{-p}$ lies inside that arc. The last column gives the least number of digits at which a cell is no wider than the narrowest arc. With fewer digits no cell confirms the stretch that arc carries. The correspondence is a derivation here. [`never_returns`](formal/Arithmetic/CarryClock.lean#L514) · [`rational_factor`](formal/Arithmetic/CarryClock.lean#L263) · [`walk_mark_digits`](experiments/unbroken-count/game.py#L268)
+A receiver could hold Eve’s mark in place of a count. The mark is her reading on the circle, $n\log_2m$ modulo one. On a walk by a rational figure no mark recurs, so the exact mark determines the tick. Lean has the case of the root. Cut to $p$ binary digits the mark no longer determines it. The stretches of $L$ carries correspond, in mirror image, to the arcs between the marks of ticks 0 to $L$. A mark cut to $p$ digits confirms a stretch only when its cell of width $2^{-p}$ lies inside that arc. The last column gives the least number of digits at which a cell is no wider than the narrowest arc. With fewer digits no cell confirms the stretch that arc carries. The correspondence is a derivation here. [`never_returns`](formal/Arithmetic/CarryClock.lean#L514) · [`rational_factor`](formal/Arithmetic/CarryClock.lean#L263) · [`walk_mark_digits`](experiments/unbroken-count/game.py#L283)
 
 | Walk | $L$ | Stretches | Bits that name one | Digits of the mark at the narrowest arc |
 | --- | ---: | ---: | ---: | ---: |
@@ -91,7 +91,7 @@ Alice enters one constant figure $\rho$ against the walk by $3/2$, whose stride 
 | 41 | $7/12$ to $24/41$ |
 | 53 | $31/53$ to $24/41$ |
 
-Each interval is the bracket that one count from the root reaches at tick $W$, and it never shrinks further. Over $d$ ticks Eve halves $\lfloor d\theta\rfloor$ or $\lceil d\theta\rceil$ times wherever the window starts, so a restarted count never tests a product longer than $W$. This is a derivation here, and the table is its check. With a longest run of 12 the figures $7/12$, $10/17$ and $3/5$ pass for ever. [`restarted`](experiments/unbroken-count/game.py#L210) · [`surviving_figures`](experiments/unbroken-count/rows.py#L210)
+Each interval is the bracket that one count from the root reaches at tick $W$, and it never shrinks further. Over $d$ ticks Eve halves $\lfloor d\theta\rfloor$ or $\lceil d\theta\rceil$ times wherever the window starts, so a restarted count never tests a product longer than $W$. This is a derivation here, and the table is its check. With a longest run of 12 the figures $7/12$, $10/17$ and $3/5$ pass for ever. [`restarted`](experiments/unbroken-count/game.py#L211) · [`surviving_figures`](experiments/unbroken-count/rows.py#L210)
 
 ### One count from the root shrinks the interval onto the stride
 
@@ -130,10 +130,10 @@ A count of Eve’s completed multiplications says nothing about a position insid
 
 ## Reproduce
 
-Run from the repository root with Python 3.9 or later, without `-O`. The run takes about four seconds, prints 144 lines and stops at the first failed assertion.
+Run from the repository root with Python 3.9 or later, without `-O`. The run takes about four seconds, prints 148 lines and stops at the first failed assertion. The last nine lines, headed `Rungs`, belong to the note on the arithmetic question.
 
 ```sh
 python3 -B experiments/unbroken-count/rows.py
 ```
 
-The program takes the exact walk from the carry-clock trace, the digit issuer from the carry receiver and the installation from the chase witnesses. It imports nothing from the handoff audit, whose group sizes it reproduces. [Walk](experiments/counting-extract/carry_clock.py) · [Digit issuer](experiments/gauss-minkowski/carry_bracket.py#L108) · [Installation](experiments/retained-reading/chase_witnesses.py#L86)
+The program takes the exact walk from the carry-clock trace, the digit issuer from the carry receiver and the installation from the chase witnesses. It imports nothing from the handoff audit, whose group sizes it reproduces. [Walk](experiments/counting-extract/carry_clock.py) · [Digit issuer](experiments/gauss-minkowski/carry_bracket.py#L108) · [Installation](experiments/retained-reading/chase_witnesses.py#L86) · [Rungs under the arithmetic question](RELATION-RUNGS.md#reproduce)
