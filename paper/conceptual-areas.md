@@ -1,6 +1,6 @@
 # Conceptual areas for the teaching paper
 
-Working notes for a reader who should leave able to teach the non-logarithmic witness to someone else. Formal references are pinned to [Landfall `4167cb0`][repo].
+Working notes for a reader who should leave able to teach the non-logarithmic witness to someone else. Formal references are pinned to [Landfall `36b13e7`][repo].
 
 ## The circle and the scale: where is halfway?
 
@@ -76,7 +76,7 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 **Learning objective.** Use a short physical transcript to enclose the stride, distinguish a forced carry from one that narrows the interval, and identify the event that closes an open continued-fraction digit.
 
-**Affordances.** Five ticks of the $3/2$ walk produce `01010`. Tick 2 supplies the lower bound $1/2$, tick 3 the upper bound $2/3$. Tick 4 really does halve, but teaches the receiver no new direction. Tick 5 lowers the upper bound to $3/5$. There are five carries and only three refinement letters, `100`, the first three binary places of $?(\log_2(3/2))$. The last zero extends an open run; the next opposite letter will settle its length. Cover the multiplier and the reader can still do the receiver’s job. [Exact transcript and digit closures][cells]
+**Affordances.** Five ticks of the $3/2$ walk produce `01010`. Tick 2 supplies the lower bound $1/2$, tick 3 the upper bound $2/3$. Tick 4 really does halve, but teaches the receiver no new direction. Tick 5 lowers the upper bound to $3/5$. The five reports record two halvings and give three refinement letters, `100`, the first three binary places of $?(\log_2(3/2))$. The last zero extends an open run. The next opposite letter will settle its length. Cover the multiplier and the reader can still do the receiver’s job. [Exact transcript and digit closures][cells]
 
 ## BIDDER: one near return, two verdicts
 
@@ -100,7 +100,7 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 **Learning objective.** For a proposed deadline, name the starting event, who witnessed it, and what information survives the handoff. Distinguish a test of a constant rate against a running count from Dido’s single-move comparison of a committed scale, which needs no running count.
 
-**Affordances.** Keep the $3/2$ walk and the figure $7/12$ fixed. A count from the root exposes the figure on tick 53: $53(7/12)-31=-1/12$. Give the observer instead any stretch of at most twelve moves and a fresh choice of starting mark within the turn; the same rate fits the halving count throughout that stretch, however late it begins. No arithmetic changed. Someone reset the stopwatch. The [restarted-count calculation][restart] puts an otherwise invisible handoff rule in the reader’s hands.
+**Affordances.** Keep the $3/2$ walk and the figure $7/12$ fixed. A count from the root exposes the figure on tick 53 when $53(7/12)-31=-1/12$. Now report only the length and total halvings of a stretch of at most twelve moves. However late it begins, the observer can choose a starting mark in the closed turn that puts the $7/12$ prediction inside the final closed turn. Each endpoint comparison gets its own choice of starting mark. [Restarted-count calculation][restart]
 
 ## Handoffs: a best estimate that also remembers
 
@@ -120,7 +120,7 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 ## Banach–Mazur: choosing checks against another player
 
-**Challenges.** A recognizing schedule is an infinite object. A strategy tells Eve what finite move to make after anything Alice can legally do. Neither property grants Eve a view of a hidden coordinate. On the $3/2$ return protocol, the rule giving dense *called* openings is a paper argument; the [Lean theorem][settled] requires dense *settled* openings. Calling does not make a missing reading available.
+**Challenges.** A recognizing schedule is an infinite object. A strategy tells Eve what finite move to make after anything Alice can legally do. On the $3/2$ walk Eve can flip one bit at each heard halving. Lean proves that the *called* returns open densely in $[1,3/2)$ and that Alice’s fixed rooted nondecreasing scale is logarithmic if every call *settles*. To settle a call, Dido needs an exact total from the halving marks and one bit confirming that every peg fired. On H the controller must rearm from the held mark at the silent arrival. [Density of the calls][called] · [Recognition if every call settles][settled]
 
 **Learning objective.** Play several turns by appending nonempty finite strings of calls and silences. Explain why a player can force a check in each of a countable list of intervals, and name the observation that player used. Distinguish a winning rule in this schedule game from one executable at witnessed halvings alone.
 
@@ -132,7 +132,7 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 **Learning objective.** Derive $DT=T^2D$ on the line for $T(x)=x+1$, $D(x)=2x$, with the rightmost operation first. Test whether each operation still makes sense when numbers differing by a power of two are identified.
 
-**Affordances.** “Add one, then double” and “double, then add two” both put the chalk at $2x+2$. Now cover everything except the base-two circle position. The representatives 1 and 2 coincide; adding one would send them to 2 and 3, which do not coincide. The student has located the missing datum without invoking a presentation: which representative on the line did the player hold? The [earlier decimal-walker experiment][benford] (Hyland, *Note on the Frequency of Leading Digits*, simulation appendix) gives this objection a concrete answer of its own: its addition step restores the line value from exponent, mantissa, and sign before acting. The elementary relation has a teaching job even where the group has no proof obligation.
+**Affordances.** “Add one, then double” and “double, then add two” both put the chalk at $2x+2$. Now cover everything except the base-two circle position. The representatives 1 and 2 coincide. Adding one would send them to 2 and 3, which occupy different marks. Which representative on the line did the player hold? In the decimal-walker experiment from Hyland’s *Note on the Frequency of Leading Digits*, the active addition step restores the line value from exponent, logarithmic mantissa, and sign before acting. [The walk in the manuscript][benford] · [Addition in the simulation][benford-addition]
 
 ## Bowen’s question: who authorized that average?
 
@@ -150,34 +150,36 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 **Affordances.** The scale Dido rejected is exactly the scale the fraction field supplies. Write $x=2^k u$ with $1\le u<2$. The coarse reading $k+(u-1)$ agrees with the logarithm at powers of two and advances by exactly one on doubling. In true log coordinates, reciprocal square root negates and halves the reading. Reinterpret the bits as an integer and the right shift performs the coarse halving; subtraction reverses its sign. Even the untuned offset is reconstructible. Let $B$ be the integer encoding of $1.0$, and $I$ the input bit pattern read as an integer. Subtract the bias, negate and halve, then restore the bias: $B-(I-B)/2=3B/2-I/2$. Erasing the hex literal has left us the shape of the instruction and a starting value for the constant, but not its tuned low bits. A student who first met Kahan’s trick as “three bits by magic” can now say why there was a useful first guess to refine.
 
-[repo]: https://github.com/Protonk/landfall/tree/4167cb09f7ce1e0955f4735c8c987dde5839c694
+[repo]: https://github.com/Protonk/landfall/tree/36b13e753373fa3e449b5026ec38e2ab0fd75eac
 [circle]: https://github.com/Protonk/wedoincircles/blob/6a215d98692fc066fc6683216d93f06f3f2a497a/BNHA/SirNighteye/DONT-BELIEVE-ME-JUST-WATCH.md#the-coordinative-consequence
-[walk]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/CarryClock.lean
-[energy]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/CarryClock.lean#L139-L168
-[timed]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/CARRY-CLOCK.md#the-timed-form-of-didos-equality
+[walk]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryClock.lean
+[energy]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryClock.lean#L139-L168
+[timed]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/CARRY-CLOCK.md#the-timed-form-of-didos-equality
 [bandle]: https://doi.org/10.1090/noti1576
-[peg]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/MovePassage.lean#L39-L123
-[silent]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/PASSAGE-AT-A-SILENT-MOVE.md
-[dense]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/DenseChecks.lean
-[rival]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/DenseChecks.lean#L437-L575
-[posthalf]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/DenseChecks.lean#L666-L749
-[heads]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/CHANGE-EVALUATION.md#which-pieces-compose
-[changes]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/ChangeEvaluation.lean
-[cells]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/CARRY-CELLS.md#the-walk-by-three-halves
+[peg]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/MovePassage.lean#L39-L123
+[silent]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/PASSAGE-AT-A-SILENT-MOVE.md
+[dense]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseChecks.lean
+[rival]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseChecks.lean#L437-L575
+[posthalf]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseChecks.lean#L666-L749
+[heads]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/CHANGE-EVALUATION.md#which-pieces-compose
+[changes]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/ChangeEvaluation.lean
+[cells]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/CARRY-CELLS.md#the-walk-by-three-halves
 [atoms]: https://github.com/Protonk/BIDDER/blob/cb4cf7de0bc6dc77df219a09ed7dd1b357187aac/README.md#what-this-is
 [spike]: https://github.com/Protonk/BIDDER/blob/cb4cf7de0bc6dc77df219a09ed7dd1b357187aac/experiments/acm/cf/cf_spikes.csv#L2
 [biddercheck]: https://github.com/Protonk/landfall/blob/02259ee25f3fe46644204f2968956c276a2243a9/OPEN-QUESTIONS.md#two-verdicts-on-a-bidder-convergent
-[exposure]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/CarryRateDigits.lean#L149
-[alternate]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/ALTERNATE-RETURNS.md
-[retained]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/RETAINED-MARKS.md#the-digit-at-011
-[tick53]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/CarryClock.lean#L425
-[restart]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/UNBROKEN-COUNT.md#a-count-that-restarts-leaves-an-interval-of-figures-for-ever
-[midpoint]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/CarryCellMidpoint.lean
-[circuit]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/CircuitInterface.lean#L144
-[menu]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/ContinuationMenu.lean#L51
-[settled]: https://github.com/Protonk/landfall/blob/4167cb09f7ce1e0955f4735c8c987dde5839c694/formal/Arithmetic/DenseReturns.lean#L32
+[exposure]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryRateDigits.lean#L149
+[alternate]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/ALTERNATE-RETURNS.md
+[retained]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/RETAINED-MARKS.md#the-digit-at-011
+[tick53]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryClock.lean#L425
+[restart]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/UNBROKEN-COUNT.md#a-count-that-restarts-leaves-an-interval-of-figures-for-ever
+[midpoint]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryCellMidpoint.lean
+[circuit]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CircuitInterface.lean#L144
+[menu]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/ContinuationMenu.lean#L51
+[called]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/HalvingVisits.lean#L44
+[settled]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseReturns.lean#L63
 [telgarsky]: https://doi.org/10.1216/RMJ-1987-17-2-227
-[benford]: https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/README.md
+[benford]: https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/memos/note/NOTE-ORIG.md#L76-L82
+[benford-addition]: https://github.com/Protonk/benford/blob/d01812ad2e36d0c5cd6ec07fcdd8e171423e2f94/sim/_lib/walkers/bs1k.py#L174-L179
 [demon]: https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md#L142-L160
 [bowen]: https://hdl.handle.net/2152/10916
 [coonen]: https://0x5f37642f.com/documents/CoonenFunParts.pdf

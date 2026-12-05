@@ -42,7 +42,7 @@ For arbitrary silent occurrences, which events let the receiver identify both po
 
 ### Which title and abstract instructions should the ledger preserve?
 
-The placement review refers to an earlier choice of title and rules for the abstract. The cancellation example has confirmed abstract priority. What exact title and further instructions should be carried over from that discussion? [Accepted examples](PAPER-EXAMPLES.md) · [Primary question about the successful chase](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+The working outline gives the title *There and back again*. The two-move cancellation has priority in the abstract. The G–H–H handoff opens the section on comparing Day errors. What further instructions from the earlier discussion should guide the abstract wording? [Working outline](paper/there-and-back-again-outline.md) · [Accepted examples](PAPER-EXAMPLES.md) · [Primary question about the successful chase](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
 ## What binds the clock to the chase?
 

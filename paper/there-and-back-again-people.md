@@ -68,7 +68,7 @@ The human behind an easily overlooked bridge between geometry and a working prot
 
 ## Jerome Coonen and William Kahan
 
-Keep both people visible on the return journey. Coonen’s [*Quake 3 Reciprocal Square Root: The Fun Parts*][coonen] explains the numerical meaning of the bit reinterpretation and carries the historical connection to Kahan’s magic **square root**. Kahan’s construction and the reciprocal-square-root code remain distinct. The reader should remember Coonen as an explainer who made the connection available, and Kahan for the useful first guess—not leave with only a hexadecimal constant or a game developer’s name.
+Keep both people visible on the return journey. Coonen’s *Quake 3 Reciprocal Square Root: The Fun Parts* explains the numerical meaning of the bit reinterpretation and carries the historical connection to Kahan’s magic **square root**. Kahan told Thomas Haigh that his first guess already gave him three significant bits of the square root before Newton refinement. Return to Coonen for the way the Quake code seeds a reciprocal square root. [Kahan’s recollection, p. 79][kahan] · [Coonen, pp. 2–5][coonen]
 
 ---
 
@@ -89,4 +89,5 @@ Source trail: the current Lean development and its accompanying accounts at [`c2
 [telgarsky]: https://doi.org/10.1216/RMJ-1987-17-2-227
 [sparso]: https://orbit.dtu.dk/en/publications/introduction-to-asynchronous-circuit-design/
 [coonen]: https://0x5f37642f.com/documents/CoonenFunParts.pdf
+[kahan]: https://archive.computerhistory.org/resources/access/text/2023/09/102803612-05-01-acc.pdf#page=79
 [snapshot]: https://github.com/Protonk/landfall/tree/c2b4338c77580d0faff9c906e08739b3bf9fdbe4

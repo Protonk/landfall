@@ -2,19 +2,21 @@
 
 ## Working outline
 
-Mathematical baseline: [`episode/recognition-day-comparison` at `36b13e7`][baseline], including the recognition audit, alternate-return theorem, and bookmarked Day-error comparisons. This outline develops the agreed conceptual inventory into a reading order. The paper carries the arguments and examples; its formal references point directly to the accompanying Lean sources.
+The mathematical baseline is [Landfall at `36b13e7`][baseline], including the recognition audit, alternate-return theorem, and bookmarked Day-error comparisons. This outline develops the agreed conceptual inventory into a reading order. The paper carries the arguments and examples alongside references to their Lean sources.
+
+**Abstract priority.** Use the two moves $9/8\to27/16\to81/64$ on the rooted $3/2$ walk. A strictly increasing scale agrees with the logarithm at both endpoints and reads the middle mark low. The first advance falls short of the original piece $\rho=\log_2(3/2)$ by exactly the amount the second exceeds it. Dido measures $2\rho$ over the pair. [Accepted placement](../PAPER-EXAMPLES.md#cancellation-over-two-moves) · [Checked witness][cancellation]
 
 ## I. The circle
 
 ### 1. A perimeter, a ruler, and a question
 
-**1.1. Dido buys an island.** Begin with Bandle’s merchant: knowing the circumference can disprove an acreage claim without establishing the actual acreage. Introduce the isoperimetric inequality through the decision Dido can make. The circle attains equality. Keep the shape of the boundary distinct from any subsequent numbering of it.
+**1.1. Dido buys an island.** Begin with Bandle’s merchant. Knowing the circumference can disprove an acreage claim without establishing the actual acreage. Recall that Ivan Niven’s *Maxima and Minima Without Calculus* brought Dido to the author. Introduce the isoperimetric inequality through the decision Dido can make. The circle attains equality. Keep the shape of the boundary distinct from any subsequent numbering of it.
 
 **1.2. Put 1 and 2 at the same mark.** Ask where halfway belongs. Preserve both answers: $3/2$ divides the difference equally; $\sqrt2$ divides the ratio equally. The rim supplies a ruler, but joining the endpoints has not selected the scale.
 
 **1.3. Try the proposed halfway.** Two multiplications by $3/2$, with a halving on crossing 2, end at $9/8$. Two multiplications by $\sqrt2$ end at 1. Let the distinction between passing home and landing there establish the question the paper will pursue: which placement of the labels makes equal multiplicative steps pay equal pieces of rim?
 
-*Source anchor:* Bandle, pp. 980 and 983; the distinction between the additive and logarithmic grids in the [frozen circle memo][circle-memo].
+Catherine Bandle gives the merchant’s problem on p. 980 and the co-area formula on p. 983. [Bandle’s article](https://www.ams.org/journals/notices/201709/rnoti-p980.pdf) · [The author’s account of Niven](there-and-back-again-people.md#ivan-niven) · [Additive and logarithmic grids][circle-memo]
 
 ## II. The log-circle
 
@@ -32,7 +34,7 @@ $$
 
 The logarithm describes a walk already running.
 
-**2.2. Which irrationality matters?** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. Contrast the rational multiplier $3/2$, for which an exact return would require $3^q=2^{p+q}$. Introduce irrational rotation and density through this contrast: the rotation’s stride, not the multiplier’s arithmetic label, determines recurrence. Give the elementary density argument here, so later uses of near returns have been earned.
+**2.2. Which irrationality matters?** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. For the rational multiplier $3/2$, an exact return would require $3^q=2^{p+q}$. A rational logarithmic stride brings Eve back to her starting mark. An irrational stride brings her arbitrarily close to every mark. Give the elementary density argument here, so later uses of near returns have been earned.
 
 **2.3. What did we leave on the line?** Let $T(x)=x+1$ and $D(x)=2x$. Discover $DT=T^2D$ by doing the operations, then name $BS(1,2)$. On the base-two circle, 1 and 2 coincide but their translates 2 and 3 do not. Addition needs a representative on the line. Establish the lift as retained information, not a decorative second drawing; return to that fact when a receiver inherits only a message.
 
@@ -48,9 +50,9 @@ $$
 
 Dido compares that piece with $\rho$. State what she receives and perform the comparison before using its formula to prove anything about $f$.
 
-**3.2. Eight and ten, or nine and nine.** Use the sixteen-notch encounter: labels $1,3/2,9/8$ at notches 0, 8, 2 give advances of eight and ten spaces. Moving the middle label to notch 9 gives nine and nine. A watcher at every notch reports the same total after both moves; the watcher at notch 9 distinguishes the walks at the first tick. Develop the passage-count interpretation from Bandle’s co-area discussion.
+**3.2. Eight and ten, or nine and nine.** On the sixteen-notch hoop, labels $1,3/2,9/8$ at notches 0, 8, 2 give advances of eight and ten spaces. Moving the middle label to notch 9 gives nine and nine. At any fixed notch the two walks give the same two-move passage count. At notch 9 only the second walk has reached the watcher by the first tick. Develop the passage-count interpretation from Bandle’s co-area discussion.
 
-**3.3. The same perimeter, a different pace.** With total advance and tick durations held fixed, derive
+**3.3. The same perimeter, a different pace.** Give each multiplication one unit of time and travel uniformly along the rim within each tick. In turns the energy is $\sum s_k^2$. For a fixed total advance over $n$ ticks, derive
 
 $$
 n\sum s_k^2-\left(\sum s_k\right)^2\ge0,
@@ -76,7 +78,7 @@ $$
 D(u)=\log_2u-(u-1).
 $$
 
-Present Kahan’s magic square root as the first-guess puzzle—“three bits by magic”—and distinguish it from reciprocal square root. Retain the puzzle for the return rather than explain the constant now.
+Present Kahan’s magic square root as a first-guess puzzle. How did it give him three significant bits before the first Newton step? Distinguish his square root from reciprocal square root and save the explanation of the constant for the return. [Kahan’s recollection, p. 79][kahan]
 
 *Anchors:* [`CarryClock`’s dyadic-mark rigidity][carry-clock], [`CoordinateReading`][coordinate-reading], and the `011` encounter in [the retained-mark experiment][retained-marks]; Coonen for the square-root history and Day for the coarse logarithm.
 
@@ -136,7 +138,7 @@ Use the free tail to explain both composition and the remaining interval of unce
 
 **8.2. Hand over a number that remembers.** After twelve $3/2$ ticks, hand over $71/120$ in lowest terms. Adding and subtracting one from its numerator recovers the endpoints $3/5$ and $7/12$. With the tick and later carries the receiver resumes. Derive the midpoint as the best worst-case absolute-error report, then contrast the mediant when the question is survival at the next cut. The report’s arithmetic and the question being asked both matter.
 
-**8.3. Turn the encounter into a lower bound.** Frame a completed head by its digit sum $S$, using cuts in a row of $S$ positions. Show why distinct cut masks have a separating late query and why one deterministic fixed-length message therefore needs exactly $S-1$ bits when it is the receiver’s only access to the head. Move the choice of question earlier: a public menu of $t$ prefix lengths costs $t$ bits. Contrast this handoff with a circuit allowed to reread its input.
+**8.3. Turn the encounter into a lower bound.** Frame a completed head by its digit sum $S$, using cuts in a row of $S$ positions. Show why distinct cut masks have a separating late query. A deterministic fixed-length message that gives the receiver her only access to the head needs at least $S-1$ bits. Sending the mask attains the bound. Fix the appended digit at 2 and announce a menu of $t$ distinct prefix lengths from 1 to $S-1$ before the handoff. The shortest message that serves any later choice from that menu has $t$ bits. Contrast this handoff with a circuit allowed to reread its input.
 
 **8.4. Return to the running walk.** State the autonomous finite-state carry-prediction obstruction with its access rule. Contrast a bounded state with the receiver’s growing integer record, and a private count with a public tick. Recall the line representative from $BS(1,2)$: forgetting is judged by the next permitted operation, not by the brevity of the surviving name.
 
@@ -166,7 +168,7 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 **10.2. Prove sufficiency in three stages.** Lift Alice’s marks by the accumulated halvings. Use order to pass to checked starts just above or below a desired position and chain the equal payments. First, bounded discrepancy over arbitrarily many hops fixes the piece at $\theta$. Second, near returns to the root exclude a displaced arrival mark. Third, monotonicity squeezes every unvisited point between visited ones. Identify each stage’s hypotheses where it is used; continuity of Alice’s scale is not assumed.
 
-**10.3. Build the rival, not just the warning.** Begin with a scale equal to the logarithm below $m$ and bent above it: every total between post-halving endpoints agrees. For the full converse, write $f=\log_2+e$ and arrange that $e(y)-e(x)$ vanishes for every checked start. Develop the translated-tent construction so that its surviving defect lies inside the missed interval. Explain why a bump in an unchecked-start interval alone would not suffice.
+**10.3. Build the rival, not just the warning.** Begin with a scale equal to the logarithm through $m$ and bent above it. Every total between post-halving endpoints agrees. For the full converse, write $f=\log_2+e$. Show how the translated tents cancel in the move error $e(y)-e(x)$ for every start $x$ outside the missed interval. A single bump in that interval could still change a move ending there.
 
 **10.4. Read the quantifiers back into the game.** Every other move can recognize; long totals alone cannot. One committed wrong scale eventually fails, while a finite horizon allows different rivals. Put the dependent control $m_*+\log_2m_*=2$ beside the theorem as a compact test of what it actually uses: its stride is irrational and recognition applies despite the explicit relation.
 
@@ -176,15 +178,17 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 **11.1. Play before naming the topology.** Alice and Eve append nonempty finite blocks of calls and silences. Give Eve a sequence of target intervals and let her force one checked start into each, regardless of Alice’s finite intervening blocks. Then introduce the topology of finite prefixes, open dense conditions, and the Banach–Mazur interpretation. Relate the explicit strategy to the comeagre class of recognizing schedules.
 
-**11.2. Replace coordinate instructions with heard events.** On the $3/2$ walk, call every other witnessed return by flipping a toggle. Explain the first-return dynamics that make those openings dense. Name G and H for the one-move and two-move returns; these will also be the alphabet of the final error-comparison example.
+**11.2. Replace coordinate instructions with heard events.** On the $3/2$ walk, flip a toggle at each witnessed halving to call every other return. Explain why the called openings are dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
 
 **11.3. Settle the call.** Copy the retained piece from the actual departure, credit endpoint contact, hold the marker at closure, and rearm from that arrival. A hit supplies a lower bound; an exact total plus hits on every constituent move makes every payment exact. Replay the lower bend, logarithm, and upper bend through $9/8\to27/16\to81/64$. Conclude with the alternate-call recognition theorem under these explicit protocol rules.
 
 **11.4. Stop after finitely many checks.** State what a finite record earns: a refutation, an enclosure, or an error bound controlled by coverage and comparison tolerance. Give the finite-tolerance argument in the paper and distinguish it from the exact infinite recognition statement. Carry the same commitments across the handoff rather than resetting the scale.
 
-*Formal anchors:* [`CheckSchedules`][check-schedules], [`HalvingVisits`][halving-visits], [`MovePassage`][move-passage], [`SilentPassage`][silent-passage], and [`DenseReturns.alternate_calls_force_reading`][dense-returns]. The current branch formalizes the alternate-return implication and the category result; the explicit block strategy and finite-tolerance development also receive paper arguments. Telgársky supplies the classical game correspondence.
+Lean checks the alternate-return implication and the category result. The explicit block strategy and finite-tolerance estimate have paper proofs. Telgársky supplies the classical game correspondence. [`CheckSchedules`][check-schedules] · [`HalvingVisits`][halving-visits] · [`MovePassage`][move-passage] · [`SilentPassage`][silent-passage] · [`DenseReturns.alternate_calls_force_reading`][dense-returns] · [Finite estimate][finite-returns]
 
 ### 12. Later news about an earlier error
+
+Open at the handoff after G–H–H. Dido has named both bookmarks and saved a lower bound of $19/256$ on their log span. Either bookmark could still win. How can hearing one more H settle which had the larger Day error when both marks are already behind her? [Accepted section lead](../PAPER-EXAMPLES.md#what-dido-learns-after-a-handoff)
 
 **12.1. Return to Day’s line with a new question.** Dido no longer asks only whether a scale passes. She retains two witnessed halving occurrences and asks which has the greater defect $D(x)=\log_2x-(x-1)$. Derive
 
@@ -202,9 +206,9 @@ $$
 x-bx<\frac{52}{729}<\frac{19}{256}\le\log_2(256/243).
 $$
 
-The first bookmark wins using the logarithmic lower bound already saved. Two actual rooted histories with the same three-report handoff require opposite answers; the fourth report genuinely supplies missing evidence rather than merely more computation on the old record.
+The first bookmark wins using the logarithmic lower bound already saved. For the verifier, joining at rooted arrival 11 or 42 gives the same three tags, the same handoff and the same exact log span. The first bookmark wins from arrival 11 and the second from arrival 42. Dido hears only the tags since joining. [The two rooted histories][opposite-histories]
 
-**12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. Distinct rooted bookmarked positions are rational; their logarithmic span is irrational, so the two advances cannot tie. Prove eventual decision, followed by the paper argument that no uniform report deadline serves all such joined runs. Revisit BIDDER’s lesson: name precisely what the observer is waiting to separate.
+**12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. The two distinct positions have a rational difference. Their larger-to-smaller ratio is rational and strictly between 1 and 2, so its binary logarithm is irrational. The advances cannot tie. Prove eventual decision. Then give the paper argument that even with the second bookmark fixed at the G–H–H closing, no uniform number of further reports suffices. Revisit BIDDER’s two observers and specify what Dido is waiting to separate here.
 
 *Formal anchors:* [`DayComparison`][day-comparison], [`BookmarkReceiver`][bookmark-receiver], [`HalvingBookmarks`][halving-bookmarks], and [`BookmarkTrace`][bookmark-trace]. The [current worked comparison][day-account] supplies the no-uniform-deadline argument to be incorporated into the paper.
 
@@ -240,6 +244,7 @@ Collect the exact inputs and short certificates for the $3/2$ traces, rectangle 
 [circle-memo]: https://github.com/Protonk/wedoincircles/blob/6a215d98692fc066fc6683216d93f06f3f2a497a/BNHA/SirNighteye/DONT-BELIEVE-ME-JUST-WATCH.md
 [carry-clock]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryClock.lean
 [dense-checks]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseChecks.lean
+[cancellation]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/ConsecutiveCopies.lean#L167-L184
 [coordinate-reading]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CoordinateReading.lean
 [retained-marks]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/RETAINED-MARKS.md#the-digit-at-011
 [stern-brocot]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/SternBrocot.lean
@@ -261,10 +266,13 @@ Collect the exact inputs and short certificates for the $3/2$ traces, rectangle 
 [move-passage]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/MovePassage.lean
 [silent-passage]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/SilentPassage.lean
 [dense-returns]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseReturns.lean
+[finite-returns]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/ALTERNATE-RETURNS.md#what-finitely-many-successful-returns-certify
 [day-comparison]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DayComparison.lean
 [bookmark-receiver]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/BookmarkReceiver.lean
 [halving-bookmarks]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/HalvingBookmarks.lean
 [bookmark-trace]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/BookmarkTrace.lean
+[opposite-histories]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/BookmarkTrace.lean#L42-L48
 [day-account]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/DAY-ERROR-COMPARISON.md#no-uniform-report-deadline
 [coonen]: https://0x5f37642f.com/documents/CoonenFunParts.pdf
+[kahan]: https://archive.computerhistory.org/resources/access/text/2023/09/102803612-05-01-acc.pdf#page=79
 [day]: https://arxiv.org/abs/2307.15600
