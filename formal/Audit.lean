@@ -2792,3 +2792,101 @@ open Landfall.LastBit
 #print axioms DayComparison.bracket_peak
 #print axioms DayComparison.strict_maximum
 #print axioms DayComparison.exp_half_stride
+
+#check BookmarkReceiver.factor
+#check BookmarkReceiver.Opening
+#check BookmarkReceiver.start
+#check BookmarkReceiver.Opening.hear
+#check BookmarkReceiver.orderedRatio
+#check BookmarkReceiver.Cell
+#check BookmarkReceiver.above
+#check BookmarkReceiver.Cell.bisect
+#check BookmarkReceiver.logCell
+#check BookmarkReceiver.Pair
+#check BookmarkReceiver.bookmark
+#check BookmarkReceiver.Pair.hear
+#check BookmarkReceiver.Verdict
+#check BookmarkReceiver.Pair.verdict
+#check BookmarkReceiver.Handoff
+#check BookmarkReceiver.Handoff.hear
+#check BookmarkReceiver.Handoff.winner
+#check BookmarkReceiver.Pair.undecided_iff
+#check BookmarkReceiver.above_iff
+#check BookmarkReceiver.logCell_spec
+#check BookmarkReceiver.signed_difference
+#check HalvingBookmarks.rootAt
+#check HalvingBookmarks.rootAt_cast
+#check HalvingBookmarks.Halves
+#check HalvingBookmarks.report
+#check HalvingBookmarks.report_of_gap
+#check HalvingBookmarks.moveAt
+#check HalvingBookmarks.endpoint
+#check HalvingBookmarks.public_report
+#check HalvingBookmarks.later_bookmark
+#check HalvingBookmarks.openingAt
+#check HalvingBookmarks.opening_spec
+#check HalvingBookmarks.opening_width_tendsto
+#check HalvingBookmarks.pairAt
+#check HalvingBookmarks.pair_record
+#check HalvingBookmarks.distinct_positions
+#check HalvingBookmarks.bookmarked_ratio
+#check HalvingBookmarks.no_tie
+#check HalvingBookmarks.verdict_sound
+#check HalvingBookmarks.verdict_eventually
+#check HalvingBookmarks.compare_bookmarks
+#check BookmarkTrace.hg_bounds
+#check BookmarkTrace.saved
+#check BookmarkTrace.selectAfterGHH
+#check BookmarkTrace.worked_handoff
+#check BookmarkTrace.fourth_certificate
+#check BookmarkTrace.publicPrefix
+#check BookmarkTrace.opposite_histories
+
+#print axioms BookmarkReceiver.factor
+#print axioms BookmarkReceiver.Opening
+#print axioms BookmarkReceiver.start
+#print axioms BookmarkReceiver.Opening.hear
+#print axioms BookmarkReceiver.orderedRatio
+#print axioms BookmarkReceiver.Cell
+#print axioms BookmarkReceiver.above
+#print axioms BookmarkReceiver.Cell.bisect
+#print axioms BookmarkReceiver.logCell
+#print axioms BookmarkReceiver.Pair
+#print axioms BookmarkReceiver.bookmark
+#print axioms BookmarkReceiver.Pair.hear
+#print axioms BookmarkReceiver.Verdict
+#print axioms BookmarkReceiver.Pair.verdict
+#print axioms BookmarkReceiver.Handoff
+#print axioms BookmarkReceiver.Handoff.hear
+#print axioms BookmarkReceiver.Handoff.winner
+#print axioms BookmarkReceiver.Pair.undecided_iff
+#print axioms BookmarkReceiver.above_iff
+#print axioms BookmarkReceiver.logCell_spec
+#print axioms BookmarkReceiver.signed_difference
+#print axioms HalvingBookmarks.rootAt
+#print axioms HalvingBookmarks.rootAt_cast
+#print axioms HalvingBookmarks.Halves
+#print axioms HalvingBookmarks.report
+#print axioms HalvingBookmarks.report_of_gap
+#print axioms HalvingBookmarks.moveAt
+#print axioms HalvingBookmarks.endpoint
+#print axioms HalvingBookmarks.public_report
+#print axioms HalvingBookmarks.later_bookmark
+#print axioms HalvingBookmarks.openingAt
+#print axioms HalvingBookmarks.opening_spec
+#print axioms HalvingBookmarks.opening_width_tendsto
+#print axioms HalvingBookmarks.pairAt
+#print axioms HalvingBookmarks.pair_record
+#print axioms HalvingBookmarks.distinct_positions
+#print axioms HalvingBookmarks.bookmarked_ratio
+#print axioms HalvingBookmarks.no_tie
+#print axioms HalvingBookmarks.verdict_sound
+#print axioms HalvingBookmarks.verdict_eventually
+#print axioms HalvingBookmarks.compare_bookmarks
+#print axioms BookmarkTrace.hg_bounds
+#print axioms BookmarkTrace.saved
+#print axioms BookmarkTrace.selectAfterGHH
+#print axioms BookmarkTrace.worked_handoff
+#print axioms BookmarkTrace.fourth_certificate
+#print axioms BookmarkTrace.publicPrefix
+#print axioms BookmarkTrace.opposite_histories
