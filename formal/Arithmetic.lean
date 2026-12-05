@@ -72,3 +72,5 @@ import Arithmetic.ConsecutiveCopies
 import Arithmetic.SilentPassage
 import Arithmetic.DenseChecks
 import Arithmetic.DenseReturns
+import Arithmetic.CheckSchedules
+import Arithmetic.FreshWindows

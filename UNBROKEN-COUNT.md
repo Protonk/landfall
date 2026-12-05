@@ -91,7 +91,7 @@ Alice enters one constant figure $\rho$ against the walk by $3/2$, whose stride 
 | 41 | $7/12$ to $24/41$ |
 | 53 | $31/53$ to $24/41$ |
 
-Each interval is the bracket that one count from the root reaches at tick $W$, and it never shrinks further. Over $d$ ticks Eve halves $\lfloor d\theta\rfloor$ or $\lceil d\theta\rceil$ times wherever the window starts, so a restarted count never tests a product longer than $W$. This is a derivation here, and the table is its check. With a longest run of 12 the figures $7/12$, $10/17$ and $3/5$ pass for ever. [`restarted`](experiments/unbroken-count/game.py#L211) · [`surviving_figures`](experiments/unbroken-count/rows.py#L210)
+Each interval is the bracket that one count from the root reaches at tick $W$, and it never shrinks further. Over $d$ ticks Eve halves $\lfloor d\theta\rfloor$ or $\lceil d\theta\rceil$ times wherever the window starts, so a restarted count never tests a product longer than $W$. For irrational stride, both counts occur for every positive $d$. Lean identifies the closed Farey cell for all such independently restarted endpoint comparisons. The table gives the rational endpoints on this walk. [Restarted-window theorem](formal/Arithmetic/FreshWindows.lean#L30) With a longest run of 12 the figures $7/12$, $10/17$ and $3/5$ pass for ever. [`restarted`](experiments/unbroken-count/game.py#L211) · [`surviving_figures`](experiments/unbroken-count/rows.py#L210)
 
 ### One count from the root shrinks the interval onto the stride
 

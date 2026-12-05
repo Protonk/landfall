@@ -1,5 +1,6 @@
 import Arithmetic.MovePassage
 import Arithmetic.DenseChecks
+import Arithmetic.HalvingVisits
 
 /-! Settled returns on the walk by three halves need not be adjacent. A return
 runs from one halving to the next. It is settled when its total is exact and
@@ -55,5 +56,22 @@ theorem settled_openings_force_reading {f : ℝ → ℝ} (rooted : Rooted f)
         rw [show n + 2 = (n + 1) + 1 from rfl, orbit_succ, step, if_pos stays]
       rw [next]
       constructor <;> linarith [mem.1, mem.2]
+
+/-- Call alternate returns from any first called halving. If every call
+settles, the original piece and the whole reading are logarithmic. The report
+numbers index the calls for the proof. The caller only toggles one bit. -/
+theorem alternate_calls_force_reading {f : ℝ → ℝ} (rooted : Rooted f)
+    (mono : MonotoneOn f (Set.Ico 1 2)) {first : ℕ} (start : 0 < first)
+    (settles : ∀ n j : ℕ, carry m (X n) = 1 → turns m (n + 1) = first + 2 * j →
+      ∃ tag, SettledReturn f n tag) :
+    firstPiece f = Real.logb 2 m ∧ Set.EqOn f (Real.logb 2) (Set.Ico 1 2) := by
+  apply settled_openings_force_reading rooted mono
+  intro a b ha hab hb
+  have irr : Irrational (Real.logb 2 m) := by
+    simpa using rational_factor (q := 3 / 2) (by norm_num) (by norm_num)
+  obtain ⟨n, j, half, count, inside⟩ := HalvingVisits.spaced_openings_dense
+    (by constructor <;> norm_num : m ∈ Set.Ioo 1 2) irr start two_ne_zero ha hab hb
+  obtain ⟨tag, settled⟩ := settles n j half count
+  exact ⟨n, tag, settled, inside⟩
 
 end Landfall.DenseReturns

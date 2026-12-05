@@ -265,7 +265,7 @@ private theorem spaced_visits {m : ℝ} (hm : m ∈ Set.Ico 1 2) (irr : Irration
     ∃ M : ℕ, ∀ i : ℕ, ∃ j ≤ M, L (orbit m (i + d * j)) ∈ Set.Ioo a b := by
   have opn : IsOpen ((↑) '' Set.Ioo a b : Set (AddCircle (1 : ℝ))) :=
     QuotientAddGroup.isOpenMap_coe _ isOpen_Ioo
-  obtain ⟨M, visit⟩ := ConsecutiveCopies.uniform_rotation_visit (irr.natCast_mul hd) opn
+  obtain ⟨M, visit⟩ := RotationVisits.uniform_rotation_visit (irr.natCast_mul hd) opn
     ((Set.nonempty_Ioo.mpr hab).image _)
   refine ⟨M, fun i => ?_⟩
   obtain ⟨j, hj, z, hz, eq⟩ := visit (i • (L m : AddCircle (1 : ℝ)))

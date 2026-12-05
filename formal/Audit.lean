@@ -2726,3 +2726,23 @@ open Landfall.LastBit
 
 #print axioms DenseReturns.settled_returns_force_reading
 #print axioms DenseReturns.settled_openings_force_reading
+
+#check RotationVisits.uniform_rotation_visit
+#check CheckSchedules.HasRun
+#check CheckSchedules.open_dense_hasRun
+#check CheckSchedules.recognizes_of_long_runs
+#check CheckSchedules.recognizing_residual
+#check HalvingVisits.spaced_openings_dense
+#check DenseReturns.alternate_calls_force_reading
+#check FreshWindows.FitsFresh
+#check FreshWindows.fitsFresh_iff_cell
+
+#print axioms RotationVisits.uniform_rotation_visit
+#print axioms CheckSchedules.HasRun
+#print axioms CheckSchedules.open_dense_hasRun
+#print axioms CheckSchedules.recognizes_of_long_runs
+#print axioms CheckSchedules.recognizing_residual
+#print axioms HalvingVisits.spaced_openings_dense
+#print axioms DenseReturns.alternate_calls_force_reading
+#print axioms FreshWindows.FitsFresh
+#print axioms FreshWindows.fitsFresh_iff_cell
