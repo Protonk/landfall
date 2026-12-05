@@ -16,7 +16,7 @@ On the proposed walk Dido makes her loop from the arcs Alice hands her. Picture 
 
 ## Status
 
-On the $3/2$ walk, arbitrarily long spans of exact advance identify the first piece’s rate. Arbitrarily long runs in which each multiplication pays that piece identify a fixed monotone reading throughout $[1,2)$. One strictly increasing rival passes every comparison between halved endpoints and fails both individual comparisons from tick 2 to tick 4. [The three arrivals and the schedule game](CONSECUTIVE-COPY-TESTS.md)
+On the $3/2$ walk, arbitrarily long spans of exact advance identify the first piece’s rate. Arbitrarily long runs in which each multiplication pays that piece identify a fixed monotone reading throughout $[1,2)$. One strictly increasing rival passes every comparison between halved endpoints and fails both individual comparisons from tick 2 to tick 4. [The three arrivals and the schedule game](CONSECUTIVE-COPY-TESTS.md) · [Declaration audit and commands](AUDIT-HANDOFF.md#a-long-span-and-a-long-run)
 
 We have proved in Lean what equal spacing requires of a scale, both at the marks the machine can name and at the positions Eve visits. A monotone scale that gives the binary address marks their evenly spaced values at every depth reads $x-1$ throughout the interval from 1 to 2. On Eve’s walk, if Alice starts beside her at 1 and advances by an equal arc at every multiplication while staying within Eve’s turn, her mark reads $\log_2 x$ at every position $x$ Eve visits. The correction we are after is the distance in turns between those two readings. [The binary marks](formal/Arithmetic/CarryClock.lean#L436) · [The multiplication walk](formal/Arithmetic/CarryClock.lean#L230)
 

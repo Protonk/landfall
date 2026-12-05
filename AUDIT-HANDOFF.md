@@ -1,5 +1,42 @@
 # Audit handoff
 
+## A long span and a long run
+
+The branch began at `5102fe00b5539457edf8f32c6ecaeac01a1ea922` on `origin/main`. The checked merge incorporates the two proofs from `7040f9d` and the Bandle passage-tally example from `3618db9`. The game note applies that example to the peg at the third arrival. [Checked merge](https://github.com/Protonk/landfall/commit/567043a8bdd30e0e8984ab2d17d827941cc9fd0f) · [Game note](CONSECUTIVE-COPY-TESTS.md)
+
+On the walk by $3/2$, arbitrarily long exact **spans** identify the original piece’s rate. Arbitrarily long **runs** of individually exact moves identify the fixed rooted monotone reading on all of $[1,2)$. The rival earns the logarithmic first piece and passes every pair of post-halving endpoints. Its shortfall at $27/16$ spoils both one-copy tests while their sum still passes. Applying the run theorem in the chase requires authority to keep the individual calls binding and a witness to each called advance. Deciding whether Alice arrived before Eve left requires an observation of their order at the peg. [Run theorem](formal/Arithmetic/ConsecutiveCopies.lean#L86) · [Endpoint theorem](formal/Arithmetic/ConsecutiveCopies.lean#L187) · [Open permission](OPEN-QUESTIONS.md#after-alice-refines-may-eve-demand-a-second-copy-of-the-original-piece)
+
+The 13 entries appended to the audit are listed below. The three previously standalone results in `ChaseWindows` retain their declarations and proofs. The schedule strategy and the comparison of peg tallies are paper arguments. [Paired inventory](formal/Audit.lean#L2556) · [Span and rate](formal/Arithmetic/ChaseWindows.lean#L24)
+
+| Namespace under `Landfall` | Checked declarations |
+| --- | --- |
+| `CarryClock` | `orbit_phase`, `dense_multiples` |
+| `ChaseWitnesses` | `interval_drift`, `long_windows_force_rate`, `committed_arrivals` |
+| `ConsecutiveCopies` | `firstPiece`, `lifted`, `uniform_rotation_visit`, `long_runs_force_reading`, `bend`, `rival`, `three_arrivals`, `halving_endpoint_counterexample` |
+
+**Verification.** A fresh checkout started with private copies of the nine clean manifest-pinned packages and no project objects. The cache found 2,174 files already decompressed. The build completed 2,269 jobs. One kernel replay covered all 79 project modules, including the import root. All 1,200 distinct printed signatures matched their axiom reports in order. The 13 appended entries each report `propext`, `Classical.choice` and `Quot.sound`. The 356,907-byte audit has SHA-256 `662a76cf8f7aeaf5257af34f49eb993a8bee041c251636d32544068edf971d46`. Its first 351,698 bytes reproduce the base audit digest. The five individual Lean files passed with warnings as errors and both exact Python traces passed. [Base audit](#a-deadline-for-a-wrong-figure)
+
+<details>
+<summary>Commands run on the combined sources</summary>
+
+```sh
+cd formal
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.MeasureTheory.Measure.Dirac Mathlib.MeasureTheory.Constructions.BorelSpace.Real Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime Mathlib.Topology.Algebra.Group.SubmonoidClosure Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+LEAN_NUM_THREADS=3 lake build
+lake env lean Audit.lean
+ulimit -n 16384 && LEAN_NUM_THREADS=3 lake env leanchecker -v Arithmetic
+lake env lean -DwarningAsError=true Arithmetic/CarryClock.lean
+lake env lean -DwarningAsError=true Arithmetic/ChaseWindows.lean
+lake env lean -DwarningAsError=true Arithmetic/ConsecutiveCopies.lean
+lake env lean -DwarningAsError=true ../experiments/retained-reading/ChaseWitnesses.lean
+lake env lean -DwarningAsError=true ../experiments/retained-reading/SilentMoves.lean
+cd ..
+python3 -B experiments/retained-reading/chase_witnesses.py
+python3 -B experiments/retained-reading/silent_moves.py
+```
+
+</details>
+
 ## What the three branches establish
 
 The circuit handoff gives a maintained Lean answer to the first owner question. When every framed mask is possible, Alice’s record is the only information about the head, and Dido later chooses from a public menu of $t$ distinct nonempty prefix lengths for digit 2, the exact record width is $t$ bits. Lean also checks the balanced algorithm’s Boolean answer for all lengths. Its gate depth counts dependencies in the whole-input circuit. The chase witnesses address a different obligation. One installation passes every two-copy test when the count restarts at the gate. If a count from the root stays binding across unbounded deadlines, the original piece must have Eve’s rate. The gate identities and the implication for bounded histories have standalone Lean checks. Infinitely many gate visits follow by the density argument. [Owner questions](OPEN-QUESTIONS.md) · [Menu theorem](formal/Arithmetic/ContinuationMenu.lean#L51) · [Balanced algorithm](formal/Arithmetic/ContinuationMenu.lean#L149) · [Chase witness and checks](CHASE-WITNESSES.md#two-catches-after-two-halvings)
