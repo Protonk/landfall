@@ -20,6 +20,8 @@ When a gate reopens, from which mark may Eve demand a count of copies? On the pr
 
 ## What binds the clock to the chase?
 
+The owner asks for a justification from play before using the cost of a correction as elapsed time. Which move can Eve still make while Alice is computing, and which opportunity does taking longer put at risk? On the proposed $3/2$ walk Dido can close an offer at the third later halving and know that Eve has made five or six multiplications. Even on a five-move interval, five dependent squares by Alice can finish on either side of closure if the players act independently. A shared peg could witness the order. A bound usable before play would also need a reason in the rules for one order to be forced. [Two orders at the same deadline](SPEND-AND-TIME.md#what-a-race-would-establish)
+
 When Dido joins at a witnessed halving, may Eve tell her whether the preceding **multiplication** also halved? One or two copies of a retained piece can then be credited when each report arrives. May Dido leave that instruction outstanding until a named later report and use its result to place a peg? On the actual $3/2$ walk, the twentieth later double halving defeats the old piece even if Alice may adapt. Supplying the information and authorizing the placement are separate decisions. [Standing demand and exact failure](SILENT-MOVES.md#a-standing-demand-that-can-actually-fail)
 
 Dido’s equality $L^2=4\pi A$ holds for every increasing clock on one traversal of the unit circle. On Eve’s proposed walk by $3/2$, the first three positions are $1,3/2,9/8$. With the second tick’s halving counted as one turn, equal strides require $2f(3/2)=1+f(9/8)$. Two installations release identical lengths and horizons on every tape. Reading their internal cursors at the silent gate `001` gives opposite verdicts on that equation. [Timed equality](CARRY-CLOCK.md#the-timed-form-of-didos-equality) · [The two installations](CARRY-CLOCK.md#scoring-a-replayed-cursor)
@@ -89,7 +91,7 @@ Alice installs $P_1$ with $9/8$ before hearing how far Eve will go. After two eq
 
 ### The scored motion and its clock
 
-Which local event closes an unanswered offer? Eve’s zero can settle a question by excluding future completions while the mark stays put. At a shared peg an explicit withdrawal can end a contact opportunity. If neither occurs, treating a wait as a refusal would require some other witnessed act. [Restraint on the native tape](SILENT-MOVES.md#what-can-a-silence-settle) · [Order at the shared peg](SILENT-MOVES.md#changing-what-time-measures)
+Which local event closes an unanswered offer? Eve’s zero can settle a question by excluding future completions while the mark stays put. At a shared peg an explicit withdrawal can end a contact opportunity. If neither occurs, treating a wait as a refusal would require some other witnessed act. [Restraint on the native tape](SILENT-MOVES.md#what-can-a-silence-settle) · [Order at the shared peg](SILENT-MOVES.md#what-can-be-measured-between-events)
 
 #### Does Eve’s scored motion multiply?
 
