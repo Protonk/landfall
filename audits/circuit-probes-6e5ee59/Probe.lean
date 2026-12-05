@@ -1,6 +1,8 @@
 import Arithmetic.ContinuationMenu
 
-/-! Scratch probes of the circuit branch. Nothing here belongs to the project. -/
+/-! Scratch probes of the circuit branch at `6e5ee59`. Nothing here belongs to the
+maintained inventory. From `formal/` run
+`lake env lean -DwarningAsError=true ../audits/circuit-probes-6e5ee59/Probe.lean`. -/
 
 namespace Landfall.Probe
 open CircuitInterface PrefixParity ParityMenu ContinuationMenu
@@ -162,6 +164,25 @@ private theorem st_suffix {n : ℕ} (x x' : Fin n → Bool) (t : ℕ)
     generalize x' ⟨k, hk'⟩ = g
     cases a <;> cases c <;> cases a' <;> cases c' <;> cases g <;> simp
 
+/-- Two pasts read against one future. From the cut on, their states differ exactly
+as they did at the cut, so the all-zero future shows every distinction a common
+future can show. -/
+theorem same_future {n : ℕ} (x x' : Fin n → Bool) (t : ℕ)
+    (agree : ∀ i : Fin n, t ≤ i.val → x i = x' i) (k : Fin (n + 1)) (hk : t ≤ k.val) :
+    (state x k ^^ state x' k) =
+      (state x ⟨t, lt_of_le_of_lt hk k.isLt⟩ ^^ state x' ⟨t, lt_of_le_of_lt hk k.isLt⟩) := by
+  have h := st_suffix x x' t agree k.val hk (by omega)
+  have ht : t < n + 1 := lt_of_le_of_lt hk k.isLt
+  have cut : state x ⟨t, ht⟩ = st x t := (st_val x ⟨t, ht⟩).symm
+  have cut' : state x' ⟨t, ht⟩ = st x' t := (st_val x' ⟨t, ht⟩).symm
+  rw [← st_val x k, ← st_val x' k, cut, cut']
+  revert h
+  generalize st x k.val = a
+  generalize st x t = c
+  generalize st x' k.val = a'
+  generalize st x' t = c'
+  cases a <;> cases c <;> cases a' <;> cases c' <;> simp
+
 private def cutSend {n : ℕ} (U : Finset ℕ) (b : ℕ) (x : Fin n → Bool) : Fin b → Bool :=
   fun p => if h : p.val < U.card then st x (U.orderIsoOfFin rfl ⟨p.val, h⟩).val else false
 
@@ -286,5 +307,6 @@ end Landfall.Probe
 
 #print axioms Landfall.Probe.upgrade_iff
 #print axioms Landfall.Probe.selector_one_bit
+#print axioms Landfall.Probe.same_future
 #print axioms Landfall.Probe.promise_iff
 #print axioms Landfall.Probe.cut_iff

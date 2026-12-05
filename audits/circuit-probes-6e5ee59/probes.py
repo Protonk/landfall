@@ -1,4 +1,8 @@
-"""Adversarial pattern counts against the Lean-emitted answers of the circuit branch.
+"""Pattern counts against the Lean-emitted answers of the circuit branch at 6e5ee59.
+
+Run from the repository root after the README Lean passes, with Python 3.9+:
+
+    python3 -B audits/circuit-probes-6e5ee59/probes.py
 
 Oracle: rows printed by experiments/circuit-interface/Queries.lean (Lean's `answer`),
 re-checked here against the exact digit evaluator. n = S - 1 gaps, 0 <= n <= 7.
@@ -13,23 +17,19 @@ from collections import defaultdict
 from fractions import Fraction as Q
 from pathlib import Path
 
-REPO = Path("/Users/raccoon/Desktop/Math/landfall")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "experiments/gauss-minkowski"))
 from farey_dyadic import minkowski_from  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
 
 
 def lean_rows():
-    cache = HERE / "rows.txt"
-    if not cache.exists():
-        run = subprocess.run(
-            ["lake", "env", "lean", "-DwarningAsError=true", "--run",
-             str(REPO / "experiments/circuit-interface/Queries.lean")],
-            cwd=REPO / "formal", stdout=subprocess.PIPE, text=True, check=True)
-        cache.write_text(run.stdout)
+    run = subprocess.run(
+        ["lake", "env", "lean", "-DwarningAsError=true", "--run",
+         str(REPO / "experiments/circuit-interface/Queries.lean")],
+        cwd=REPO / "formal", stdout=subprocess.PIPE, text=True, check=True)
     rows = {}
-    for line in cache.read_text().splitlines():
+    for line in run.stdout.splitlines():
         s, mask, e, row = map(int, line.split())
         rows[(s, mask, e)] = row
     return rows

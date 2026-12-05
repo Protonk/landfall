@@ -1,4 +1,13 @@
-"""At which physical tick does a completed head exist? Uses main's carry receiver as the judge."""
+"""At which tick of Eve's walk does a completed head close? Main's carry receiver is the judge.
+
+Run from the repository root with Python 3.9+ (no Lean needed):
+
+    python3 -B audits/circuit-probes-6e5ee59/ticks.py
+
+Three statements about a head D and a tick N are kept apart. D closes exactly at N when
+N = q + r for the last two convergent denominators. D has closed by N when q + r <= N.
+D is still the complete head at N on a given walk when no later digit has closed by N.
+"""
 
 import itertools
 import math
@@ -7,10 +16,10 @@ from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from pathlib import Path
 
-REPO = Path("/Users/raccoon/Desktop/Math/landfall")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "experiments/gauss-minkowski"))
 sys.path.insert(0, str(REPO / "experiments/counting-extract"))
-from carry_bracket import counted_fits, digit_arrivals  # noqa: E402
+from carry_bracket import CarryReceiver, counted_fits, digit_arrivals  # noqa: E402
 from carry_clock import walk_ticks  # noqa: E402
 from farey_dyadic import cf_value, minkowski_from  # noqa: E402
 
@@ -106,7 +115,7 @@ def tables():
         fib.append(fib[-1] + fib[-2])
     print()
     print("  S  masks  first..last closure tick  F(S+2)  most heads closing at one tick"
-          "  admissible by tick 2S, S^2 (bits)   cells at tick F(S+2) (bits)")
+          "  closed by tick 2S, S^2 (label bits)   cells at tick F(S+2) (label bits)")
     for s in range(1, 19):
         hs = list(heads(s))
         taus = Counter(closure(d) for d in hs)
@@ -123,6 +132,7 @@ def tables():
     alias_examples, mirror_fail = [], 0
     timed_classes = Counter()
     by_s_arrival = defaultdict(Counter)
+    by_s_wait = defaultdict(Counter)
     by_s_closure_arrival = defaultdict(Counter)
     for s in range(2, 19):
         for d in heads(s):
@@ -140,16 +150,55 @@ def tables():
                 mirror_fail += 1
             by_s_arrival[s][arrival2(d)] += 1
             by_s_closure_arrival[s][continuants(d)] += 1
+            by_s_wait[s][continuants(d)[0]] += 1
     print(f"alias pairs (same empty reading), S = 2..18: equal closure tick in {same_tau} case(s) "
           f"{alias_examples}; equal digit-2 arrival tick in {same_arrival} case(s)")
     print(f"mirror pairs (first gap flipped): continuants differ in {mirror_fail} cases")
     print()
-    print("  S  heads sharing (q_k, q_(k-1)): max   heads sharing digit-2 arrival tick: max")
+    print("  S  heads sharing (q_k, q_(k-1)): max   heads sharing digit-2 arrival tick: max"
+          "   heads sharing q_k, the wait 2 q_k: max (distinct waits)")
     for s in range(2, 19):
         print(f" {s:2}   {max(by_s_closure_arrival[s].values()):3}"
-              f"                                 {max(by_s_arrival[s].values()):3}")
+              f"                                 {max(by_s_arrival[s].values()):3}"
+              f"                                       {max(by_s_wait[s].values()):5}"
+              f" ({len(by_s_wait[s])})")
+
+
+def closed_by(n):
+    """Every head, the empty one included, whose last digit has closed by tick n."""
+    stack = [((), 0, 1)]
+    while stack:
+        head, older, fixed = stack.pop()
+        yield head
+        digit = 1
+        while older + digit * fixed + fixed <= n:
+            stack.append((head + (digit,), fixed, older + digit * fixed))
+            digit += 1
+
+
+def receiver_states(limit):
+    """At a public tick the receiver's cells are the heads closed by then, one cell each."""
+    for n in range(1, limit + 1):
+        found = list(closed_by(n))
+        cells = set()
+        for head in found:
+            c = CarryReceiver.from_completed(n, head).rate_cell
+            assert c.b <= n and c.d <= n < c.b + c.d
+            cells.add((c.a, c.b, c.c, c.d))
+        assert len(cells) == len(found) == totient_sum(n)
+        exact = sum(1 for head in found if closure(head) == n)
+        assert n == 1 or exact == totient_sum(n) - totient_sum(n - 1)
+    n = 33
+    count = sum(1 for _ in closed_by(n))
+    assert (32,) in set(closed_by(n))
+    print()
+    print(f"receiver states: for every tick 1..{limit} the heads closed by that tick, the empty"
+          " head included, give distinct receiver cells and exhaust them")
+    print(f"  at tick {n} there are {count} such heads ({math.log2(count):.1f} label bits);"
+          " one of them is (32), whose mask has 31 gaps")
 
 
 if __name__ == "__main__":
     check_formula_with_receiver()
     tables()
+    receiver_states(60)

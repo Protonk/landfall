@@ -1,9 +1,14 @@
-"""Measure the two emitted netlists against the stated size and depth bounds."""
+"""Measure the two emitted netlists against the stated size and depth bounds.
+
+Run from the repository root with Python 3.9+ (no Lean needed):
+
+    python3 -B audits/circuit-probes-6e5ee59/gates.py
+"""
 
 import sys
 from pathlib import Path
 
-REPO = Path("/Users/raccoon/Desktop/Math/landfall")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "experiments/circuit-interface"))
 from circuit import circuit as ripple  # noqa: E402
 from prefix_parity import parity_circuit  # noqa: E402
