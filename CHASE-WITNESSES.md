@@ -48,6 +48,8 @@ $$
 
 Its absolute value is at most two. Successful comparisons spanning arbitrarily many ticks therefore force the rate, even if their starting points change. In particular, auditing at sparse unbounded deadlines suffices if an unbroken copy count runs from the **original root** through the silent ticks. At every such rooted deadline the arrival itself is then logarithmic. If every tick must answer, every committed arrival is logarithmic, even when Alice chooses her next reading using her entire past. Extending that conclusion to unvisited positions still needs a hypothesis on the reading there. [Checked interval and adaptive theorems](experiments/retained-reading/ChaseWitnesses.lean#L158) · [Extension by monotonicity](formal/Arithmetic/CarryClock.lean#L320)
 
+On the same walk, Dido can also keep an instruction outstanding from a local halving. A report on each subsequent halving lets her reconstruct the intervening multiplication count without hearing an empty tick. [What Dido can settle at encounters](SILENT-MOVES.md#a-standing-demand-that-can-actually-fail)
+
 ## Same observations, different timed verdicts
 
 In each pair the inputs, the requested ties and the score are common to the two plays. The first two receivers know the family of installations and observe its reports. Giving them its private coefficients or letting Dido signal a numerical difference through her choice of tie would enlarge that record.
