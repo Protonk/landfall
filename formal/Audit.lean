@@ -2720,3 +2720,9 @@ open Landfall.LastBit
 #print axioms DenseChecks.halved_ends_admit_rival
 #print axioms DenseChecks.rival_pays_between_halvings
 #print axioms DenseChecks.halving_pairs_do_not_recognize
+
+#check DenseReturns.settled_returns_force_reading
+#check DenseReturns.settled_openings_force_reading
+
+#print axioms DenseReturns.settled_returns_force_reading
+#print axioms DenseReturns.settled_openings_force_reading

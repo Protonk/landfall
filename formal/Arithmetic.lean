@@ -71,3 +71,4 @@ import Arithmetic.ExposureDeadline
 import Arithmetic.ConsecutiveCopies
 import Arithmetic.SilentPassage
 import Arithmetic.DenseChecks
+import Arithmetic.DenseReturns
