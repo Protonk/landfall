@@ -1,4 +1,4 @@
-# There and back again — people to meet
+# There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle — people to meet
 
 A name should attach to something the reader has learned to do, or to a question they can now recognize.
 

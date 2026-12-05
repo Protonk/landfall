@@ -1,8 +1,12 @@
 # What the reader can do at the board
 
-A proposed reader brief for *There and back again*.
+A proposed reader brief for *There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle*.
 
-**Where to begin.** Write for someone who can multiply fractions, compare powers of two, and count spaces clockwise past zero on a hoop. Introduce the logarithm when the reader has a reason to measure a turn. By the last page, they should be able to hand someone else Dido’s evidence, let them try a verdict, and show exactly where that evidence runs out. [Working outline](paper/there-and-back-again-outline.md)
+## The reader’s three prerequisites
+
+If you have been lost in a tree and found your way back, you know horizontal movement is expensive. Once you have followed one irrationality proof closely enough to remember the moment it snapped shut, you know what "never" means. When you feel two clocks disagree — music against a metronome, jet lag, any moment where time is out of phase — you know lineal correction is not as easy as it seems. [Adapted from the opening of *Landfall*](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L32)
+
+**Where to begin.** A reader who brings those experiences can be made ready. Work through the fraction multiplications, comparisons of powers of two, and clockwise counts on the hoop as they arise. Introduce the logarithm when the reader has a reason to measure a turn. By the last page, they should be able to hand someone else Dido’s evidence, let them try a verdict, and show exactly where that evidence runs out. [Working outline](paper/there-and-back-again-outline.md)
 
 ## Give a first reader this record
 

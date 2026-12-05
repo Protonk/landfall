@@ -1,4 +1,4 @@
-# There and back again
+# There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle
 
 ## Working outline
 

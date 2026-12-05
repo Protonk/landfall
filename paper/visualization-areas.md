@@ -1,4 +1,4 @@
-# There and back again — visualization inventory
+# There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle — visualization inventory
 
 [Conceptual areas](conceptual-areas.md) · [Working outline](there-and-back-again-outline.md)
 
