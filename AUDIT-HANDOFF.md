@@ -1,5 +1,41 @@
 # Audit handoff
 
+## Where the checked moves start
+
+The branch `recognizing-schedules` began at the tip of `consecutive-copy-tests`, `10b5c530e8e9c838503a002bb2dd42f8b9613281`. It does not contain the branch `passage-at-a-silent-move`, which starts from the same commit. [Account](DENSE-CHECKS.md) · [Checked sources](https://github.com/Protonk/landfall/commit/b62b71d1fb85b554acebaded80b88aac3bd5005d)
+
+`Arithmetic.DenseChecks` concerns checks of single moves of one committed reading. Eve’s walk multiplies a coordinate on $[1,2)$ by $m$ and halves it on leaving. Alice commits to a reading $f:[1,2)\to[0,1]$, nondecreasing with $f(1)=0$. For each checked move the observer receives the two readings at its ends and whether it halved, and compares the advance, with a halving counted as one turn, against one constant piece. Nothing is merged and no count is kept. A schedule succeeds when the logarithm is the only reading that passes all of its checks. When $\log_2m$ is irrational, `recognizes_iff_dense` says this happens exactly when the checked moves start at positions dense in $[1,2)$. `dense_checks_force_marks` proves the forcing half for marks issued during play that are rooted, bounded and in the order of Eve’s positions. `gap_admits_rival` builds the rival for an unchecked interval. [Criterion](formal/Arithmetic/DenseChecks.lean#L575) · [Marks](formal/Arithmetic/DenseChecks.lean#L207) · [Rival](formal/Arithmetic/DenseChecks.lean#L470)
+
+The run theorem of the previous section now holds on every walk with irrational stride, and for stretches of checks spaced any fixed number of moves apart. A reading other than the logarithm fails every move that starts in some interval, and no bound on the length of passing runs excludes every rival. On every walk with $1<m<2$ a strictly increasing rival gives the exact total between every two post-halving arrivals. On the walk by $3/2$ the bent rival of the previous section passes every single move that starts in $[4/3,3/2]$. The schedule game, the numerical example on the walk by $3/2$ and the consequences drawn for the chase are derivations in the account. The owner’s right-limit argument for alternate moves is recorded there as a paper argument. [Spaced stretches](formal/Arithmetic/DenseChecks.lean#L302) · [Failing interval](formal/Arithmetic/DenseChecks.lean#L322) · [Bounded runs](formal/Arithmetic/DenseChecks.lean#L616) · [Post-halving endpoints](formal/Arithmetic/DenseChecks.lean#L729) · [Moves between halvings](formal/Arithmetic/DenseChecks.lean#L780) · [Owner question](OPEN-QUESTIONS.md#may-eve-call-one-move-at-a-time-and-what-gives-dido-the-reading-at-a-silent-arrival)
+
+The 25 entries appended to the audit are all in `Landfall.DenseChecks`. Fourteen further lemmas in the module are private. [Paired inventory](formal/Audit.lean#L2584)
+
+| Subject | Checked declarations |
+| --- | --- |
+| Definitions | `DenselyChecked`, `Recognizes`, `tent`, `tents`, `tentedLog` |
+| Dense starts force the reading | `irrational_of_dense`, `lifted_le`, `hops_after`, `hops_before`, `dense_checks_force_rate`, `dense_checks_force_marks`, `dense_checks_force_reading` |
+| Schedules that start densely | `spaced_runs_dense`, `spaced_runs_force_reading`, `alternate_checks_force_reading` |
+| What a wrong reading fails | `wrong_reading_fails_on_interval`, `wrong_reading_fails_in_every_window` |
+| Rivals | `tentedLog_stride`, `gap_admits_rival`, `bounded_runs_admit_rival`, `endpoint_tests_admit_rival`, `halved_ends_admit_rival`, `rival_pays_between_halvings`, `halving_pairs_do_not_recognize` |
+| Criterion | `recognizes_iff_dense` |
+
+**Verification.** A fresh clone of `b62b71d` started with no project objects and with private copies of the nine manifest-pinned packages, each clean at its pinned revision, so a cold download was not tested. The cache command reported no files to download and 2,174 already decompressed. The build completed 2,270 jobs with no warning. The audit printed 1,225 signatures and 1,225 axiom reports, each for the inventory entry at the same position. The 25 appended entries each report `propext`, `Classical.choice` and `Quot.sound`. The 367,970-byte audit has SHA-256 `c24f29f7ffc92da228d948c23fe07e0b52f4c0326a10c3ae2c8c786ffc12b5fd`. Its first 356,907 bytes reproduce the base audit digest. `Arithmetic/DenseChecks.lean` passed standalone elaboration with warnings as errors. The kernel replay did not use the single README command. Seven foreground invocations of `lake env leanchecker -v` on explicit lists of twelve modules, the last of seven, replayed all 79 implementation modules, each with exit status 0, in 16 to 27 seconds and with 5.2 to 6.0 GB peak resident memory. The import root holds import lines alone and was not a target. [Base audit](#a-long-span-and-a-long-run)
+
+<details>
+<summary>Commands run in the fresh clone</summary>
+
+```sh
+cd formal
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic Mathlib.MeasureTheory.Measure.Dirac Mathlib.MeasureTheory.Constructions.BorelSpace.Real Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime Mathlib.Topology.Algebra.Group.SubmonoidClosure Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+LEAN_NUM_THREADS=3 lake build
+lake env lean Audit.lean
+ls Arithmetic/*.lean | xargs -n1 basename | sed 's/\.lean//;s/^/Arithmetic./' | split -l 12 - /tmp/landfall-modules.
+for list in /tmp/landfall-modules.*; do (ulimit -n 16384 && LEAN_NUM_THREADS=3 lake env leanchecker -v $(cat "$list")); done
+lake env lean -DwarningAsError=true Arithmetic/DenseChecks.lean
+```
+
+</details>
+
 ## A long span and a long run
 
 The branch began at `5102fe00b5539457edf8f32c6ecaeac01a1ea922` on `origin/main`. The checked merge incorporates the two proofs from `7040f9d` and the Bandle passage-tally example from `3618db9`. The game note applies that example to the peg at the third arrival. [Checked merge](https://github.com/Protonk/landfall/commit/567043a8bdd30e0e8984ab2d17d827941cc9fd0f) · [Game note](CONSECUTIVE-COPY-TESTS.md)
