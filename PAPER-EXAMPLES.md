@@ -1,6 +1,6 @@
 # Accepted paper examples
 
-The working title is *There and back again*. The owner retains the title, abstract wording, structure and voice. [Working outline](paper/there-and-back-again-outline.md) · [Teaching notes](paper/conceptual-areas.md) · [Visualization inventory](paper/visualization-areas.md) · [People to meet](paper/there-and-back-again-people.md) · [Title and abstract instructions](OPEN-QUESTIONS.md#which-title-and-abstract-instructions-should-the-ledger-preserve)
+The working title is *There and back again*. The owner retains the title, abstract wording, structure and voice. [Working outline](paper/there-and-back-again-outline.md) · [Reader brief](PAPER-READER.md) · [Teaching notes](paper/conceptual-areas.md) · [Visualization inventory](paper/visualization-areas.md) · [People to meet](paper/there-and-back-again-people.md) · [Title and abstract instructions](OPEN-QUESTIONS.md#which-title-and-abstract-instructions-should-the-ledger-preserve)
 
 ## Cancellation over two moves
 
