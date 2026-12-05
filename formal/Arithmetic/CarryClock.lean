@@ -288,34 +288,34 @@ theorem rational_factor {q : ℚ} (h1 : 1 < q) (h2 : q < 2) : Irrational (L (q :
   have b : q.num < 2 := by exact_mod_cast h2
   omega
 
+/-- On the phase circle the halving count disappears. -/
+theorem orbit_phase {m : ℝ} (hm : m ∈ Set.Ico 1 2) (n : ℕ) :
+    (L (orbit m n) : AddCircle (1 : ℝ)) = n • (L m : AddCircle (1 : ℝ)) := by
+  have whole : ((turns m n : ℝ) : AddCircle (1 : ℝ)) = 0 :=
+    (AddCircle.coe_eq_zero_iff _).2 ⟨turns m n, by simp⟩
+  rw [log_orbit hm, AddCircle.coe_sub, whole, sub_zero, ← nsmul_eq_mul, AddCircle.coe_nsmul]
+
+/-- The forward multiples of an irrational stride are dense on the phase circle. -/
+theorem dense_multiples {θ : ℝ} (irr : Irrational θ) :
+    DenseRange (fun k : ℕ => k • (θ : AddCircle (1 : ℝ))) := by
+  rw [← denseRange_zsmul_iff_nsmul, AddCircle.denseRange_zsmul_coe_iff]
+  simpa using irr
+
 /-- With an irrational logarithm the positions enter every phase interval. -/
 theorem dense_orbit {m : ℝ} (hm : m ∈ Set.Ico 1 2) (irr : Irrational (L m))
     {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
     ∃ n : ℕ, L (orbit m n) ∈ Set.Ioo a b := by
-  have dense : DenseRange (fun k : ℕ => k • ((L m : ℝ) : AddCircle (1 : ℝ))) := by
-    rw [← denseRange_zsmul_iff_nsmul, AddCircle.denseRange_zsmul_coe_iff]
-    simpa using irr
   have opn : IsOpen ((↑) '' Set.Ioo a b : Set (AddCircle (1 : ℝ))) :=
     QuotientAddGroup.isOpenMap_coe _ isOpen_Ioo
-  obtain ⟨n, z, hz, eq⟩ := dense.exists_mem_open opn ((Set.nonempty_Ioo.mpr hab).image _)
-  refine ⟨n, ?_⟩
-  have zero : ((z - n * L m : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-    rw [AddCircle.coe_sub, ← nsmul_eq_mul, AddCircle.coe_nsmul, eq, sub_self]
-  obtain ⟨w, hw⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp zero
-  simp only [zsmul_eq_mul, mul_one] at hw
-  have lo := log_mem (orbit_mem hm n)
-  rw [log_orbit hm n] at lo ⊢
-  have cast : ((w + turns m n : ℤ) : ℝ) = z - (n * L m - turns m n) := by
-    push_cast
-    linarith
-  have small : |((w + turns m n : ℤ) : ℝ)| < 1 := by
-    rw [cast, abs_lt]
-    constructor <;> linarith [hz.1, hz.2, lo.1, lo.2]
-  have int : (w + turns m n : ℤ) = 0 := Int.abs_lt_one_iff.mp (by exact_mod_cast small)
-  rw [int, Int.cast_zero] at cast
-  have same : z = n * L m - turns m n := by linarith
-  rw [← same]
-  exact hz
+  obtain ⟨n, z, hz, eq⟩ := (dense_multiples irr).exists_mem_open opn
+    ((Set.nonempty_Ioo.mpr hab).image _)
+  rw [← orbit_phase hm n] at eq
+  have zmem : z ∈ Set.Ico 0 (0 + (1 : ℝ)) :=
+    ⟨ha.trans hz.1.le, by simpa using hz.2.trans_le hb⟩
+  have pmem : L (orbit m n) ∈ Set.Ico 0 (0 + (1 : ℝ)) := by
+    simpa using log_mem (orbit_mem hm n)
+  have same := (AddCircle.coe_eq_coe_iff_of_mem_Ico zmem pmem).mp eq
+  exact ⟨n, same ▸ hz⟩
 
 /-- A monotone reading that is logarithmic at Eve's positions is logarithmic
 on the whole binade. -/
