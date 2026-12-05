@@ -2746,3 +2746,49 @@ open Landfall.LastBit
 #print axioms DenseReturns.alternate_calls_force_reading
 #print axioms FreshWindows.FitsFresh
 #print axioms FreshWindows.fitsFresh_iff_cell
+
+#check DependentControl.existsUnique_multiplier
+#check DependentControl.multiplier
+#check DependentControl.multiplier_spec
+#check DependentControl.stride_irrational
+#check DependentControl.relation
+#check DependentControl.polynomial_relation
+#check DependentControl.recognizes_iff_dense
+#check DependentControl.no_carry_predictor
+#check DependentControl.multiplier_bounds
+#check DayComparison.advance_difference
+#check DayComparison.compare_displacement_word
+#check DayComparison.carryAndAdvance
+#check DayComparison.four_bit_stride
+#check DayComparison.two_move_witness
+#check DayComparison.no_carry_advance_judge
+#check DayComparison.return_comparison
+#check DayComparison.silent_decrease_of_HG
+#check DayComparison.retained_decrease
+#check DayComparison.peak
+#check DayComparison.bracket_peak
+#check DayComparison.strict_maximum
+#check DayComparison.exp_half_stride
+
+#print axioms DependentControl.existsUnique_multiplier
+#print axioms DependentControl.multiplier
+#print axioms DependentControl.multiplier_spec
+#print axioms DependentControl.stride_irrational
+#print axioms DependentControl.relation
+#print axioms DependentControl.polynomial_relation
+#print axioms DependentControl.recognizes_iff_dense
+#print axioms DependentControl.no_carry_predictor
+#print axioms DependentControl.multiplier_bounds
+#print axioms DayComparison.advance_difference
+#print axioms DayComparison.compare_displacement_word
+#print axioms DayComparison.carryAndAdvance
+#print axioms DayComparison.four_bit_stride
+#print axioms DayComparison.two_move_witness
+#print axioms DayComparison.no_carry_advance_judge
+#print axioms DayComparison.return_comparison
+#print axioms DayComparison.silent_decrease_of_HG
+#print axioms DayComparison.retained_decrease
+#print axioms DayComparison.peak
+#print axioms DayComparison.bracket_peak
+#print axioms DayComparison.strict_maximum
+#print axioms DayComparison.exp_half_stride

@@ -74,3 +74,5 @@ import Arithmetic.DenseChecks
 import Arithmetic.DenseReturns
 import Arithmetic.CheckSchedules
 import Arithmetic.FreshWindows
+import Arithmetic.DependentControl
+import Arithmetic.DayComparison
