@@ -30,17 +30,34 @@ class Marker:
     def place_copy(self):
         self.peg = self.here * self.piece
 
-    def traverse_to(self, arrival, strike):
-        for _ in range(passages(self.here, arrival, self.peg)):
-            strike()
+    def disarm(self):
+        self.peg = None
+
+    def traverse_to(self, arrival, halved, controller):
+        """Sweep the old peg, then hold the committed mark until the handler returns."""
+        assert 0 < self.here <= arrival and self.peg is not None
+        # Begin with the first periodic copy strictly beyond departure.
+        first = Reading(self.here / self.peg, 1).lifted_cell(0) + 1
+        next_copy = self.peg * F(2)**first
+        hit_before = False
+        while next_copy < arrival:
+            controller.strike()
+            hit_before = True
+            next_copy *= 2
         self.here = arrival
+        at_endpoint = self.here == next_copy
+        controller.arrival_committed(halved, at_endpoint)
+        # Return from the private handler acknowledges completion to the sender.
+        return hit_before, at_endpoint  # Verifier taps.
 
 
 class PassageLatch:
     """Under the proposed coupling, strikes and move closures act at the marker."""
 
-    def __init__(self, place_copy):
+    def __init__(self, place_copy, disarm, publish):
         self.place_copy = place_copy
+        self.disarm = disarm
+        self.publish = publish
         self.hit = False
         self.all_reached = True
         self.place_copy()
@@ -48,13 +65,14 @@ class PassageLatch:
     def strike(self):
         self.hit = True
 
-    def close_move(self, halved):
-        self.all_reached &= self.hit
+    def arrival_committed(self, halved, at_endpoint):
+        self.all_reached = self.all_reached and (self.hit or at_endpoint)
+        self.disarm()
         self.hit = False
         if halved:
-            return self.all_reached
-        self.place_copy()
-        return None
+            self.publish(self.all_reached)
+        else:
+            self.place_copy()
 
 
 @dataclass(frozen=True)
@@ -78,7 +96,7 @@ class Trial:
     record: ReturnRecord
     pegs: list
     inputs: list
-    hits: list
+    contacts: list
     messages: list
 
 
@@ -87,19 +105,19 @@ def next_return(h, piece, positions, carries, opening):
     assert carries[opening - 1]
     start = h(positions[opening])
     marker = Marker(start, piece)  # The opening mark sets the local lift.
-    latch = PassageLatch(marker.place_copy)
-    pegs, inputs, hits, messages = [], [], [], []
+    pegs, inputs, contacts, messages = [], [], [], []
+    latch = PassageLatch(marker.place_copy, marker.disarm, messages.append)
     for n in range(opening, len(carries)):
         halved = carries[n]
         arrival = h(positions[n + 1])
         pegs.append(marker.peg)
         inputs.append(arrival)
-        marker.traverse_to(arrival * 2**halved, latch.strike)
-        hits.append(latch.hit)  # Diagnostic tap before closing the old test.
-        messages.append(latch.close_move(halved))
+        contacts.append(marker.traverse_to(arrival * 2**halved, halved, latch))
         if halved:
+            assert len(messages) == 1 and marker.peg is None
             (tag,) = halving_reports(carries[opening:n + 1])
-            return Trial(ReturnRecord(piece, start, arrival, tag), pegs, inputs, hits, messages)
+            return Trial(ReturnRecord(piece, start, arrival, tag), pegs, inputs, contacts, messages)
+        assert not messages and marker.peg == marker.here * piece
     raise ValueError("the supplied walk ends before the next halving")
 
 
@@ -121,8 +139,9 @@ def run():
         mid = trial.inputs[0]
         assert passages(common.opening, mid, fixed_two) == 1
         assert passages(mid, 2 * common.closing, fixed_two) == 1
-    assert [t.hits for t in trials] == [[False, True], [True, True], [True, False]]
-    assert [t.messages for t in trials] == [[None, False], [None, True], [None, False]]
+    miss, before, endpoint = (False, False), (True, False), (False, True)
+    assert [t.contacts for t in trials] == [[miss, before], [endpoint, endpoint], [before, miss]]
+    assert [t.messages for t in trials] == [[False], [True], [False]]
     assert [settle(t.record, t.messages[-1]) for t in trials] == [False, True, False]
 
     print("Endpoint receiver (all three). Registers are powers of two.")
@@ -130,9 +149,11 @@ def run():
     print(f"  Two-copy target {fixed_two} equals the lifted finish. Span exact: yes.")
     print("  Left at that fixed phase, a peg fires once on each move for all three readings.")
     print("Diagnostic at the device. The first peg is 27/16. Nothing is sent at the silent close.")
+    contact_text = {miss: "miss", before: "hit before arrival", endpoint: "hit at endpoint"}
+    print("  Reading | Old peg | Held middle mark | Rearmed peg | New verdict")
     for name, t in zip(names, trials):
-        first, second = ("hit" if hit else "miss" for hit in t.hits)
-        print(f"  {name}: close {first}; copy from {t.inputs[0]} to {t.pegs[1]}; close {second}.")
+        first, second = (contact_text[contact] for contact in t.contacts)
+        print(f"  {name} | {first} | {t.inputs[0]} | {t.pegs[1]} | {second}")
     print("Enriched receiver. Each H delivers the endpoint record above plus all-reached.")
     for name, t in zip(names, trials):
         bit = t.messages[-1]
