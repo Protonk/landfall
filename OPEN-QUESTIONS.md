@@ -36,11 +36,13 @@ There is now a way to schedule the calls entirely at public encounters. If Eve m
 
 For arbitrary silent occurrences, which events let the receiver identify both positions, and which issued data could bound both advances? The five-bit native experiment uses identified dyadic names and a displacement word at its announced precision. Comparing two already witnessed halvings resolves one request in the chase. A general strategy for selecting visits to bracket the maximum is a further question. [Fixed-precision comparison](DAY-ERROR-COMPARISON.md#fixed-precision-marks-and-silent-occurrences) · [Primary question about the successful chase](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
-**Accepted example for learning after a handoff.** The owner would use G–H–H followed by H as the first paper example of what Dido can learn after a handoff. The fourth tag tightens the native span of the same two bookmarks enough to decide with the saved log bound. The two rooted witnesses explain why the third tag was too early. The worked trace and the written corollary on deadlines are kept together in the comparison note. [Worked example](DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair) · [Written corollary](DAY-ERROR-COMPARISON.md#no-uniform-report-deadline) · [Primary question about the successful chase](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
-
-How do we make sure we won't forget this is a useful paper example? We're close to but not yet in paper writing mode, so where should we place this? How prominently?
+[Accepted paper placement for the G–H–H handoff](PAPER-EXAMPLES.md#what-dido-learns-after-a-handoff)
 
 **Independent review for a chase auditor.** At which move, if any, does the referee first receive information the players did not earn? Follow the opening mark, the silent closure and the subsequent public report. For the Day comparison, trace the first claimed bound on each advance back to a tag, a retained name or a certified displacement word, and check when it became available. [Private closure](PASSAGE-AT-A-SILENT-MOVE.md#the-private-arrival-acknowledgement) · [Two silent moves](DAY-ERROR-COMPARISON.md#two-silent-moves-with-opposite-answers)
+
+### Which title and abstract instructions should the ledger preserve?
+
+The placement review refers to an earlier choice of title and rules for the abstract. The cancellation example has confirmed abstract priority. What exact title and further instructions should be carried over from that discussion? [Accepted examples](PAPER-EXAMPLES.md) · [Primary question about the successful chase](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
 ## What binds the clock to the chase?
 

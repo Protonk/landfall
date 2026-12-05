@@ -1,0 +1,15 @@
+# Accepted paper examples
+
+The owner retains the title, abstract wording, structure and voice. [Title and abstract instructions](OPEN-QUESTIONS.md#which-title-and-abstract-instructions-should-the-ledger-preserve)
+
+## Cancellation over two moves
+
+**Abstract priority.** On the rooted $3/2$ walk, a strictly increasing reading agrees with the logarithm at $9/8$ and $81/64$ and reads low at the intervening $27/16$. Along $9/8\to27/16\to81/64$ the first advance falls short of the original piece $\rho=\log_2(3/2)$ by exactly as much as the second exceeds it. Lean checks both strict inequalities and the correct total $2\rho$. [Worked cancellation](CONSECUTIVE-COPY-TESTS.md) · [three_arrivals](formal/Arithmetic/ConsecutiveCopies.lean#L167) · [halving_endpoint_counterexample](formal/Arithmetic/ConsecutiveCopies.lean#L175)
+
+## What Dido learns after a handoff
+
+**Section lead only.** On the rooted $3/2$ walk Dido bookmarks two witnessed halvings. Her calculation uses only public tags heard since joining at the first bookmark. After G–H–H the saved log lower bound is $19/256$. The next H puts the native span of those same bookmarks below $52/729<19/256$. The first bookmark wins using the saved bound. Lean checks the restored handoff and the verdict before the ninth bisection. [Worked handoff](DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair) · [worked_handoff](formal/Arithmetic/BookmarkTrace.lean#L20) · [fourth_report_with_saved_log](formal/Arithmetic/BookmarkTrace.lean#L66)
+
+Joining at rooted arrival 11 or 42 gives the same three tags, handoff calculation and exact log span. The first bookmark wins from arrival 11 and the second from arrival 42. Lean’s `Halves 10` and `Halves 41` name the moves into those arrivals. [opposite_histories](formal/Arithmetic/BookmarkTrace.lean#L42)
+
+**Written corollary.** Even with the second bookmark fixed at the G–H–H closing, no fixed number of further reports suffices for every rooted opening. [Deadline argument](DAY-ERROR-COMPARISON.md#no-uniform-report-deadline)

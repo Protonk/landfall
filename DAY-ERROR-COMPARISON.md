@@ -50,6 +50,8 @@ For the convergence proof, future halving endpoints visit every open subinterval
 
 ### A fourth report decides an earlier pair
 
+[Accepted placement of the handoff example](PAPER-EXAMPLES.md#what-dido-learns-after-a-handoff)
+
 Bookmark the opening and the closing of G–H–H. The two names in the handoff are `opening` and `GHH closing`. Dido already knows that the log span between them is at least $19/256$. The next H tells her more about where she joined the walk.
 
 | Public tags since joining | $a$ | Bounds on the first opening | Frozen $b$ | Bounds on the log span | Answer |
@@ -67,7 +69,7 @@ $$
 
 The log gain from $bx$ to $x$ exceeds the native gain, so $D(x)>D(bx)$. The receiver’s ninth bisection lowers the upper log edge from $5/64$ to $39/512$. The verdict uses only the lower edge, which both cells share. Lean checks that updating just the opening bounds in the saved state already returns `first`. The independent cut $52/729<1/14<\log_2(256/243)$ also follows by integer arithmetic from $2\cdot243^{14}<256^{14}$. [Verdict with the saved log cell](formal/Arithmetic/BookmarkTrace.lean#L66) · [Resumed and uninterrupted states](formal/Arithmetic/BookmarkTrace.lean#L20) · [Integer certificate](formal/Arithmetic/BookmarkTrace.lean#L29)
 
-**Verifier’s check of the delay.** Actual halving arrivals 11 and 42 both produce G–H–H and the identical handoff calculation. At arrival 11 the native span of the selected pair is below $1/14$ and the first bookmark wins. At arrival 42 the span exceeds $7/93$, an upper bound for $\log_2(256/243)$, and the second wins. The upper log cut follows from $256^{93}<2^7\cdot243^{93}$. Even exact knowledge of this log would leave three public tags ambiguous. The next H is the first sufficient report on the worked run. The trace prints the rooted coordinates in its verifier section. [Opposite rooted histories](formal/Arithmetic/BookmarkTrace.lean#L42) · [Executable trace](experiments/retained-reading/BookmarkHandoff.lean)
+**Verifier’s check of the delay.** Join at rooted arrival 11 or 42. Lean’s `Halves n` means the move from $x_n$ to $x_{n+1}$ halves, so `Halves 10` and `Halves 41` witness these two arrivals. Both openings produce G–H–H and the identical handoff calculation. At arrival 11 the native span of the selected pair is below $1/14$ and the first bookmark wins. At arrival 42 the span exceeds $7/93$, an upper bound for $\log_2(256/243)$, and the second wins. The upper log cut follows from $256^{93}<2^7\cdot243^{93}$. Even exact knowledge of this log would leave three public tags ambiguous. The next H is the first sufficient report on the worked run. The trace prints the rooted coordinates in its verifier section. [Halving convention](formal/Arithmetic/HalvingBookmarks.lean#L41) · [Opposite rooted histories](formal/Arithmetic/BookmarkTrace.lean#L42) · [Executable trace](experiments/retained-reading/BookmarkHandoff.lean)
 
 Run from `formal/` after `lake build`.
 
@@ -86,7 +88,7 @@ D(x)-D(bx)=\log_2(256/243)-\frac{13}{256}x,
 \qquad x_* = \frac{256}{13}\log_2(256/243).
 $$
 
-The first bookmark wins below $x_*$ and the second above it. The witnesses at ticks 11 and 42 put $x_*$ strictly inside the interval. Since $256/243$ is rational and strictly between 1 and 2, its binary logarithm is irrational. Multiplication by $256/13$ preserves irrationality. [Return map](ALTERNATE-RETURNS.md#a-deadline-in-heard-halvings) · [Opposite rooted witnesses](formal/Arithmetic/BookmarkTrace.lean#L42) · [Rational-multiplier theorem](formal/Arithmetic/CarryClock.lean#L263)
+The first bookmark wins below $x_*$ and the second above it. The witnesses at rooted arrivals 11 and 42 put $x_*$ strictly inside the interval. Since $256/243$ is rational and strictly between 1 and 2, its binary logarithm is irrational. Multiplication by $256/13$ preserves irrationality. [Return map](ALTERNATE-RETURNS.md#a-deadline-in-heard-halvings) · [Opposite rooted witnesses](formal/Arithmetic/BookmarkTrace.lean#L42) · [Rational-multiplier theorem](formal/Arithmetic/CarryClock.lean#L263)
 
 After any prefix $w$ the current opening is $a_w x$, with $a_w$ the product of its rational G and H factors. The next tag changes at $a_w x=4/3$. For fixed $N$, the finitely many prefixes of length less than $3+N$ therefore contribute only rational cuts $4/(3a_w)$. Choose an open interval about $x_*$ inside the G–H–H interval avoiding every such cut. Successive comparisons with $4/3$ give every opening in that interval the same first $3+N$ tags. Post-halving density supplies an actual rooted opening on each side of $x_*$. The bookmark choices, all tags heard since joining and the exact log span agree. A receiver giving either verdict by that deadline would give the same verdict for both, although their winners differ. The witness openings may depend on $N$. [Post-halving density](formal/Arithmetic/HalvingVisits.lean#L44)
 
