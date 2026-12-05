@@ -110,6 +110,12 @@ The menu and balanced-scan results bring the inventory to **1180 paired declarat
 
 The exposure deadline brings the inventory to **1187 paired declarations and 77 project modules**, including the import root. `Arithmetic.ExposureDeadline` adds seven theorems, no definition and no mathlib file to the cache list. [Coverage and verification](AUDIT-HANDOFF.md#a-deadline-for-a-wrong-figure) · [Account](CARRY-CLOCK.md#a-succession-of-lucky-wrong-figures)
 
+The count instrument and the rungs under the arithmetic question need no Lean build. Run the program from `formal/` as below, without `-O`. It prints 148 lines in about four seconds and stops at the first failed assertion. [Computed rows](UNBROKEN-COUNT.md#reproduce) · [Rungs](RELATION-RUNGS.md#reproduce) · [Verification](AUDIT-HANDOFF.md#one-count-of-eves-acts)
+
+```sh
+python3 -B ../experiments/unbroken-count/rows.py
+```
+
 To compare the two inventory lists in `Audit.lean`, run from `formal/`.
 
 ```sh
