@@ -77,3 +77,4 @@ import Arithmetic.FreshWindows
 import Arithmetic.DependentControl
 import Arithmetic.DayComparison
 import Arithmetic.BookmarkTrace
+import Arithmetic.NativeCycle

@@ -2893,3 +2893,45 @@ open Landfall.LastBit
 
 #check BookmarkTrace.fourth_report_with_saved_log
 #print axioms BookmarkTrace.fourth_report_with_saved_log
+
+#check NativeCycle.step
+#check NativeCycle.halving
+#check NativeCycle.step_mem
+#check NativeCycle.step_at_seam
+#check NativeCycle.position
+#check NativeCycle.project
+#check NativeCycle.step_eq_project
+#check NativeCycle.rounding_ratio
+#check NativeCycle.phase_error
+#check NativeCycle.below_three_halves_iff
+#check NativeCycle.orbit
+#check NativeCycle.repeats
+#check NativeCycle.visitsBelow
+#check NativeCycle.reading
+#check NativeCycle.halvings
+#check NativeCycle.reading_three_halves
+#check NativeCycle.cycle_product
+#check NativeCycle.three_halves_error
+#check NativeCycle.sixteenths_lap
+#check NativeCycle.sixteenths_counts
+
+#print axioms NativeCycle.step
+#print axioms NativeCycle.halving
+#print axioms NativeCycle.step_mem
+#print axioms NativeCycle.step_at_seam
+#print axioms NativeCycle.position
+#print axioms NativeCycle.project
+#print axioms NativeCycle.step_eq_project
+#print axioms NativeCycle.rounding_ratio
+#print axioms NativeCycle.phase_error
+#print axioms NativeCycle.below_three_halves_iff
+#print axioms NativeCycle.orbit
+#print axioms NativeCycle.repeats
+#print axioms NativeCycle.visitsBelow
+#print axioms NativeCycle.reading
+#print axioms NativeCycle.halvings
+#print axioms NativeCycle.reading_three_halves
+#print axioms NativeCycle.cycle_product
+#print axioms NativeCycle.three_halves_error
+#print axioms NativeCycle.sixteenths_lap
+#print axioms NativeCycle.sixteenths_counts
