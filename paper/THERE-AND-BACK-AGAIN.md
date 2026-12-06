@@ -40,9 +40,11 @@ Suppose we let the student lay out the ruler herself.
 
 #### 1.1. Dido buys an island
 
-Catherine Bandle offers a story: a merchant offers Dido an island. He knows the length of its shore. How much land can he promise her? If the shore is a simple closed plane curve of length $L$, the isoperimetric inequality gives $4\pi A\le L^2$. She can dismiss any offer above $L^2/(4\pi)$ on the strength of the merchant's own measurement. Even at that price he owes her evidence about shape. A circle alone attains the bound. A long thin island with the same perimeter can have very little area. [Osserman, “The Isoperimetric Inequality,” eq. (1), p. 1182](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Osserman-Isoperimetric.pdf#page=1)
+In the legend of Carthage’s founding, Dido bargains for as much land as one oxhide can surround. Once she has made a cord of the hide, its length is fixed. How should she lay it in a loop on level ground to claim the most land? That is Dido’s isoperimetric problem. [Virgil, *Aeneid* 1.365–368](https://dcc.dickinson.edu/vergil-aeneid/vergil-aeneid-i-335-371)
 
-I first met Dido in Ivan Niven's *Maxima and Minima Without Calculus*. In the story she cuts a hide into strips to enclose land. Let Dido keep the loop after she has drawn it tight around a circle. She can measure an arc against another arc. What should she write on the rim? [Bandle, “Dido’s Problem and Its Impact on Modern Mathematics,” p. 980](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=1)
+Catherine Bandle presents a merchant offering Dido an island. He knows the length of its shore. How much land can he promise her? If the shore is a simple closed plane curve of length $L$, the isoperimetric inequality gives $4\pi A\le L^2$. She can dismiss any offer above $L^2/(4\pi)$ on the strength of the merchant's own measurement. Even at that price he owes her evidence about shape. A circle alone attains the bound. [Bandle, “Dido’s Problem and Its Impact on Modern Mathematics,” p. 980](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=1) A long thin island with the same perimeter can have very little area. [Osserman, “The Isoperimetric Inequality,” eq. (1), p. 1182](https://www.math.stonybrook.edu/~bishop/classes/math638.F20/Osserman-Isoperimetric.pdf#page=1)
+
+I first met Dido in Ivan Niven's *Maxima and Minima Without Calculus*. In the story she cuts a hide into strips to enclose land. Let Dido keep the loop after she has drawn it tight around a circle. She can measure an arc against another arc. What should she write on the rim? 
 
 #### 1.2. Put 1 and 2 at the same mark
 
@@ -101,7 +103,7 @@ On the positive line, doubling after adding one gives $2x+2$. It is also what we
 
 ### 3. Dido keeps the first piece
 
-#### 3.1. Let the student referee
+#### 3.1. How Dido checks a move
 
 Alice installs one nondecreasing scale $f:[1,2)\to[0,1]$ with $f(1)=0$. A reading is measured in turns. Dido saves the first piece $\rho=f(m)-f(1)$. On a checked move she receives the two issued readings and the halving bit and measures
 $$

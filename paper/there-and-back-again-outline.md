@@ -20,7 +20,7 @@ The mathematical baseline is [Landfall at `36b13e7`][baseline], including the re
 
 ### 1. A perimeter, a ruler, and a question
 
-**1.1. Dido buys an island.** Begin with Bandle’s merchant. Knowing the circumference can disprove an acreage claim without establishing the actual acreage. Recall that Ivan Niven’s *Maxima and Minima Without Calculus* brought Dido to the author. Introduce the isoperimetric inequality through the decision Dido can make. The circle attains equality. Keep the shape of the boundary distinct from any subsequent numbering of it.
+**1.1. Dido buys an island.** Begin with Dido’s oxhide bargain and ask which loop of a fixed length encloses the most land. Then bring in the merchant. Knowing the circumference can disprove an acreage claim without establishing the actual acreage. Recall that Ivan Niven’s *Maxima and Minima Without Calculus* brought Dido to the author. Introduce the isoperimetric inequality through the decision Dido can make. The circle attains equality. Keep the shape of the boundary distinct from any subsequent numbering of it.
 
 **1.2. Put 1 and 2 at the same mark.** Ask where halfway belongs. Preserve both answers: $3/2$ divides the difference equally; $\sqrt2$ divides the ratio equally. The rim supplies a ruler, but joining the endpoints has not selected the scale.
 
@@ -62,7 +62,7 @@ On paper, twelve keyboard fifths cover $12\cdot7$ semitones, exactly seven octav
 
 ### 3. Dido keeps the first piece
 
-**3.1. Let the student referee.** Alice proposes one rooted nondecreasing reading $f:[1,2)\to[0,1]$. Dido retains $\rho=f(m)-f(1)$. A move $x\to y$ with halving bit $c$ pays
+**3.1. How Dido checks a move.** Alice proposes one rooted nondecreasing reading $f:[1,2)\to[0,1]$. Dido retains $\rho=f(m)-f(1)$. A move $x\to y$ with halving bit $c$ pays
 
 $$
 s=f(y)-f(x)+c.
