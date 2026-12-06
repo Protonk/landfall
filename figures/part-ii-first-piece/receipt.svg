@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — §§3.2–3.4 — What can the receiver certify?</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">PART II   /   §§3.2–3.4</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <text x="39" y="75" text-anchor="start" class="head">What can the receiver certify?</text>
+  <text x="573" y="765" text-anchor="end" class="foot">Reader   /   3</text>
+  <text x="39" y="105" text-anchor="start" class="body">Watcher, privately repeat either trial. Circle the first stop on the line. Write only Yes or No</text>
+  <text x="39" y="121" text-anchor="start" class="body">in the lower box. Cover both dotted boxes with scraps and pass this sheet to the receiver.</text>
+  <text x="39" y="137" text-anchor="start" class="body">Keep the trial sheet out of sight.</text>
+  <line x1="52.875" y1="198" x2="559.125" y2="198" stroke="#191919" stroke-width="1.25" />
+  <line x1="52.875" y1="191" x2="52.875" y2="205" stroke="#191919" stroke-width="0.9" />
+  <line x1="81.0" y1="194.5" x2="81.0" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="109.125" y1="194.5" x2="109.125" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="137.25" y1="194.5" x2="137.25" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="165.375" y1="194.5" x2="165.375" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="193.5" y1="194.5" x2="193.5" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="221.625" y1="194.5" x2="221.625" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="249.75" y1="194.5" x2="249.75" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="277.875" y1="194.5" x2="277.875" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="306.0" y1="194.5" x2="306.0" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="334.125" y1="194.5" x2="334.125" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="362.25" y1="194.5" x2="362.25" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="390.375" y1="194.5" x2="390.375" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="418.5" y1="194.5" x2="418.5" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="446.625" y1="194.5" x2="446.625" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="474.75" y1="194.5" x2="474.75" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="502.875" y1="191" x2="502.875" y2="205" stroke="#191919" stroke-width="0.9" />
+  <line x1="531.0" y1="194.5" x2="531.0" y2="201.5" stroke="#191919" stroke-width="0.9" />
+  <line x1="559.125" y1="191" x2="559.125" y2="205" stroke="#191919" stroke-width="0.9" />
+  <text x="52.875" y="224" text-anchor="start" class="small">opening 0</text>
+  <text x="502.875" y="224" text-anchor="end" class="small">home</text>
+  <text x="559.125" y="224" text-anchor="end" class="small">closing 2</text>
+  <rect x="252" y="172" width="79" height="64" fill="none" stroke="#707070" stroke-width="0.65" stroke-dasharray="3.5 3" />
+  <text x="39" y="266" text-anchor="start" class="question">Receiver  ·  Keep both covers down</text>
+  <text x="39" y="291" text-anchor="start" class="body">Sixteen notches. Opening 0, closing 2. Two forward ticks, one wrap. The watcher stays at 9.</text>
+  <text x="39" y="308" text-anchor="start" class="body">The first stop is either 8 or 9. What follows from the public record?</text>
+  <text x="39" y="341" text-anchor="start" class="body">Total travel in notch-spaces</text>
+  <line x1="209" y1="343" x2="322" y2="343" stroke="#929292" stroke-width="0.6" />
+  <text x="341" y="341" text-anchor="start" class="body">Final tally at 9</text>
+  <line x1="433" y1="343" x2="573" y2="343" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="375" text-anchor="start" class="body">Can you tell how that travel was divided?</text>
+  <line x1="290" y1="377" x2="573" y2="377" stroke="#929292" stroke-width="0.6" />
+  <rect x="422" y="391" width="139" height="45" fill="none" stroke="#707070" stroke-width="0.65" stroke-dasharray="3.5 3" />
+  <text x="39" y="410" text-anchor="start" class="col">Now lift only the cover beside this question.</text>
+  <text x="39" y="429" text-anchor="start" class="question">Had the marker reached notch 9 by tick one?</text>
+  <text x="39" y="474" text-anchor="start" class="body">Which first stop fits?</text>
+  <line x1="167" y1="476" x2="306" y2="476" stroke="#929292" stroke-width="0.6" />
+  <text x="327" y="474" text-anchor="start" class="body">Two payments</text>
+  <line x1="425" y1="476" x2="573" y2="476" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="511" text-anchor="start" class="body">What did the timing of this one observation settle?</text>
+  <line x1="39" y1="540" x2="573" y2="540" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="570" x2="573" y2="570" stroke="#191919" stroke-width="0.8" />
+  <text x="39" y="603" text-anchor="start" class="question">At the board  ·  Put the labels in order</text>
+  <text x="39" y="631" text-anchor="start" class="body">Which native label is smaller, 9/8 or 3/2? Which arrival comes later on the lifted walk?</text>
+  <text x="39" y="649" text-anchor="start" class="body">Place √2 between two visited labels. Alice’s reading is nondecreasing. What does the</text>
+  <text x="39" y="667" text-anchor="start" class="body">order of the two labels tell you about her reading at √2?</text>
+  <line x1="39" y1="700" x2="573" y2="700" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="733" x2="573" y2="733" stroke="#929292" stroke-width="0.6" />
+</svg>

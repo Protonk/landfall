@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — §§3.2–3.3 — Put a finger on notch 9</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">PART II   /   §§3.2–3.3</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <text x="39" y="75" text-anchor="start" class="head">Put a finger on notch 9</text>
+  <text x="573" y="765" text-anchor="end" class="foot">Reader   /   2</text>
+  <text x="39" y="105" text-anchor="start" class="body">Put your finger on the pointer at 9 and a counter at 0. Move the counter clockwise.</text>
+  <text x="39" y="122" text-anchor="start" class="body">Keep your finger still. Count contact even at arrival. A departure adds no passage.</text>
+  <use x="145" y="235" fill="none" stroke="#191919" stroke-width="1.35" xlink:href="#rim" />
+  <circle cx="145" cy="163.38027560864708" r="3.3" fill="#191919" />
+  <line x1="145.0" y1="167.38027560864708" x2="145.0" y2="159.38027560864708" stroke="#191919" stroke-width="0.9" />
+  <line x1="170.8769482256643" y1="172.5275206407748" x2="173.93841568458504" y2="165.13648438068452" stroke="#191919" stroke-width="0.9" />
+  <line x1="192.81436565909104" y1="187.18563434090896" x2="198.4712199085834" y2="181.5287800914166" stroke="#191919" stroke-width="0.9" />
+  <line x1="207.4724793592252" y1="209.1230517743357" x2="214.86351561931548" y2="206.06158431541496" stroke="#191919" stroke-width="0.9" />
+  <line x1="212.61972439135292" y1="235.0" x2="220.61972439135292" y2="235.0" stroke="#191919" stroke-width="0.9" />
+  <line x1="207.4724793592252" y1="260.8769482256643" x2="214.86351561931548" y2="263.93841568458504" stroke="#191919" stroke-width="0.9" />
+  <line x1="192.81436565909104" y1="282.81436565909104" x2="198.4712199085834" y2="288.4712199085834" stroke="#191919" stroke-width="0.9" />
+  <line x1="170.8769482256643" y1="297.4724793592252" x2="173.93841568458504" y2="304.8635156193155" stroke="#191919" stroke-width="0.9" />
+  <line x1="145.0" y1="302.6197243913529" x2="145.0" y2="310.6197243913529" stroke="#191919" stroke-width="0.9" />
+  <line x1="119.12305177433569" y1="297.4724793592252" x2="116.06158431541498" y2="304.8635156193155" stroke="#191919" stroke-width="0.9" />
+  <line x1="97.18563434090898" y1="282.81436565909104" x2="91.52878009141659" y2="288.4712199085834" stroke="#191919" stroke-width="0.9" />
+  <line x1="82.52752064077484" y1="260.87694822566436" x2="75.13648438068455" y2="263.9384156845851" stroke="#191919" stroke-width="0.9" />
+  <line x1="77.3802756086471" y1="235.0" x2="69.3802756086471" y2="235.0" stroke="#191919" stroke-width="0.9" />
+  <line x1="82.52752064077484" y1="209.12305177433566" x2="75.13648438068454" y2="206.06158431541496" stroke="#191919" stroke-width="0.9" />
+  <line x1="97.18563434090896" y1="187.185634340909" x2="91.52878009141658" y2="181.5287800914166" stroke="#191919" stroke-width="0.9" />
+  <line x1="119.12305177433565" y1="172.52752064077484" x2="116.06158431541493" y2="165.13648438068455" stroke="#191919" stroke-width="0.9" />
+  <text x="145.0" y="150.88027560864708" text-anchor="middle" class="small">0</text>
+  <text x="206.956501282822" y="176.543498717178" text-anchor="middle" class="small">2</text>
+  <text x="145.0" y="326.1197243913529" text-anchor="middle" class="small">8</text>
+  <text x="111.4693831270339" y="319.4500700094509" text-anchor="middle" class="small">9</text>
+  <polygon points="119.50573520670079,296.5485998267139 128.61190301469412,287.10321074355744 119.74560087069136,283.4306681474138" stroke="#191919" stroke-width="1" fill="none" />
+  <text x="266" y="172" text-anchor="start" class="question">Same hoop, two placements of 3/2</text>
+  <text x="266" y="200" text-anchor="start" class="body">Open at 0 (label 1). At tick one, stop at 3/2.</text>
+  <text x="266" y="218" text-anchor="start" class="body">At tick two, finish at 2 (label 9/8) after one wrap.</text>
+  <text x="266" y="253" text-anchor="start" class="body">Put 3/2 at notch 8 for the first trial.</text>
+  <text x="266" y="271" text-anchor="start" class="body">Then reset to 0 and put 3/2 at notch 9.</text>
+  <text x="266" y="289" text-anchor="start" class="body">Pause at each tick to answer the watcher.</text>
+  <text x="39" y="354" text-anchor="start" class="question">By the first tick, has the marker reached your finger?</text>
+  <text x="39" y="379" text-anchor="start" class="question">After both ticks, how many passages did you count?</text>
+  <text x="39" y="414" text-anchor="start" class="col">3/2 at</text>
+  <text x="168" y="414" text-anchor="start" class="col">Reached by tick one?</text>
+  <text x="375" y="414" text-anchor="start" class="col">Passages after both ticks</text>
+  <line x1="39" y1="422" x2="573" y2="422" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="449" text-anchor="start" class="body">Notch 8</text>
+  <line x1="168" y1="451" x2="312" y2="451" stroke="#929292" stroke-width="0.6" />
+  <line x1="375" y1="451" x2="573" y2="451" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="481" text-anchor="start" class="body">Notch 9</text>
+  <line x1="168" y1="483" x2="312" y2="483" stroke="#929292" stroke-width="0.6" />
+  <line x1="375" y1="483" x2="573" y2="483" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="503" x2="573" y2="503" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="533" text-anchor="start" class="question">Give each move one tick</text>
+  <text x="39" y="557" text-anchor="start" class="body">Use the trials above. Count the notch-spaces traveled in each tick. Square each distance</text>
+  <text x="39" y="573" text-anchor="start" class="body">and add the two squares. Take motion to be uniform within each tick.</text>
+  <text x="39" y="603" text-anchor="start" class="col">3/2 at</text>
+  <text x="146" y="603" text-anchor="start" class="col">First distance</text>
+  <text x="266" y="603" text-anchor="start" class="col">Second distance</text>
+  <text x="408" y="603" text-anchor="start" class="col">Sum of squares</text>
+  <line x1="39" y1="611" x2="573" y2="611" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="638" text-anchor="start" class="body">Notch 8</text>
+  <line x1="146" y1="640" x2="236" y2="640" stroke="#929292" stroke-width="0.6" />
+  <line x1="266" y1="640" x2="361" y2="640" stroke="#929292" stroke-width="0.6" />
+  <line x1="408" y1="640" x2="573" y2="640" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="669" text-anchor="start" class="body">Notch 9</text>
+  <line x1="146" y1="671" x2="236" y2="671" stroke="#929292" stroke-width="0.6" />
+  <line x1="266" y1="671" x2="361" y2="671" stroke="#929292" stroke-width="0.6" />
+  <line x1="408" y1="671" x2="573" y2="671" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="713" text-anchor="start" class="body">Which trial covers the same distance on both ticks?</text>
+  <line x1="342" y1="715" x2="573" y2="715" stroke="#929292" stroke-width="0.6" />
+</svg>

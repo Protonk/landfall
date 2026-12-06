@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — §3.1 — Keep the first piece</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">PART II   /   §3.1</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <text x="39" y="75" text-anchor="start" class="head">Keep the first piece</text>
+  <text x="573" y="765" text-anchor="end" class="foot">Reader   /   1</text>
+  <text x="39" y="106" text-anchor="start" class="body">Eve multiplies by 3/2. Alice installs one scale for the whole run. At home it reads 0.</text>
+  <text x="39" y="123" text-anchor="start" class="body">Keep the piece from 1 to 3/2. Its length in turns is your reference for every check.</text>
+  <line x1="45" y1="156" x2="308.2331253245203" y2="156" stroke="#191919" stroke-width="1.4" />
+  <line x1="45" y1="151" x2="45" y2="161" stroke="#191919" stroke-width="1" />
+  <line x1="308.2331253245203" y1="151" x2="308.2331253245203" y2="161" stroke="#191919" stroke-width="1" />
+  <text x="332.2331253245203" y="160" text-anchor="start" class="math">ρ = f(m) − f(1),   m = 3/2</text>
+  <text x="39" y="182" text-anchor="start" class="small">Mark this length on a spare paper edge. Both scales below issue the same first piece.</text>
+  <line x1="39" y1="198" x2="573" y2="198" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="225" text-anchor="start" class="question">Check the two moves</text>
+  <text x="39" y="249" text-anchor="start" class="body">Cover the rulers below. Subtract departure from arrival and add the halving bit in turns.</text>
+  <text x="39" y="266" text-anchor="start" class="body">Circle each payment that matches your piece. The reading at 9/8 is u.</text>
+  <text x="39" y="296" text-anchor="start" class="col">Move</text>
+  <text x="220" y="296" text-anchor="start" class="col">Departure</text>
+  <text x="344" y="296" text-anchor="start" class="col">Arrival</text>
+  <text x="521" y="296" text-anchor="start" class="col">Halving bit</text>
+  <line x1="39" y1="304" x2="573" y2="304" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="328" text-anchor="start" class="math">9/8   →   27/16</text>
+  <text x="220" y="328" text-anchor="start" class="math">u</text>
+  <text x="344" y="328" text-anchor="start" class="math">u + ρ</text>
+  <text x="538" y="328" text-anchor="start" class="math">0</text>
+  <text x="39" y="355" text-anchor="start" class="math">27/16   →   81/64</text>
+  <text x="220" y="355" text-anchor="start" class="math">u + ρ</text>
+  <text x="344" y="355" text-anchor="start" class="math">u + 2ρ − 1</text>
+  <text x="538" y="355" text-anchor="start" class="math">1</text>
+  <text x="39" y="390" text-anchor="start" class="body">First payment</text>
+  <line x1="128" y1="392" x2="256" y2="392" stroke="#929292" stroke-width="0.6" />
+  <text x="284" y="390" text-anchor="start" class="body">Second payment</text>
+  <line x1="390" y1="392" x2="573" y2="392" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="412" x2="573" y2="412" stroke="#777" stroke-width="0.7" stroke-dasharray="3.5 3" />
+  <text x="39" y="440" text-anchor="start" class="question">Keep both ends fixed</text>
+  <text x="39" y="465" text-anchor="start" class="body">Uncover the lifted run you just checked. Below it, try a second fixed scale. Put its</text>
+  <text x="39" y="481" text-anchor="start" class="body">27/16 mark a little earlier than the upper mark. Call that displacement d. Both ends,</text>
+  <text x="39" y="497" text-anchor="start" class="body">both bits and the retained piece stay fixed. Lay your paper edge against each payment.</text>
+  <line x1="42.7668746754797" y1="543" x2="42.7668746754797" y2="578" stroke="#888" stroke-width="0.6" stroke-dasharray="2.5 3" />
+  <line x1="306.0" y1="543" x2="306.0" y2="578" stroke="#888" stroke-width="0.6" stroke-dasharray="2.5 3" />
+  <line x1="569.2331253245203" y1="543" x2="569.2331253245203" y2="578" stroke="#888" stroke-width="0.6" stroke-dasharray="2.5 3" />
+  <line x1="42.7668746754797" y1="538" x2="569.2331253245203" y2="538" stroke="#191919" stroke-width="1.25" />
+  <line x1="416.30034914751946" y1="533" x2="416.30034914751946" y2="544" stroke="#191919" stroke-width="0.9" />
+  <circle cx="42.7668746754797" cy="538" r="2.9" fill="#191919" />
+  <circle cx="569.2331253245203" cy="538" r="2.9" fill="#191919" />
+  <line x1="42.7668746754797" y1="583" x2="569.2331253245203" y2="583" stroke="#191919" stroke-width="1.25" />
+  <line x1="416.30034914751946" y1="578" x2="416.30034914751946" y2="589" stroke="#191919" stroke-width="0.9" />
+  <circle cx="42.7668746754797" cy="583" r="2.9" fill="#191919" />
+  <circle cx="569.2331253245203" cy="583" r="2.9" fill="#191919" />
+  <circle cx="306.0" cy="538" r="2.9" fill="#191919" />
+  <text x="42.7668746754797" y="524" text-anchor="start" class="small">9/8</text>
+  <text x="306.0" y="524" text-anchor="middle" class="small">27/16</text>
+  <text x="569.2331253245203" y="524" text-anchor="end" class="small">81/64</text>
+  <text x="416.30034914751946" y="524" text-anchor="middle" class="small">seam</text>
+  <text x="39" y="614" text-anchor="start" class="body">The second scale issues u + ρ − d at 27/16 on both moves. Which payment loses what</text>
+  <text x="39" y="631" text-anchor="start" class="body">the other gains? Write both payments in terms of ρ and d.</text>
+  <text x="39" y="664" text-anchor="start" class="body">First</text>
+  <line x1="76" y1="666" x2="260" y2="666" stroke="#929292" stroke-width="0.6" />
+  <text x="284" y="664" text-anchor="start" class="body">Second</text>
+  <line x1="343" y1="666" x2="573" y2="666" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="704" text-anchor="start" class="body">From the two outside readings and the bits, what is the total?</text>
+  <line x1="385" y1="706" x2="573" y2="706" stroke="#929292" stroke-width="0.6" />
+</svg>
