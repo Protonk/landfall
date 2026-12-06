@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — The circle — Reader proof</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">SECTION I   /   THE CIRCLE</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <g id="dido-buys-an-island">
+    <text x="39" y="70" text-anchor="start" class="head">Dido buys an island</text>
+    <text x="39" y="92" text-anchor="start" class="body">Both shores are the same length. The merchant tells Dido how far it is around his island.</text>
+    <text x="39" y="107" text-anchor="start" class="body">Has he told her how much land she is buying?</text>
+    <use x="146" y="191" fill="#e3e3e3" stroke="#191919" stroke-width="1.35" xlink:href="#rim" />
+    <rect id="long-island" x="329.25" y="172.25" width="187.5" height="37.5" fill="#e3e3e3" stroke="#191919" stroke-width="1.35" />
+  </g>
+  <line x1="39" y1="277" x2="573" y2="277" stroke="#b6b6b6" stroke-width="0.55" />
+  <g id="put-a-finger-halfway-around">
+    <text x="39" y="309" text-anchor="start" class="head">Put a finger halfway around</text>
+    <use x="146" y="416" fill="none" stroke="#191919" stroke-width="1.35" xlink:href="#rim" />
+    <circle id="home" cx="146" cy="344.3802756086471" r="3.3" fill="#191919" />
+    <text x="146" y="335.3802756086471" text-anchor="middle" class="small">set out at 1, come home at 2.</text>
+    <text x="263" y="343" text-anchor="start" class="body">Keep the circular shore. Start two fingertips at the dot.</text>
+    <text x="263" y="358" text-anchor="start" class="body">Trace in opposite directions, covering equal lengths</text>
+    <text x="263" y="373" text-anchor="start" class="body">until your fingertips meet.</text>
+    <text x="263" y="398" text-anchor="start" class="body">Keep a finger there. Give Alice a label that makes the</text>
+    <text x="263" y="413" text-anchor="start" class="body">differences equal, then one that makes the ratios equal.</text>
+    <text x="263" y="445" text-anchor="start" class="math">Equal differences:</text>
+    <line x1="379" y1="446" x2="573" y2="446" stroke="#929292" stroke-width="0.6" />
+    <text x="263" y="474" text-anchor="start" class="math">Equal ratios:</text>
+    <line x1="379" y1="475" x2="573" y2="475" stroke="#929292" stroke-width="0.6" />
+    <text x="263" y="501" text-anchor="start" class="body">Why can both labels belong at this place?</text>
+  </g>
+  <line x1="39" y1="513" x2="573" y2="513" stroke="#b6b6b6" stroke-width="0.55" />
+  <g id="try-each-label-twice">
+    <text x="39" y="544" text-anchor="start" class="head">Try each label twice</text>
+    <text x="39" y="568" text-anchor="start" class="body">Use each label above for both moves of its row. Predict both endings before you calculate.</text>
+    <text x="39" y="583" text-anchor="start" class="body">On each move Eve multiplies by that label. If the product reaches or exceeds 2, she halves it.</text>
+    <text x="39" y="614" text-anchor="start" class="col">Multiplier</text>
+    <text x="194" y="614" text-anchor="middle" class="col">Predicted end</text>
+    <text x="268" y="614" text-anchor="middle" class="col">Start</text>
+    <text x="345" y="614" text-anchor="middle" class="col">First arrival</text>
+    <text x="445" y="614" text-anchor="middle" class="col">Second product</text>
+    <text x="543" y="614" text-anchor="middle" class="col">Ending</text>
+    <line x1="39" y1="622" x2="573" y2="622" stroke="#929292" stroke-width="0.6" />
+    <g>
+      <text x="39" y="648" text-anchor="start" class="body">Difference label</text>
+      <text x="268" y="648" text-anchor="middle" class="math">1</text>
+      <line x1="161" y1="650" x2="227" y2="650" stroke="#929292" stroke-width="0.6" />
+      <line x1="311" y1="650" x2="379" y2="650" stroke="#929292" stroke-width="0.6" />
+      <line x1="401" y1="650" x2="489" y2="650" stroke="#929292" stroke-width="0.6" />
+      <line x1="513" y1="650" x2="573" y2="650" stroke="#929292" stroke-width="0.6" />
+    </g>
+    <g>
+      <text x="39" y="682" text-anchor="start" class="body">Ratio label</text>
+      <text x="268" y="682" text-anchor="middle" class="math">1</text>
+      <line x1="161" y1="684" x2="227" y2="684" stroke="#929292" stroke-width="0.6" />
+      <line x1="311" y1="684" x2="379" y2="684" stroke="#929292" stroke-width="0.6" />
+      <line x1="401" y1="684" x2="489" y2="684" stroke="#929292" stroke-width="0.6" />
+      <line x1="513" y1="684" x2="573" y2="684" stroke="#929292" stroke-width="0.6" />
+    </g>
+    <text x="39" y="719" text-anchor="start" class="question">On the second move, which product passes 2, and which reaches 2 exactly?</text>
+    <line x1="39" y1="748" x2="573" y2="748" stroke="#929292" stroke-width="0.6" />
+  </g>
+</svg>
