@@ -1,5 +1,9 @@
 # Landfall
 
+## The paper
+
+*There and Back Again* starts with two wrong advances whose errors cancel. It proves when checks of individual moves force the logarithmic scale and follows what Dido must keep to judge a later comparison. The direct-submission ZIP contains the rendered paper, its linked Lean declarations, the pinned sources and the checks in Appendix A. Extract it and open `index.html`. To rebuild the ZIP from this checkout with Python 3.9 or later, Git and Pandoc, run `python3 paper/build_referee.py`. [Manuscript](paper/THERE-AND-BACK-AGAIN.md) · [Referee ZIP](paper/there-and-back-again-referee.zip)
+
 ## Aim
 
 We want to build a game in which a player, using the operations available to a machine, can force a mathematical property of what remains at the end of play. In the Banach–Mazur game from the *Scottish Book*, two players take turns narrowing an interval, and a winning strategy brings the outcome into a prescribed set however the opponent chooses to move. Our game takes the form of a chase. We want the operations that let Alice catch Eve, even when Alice keeps entering wrong figures, to force her successful plays onto the exponential curve $x=2^t$, where $t$ is Alice’s reading in turns. [Mazur’s game and a Landfall move](SILENT-MOVES.md#what-can-a-silence-settle)
