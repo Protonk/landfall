@@ -34,7 +34,7 @@ $$
 
 The logarithm describes a walk already running.
 
-**2.2. Which irrationality matters?** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. For the rational multiplier $3/2$, an exact return would require $3^q=2^{p+q}$. A rational logarithmic stride brings Eve back to her starting mark. An irrational stride brings her arbitrarily close to every mark. Give the elementary density argument here, so later uses of near returns have been earned.
+**2.2. Which irrationality matters?** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. For the rational multiplier $3/2$, an exact return would require $3^q=2^{p+q}$. A rational logarithmic stride brings Eve back to her starting mark. An irrational stride brings her arbitrarily close to every mark. Place arrivals 12, 41, and 53 of the $3/2$ walk on the two sides of the seam. Then let the reader use two visits in one small cell to get within any prescribed distance on either side. This earns the near returns needed in §10.
 
 **2.3. What did we leave on the line?** Let $T(x)=x+1$ and $D(x)=2x$. Discover $DT=T^2D$ by doing the operations, then name $BS(1,2)$. On the base-two circle, 1 and 2 coincide but their translates 2 and 3 do not. Addition needs a representative on the line. Establish the lift as retained information, not a decorative second drawing; return to that fact when a receiver inherits only a message.
 
@@ -48,7 +48,7 @@ $$
 s=f(y)-f(x)+c.
 $$
 
-Dido compares that piece with $\rho$. State what she receives and perform the comparison before using its formula to prove anything about $f$.
+Dido receives Alice’s two issued marks and this move’s halving bit. She compares the directed piece with $\rho$. This rule asks whether the motion can calibrate the whole ruler. The student can uncover the native labels on the board and compare powers to refute a proposed reading at a chosen label. Dido must find her evidence in the moves she is given.
 
 **3.2. Eight and ten, or nine and nine.** On the sixteen-notch hoop, labels $1,3/2,9/8$ at notches 0, 8, 2 give advances of eight and ten spaces. Moving the middle label to notch 9 gives nine and nine. At any fixed notch the two walks give the same two-move passage count. At notch 9 only the second walk has reached the watcher by the first tick. Develop the passage-count interpretation from Bandle’s co-area discussion.
 
@@ -60,7 +60,7 @@ $$
 
 with equality precisely for equal advances. Separate the circle’s static equality from this timed equality. The notch-9 scale passes the local test without becoming logarithmic.
 
-**3.4. Announce the destination.** State the central claim in words: for irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Ask how comparisons made at separated places can constrain the whole scale. Leave that question open during the descent.
+**3.4. Announce the destination.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Leave open how Dido’s comparisons could fix those readings in the first place.
 
 *Formal anchors:* [`CarryClock.stride`, `energy`, and `energy_eq_iff`][carry-clock]; the exact recognition statement in [`DenseChecks`][dense-checks]. The circular-path interpretation receives its own paper derivation.
 
@@ -198,7 +198,7 @@ $$
 
 The task is a comparison of two advances. At consecutive witnessed returns, G selects the opening and H the closing.
 
-**12.2. Make a handoff that remains useful.** Dido joins at an unknown halving position $x$. Public tags determine rational factors $a$ and bounds on the original opening through $1\le ax<3/2$. At the second bookmark she freezes its factor $b$; later reports continue narrowing the original $x$, without changing the selected pair. Bound the pair’s logarithmic span by integer power comparisons. Specify the names and rational state that pass to the next receiver.
+**12.2. Make a handoff that remains useful.** Dido knows the public multiplier $3/2$ and joins at an unknown halving position $x$. Her incoming data here are the G/H tags. They supply rational factors $3/4$ or $9/8$ and bounds on the original opening through $1\le ax<3/2$, where $a$ is the running product. At the second bookmark she freezes its factor $b$. Later reports narrow the original $x$. Integer power comparisons enclose the logarithmic span of this known ratio. Alice’s installation supplies no input to the bookmark calculation. Specify the names and rational state that pass to the next receiver.
 
 **12.3. Let the fourth report answer the old question.** Work the G–H–H handoff, where $b=243/256$, $x\in[4/3,3/2)$, and the answer is undecided. The next H gives $x<1024/729$, so
 
@@ -226,7 +226,7 @@ The reader can now reconstruct the sign, the shift, and an untuned offset. Integ
 
 **13.3. Refine rather than perform a second miracle.** Explain the role of Newton refinement and why tuning depends on the error being optimized and the refinement that follows. Connect this choice to the earlier distinction between the midpoint and the mediant: “best” requires a specified question.
 
-**13.4. Return the chalk.** Revisit the opening hoop and ask the reader to place the labels, run Eve, conduct Dido’s check, and explain why that local test can identify a whole scale. Then ask why the rejected affine scale nevertheless gave the machine a useful first guess. End with the same circle supporting both answers, and with the reader able to pass the argument to someone else.
+**13.4. Return the chalk.** Give the reader the two [board tasks](../PAPER-READER.md). On the 24-notch hoop, let someone else try Dido’s verdict. On a blank hoop, answer the visitor who thinks Alice could move an unvisited label. The reader should be able to give the sufficiency proof unaided, from equal payments to the rate, the visited marks, and the whole scale. Then ask why the rejected affine scale nevertheless gave the machine a useful first guess.
 
 *Anchors:* [`CarryClock`][carry-clock] for the two spacing rules; [`DayComparison.strict_maximum`][day-comparison] for the defect; [Coonen][coonen] and [Day][day] for the numerical constructions and refinement.
 

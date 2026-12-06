@@ -6,7 +6,7 @@ A proposed reader brief for *There and Back Again: Arithmetic Memory and Logarit
 
 If you have been lost in a tree and found your way back, you know horizontal movement is expensive. Once you have followed one irrationality proof closely enough to remember the moment it snapped shut, you know what "never" means. When you feel two clocks disagree — music against a metronome, jet lag, any moment where time is out of phase — you know lineal correction is not as easy as it seems. [Adapted from the opening of *Landfall*](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L32)
 
-**Where to begin.** A reader who brings those experiences can be made ready. Work through the fraction multiplications, comparisons of powers of two, and clockwise counts on the hoop as they arise. Introduce the logarithm when the reader has a reason to measure a turn. By the last page, they should be able to hand someone else Dido’s evidence, let them try a verdict, and show exactly where that evidence runs out. [Working outline](paper/there-and-back-again-outline.md)
+**Where to begin.** A reader who brings those experiences can be made ready. Work through the fraction multiplications, comparisons of powers of two, and clockwise counts on the hoop as they arise. Introduce the logarithm when the reader has a reason to measure a turn. By the last page the reader should be able to do two things without prompts. Hand someone else Dido’s evidence, let them try a verdict, and show exactly where that evidence runs out. Then give the argument that takes a local rule to a whole scale. Use the two board tasks below and keep the writer’s side covered. [Working outline](paper/there-and-back-again-outline.md)
 
 ## Give a first reader this record
 
@@ -15,6 +15,12 @@ Eve starts at 1. Each tick she multiplies by $3/2$ and halves the product if it 
 At a later halving Dido sees Alice at notch 4. At the next halving she sees notch 8 and hears H. This tells her there were two moves and one wrap. The middle arrival was silent.
 
 **Did both moves pay 14 spaces?** Hand the chalk to the reader and ask them to defend their answer. If two placements of the middle label give different verdicts on the same record, ask them to draw both and name one observation that would distinguish them.
+
+## Give the reader a blank hoop
+
+Eve’s stride $\theta=\log_2 m$ is irrational. Alice fixes one nondecreasing scale $f:[1,2)\to[0,1]$ with $f(1)=0$. The checked moves start in every open interval. Each pays the piece $\rho=f(m)$ that Dido kept on the first move.
+
+Someone points to a label Eve has never visited. “Alice could have put this one in the wrong place. Who would know?” Give the reader the chalk and let them answer from those rules. Ask for an argument they could give the next reader with the book closed.
 
 ## Keep this side for the writer
 
@@ -27,4 +33,8 @@ Dido can certify a total of $24+8-4=28$ spaces. To construct both trials, use th
 
 Both paths hit a peg at notch 18 on the first move. In the trial with a private controller, hold the marker at the silent arrival and place a fresh peg 14 spaces ahead. From 18 the new peg is at 8 and the closing contact counts. From 19 it is at 9 and the marker stops one space short. One “all reached” bit at closure distinguishes the paths. The notch arithmetic is a paper calculation using the checked contact rule. [Peg and closure rule](PASSAGE-AT-A-SILENT-MOVE.md#what-a-local-strike-certifies)
 
-**Listen for the limit of the verdict.** Even the first row pays $14/24=7/12$ of a turn per move on this return. That cannot be $\log_2(3/2)$, since equality would give $3^{12}=2^{19}$. A reader ready to teach the result can say what would justify identifying the whole scale. For an irrational stride and one fixed rooted nondecreasing reading from $[1,2)$ to $[0,1]$, checks against the first piece recognize the logarithm exactly when the checked moves start densely. [Lean recognition criterion](formal/Arithmetic/DenseChecks.lean#L575)
+**Listen for the limit of the verdict.** Dido can certify the two payments in the first row once she has the controller’s bit. The student at the board also knows the native label $3/2$ and can rule out $14/24=7/12$ as its logarithm by comparing $3^{12}$ with $2^{19}$. That power comparison belongs to the student. In the move game Dido must judge with the piece, the supplied marks, and the reported events.
+
+**Listen for three steps at the blank hoop.** First, lift the marks by their whole turns. Use order to follow $k$ checked hops from the root with starts just above, or just below, each needed departure. Density lets the reader keep the total gaps under one turn. A lifted endpoint differs from its true phase by at most one more. Thus $|k\rho-k\theta|\le2$ for every $k$, forcing $\rho=\theta$.
+
+Next, suppose a visited mark reads too high by $\eta$. Choose a later phase less than $\eta$ below a whole turn. Carry the excess along the upper chain, choosing gaps small enough to finish below that turn. Its reading would exceed the rooted mark there. A low mark gives the reverse contradiction just above a whole turn. Finally, trap the stranger’s label between visited labels whose known logarithms approach its logarithm from both sides. Alice granted order, which is enough to squeeze her reading too. A reader who can make these three moves has taught why dense starts suffice. The construction for a missed interval is worked in §10.3. [Ordered-hop proof](DENSE-CHECKS.md#why-dense-starts-force-the-reading) · [Lean recognition criterion](formal/Arithmetic/DenseChecks.lean#L575)

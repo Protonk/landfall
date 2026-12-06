@@ -14,7 +14,7 @@
 
 **Challenges.** Uniform angular motion on a logarithmically labeled circle can make logarithmic evaluation appear to be part of Eve’s procedure. Conversely, equal screen distances on an affine scale can imply equal multiplicative advances. A dense-looking scatter does not establish density, and two marks occupying the same pixels do not establish an exact return. The multiplier’s rationality and the stride’s rationality must remain distinct.
 
-**Learning objective.** Follow multiplication and conditional halving as separate operations, recover the position and halving record, and distinguish an exact return from a close encounter. Recognize why an irrational multiplier can produce periodic motion while a rational multiplier produces a dense orbit.
+**Learning objective.** Put arrivals 12, 41, and 53 of the $3/2$ walk on a hoop with the seam visible from both sides. Unroll it and put each just before or after its nearest whole turn. Use the small gap between two visits in one cell to show how a later walk can reach any shaded interval. A reader should be able to repeat the construction for a narrower interval.
 
 **Affordances.** The $\sqrt2$ and $3/2$ walks provide a controlled contrast using the same starting point and normalization rule. Exact position labels can remain attached to the successive marks, while halving events have their own record. The return equation $m^q=2^p$ connects the visual encounter to the arithmetic that decides it.
 
@@ -32,13 +32,15 @@
 
 **Learning objective.** Reconstruct a check from the two supplied readings, the move’s halving bit, and the retained first piece. Identify the evidence furnished by contact and the additional evidence needed to establish equality of advances.
 
+On the sixteen-notch board, cover the native labels while Dido compares pieces. Uncover $3/2$ at notch 9 only after the student has awarded the two passes. Write $3^{16}>2^{25}$ on the student’s side of the board. Both verdicts can stay visible once the reader can point to who had the label and who had only the marks.
+
 **Affordances.** Give a reader playing Dido three identical cards for the H return from $9/8$ to $81/64$. Each shows the original piece, the same two endpoint marks, and H. Each total is exactly $2\rho$. On the controller’s side, run the lower bend, logarithm, and upper bend past the silent arrival at $27/16$. Mark their two hits or misses in order. The upper bend strikes early, so show the distance from that strike to the held arrival where the next peg is armed. At the closing halving turn over each card to reveal just the “all reached” bit, respectively 0, 1, and 0. Dido can now identify the run with two exact payments. [Three readings and the private closure](../PASSAGE-AT-A-SILENT-MOVE.md)
 
 ## Recognition: how a comparison travels
 
 **Challenges.** Connecting observed marks with a smooth curve can supply continuity rather than explain how the proof avoids assuming it. A cloud of successful checks can suggest that point values are already known, although the checks initially establish only equal differences. Checked departures and checked arrivals must remain distinguishable. A visual sequence that quietly redraws the scale at each horizon can substitute a succession of finite successes for one fixed scale passing indefinitely.
 
-**Learning objective.** Follow the passage from equal checked advances to transported comparisons, from bounded accumulated discrepancy to a forced rate, and from visited marks to every position by order. Identify the role of dense starting positions at each stage.
+**Learning objective.** In §3 put $f(9/8)$, $f(3/2)$, and $1+f(9/8)$ on an unrolled hoop. Ask the reader to justify their order even if Alice has given two labels the same mark. Leave $\sqrt2$ blank, bracket it with verified visits on either side, and let the reader bring the brackets in. At the exit give back the blank hoop and let the reader supply the entire forcing argument.
 
 **Affordances.** Put the two unhalved moves $1\to3/2$ and $9/8\to27/16$ on the board. Bracket the gap between departures, then the equal gap between arrivals. For stage one give the verifier two lines unrolled from the root. On the upper line choose each next checked start just above the preceding arrival, on the lower line just below. Label $k$ as the number of checked hops used. At $k\theta$ mark one turn for the *total* slack on either chain and one more for the lifted endpoint reading. Order traps $k\rho$ in that band. Divide its half-width by $k$ to show the uncertainty $2/k$ in the mean. Keep the individual marks on the board once the rate is fixed. A near return tests a displaced mark against the root, and two known marks can squeeze an unvisited one. [Ordered hops and rate proof](../formal/Arithmetic/DenseChecks.lean#L136)
 
@@ -142,7 +144,7 @@ For §11.4 put the rejected $7/12$ back on the board. Mark the twelve grid point
 
 ## Later news about an earlier Day error
 
-**Challenges.** Moving the second bookmark when a fourth tag arrives would change the question. Keep the two occurrence names fixed. Rooted arrivals 11 and 42 yield identical G–H–H handoffs with opposite winners. Put those indices in the verifier’s replay. Dido sees only the tags heard since joining.
+**Challenges.** Put the public rule $m=3/2$ beside Dido’s G/H reports and leave the native opening $x$ covered. Let her calculate the ratio between her named bookmarks from the tags and bound its logarithm by comparing rational powers. Alice issues no marks in this exercise. Keep the two bookmarks fixed when the fourth tag arrives. Rooted arrivals 11 and 42 yield identical G–H–H handoffs with opposite winners. Put those indices in the verifier’s replay.
 
 **Learning objective.** Hand a fresh reader the occurrence names, the running factor and opening bounds, the frozen second factor, and the saved log bounds. Give them the fourth tag and ask them to name the winning bookmark. Have them point to the bound they updated and the bound they inherited.
 

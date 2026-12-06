@@ -1,6 +1,6 @@
 # Conceptual areas for the teaching paper
 
-Working notes for a reader who should leave able to teach the non-logarithmic witness to someone else. Formal references are pinned to [Landfall `36b13e7`][repo].
+Two tasks should be within reach unaided by the last page. Hand another person Dido’s record and let them find the limit of her verdict. Then take a blank hoop and teach why passing every check from dense starts forces one fixed scale to be logarithmic, even at a label Eve never visits. The intermediate objectives give practice for those two performances. [Reader’s board tasks](../PAPER-READER.md) · [Formal baseline at Landfall `36b13e7`][repo]
 
 ## The circle and the scale: where is halfway?
 
@@ -14,9 +14,11 @@ Working notes for a reader who should leave able to teach the non-logarithmic wi
 
 **Challenges.** “Irrational rotations are dense” is easy to misapply: the multiplier is not the angle. Conversely, describing the walk as a rotation in log coordinates before the reader has run it makes it sound as though Eve needs a logarithm table.
 
-**Learning objective.** Starting from 1, multiply by $m\in(1,2)$ and halve whenever the product reaches or exceeds 2. Record the position and halving bit separately. Decide whether an exact return is possible by asking whether $m^q=2^p$ for some positive integers $p,q$.
+**Learning objective.** Run Eve’s multiplication and halving rule from 1. Decide exact return by testing whether $m^q=2^p$ is possible. On the $3/2$ walk, place arrivals 12 and 53 just after the seam and arrival 41 just before it. Then show how to get within any prescribed distance on either side of the seam from any starting phase.
 
 **Affordances.** The usual even-numerator, even-denominator proof earns its keep twice. It establishes that $\sqrt2$ is irrational; then the very equation used in the proof brings Eve home in two moves. Meanwhile the rational multiplier $3/2$ cannot return: it would require $3^q=2^{p+q}$. On the board, the irrational multiplier produces the periodic walk and the rational multiplier produces the dense one. [Walk, turn count, and irrational stride][walk]
+
+At tick 12 the position is $3^{12}/2^{19}=531441/524288$. At tick 53 it is $3^{53}/2^{84}$, closer still to 1. To earn *arbitrarily* close, divide a turn into $N$ equal cells and put the first $N+1$ phases in them. Two share a cell. Their positive tick difference gives a hop of size $d<1/N$ in one direction around the hoop, and irrationality gives $d>0$. Starting from any arrival, take that hop $\lfloor1/d\rfloor$ times. The resulting gaps, including the one back to the start, are at most $d$. Choose $N$ large enough to enter a requested interval on either side.
 
 ## Dido’s perimeter: the island, the rim, and the tick
 
@@ -32,13 +34,19 @@ Working notes for a reader who should leave able to teach the non-logarithmic wi
 
 **Learning objective.** Run one check with just Alice’s two readings, the move’s halving bit, and the piece retained from her first move. For $x\to y$ compare $f(y)-f(x)+c$ with that piece. Explain why no logarithm, tick number, or cumulative count is needed. For a peg-based check, say exactly what extra observation turns a lower bound into an equality.
 
+The restriction is a rule of play. We want to know whether the motion itself calibrates Alice’s ruler. Dido receives the marks Alice issued for a called move and may compare its directed length exactly with her retained piece. At the board the student can uncover the native label $3/2$ at notch 9 and use $3^{16}>2^{25}$ to show that $9/16$ is low. Uncovering the label and comparing its reading with an independently calibrated threshold changes the instrument.
+
+There is a one-mark certificate with that stronger instrument. Suppose the referee may request any rational native label $x$ and compare $f(x)$ with a rational $K/N$, $N>0$. If $f(x_0)>\log_2 x_0$, choose a rational threshold strictly between the two. Just to the right of $x_0$ a rational $x$ still has $\log_2 x<K/N<f(x)$, by continuity of the logarithm and monotonicity of $f$. If the reading is low, choose $x$ on the left and reverse the inequalities. Comparing $x^N$ with $2^K$ certifies the logarithm’s side. This paper derivation gives one witnessing label per wrong scale. A search through all rational pairs of labels and thresholds will find one. In the move game each fixed wrong scale likewise fails at a finite move on a densely started schedule. A finite list of passing readings in either game still leaves room to bend the ruler between sampled marks.
+
 **Affordances.** Run $9/8\to27/16\to81/64$ with the lower bend, the logarithm, and the upper bend. Dido has the same first piece $\rho$, endpoint marks, H tag, and exact total $2\rho$ in all three runs. Put one copy of the piece ahead of each actual departure. For $0<\rho<1$ a hit means the advance was at least $\rho$. The lower bend misses then hits, the logarithm hits twice, and the upper bend hits early then misses. Only the logarithm returns a true “all reached” bit. Its two lower bounds exhaust the total, so each payment was exact. Even the first hit alone would leave the logarithm and the upper bend indistinguishable. [Checked contact rule][peg] · [Three-way replay][silent]
 
 ## Recognition: how a comparison travels
 
 **Challenges.** A passing check gives Dido an equality of differences, not point values on a dense set. Quoting continuity here both skips the proof and gives Alice a hypothesis she never granted. The argument must also distinguish one fixed scale that passes indefinitely from a new scale chosen to suit each announced horizon.
 
-**Learning objective.** Teach both the statement and the forcing argument: for an irrational logarithmic stride, checks recognize the logarithm among fixed nondecreasing scales $f:[1,2)\to[0,1]$ rooted by $f(1)=0$ exactly when the checked moves **start** densely. Explain how equal advances first determine the rate, then the marks at visited positions, and only then the reading at every position.
+**Learning objective.** State the criterion for an irrational logarithmic stride. Among fixed nondecreasing scales $f:[1,2)\to[0,1]$ rooted by $f(1)=0$, the checks recognize the logarithm exactly when the checked moves **start** densely. On a blank hoop, prove unaided that dense starts suffice. Show what fixes the rate, why a displaced visited mark cannot survive, and what fixes an unvisited label.
+
+Rehearse two moves of that proof in §3. Write $v=f(9/8)$ and $u=f(3/2)$. Put $v,u,1+v$ in weak order, explaining the comparison within a turn and the comparison across the seam. Then suppose that readings at visited labels have already been verified. Use $81/64<\sqrt2<3/2$ to trap $f(\sqrt2)$ between two known readings. Ask what happens as the visited neighbors close in. All positions on this walk are rational, so the student will never get to read $\sqrt2$ directly.
 
 **Affordances.** Check the two unhalved moves $1\to3/2$ and $9/8\to27/16$. Equal payments imply
 
@@ -58,7 +66,7 @@ The bound holds wherever the verifier stops, forcing $\rho=\theta$. Here $k$ cou
 
 **Learning objective.** Construct a wrong scale that passes two checks and another that passes every comparison between post-halving endpoints forever. Explain what a gap in the starting positions must hide for *all* single-move checks outside it to pass.
 
-**Affordances.** The student owns the first rival already: notch 9 passes, but $9/16$ is not the stride, since $3^{16}\ne2^{25}$. For the permanent rival, let Dido keep marks after **every** halving. All lie below $m$; Alice can leave the logarithm unchanged through $m$ and bend it above $m$. For the harder case write $f=\log_2+e$, keeping the correct first piece. A move sees $e(y)-e(x)$, not $e(x)$. The [gap construction][rival] moves copies of a small tent of error around the circle so that only the first and last contributions survive subtraction. It hides the *change* in error. [Post-halving counterexample][posthalf]
+**Affordances.** The student owns the first rival already. Dido awards the notch-9 scale two passes, and the student can use the labeled board to prove the scale wrong. For the permanent rival, let Dido keep marks after **every** halving. All lie below $m$; Alice can leave the logarithm unchanged through $m$ and bend it above $m$. For the harder case write $f=\log_2+e$, keeping the correct first piece. A move sees $e(y)-e(x)$, not $e(x)$. The [gap construction][rival] moves copies of a small tent of error around the circle so that only the first and last contributions survive subtraction. It hides the *change* in error. [Post-halving counterexample][posthalf]
 
 ## Continued fractions: the head and the covered rectangle
 
@@ -158,7 +166,9 @@ What would it cost to take the ruler away? Fix $1<m<2$. Joining $(1,0),(m,r),(2,
 
 **Learning objective.** Use the rectangle heads from §5 to teach that test. Evaluating either interrupted head at tail zero gives $1/2$. Resume the two heads with the same digit 2 and their completed question-mark readings are $3/8$ and $5/8$. Now ask “did both moves pay exactly?” of the identical H records from the logarithm and the upper bend. The extra controller bit earns its place by separating those two answers.
 
-**Affordances.** In §12 Dido gets only the public G/H tags after joining. Rooted arrivals 11 and 42 give the same G–H–H record and opposite answers about which bookmarked occurrence has the larger Day error. Even the exact logarithmic span agrees. Here the full record so far warrants “undecided.” To resume, pass on the two occurrence names and six rationals. For the unknown opening $x$ these are the current factor $a$, the bounds $[L,U)$ on $x$, the factor $b$ frozen at the second bookmark, and the two bounds on the log span. On the worked run the next H multiplies $a$ by $9/8$. Using $1\le ax<3/2$ brings the native span below $52/729$, which is below the *saved* log lower bound $19/256$. The receiver can now name the first bookmark. [Worked handoff and opposite winners][bookmarks]
+**Affordances.** In §12 the multiplier $3/2$ is public. Dido hears G or H after joining at an unknown $x$. One multiplication and one halving give a factor $3/4$ on G. Two multiplications and one halving give $9/8$ on H. She receives no Alice marks here. She can bound the log of a *known ratio* $r$ between bookmarks by comparing $r^N$ with $2^K$ for successive thresholds $K/N$. Her question concerns the Day errors of those two occurrences.
+
+Rooted arrivals 11 and 42 give the same G–H–H record and opposite winners. Even the exact logarithmic span agrees. Here the full record so far warrants “undecided.” To resume, pass on the two occurrence names and six rationals. For the unknown opening $x$ these are the current factor $a$, the bounds $[L,U)$ on $x$, the factor $b$ frozen at the second bookmark, and the two bounds on the log span. On the worked run the next H multiplies $a$ by $9/8$. Using $1\le ax<3/2$ brings the native span below $52/729$, which is below the *saved* log lower bound $19/256$. The receiver can now name the first bookmark. [Worked handoff and opposite winners][bookmarks]
 
 ## Fast reciprocal square root: erase the constant
 
@@ -193,7 +203,7 @@ What would it cost to take the ruler away? Fix $1<m<2$. Joining $(1,0),(m,r),(2,
 [tick53]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryClock.lean#L425
 [restart]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/UNBROKEN-COUNT.md#a-count-that-restarts-leaves-an-interval-of-figures-for-ever
 [midpoint]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryCellMidpoint.lean
-[circuit]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CircuitInterface.lean#L144
+[circuit]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CircuitInterface.lean#L184
 [menu]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/ContinuationMenu.lean#L51
 [called]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/HalvingVisits.lean#L44
 [settled]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/DenseReturns.lean#L63
