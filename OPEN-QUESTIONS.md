@@ -50,7 +50,7 @@ The author’s working title is *There and Back Again: Arithmetic Memory and Log
 
 ### May the reviewed one-lap episode go onto main?
 
-The review recommends merging `d7acb3e`. The original instruction was to push the working branch for review and stop before merge. May we now fast-forward `main` to that exact revision? The fourth-move exercise can be reviewed separately. [Reviewed episode](https://github.com/Protonk/landfall/commit/d7acb3e3d659d847afd52f3a530519001f887481) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+**Resolved.** The owner approved the fast-forward, and `main` advanced from `4c04c39` to the reviewed `d7acb3e`. The fourth-move exercise is on `native-cycle-fourth-move` for separate review. [Reviewed episode](https://github.com/Protonk/landfall/commit/d7acb3e3d659d847afd52f3a530519001f887481) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
 ## What binds the clock to the chase?
 
