@@ -20,13 +20,13 @@
   <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
   <text x="39" y="75" text-anchor="start" class="head">Keep the first piece</text>
   <text x="573" y="765" text-anchor="end" class="foot">Reader   /   1</text>
-  <text x="39" y="106" text-anchor="start" class="body">Eve multiplies by 3/2. Alice installs one scale for the whole run. At home it reads 0.</text>
-  <text x="39" y="123" text-anchor="start" class="body">Keep the piece from 1 to 3/2. Its length in turns is your reference for every check.</text>
+  <text x="39" y="106" text-anchor="start" class="body">Mark the first piece on a spare paper edge. It runs from 1 to 3/2 and is measured in turns.</text>
+  <text x="39" y="123" text-anchor="start" class="body">The scale f stays fixed throughout each run and reads 0 at home.</text>
   <line x1="45" y1="156" x2="308.2331253245203" y2="156" stroke="#191919" stroke-width="1.4" />
   <line x1="45" y1="151" x2="45" y2="161" stroke="#191919" stroke-width="1" />
   <line x1="308.2331253245203" y1="151" x2="308.2331253245203" y2="161" stroke="#191919" stroke-width="1" />
   <text x="332.2331253245203" y="160" text-anchor="start" class="math">ρ = f(m) − f(1),   m = 3/2</text>
-  <text x="39" y="182" text-anchor="start" class="small">Mark this length on a spare paper edge. Both scales below issue the same first piece.</text>
+  <text x="39" y="182" text-anchor="start" class="small">Both scales below issue this first piece. Keep it for every check.</text>
   <line x1="39" y1="198" x2="573" y2="198" stroke="#929292" stroke-width="0.6" />
   <text x="39" y="225" text-anchor="start" class="question">Check the two moves</text>
   <text x="39" y="249" text-anchor="start" class="body">Cover the rulers below. Subtract departure from arrival and add the halving bit in turns.</text>

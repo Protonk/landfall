@@ -45,8 +45,7 @@
   <line x1="39" y1="513" x2="573" y2="513" stroke="#b6b6b6" stroke-width="0.55" />
   <g id="try-each-label-twice">
     <text x="39" y="544" text-anchor="start" class="head">Try each label twice</text>
-    <text x="39" y="568" text-anchor="start" class="body">Use each label above for both moves of its row. Predict both endings before you calculate.</text>
-    <text x="39" y="583" text-anchor="start" class="body">On each move Eve multiplies by that label. If the product reaches or exceeds 2, she halves it.</text>
+    <text x="39" y="568" text-anchor="start" class="body">Predict both endings. Then use each label for two moves.</text>
     <text x="39" y="614" text-anchor="start" class="col">Multiplier</text>
     <text x="194" y="614" text-anchor="middle" class="col">Predicted end</text>
     <text x="268" y="614" text-anchor="middle" class="col">Start</text>

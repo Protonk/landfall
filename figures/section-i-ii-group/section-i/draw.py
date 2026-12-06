@@ -1,6 +1,6 @@
 """Rebuild the Section I figures with Python 3 and rsvg-convert (librsvg).
 
-Run python3 figures/section-i/draw.py. The editable worksheet is the-circle.svg.
+Run python3 figures/section-i-ii-group/section-i/draw.py. The editable worksheet is the-circle.svg.
 After direct edits in a vector editor, export those edits from this directory with
 rsvg-convert --format pdf --output reader-proof.pdf the-circle.svg.
 """
@@ -115,10 +115,7 @@ def halfway(parent):
 def trials(parent):
     g = node(parent, "g", id="try-each-label-twice")
     text(g, LEFT, 544, "Try each label twice", "head")
-    paragraph(g, LEFT, 568, [
-        "Use each label above for both moves of its row. Predict both endings before you calculate.",
-        "On each move Eve multiplies by that label. If the product reaches or exceeds 2, she halves it.",
-    ])
+    text(g, LEFT, 568, "Predict both endings. Then use each label for two moves.")
     centers = (194, 268, 345, 445, 543)
     text(g, LEFT, 614, "Multiplier", "col")
     for x, wording in zip(centers, ["Predicted end", "Start", "First arrival", "Second product", "Ending"]):

@@ -1,6 +1,6 @@
 """Build the §2 pencil proofs with Python 3 and rsvg-convert (librsvg).
 
-Run python3 figures/part-ii-walk/draw.py. It shares the accepted Section I
+Run python3 figures/section-i-ii-group/part-ii-walk/draw.py. It shares the accepted Section I
 rim, type styles and SVG helpers. Each reader page is directly editable.
 To print direct SVG edits, run the following in this directory:
 rsvg-convert -f pdf -o reader-proof.pdf lift.svg seam.svg representatives.svg
@@ -120,9 +120,8 @@ def lift_page():
     g = page("Where did the whole turn go?", "§§2.1–2.2", "Reader   /   1")
     text(g, LEFT, 105, "Cover everything below the dotted line with a spare sheet.", "col")
     para(g, LEFT, 131, [
-        "Eve starts at 1. Her first multiplication by 3/2 gives 3/2, with no halving. Make move 2.",
-        "Multiply by 3/2. If the product reaches or exceeds 2, halve it and write 1. Otherwise keep",
-        "the product and write 0. The number you enter is where the next move starts.",
+        "Eve is at 3/2. Use multiplier 3/2 for moves 2 and 3.",
+        "Enter move 2 on the first row. Uncover the lift after you have written both bits.",
     ], 16)
     field(g, LEFT, 194, "Product", 91, 183)
     field(g, 210, 194, "Entered arrival", 304, 388)
@@ -162,8 +161,8 @@ def lift_page():
     field(reveal, 304, 648, "Phase in turns", 392, RIGHT)
     rule(reveal, LEFT, 673, RIGHT)
     text(reveal, LEFT, 697, "At the board  ·  Can the walk return exactly?", "question")
-    math_line(reveal, LEFT, 719, "Recall the Section I multipliers. Home after q > 0 moves and p halvings means m^{q} = 2^{p}.", "small")
-    text(reveal, LEFT, 736, "Which trial gives that equality? Could any positive number of moves give it for 3/2?", "small")
+    math_line(reveal, LEFT, 719, "Start at 1. Try m = √2 and m = 3/2. Home after q > 0 moves and p halvings means m^{q} = 2^{p}.", "small")
+    text(reveal, LEFT, 736, "Which multiplier returns you home in two moves? Could any positive number of moves do it for 3/2?", "small")
     return g
 
 

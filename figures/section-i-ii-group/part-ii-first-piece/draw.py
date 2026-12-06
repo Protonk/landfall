@@ -1,6 +1,6 @@
 """Produce the §3 worksheets with Python 3 and rsvg-convert.
 
-Run python3 figures/part-ii-first-piece/draw.py from the checkout. To export
+Run python3 figures/section-i-ii-group/part-ii-first-piece/draw.py from the checkout. To export
 hand-edited reader SVGs, run this in their directory:
 rsvg-convert -f pdf -o reader-proof.pdf middle.svg watcher.svg receipt.svg
 """
@@ -25,7 +25,7 @@ NOTCH = walk.TURN / 16
 
 def middle_rulers(g, y, worked=False):
     """Fit the accepted two-ruler geometry to the §2 lift's 450-point turn."""
-    original = ET.parse(HERE.parent / "middle-mark.svg").getroot()
+    original = ET.parse(HERE.parents[1] / "middle-mark.svg").getroot()
     marks = original.findall("{*}circle")
     start, mid, end = [float(p.get("cx")) for p in marks[:3]]
     earlier = float(marks[4].get("cx"))
@@ -60,8 +60,8 @@ def middle_rulers(g, y, worked=False):
 def middle_page():
     g = page("Keep the first piece", "§3.1", "Reader   /   1")
     para(g, LEFT, 106, [
-        "Eve multiplies by 3/2. Alice installs one scale for the whole run. At home it reads 0.",
-        "Keep the piece from 1 to 3/2. Its length in turns is your reference for every check.",
+        "Mark the first piece on a spare paper edge. It runs from 1 to 3/2 and is measured in turns.",
+        "The scale f stays fixed throughout each run and reads 0 at home.",
     ], 17)
     x, y = 45, 156
     end = x + walk.TURN * walk.STRIDE
@@ -69,7 +69,7 @@ def middle_page():
     for edge in (x, end):
         line(g, edge, y - 5, edge, y + 5)
     text(g, end + 24, y + 4, "ρ = f(m) − f(1),   m = 3/2", "math")
-    text(g, LEFT, 182, "Mark this length on a spare paper edge. Both scales below issue the same first piece.", "small")
+    text(g, LEFT, 182, "Both scales below issue this first piece. Keep it for every check.", "small")
     rule(g, LEFT, 198, RIGHT)
     text(g, LEFT, 225, "Check the two moves", "question")
     para(g, LEFT, 249, [

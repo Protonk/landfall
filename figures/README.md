@@ -1,5 +1,9 @@
 # Figures for *There and Back Again*
 
+For the Parts I–II teaching packet, see [What to print](section-i-ii-group/README.md#what-to-print). The [shared table sheet](shared-handout-material/at-the-table.pdf) stays with the readers through §§1–3.
+
+## Manuscript figures
+
 Use the manuscript as the source for every numerical detail. The inputs in [draw.py](draw.py) are transcribed by hand from the passages linked under each figure. When an example changes, edit its inputs and caption together. To regenerate all three SVGs, run `python3 figures/draw.py` from the repository root with Python 3.9 or later.
 
 ![Two unrolled rulers share both endpoints. An arrow at the middle mark shows the backward displacement on the bent ruler.](middle-mark.svg)

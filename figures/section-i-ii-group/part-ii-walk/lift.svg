@@ -21,9 +21,8 @@
   <text x="39" y="75" text-anchor="start" class="head">Where did the whole turn go?</text>
   <text x="573" y="765" text-anchor="end" class="foot">Reader   /   1</text>
   <text x="39" y="105" text-anchor="start" class="col">Cover everything below the dotted line with a spare sheet.</text>
-  <text x="39" y="131" text-anchor="start" class="body">Eve starts at 1. Her first multiplication by 3/2 gives 3/2, with no halving. Make move 2.</text>
-  <text x="39" y="147" text-anchor="start" class="body">Multiply by 3/2. If the product reaches or exceeds 2, halve it and write 1. Otherwise keep</text>
-  <text x="39" y="163" text-anchor="start" class="body">the product and write 0. The number you enter is where the next move starts.</text>
+  <text x="39" y="131" text-anchor="start" class="body">Eve is at 3/2. Use multiplier 3/2 for moves 2 and 3.</text>
+  <text x="39" y="147" text-anchor="start" class="body">Enter move 2 on the first row. Uncover the lift after you have written both bits.</text>
   <text x="39" y="194" text-anchor="start" class="body">Product</text>
   <line x1="91" y1="196" x2="183" y2="196" stroke="#929292" stroke-width="0.6" />
   <text x="210" y="194" text-anchor="start" class="body">Entered arrival</text>
@@ -70,7 +69,7 @@
     <line x1="392" y1="650" x2="573" y2="650" stroke="#929292" stroke-width="0.6" />
     <line x1="39" y1="673" x2="573" y2="673" stroke="#929292" stroke-width="0.6" />
     <text x="39" y="697" text-anchor="start" class="question">At the board  ·  Can the walk return exactly?</text>
-    <text x="39" y="719" text-anchor="start" class="small">Recall the Section I multipliers. Home after q &gt; 0 moves and p halvings means m<tspan baseline-shift="super" font-size="75%">q</tspan> = 2<tspan baseline-shift="super" font-size="75%">p</tspan>.</text>
-    <text x="39" y="736" text-anchor="start" class="small">Which trial gives that equality? Could any positive number of moves give it for 3/2?</text>
+    <text x="39" y="719" text-anchor="start" class="small">Start at 1. Try m = √2 and m = 3/2. Home after q &gt; 0 moves and p halvings means m<tspan baseline-shift="super" font-size="75%">q</tspan> = 2<tspan baseline-shift="super" font-size="75%">p</tspan>.</text>
+    <text x="39" y="736" text-anchor="start" class="small">Which multiplier returns you home in two moves? Could any positive number of moves do it for 3/2?</text>
   </g>
 </svg>
