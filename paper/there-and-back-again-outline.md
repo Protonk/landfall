@@ -48,13 +48,15 @@ $$
 
 The logarithm describes a walk already running.
 
-**2.2. Which irrationality matters?** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. For the rational multiplier $3/2$, an exact return would require $3^q=2^{p+q}$. A rational logarithmic stride brings Eve back to her starting mark. An irrational stride brings her arbitrarily close to every mark. Place arrivals 12, 41, and 53 of the $3/2$ walk on the two sides of the seam. Then let the reader use two visits in one small cell to get within any prescribed distance on either side. This earns the near returns needed in §10.
+**2.2. Rational multipliers and irrational strides.** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. For the rational multiplier $3/2$, an exact return would require $3^q=2^{p+q}$. Prove that every rational multiplier strictly between 1 and 2 has irrational stride. Dido will need this result for the bookmark ratios in §§12.4–5.
+
+**2.3. Visiting an arc.** Place arrivals 12, 41, and 53 of the $3/2$ walk on the two sides of the seam. Use two visits in one small cell to prove that an irrational stride brings Eve arbitrarily close to every mark, from any later departure. This earns the near returns needed in §10.
 
 **Reader exercise. Which fifth comes home?** Hold a 440 Hz reference tone. On a twelve-tone equal-tempered keyboard, go up seven semitones twelve times, dropping an octave whenever the note reaches or exceeds 880 Hz. Repeat on a tone generator using Eve’s pure fifths, beginning $440\to660\to495$ Hz. Predict each ending before sounding it against the reference. Which gives a steady unison? Can the reader count the beats in the other and use the walk to decide whether it finished sharp or flat?
 
 On paper, twelve keyboard fifths cover $12\cdot7$ semitones, exactly seven octaves. Eve’s twelfth arrival is higher than her start by the frequency ratio $r=(3/2)^{12}/2^7=531441/524288$, the *Pythagorean comma*. Her final tone is about 446 Hz, giving about six beats per second against 440 Hz. A reader can reproduce both verdicts by counting keys and comparing $3^{12}$ with $2^{19}$. [Baez on Pythagorean tuning](https://math.ucr.edu/home/baez/tuning_book/) · [Hear beats between two tones](https://www.animations.physics.unsw.edu.au/jw/beats.htm)
 
-**2.3. What did we leave on the line?** Let $T(x)=x+1$ and $D(x)=2x$. Discover $DT=T^2D$ by doing the operations, then name $BS(1,2)$. On the base-two circle, 1 and 2 coincide but their translates 2 and 3 do not. Addition needs a representative on the line. Establish the lift as retained information, not a decorative second drawing; return to that fact when a receiver inherits only a message.
+**2.4. What did we leave on the line?** Let $T(x)=x+1$ and $D(x)=2x$. Discover $DT=T^2D$ by doing the operations, then name $BS(1,2)$. On the base-two circle, 1 and 2 coincide but their translates 2 and 3 do not. Addition needs a representative on the line. Establish the lift as retained information, not a decorative second drawing; return to that fact when a receiver inherits only a message.
 
 *Formal anchor:* [`CarryClock`][carry-clock], especially the orbit identity, turn counts, rational-multiplier irrationality, and dense orbit.
 
@@ -82,7 +84,7 @@ $$
 
 with equality precisely for equal advances. Separate the circle’s static equality from this timed equality. The notch-9 scale passes the local test without becoming logarithmic.
 
-**3.4. Announce the recognition theorem.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Leave open how Dido’s comparisons could fix those readings in the first place. Enter the descent asking what Dido must observe at each check and what she must retain to use the successful comparisons together.
+**3.4. Announce the recognition theorem.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Point directly to the order-and-density proof in §10. Use the descent to ask how a controller can certify the silent move in §11.3, what Dido can hand over to compare two past errors in §12, and how the binary scale supplies the first guess in §13.
 
 *Formal anchors:* [`CarryClock.stride`, `energy`, and `energy_eq_iff`][carry-clock]; the exact recognition statement in [`DenseChecks`][dense-checks]. The circular-path interpretation receives its own paper derivation.
 
@@ -142,7 +144,7 @@ Use the free tail to explain both composition and the remaining interval of unce
 
 **6.4. Two observers disagree correctly.** Test $3/5$ on the $3/2$ walk. At tick five it predicts a halving Eve does not make, but its rooted residual equals 1 and remains allowed by the closed-turn test. The latter first fails at tick 17. Then use $7/12$ and tick 53 to make the root count matter. Briefly contrast a restarted window, whose fresh starting mark changes what the same count can reject.
 
-Return to Alice’s keyboard. Read the convergents $3/5$, $7/12$, and $31/53$ as taking 3 of 5, 7 of 12, or 31 of 53 equal steps per octave to approximate a pure fifth. For the paper exercise the lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r$ the comma from §2.2. Comparing integer powers gives $1<r^{51}<2<r^{52}<4$. Thus Alice pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. Ask the reader to identify what each observer counted.
+Return to Alice’s keyboard. Read the convergents $3/5$, $7/12$, and $31/53$ as taking 3 of 5, 7 of 12, or 31 of 53 equal steps per octave to approximate a pure fifth. For the paper exercise the lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r$ the comma from §2.3. Comparing integer powers gives $1<r^{51}<2<r^{52}<4$. Thus Alice pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. Ask the reader to identify what each observer counted.
 
 *Formal anchors:* [`CarryCells`][carry-cells], [`CarryRateDigits`][carry-digits], and [`FreshWindows`][fresh-windows].
 
@@ -200,15 +202,15 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 ### 11. Choose checks that can be carried out
 
-**11.1. Play before naming the topology.** Alice and Eve append nonempty finite blocks of calls and silences. Give Eve a sequence of target intervals and let her force one checked start into each, regardless of Alice’s finite intervening blocks. Then introduce the topology of finite prefixes, open dense conditions, and the Banach–Mazur interpretation. Relate the explicit strategy to the comeagre class of recognizing schedules.
+**11.1. Play before naming the topology.** Alice and Eve append nonempty finite blocks of calls and silences. On her $j$th turn Eve writes $j$ consecutive calls, whatever Alice has written. Apply the long-run theorem at irrational stride. Each run condition is open and dense in the topology of finite prefixes. Use their intersection to explain why the recognizing schedules are comeagre and identify the Banach–Mazur game.
 
-**11.2. Replace coordinate instructions with heard events.** On the $3/2$ walk, Eve can call every other return by flipping one bit at each witnessed halving. Explain why the walk makes the called openings dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
+**11.2. Call at a sound.** On the $3/2$ walk, Eve can call every other return by flipping one bit at each witnessed halving. Explain why the walk makes the called openings dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
 
 **11.3. Settle the call.** Suppose the controller receives a private arrival signal and may hold the marker at closure. Copy the retained piece from the actual departure, credit endpoint contact, and rearm from the held arrival. Each hit supplies a lower bound. If the controller reports “all reached” and the total equals the promised number of pieces, each move paid one piece. Replay the lower bend, logarithm, and upper bend through $9/8\to27/16\to81/64$. Their totals agree, and only the logarithm reaches both pegs. If every called return settles, the alternate-call theorem forces the fixed admissible reading to be logarithmic.
 
 **11.4. Stop after finitely many checks.** State what a finite record earns: a refutation, an enclosure, or an error bound controlled by coverage and comparison tolerance. Give the finite-tolerance argument in the paper and distinguish it from the exact infinite recognition statement. Carry the same commitments across the handoff rather than resetting the scale.
 
-Lean checks the alternate-return implication and the category result. The explicit block strategy and finite-tolerance estimate have paper proofs. Telgársky supplies the classical game correspondence. [`CheckSchedules`][check-schedules] · [`HalvingVisits`][halving-visits] · [`MovePassage`][move-passage] · [`SilentPassage`][silent-passage] · [`DenseReturns.alternate_calls_force_reading`][dense-returns] · [Finite estimate][finite-returns]
+Lean checks recognition from arbitrarily long runs, the category result and the alternate-return implication. The finite-tolerance estimate has a paper proof. Telgársky supplies the classical game correspondence. [`CheckSchedules`][check-schedules] · [`HalvingVisits`][halving-visits] · [`MovePassage`][move-passage] · [`SilentPassage`][silent-passage] · [`DenseReturns.alternate_calls_force_reading`][dense-returns] · [Finite estimate][finite-returns]
 
 ### 12. Later news about an earlier error
 
@@ -232,7 +234,9 @@ $$
 
 The first bookmark wins using the logarithmic lower bound already saved. For the verifier, joining at rooted arrival 11 or 42 gives the same three tags, the same handoff and the same exact log span. The first bookmark wins from arrival 11 and the second from arrival 42. Dido hears only the tags since joining. [The two rooted histories][opposite-histories]
 
-**12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. The two distinct positions have a rational difference. Their larger-to-smaller ratio is rational and strictly between 1 and 2, so its binary logarithm is irrational. The advances cannot tie. Prove eventual decision. Then give the paper argument that even with the second bookmark fixed at the G–H–H closing, no uniform number of further reports suffices. Revisit the two observers in §7 and specify what Dido is waiting to separate here.
+**12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. The two distinct positions have a rational difference. Their larger-to-smaller ratio is rational and strictly between 1 and 2, so its binary logarithm is irrational by Proposition 2.2. The advances cannot tie. Prove eventual decision.
+
+**12.5. How long can two records agree?** With the second bookmark fixed at the G–H–H closing, use Proposition 2.2 for $256/243$ to place the tie away from every rational cut. Find two rooted openings that give the same prescribed number of reports and opposite verdicts. Revisit the two observers in §7 and specify what Dido is waiting to separate here.
 
 *Formal anchors:* [`DayComparison`][day-comparison], [`BookmarkReceiver`][bookmark-receiver], [`HalvingBookmarks`][halving-bookmarks], and [`BookmarkTrace`][bookmark-trace]. The [current worked comparison][day-account] supplies the no-uniform-deadline argument to be incorporated into the paper.
 

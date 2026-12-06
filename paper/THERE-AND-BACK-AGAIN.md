@@ -79,17 +79,23 @@ Indeed, $x_{n+1}2^{c_n}=mx_n$. Multiplication cancels the intermediate positions
 
 The count also gives a rotation number. After $n$ moves, $C_n/n$ differs from the angular rate $\theta$ by less than $1/n$. Henri Poincaré located a common limiting rate by trapping the normalized count of orbit points on a lifted arc in intervals whose widths tend to zero. Here the carry identity gives those bounds directly. [Poincaré, ch. XV, p. 233](https://henripoincarepapers.univ-nantes.fr/chp/hp-pdf/hp1885jm.pdf#page=67)
 
-#### 2.2. Which irrationality matters?
+#### 2.2. Rational multipliers and irrational strides
 
 Suppose $\sqrt2=a/b$ in lowest terms. From $a^2=2b^2$, $a$ is even, and substitution makes $b$ even too. Yet the walk by this irrational multiplier returns home in two moves. What controls return is its stride, $\log_2\sqrt2=1/2$. If $\theta=p/q$ with $q>0$, then $m^q=2^p$. Conversely, a return at time $q>0$ gives that very equation with $p=C_q$. For $m=3/2$ it would give $3^q=2^{p+q}$, impossible by parity.
 
+<a id="rational-multiplier"></a>
+
+**Proposition 2.2 (rational multipliers have irrational stride).** For every rational $1<m<2$, the stride $\log_2m$ is irrational. Write $m=a/b$ in lowest terms with $a,b>0$. A rational stride $p/q$ with $q>0$ would have $p>0$ and give $a^q=2^p b^q$. Every prime divisor of $b$ would divide $a$, so $b=1$. This leaves an integer strictly between 1 and 2. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor]
+
+#### 2.3. Visiting an arc
+
 The twelfth arrival on the $3/2$ walk is $3^{12}/2^{19}$, a little above 1. Arrival 41, at $3^{41}/2^{64}$, is a little below 2. At arrival 53, $3^{53}/2^{84}$ is back above 1, closer than at arrival 12. On the rim the two sides of the seam are neighbors.
 
-**Proposition 2.2 (visiting an arc).** At irrational stride the forward walk enters every open phase interval, even if one discards a finite beginning. Divide one turn into $N$ equal cells and inspect the $N+1$ phases of the first arrivals including zero. Two lie in the same cell and are distinct. Their positive index difference $q$ advances by $h$ or $-h$ modulo one, where $0<h<1/N$. Starting anywhere, the phases at intervals of $q$ moves make a grid of gaps at most $h$ on the first circuit. Take the phases at steps numbered $0$ through $\lfloor1/h\rfloor$. Choose $1/N$ smaller than the desired arc. The argument works from any later departure as well. More generally, let $1<a/b<2$ be in lowest terms. A rational stride $p/q$ with $q>0$ would give $a^q=2^p b^q$. Every prime divisor of $b$ would divide $a$, so $b=1$. This leaves an integer strictly between 1 and 2. Thus every rational multiplier in this interval has irrational stride. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.CarryClock.dense_orbit][lean-CarryClock-dense_orbit]
+**Proposition 2.3 (visiting an arc).** At irrational stride the forward walk enters every open phase interval, even if one discards a finite beginning. Divide one turn into $N$ equal cells and inspect the $N+1$ phases of the first arrivals including zero. Two lie in the same cell and are distinct. Their positive index difference $q$ advances by $h$ or $-h$ modulo one, where $0<h<1/N$. Starting anywhere, the phases at intervals of $q$ moves make a grid of gaps at most $h$ on the first circuit. Take the phases at steps numbered $0$ through $\lfloor1/h\rfloor$. Choose $1/N$ smaller than the desired arc. The argument works from any later departure as well. [Landfall.CarryClock.dense_orbit][lean-CarryClock-dense_orbit]
 
 **Which fifth comes home?** Hold a reference tone of 440 Hz. Play twelve keyboard fifths, seven equal-tempered semitones each, dropping an octave at 880 Hz. Then try twelve pure fifths, beginning $440\to660\to495$ Hz. Predict the two endings before listening. The keyboard goes up 84 semitones, exactly seven octaves. Eve comes home sharp by the ratio $r=531441/524288$, the Pythagorean comma. Against the reference her final tone beats about six times a second, since the frequency difference is $440(r-1)$ Hz. Counting keys and comparing the two integers suffice to check the ear.
 
-#### 2.3. What did we leave on the line?
+#### 2.4. What did we leave on the line?
 
 On the positive line, doubling after adding one gives $2x+2$. It is also what we get by adding one twice after doubling. On the whole real line the invertible maps $T(x)=x+1$ and $D(x)=2x$ therefore satisfy $DTD^{-1}=T^2$, the defining relation of the Baumslag–Solitar group $BS(1,2)$. Try to apply $T$ directly to a point on the rim. The labels 1 and 2 stand for the same point there, but their translates 2 and 3 occupy different points. A person who saves the representative can perform the addition. A person who receives the rim position alone cannot tell which translate was owed. We will meet the same difficulty when a computation stops halfway.
 
@@ -123,7 +129,9 @@ Equality holds precisely when each advance is $S/n$. On the unit circle the path
 
 #### 3.4. What would recognize a scale?
 
-At irrational stride we will prove that the checked moves force $f(x)=\log_2x$ throughout the octave exactly when their **starting positions** are dense there. Inverting that reading gives the curve $x=2^t$ on the binade, with $t$ measured in Alice's turns. To see what a proof owes, first put the marks for $9/8$ and $3/2$ in native order. Now add one turn to the first. Its native label is still smaller, but its lifted reading records a later arrival. Next put $\sqrt2$ between two visited labels. If their marks were known exactly and could approach $\sqrt2$ on both sides, how far could Alice move the stranger's label? Before answering, we need to know what a later observer can recover from an earlier calculation. [Theorem 10.1](#recognition-theorem)
+At irrational stride the checked moves force $f(x)=\log_2x$ throughout the octave exactly when their **starting positions** are dense there. Inverting that reading gives the curve $x=2^t$ on the binade, with $t$ measured in Alice's turns. The proof in §10 can be read from here. Keep the root, the common piece and the order of the marks. Put the marks for $9/8$ and $3/2$ in native order, then add one turn to the first. Its native label is still smaller, but its lifted reading records a later arrival. Now put $\sqrt2$ between two visited labels. Once their readings are fixed and the labels can approach $\sqrt2$ on both sides, how far can Alice move the stranger’s mark? [Theorem 10.1](#recognition-theorem)
+
+The theorem takes a checked payment as given. What can Dido check if she hears only “two moves, one wrap”? On the descent two unfinished divisions can both report $1/2$, yet appending the same digit takes their answers to opposite sides of $1/2$. Back on the rim, this test of what survives a handoff tells us why the controller in §11.3 must set the second peg from the silent arrival. In §12 Dido saves a bound that lets a later halving report decide which of two earlier readings on the binary scale had the greater error. That same scale supplies the machine’s first guess in §13.
 
 ## III. The descent
 
@@ -216,7 +224,7 @@ Enter $\rho=3/5$ against this same tape. The first wrong predicted carry comes a
 
 Now enter $7/12$. The lower endpoint at tick twelve still survives through 52, with upper endpoint $24/41$ by then. Tick 53 raises the lower endpoint to $31/53$ and both observers can reject. The rooted residual is $53(7/12)-31=-1/12$. If the one comparison on a 53-tick window gives the candidate a fresh opening mark, an opening $1/12$ makes that same terminal residual zero. Checking all windows through a bounded length $W$, with a separately chosen opening each time, is a different rule. In an irrational walk a window of each length $d$ can have either $\lfloor d\theta\rfloor$ or $\lfloor d\theta\rfloor+1$ halvings, by density of the opening phases. Each total $T$ individually permits $d\rho\in[T-1,T+1]$. Intersecting both possibilities for each $d\le W$ recovers the closed cell through rooted tick $W$. [Landfall.CarryClock.seven_twelfths_fails][d-seven-twelfths] · [Landfall.FreshWindows.fitsFresh_iff_cell][d-fresh]
 
-**Reader exercise. Return to Alice’s keyboard.** The convergents $3/5$, $7/12$ and $31/53$ take respectively 3 of 5, 7 of 12 and 31 of 53 equal pitch steps per octave to approximate a pure fifth. On the twelve-tone keyboard Alice's lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r=531441/524288$ from §2.2. Integer powers give $1<r^{51}<2<r^{52}<4$. Alice therefore pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. What did each observer count?
+**Reader exercise. Return to Alice’s keyboard.** The convergents $3/5$, $7/12$ and $31/53$ take respectively 3 of 5, 7 of 12 and 31 of 53 equal pitch steps per octave to approximate a pure fifth. On the twelve-tone keyboard Alice's lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r=531441/524288$ from §2.3. Integer powers give $1<r^{51}<2<r^{52}<4$. Alice therefore pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. What did each observer count?
 
 ### 7. One near return, two waiting times
 
@@ -275,7 +283,7 @@ For a concrete change in access, take David Barrington's five-state AND program.
 
 Suppose an autonomous machine is initialized once, advances by a fixed deterministic transition each tick and predicts the next carry from its current state. A finite set of states forces the state after some tick $i$ to recur after tick $j>i$. These states would owe identical predictions forever from then on. That would make the carry tape eventually periodic with period $j-i$. A periodic tail with $P$ ones per period $q$ has limiting count per tick $P/q$. But $C_n/n\to\theta$ since $C_n=\lfloor n\theta\rfloor$. Hence for irrational $\theta$ some later carry distinguishes the merged histories. [Landfall.CarryClock.finite_machine_merges][d-finite-machine]
 
-The carry receiver in §6 can enlarge its four integers, and it learns the side of a new cut from the arriving bit. Its clock may be a growing private count or a public tick supplied on each move. The autonomous predictor had to produce each bit from its repeated state alone. Recall why the line representative mattered in §2.3. The circle let 1 and 2 share a name. Their translates required different names as soon as addition was allowed.
+The carry receiver in §6 can enlarge its four integers, and it learns the side of a new cut from the arriving bit. Its clock may be a growing private count or a public tick supplied on each move. The autonomous predictor had to produce each bit from its repeated state alone. Recall why the line representative mattered in §2.4. The circle let 1 and 2 share a name. Their translates required different names as soon as addition was allowed.
 
 ## IV. Back to the circle
 
@@ -296,7 +304,7 @@ What if every tiling points somewhere? The protrusions in Penrose's decorated bi
 
 #### 9.2. What can Dido put together?
 
-Dido has collected successful moves at scattered starts. They share one order-preserving scale, one root and the piece she saved. Put two of the moves side by side on the lifted ruler. Each arrival lies one piece ahead of its own departure. The gap between the departures is therefore also the gap between the arrivals, even if Dido witnessed the moves many turns apart.
+We chose the cutoff when we counted the tree, and about half the weight fell on the last generation. Dido needs neither an average nor a probability distribution over Alice’s errors. The root fixes zero on her lifted ruler, and Alice’s scale puts the departures in order. Lay two successful moves side by side. Each arrival lies one copy of the saved piece ahead of its own departure, so the gap between the departures is also the gap between the arrivals. This comparison holds however many turns apart Dido witnessed the moves.
 
 #### 9.3. Transport a comparison
 
@@ -326,7 +334,7 @@ Start at $(t_a,Q_a)$ and choose a positive integer $k$ and a gap allowance $b>0$
 
 Take $a=0$, $b=1$. The height at $u$ is at most $u+1$ and the height at $v$ is at least $v-1$. Thus $|k\rho-k\theta|\le2$ for all $k$. Divide by $k$ and let $k$ increase. [Landfall.DenseChecks.dense_checks_force_rate][lean-DenseChecks-dense_checks_force_rate]
 
-*Next, locate a visited mark.* Suppose $Q_a=t_a+\eta$ with $\eta>0$. The forward irrational rotation enters every open arc (§2.2), so choose $k>0$ and an integer $J$ with $0<J-(t_a+k\theta)<\eta/2$. Use the rightward construction with $b<J-(t_a+k\theta)$. Its endpoint lies below $J$ and has height at least $Q_a+k\theta>J$. The root translated to $J$ has height $J$, contradicting order. If $Q_a=t_a-\eta$, choose $0<t_a+k\theta-J<\eta/2$ and use leftward steps with $b<t_a+k\theta-J$. This endpoint lies above $J$ and its height is below $J$. Thus $Q_a=t_a$ at every arrival. [Landfall.DenseChecks.dense_checks_force_marks][lean-DenseChecks-dense_checks_force_marks]
+*Next, locate a visited mark.* Suppose $Q_a=t_a+\eta$ with $\eta>0$. The forward irrational rotation enters every open arc (Proposition 2.3), so choose $k>0$ and an integer $J$ with $0<J-(t_a+k\theta)<\eta/2$. Use the rightward construction with $b<J-(t_a+k\theta)$. Its endpoint lies below $J$ and has height at least $Q_a+k\theta>J$. The root translated to $J$ has height $J$, contradicting order. If $Q_a=t_a-\eta$, choose $0<t_a+k\theta-J<\eta/2$ and use leftward steps with $b<t_a+k\theta-J$. This endpoint lies above $J$ and its height is below $J$. Thus $Q_a=t_a$ at every arrival. [Landfall.DenseChecks.dense_checks_force_marks][lean-DenseChecks-dense_checks_force_marks]
 
 *Finally, place the stranger’s label.* Take any $1<x<2$ and write $s=\log_2x$. For arbitrarily small $b>0$ there are visited phases on each side of $s$ at distances less than $b$. Their issued readings equal those phases. Order now confines $f(x)$ to $[s-b,s+b]$. At $x=1$ the root already gives the answer. This last step uses the commitment to a reading at the stranger’s label. Order supplies the squeeze even at a possible jump. [Landfall.DenseChecks.dense_checks_force_reading][lean-DenseChecks-dense_checks_force_reading]
 
@@ -356,19 +364,21 @@ The two tents on the right are centred at $c$ and $c+w$. Their supports lie insi
 
 Even-numbered moves alone recognize because $2\theta$ is irrational and the starts $\{2j\theta\}$ are dense. Comparing totals between every pair of halving endpoints, however far apart, allowed the bend of §10.3. On a recognizing schedule a particular wrong installation must fail at some finite check. Conversely, any specified finite list of starts misses an interval, and Lemma 10.3 supplies a rival for that list. One cannot change tomorrow’s reading and count yesterday’s payments as evidence for the new installation. [Landfall.DenseChecks.alternate_checks_force_reading][lean-DenseChecks-alternate_checks_force_reading]
 
-**Example 10.4 (a dependent multiplier).** There is exactly one $m_*\in(1,2)$ with $m_*+\log_2m_*=2$ because the left side increases continuously from $1$ to $3$. If $\log_2m_*=p/q$ in lowest terms, then $m_*=2-p/q$ is rational and $m_*^q=2^p$. In a reduced fraction for $m_*$ the denominator must therefore be one. There is no integer strictly between $1$ and $2$. Thus the stride is irrational and Theorem 10.1 applies even though the nonzero polynomial $X+Y-2$ vanishes on this pair. [Landfall.DependentControl.existsUnique_multiplier][lean-DependentControl-existsUnique_multiplier] · [Landfall.DependentControl.polynomial_relation][lean-DependentControl-polynomial_relation] · [Landfall.DependentControl.stride_irrational][lean-DependentControl-stride_irrational] · [Landfall.DependentControl.recognizes_iff_dense][lean-DependentControl-recognizes_iff_dense]
+**Example 10.4 (a dependent multiplier).** There is exactly one $m_*\in(1,2)$ with $m_*+\log_2m_*=2$ because the left side increases continuously from $1$ to $3$. If the stride were rational, $m_*=2-\log_2m_*$ would be rational too, and Proposition 2.2 would make its stride irrational. Thus Theorem 10.1 applies even though the nonzero polynomial $X+Y-2$ vanishes on this pair. [Landfall.DependentControl.existsUnique_multiplier][lean-DependentControl-existsUnique_multiplier] · [Landfall.DependentControl.polynomial_relation][lean-DependentControl-polynomial_relation] · [Landfall.DependentControl.stride_irrational][lean-DependentControl-stride_irrational] · [Landfall.DependentControl.recognizes_iff_dense][lean-DependentControl-recognizes_iff_dense]
 
 ### 11. Choose checks that can be carried out
 
-#### 11.1. Give Eve an interval
+#### 11.1. Give Eve a counter
 
-Write a public schedule from left to right. Alice and Eve take turns appending nonempty finite strings. A 1 calls for comparison on the corresponding move. A 0 lets it go. Give Eve a list of all intervals with rational endpoints strictly inside $[1,2)$. Suppose she can locate the current position on the public walk and recognize entrance into each interval. On turn $j$, let her append silences up to the next start in interval $j$ and a 1 for that start. Every tail of the walk is dense, so Eve finishes her turn. Whatever finite block Alice appends afterwards, the existing 1 still counts. Eve’s rule is independent of Alice’s marks.
+Write a public schedule from left to right. Alice and Eve take turns appending nonempty finite strings. A 1 calls for comparison on the corresponding move. A 0 lets it go. On her first turn Eve writes 1, on her second 11, on her third 111. On her $j$th turn she writes $j$ consecutive ones. Whatever Alice writes between turns, the finished schedule contains a run of calls of every length. Eve need only count her own turns.
 
-**Proposition 11.1 (schedules).** Eve can force a recognizing schedule, and the set of such schedules is comeagre. For the second assertion, a finite prefix specifies a *cylinder* of possible completions. The schedules with a checked start in a particular interval form an open set because one finite prefix witnesses the call. They form a dense set because every prefix has an extension making the call. By Theorem 10.1, recognizing schedules form exactly the intersection of these sets over the countable list. Their complement is a countable union of closed sets with empty interior, which is what *comeagre* means here. The strategy is a paper argument. Lean proves the category assertion using the sufficient condition that a schedule contains arbitrarily long runs of calls. Telgársky identifies the version in which both players append finite binary strings with the Banach–Mazur game on binary sequence space. [Landfall.CheckSchedules.recognizing_residual][lean-CheckSchedules-recognizing_residual] · [Telgársky, §5, p. 241, discussion of Davis’s game][telgarsky-blocks]
+**Proposition 11.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. [Landfall.CheckSchedules.recognizes_of_long_runs][lean-CheckSchedules-recognizes_of_long_runs]
+
+A finite prefix specifies a *cylinder* of possible completions. For each $j\ge1$, the schedules containing a run of $j$ calls form an open set because a finite prefix witnesses the run. The set is dense because any prefix can be extended by $j$ ones. The intersection over $j$ is comeagre, meaning its complement is a countable union of sets whose closures have empty interior. Every schedule in the intersection recognizes, so the recognizing schedules are comeagre too. Telgársky identifies this game of appending finite binary strings with the Banach–Mazur game on binary sequence space. [Landfall.CheckSchedules.recognizing_residual][lean-CheckSchedules-recognizing_residual] · [Telgársky, §5, p. 241, discussion of Davis’s game][telgarsky-blocks]
 
 #### 11.2. Call at a sound
 
-Eve can give up the coordinate on the $3/2$ walk. At each witnessed halving she acts on one bit, call or skip, then flips it. The call concerns the return beginning at that opening. Start from either bit. Every opening is in $[1,3/2)$. If its native label $x$ is at least $4/3$, the next product reaches two and the next halving is one move away (G). For $x<4/3$ the next arrival is silent, and its successor halves (H). Thus the next opening is
+On the $3/2$ walk Eve can choose her calls at the sound of a halving. At each witnessed halving she acts on one bit, call or skip, then flips it. The call concerns the return beginning at that opening. Start from either bit. Every opening is in $[1,3/2)$. If its native label $x$ is at least $4/3$, the next product reaches two and the next halving is one move away (G). For $x<4/3$ the next arrival is silent, and its successor halves (H). Thus the next opening is
 $$
 T(x)=
 \begin{cases}
@@ -494,7 +504,9 @@ To verify that the public record admits both winners, start one trial at rooted 
 
 The future halving arrivals are dense in $[1,3/2)$. In fact, the $s$th halving arrives at tick $n=\lceil s/\theta\rceil$. By the turn identity from §2, its log position divided by $\theta$ is $n-s/\theta=\{-s/\theta\}$. Since $1/\theta$ is irrational, the density of irrational rotation applies also after any finite initial segment. In the enclosure calculation a visit at $y=ax$ near 1 brings the candidate lower edge $x/y$ near $x$. A visit near $3/2$ brings the candidate upper edge $(3/2)x/y$ near $x$. The intersections keep both improvements. Thus the width of the native enclosure tends to zero. The log enclosure after $k$ more reports has width $2^{-(8+k)}$. [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense] · [Landfall.HalvingBookmarks.opening_width_tendsto][lean-HalvingBookmarks-opening_width_tendsto]
 
-Both positions are rational by the multiplication and halving rule, so $d$ is rational. Their ordered ratio is rational and strictly between 1 and 2. Its binary logarithm is irrational by the rational-multiplier argument in §2. The gap $|\lambda-d|$ is therefore positive. Once the sum of the two enclosure widths is smaller than that gap, the enclosures must be separated. They remain separated as the bounds tighten. [Landfall.HalvingBookmarks.no_tie][lean-HalvingBookmarks-no_tie] · [Landfall.HalvingBookmarks.verdict_eventually][lean-HalvingBookmarks-verdict_eventually] · [Landfall.HalvingBookmarks.compare_bookmarks][lean-HalvingBookmarks-compare_bookmarks]
+Both positions are rational by the multiplication and halving rule, so $d$ is rational. Their ordered ratio is rational and strictly between 1 and 2, so its binary logarithm $\lambda$ is irrational. The gap $|\lambda-d|$ is therefore positive. Once the sum of the two enclosure widths is smaller than that gap, the enclosures must be separated. They remain separated as the bounds tighten. [Proposition 2.2](#rational-multiplier) · [Landfall.HalvingBookmarks.no_tie][lean-HalvingBookmarks-no_tie] · [Landfall.HalvingBookmarks.verdict_eventually][lean-HalvingBookmarks-verdict_eventually] · [Landfall.HalvingBookmarks.compare_bookmarks][lean-HalvingBookmarks-compare_bookmarks]
+
+#### 12.5. How long can two records agree?
 
 **Claim 12.5 (No uniform report deadline, paper corollary).** Fix the second bookmark at the G–H–H closing. For every $N\ge0$ there are two rooted openings with identical public tags through G–H–H and the next $N$ reports, whose winning bookmarks differ.
 
@@ -504,7 +516,7 @@ $$
 D(x)-D(243x/256)=\log_2(256/243)-\frac{13}{256}x.
 $$
 
-Its unique zero is $x_*=(256/13)\log_2(256/243)$. The worked rooted openings on opposite sides of the comparison put $x_*$ strictly inside $[4/3,3/2)$. This zero is irrational since $256/243$ is a rational multiplier strictly between 1 and 2.
+Its unique zero is $x_*=(256/13)\log_2(256/243)$. The worked rooted openings on opposite sides of the comparison put $x_*$ strictly inside $[4/3,3/2)$. The ratio $256/243$ is rational and lies strictly between 1 and 2. Its stride is therefore irrational, and so is its nonzero rational multiple $x_*$. [Proposition 2.2](#rational-multiplier)
 
 After a prefix $w$, the current coordinate is $a_w x$ for a rational product $a_w$ of the return factors. The next tag is decided at the rational cut $4/(3a_w)$. For a fixed $N$ there are finitely many words of length less than $3+N$ and hence finitely many such cuts. Choose an open interval about $x_*$ within $(4/3,3/2)$ avoiding all of them. For any two openings in this interval, induction through the first $3+N$ comparisons gives the same tags. By density, choose actual rooted halving openings on both sides of $x_*$ in the interval. They give identical bookmark choices, tag records, and even $\lambda$, while the sign of $D(x)-D(243x/256)$ differs. A verdict from that record would name the same bookmark on the two runs. The two witness openings can depend on $N$. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
 
@@ -593,7 +605,7 @@ lake env leanchecker -v Arithmetic
 lake env lean ../CheckPaper.lean
 ~~~
 
-The reproduction used a fresh extraction of the project sources and a local cache of the nine dependency checkouts, each verified against the manifest. The build completed 2,282 jobs. The audit reported 1,350 declarations, and the kernel checker replayed all 92 project modules, including the root. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 72 distinct declarations cited in the paper.
+The reproduction used a fresh extraction of the project sources and a local cache of the nine dependency checkouts, each verified against the manifest. The build completed 2,282 jobs. The audit reported 1,350 declarations, and the kernel checker replayed all 92 project modules, including the root. On an Apple M5 with 16 GiB of RAM running macOS 26.7.1, the kernel replay took 80.93 seconds elapsed and reached a peak resident set of 5.02 GiB. We measured the checker after the build and audit with `lake env /usr/bin/time -l leanchecker -v Arithmetic` and the three-thread setting above. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 73 distinct declarations cited in the paper.
 
 In the correspondence below, paths start at `formal/`. Lean uses total real functions restricted to the indicated interval. `Set.EqOn` asserts equality of their values on that interval. A carry numbered $n$ belongs to the move *out of* $x_n$, so its arrival has index $n+1$.
 
@@ -601,9 +613,13 @@ In the correspondence below, paths start at `formal/`. Lean uses total real func
 
 In Lean `orbit m n` is $x_n$ and `turns m n` is $C_n$. The product identity follows from the recurrence for any real multiplier. Taking the floor uses $1\le m<2$, which keeps the orbit on the binade. [Landfall.CarryClock.orbit_pow][lean-CarryClock-orbit_pow] · [Landfall.CarryClock.turns_floor][lean-CarryClock-turns_floor]
 
-**2.2. Rational multipliers and density**  ·  `Arithmetic/CarryClock.lean`
+**2.2. Rational multipliers have irrational stride**  ·  `Arithmetic/CarryClock.lean`
 
-The rational figure lies strictly between 1 and 2. The density theorem uses irrational `Real.logb 2 m` and gives a forward visit to every open phase interval with endpoints in $[0,1]$. The translated rotation argument in the text treats tails. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.CarryClock.dense_orbit][lean-CarryClock-dense_orbit]
+The input is a rational multiplier strictly between 1 and 2. Lean proves its base-two logarithm is irrational. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor]
+
+**2.3. Visiting an arc**  ·  `Arithmetic/CarryClock.lean`
+
+The density theorem uses irrational `Real.logb 2 m` and gives a forward visit to every open phase interval with endpoints in $[0,1]$. The translated rotation argument in the text treats tails. [Landfall.CarryClock.dense_orbit][lean-CarryClock-dense_orbit]
 
 **3.1. Lift and cancellation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/ConsecutiveCopies.lean`
 
@@ -675,7 +691,7 @@ The first declaration uses checked move indices $2k$. `DependentControl.multipli
 
 **11.1. Schedules**  ·  `Arithmetic/CheckSchedules.lean`
 
-The product topology on `ℕ → Bool` is the space of schedules. The Lean residual-set proof uses open dense conditions requiring arbitrarily long call runs. The interval-by-interval strategy under the player permissions in §11.1 is a paper argument. [Landfall.CheckSchedules.recognizing_residual][lean-CheckSchedules-recognizing_residual]
+In Lean, `HasRun j s` means that somewhere in schedule `s` there are $j$ consecutive calls. Eve supplies such a run on her $j$th turn for every positive $j$. Lean proves that every completed schedule with arbitrarily long runs recognizes at irrational stride, and that recognizing schedules are comeagre in the product topology on `ℕ → Bool`. [Landfall.CheckSchedules.recognizes_of_long_runs][lean-CheckSchedules-recognizes_of_long_runs] · [Landfall.CheckSchedules.recognizing_residual][lean-CheckSchedules-recognizing_residual]
 
 **11.2. Dense return openings**  ·  `Arithmetic/HalvingVisits.lean`
 
@@ -707,13 +723,11 @@ Spacing $d=1$ visits all future halvings. Every later witnessed occurrence has a
 
 **12.5. No uniform report deadline**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/HalvingVisits.lean`
 
-This paper corollary uses irrationality of $\log_2(256/243)$ and the existence of rooted openings on both sides of the tie position. The finite rational-cut argument for two histories giving the same reports is in §12.4. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
+In the paper proof in §12.5, Proposition 2.2 places the tie at an irrational opening. All cuts for the first $3+N$ reports are rational, and density gives rooted openings on both sides of the tie in the same interval between cuts. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
 
-**13.1. The two spacing rules**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/DenseChecks.lean`
+**13.1. The two spacing rules and their largest separation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/DenseChecks.lean` · `Arithmetic/DayComparison.lean`
 
 The dyadic prescription uses monotonicity on $[1,2]$ and includes both seam lifts. The dense-move theorem uses a rooted nondecreasing scale on $[1,2)$, irrational logarithmic stride and a set of checked move indices. [Landfall.CarryClock.dyadic_marks_force_affine][lean-CarryClock-dyadic_marks_force_affine] · [Landfall.DenseChecks.recognizes_iff_dense][lean-DenseChecks-recognizes_iff_dense]
-
-**13.1. Maximum of the defect**  ·  `Arithmetic/DayComparison.lean`
 
 Paper $c$ is `peak`. The bracket inequalities assume $0<u<v$. The maximum lies in $(1,2)$ and its value strictly exceeds the correction at every other positive input. [Landfall.DayComparison.bracket_peak][lean-DayComparison-bracket_peak] · [Landfall.DayComparison.strict_maximum][lean-DayComparison-strict_maximum]
 
@@ -906,14 +920,14 @@ The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ an
 
 ### The writer's side of the two hoops (§13.4)
 
-**The 24-notch record.** Use the native return $9/8\to27/16\to81/64$. Place $9/8$ at notch 4 and $81/64$ at notch 8. The middle label $27/16$ can go at either 18 or 19 in native order between $3/2$ and the seam at 2. Interpolate between the marks in native order, with the seam at lifted notch 24, to obtain one fixed increasing scale for each trial.
+**The 24-notch record.** Use the native return $9/8\to27/16\to81/64$. Place $9/8$ at notch 4 and $81/64$ at notch 8. The label $27/16$ lies above $3/2$ at notch 14 and below the seam at lifted notch 24, so any middle notch $k$ from 15 through 23 preserves the order. Interpolate between the marks in native order to obtain one fixed increasing scale for each choice. The two payments are $k-4$ and $24+8-k$, always 28 spaces in all. Only $k=18$ makes both payments 14. Try two neighboring notches.
 
 | Middle notch | First payment | Second payment | Both paid 14? |
 | ---: | ---: | ---: | --- |
 | 18 | 14 | 14 | Yes |
 | 19 | 15 | 13 | No |
 
-Both trials pay $24+8-4=28$. The first peg at 18 is reached in both. If a private controller can hold the marker at the silent closure and rearm 14 spaces ahead, the next peg is at 8 in the first trial and 9 in the second. The first trial reaches its peg at the closing endpoint. The second stops one space short. The controller's single “all reached” bit resolves the question. This is a paper calculation with the checked contact rule. The student may also use the native label and $3^{12}>2^{19}$ to see that $14/24$ is below the exact logarithmic stride. Dido's board record supplies the piece and reports. [Landfall.MovePassage.reached_iff][lean-MovePassage-reached_iff]
+The first peg at 18 is reached in both trials. If a private controller can hold the marker at the silent closure and rearm 14 spaces ahead, the next peg is at 8 in the first trial and 9 in the second. The first trial reaches its peg at the closing endpoint. The second stops one space short. The controller's single “all reached” bit resolves the question. This is a paper calculation with the checked contact rule. The student may also use the native label and $3^{12}>2^{19}$ to see that $14/24$ is below the exact logarithmic stride. Dido's board record supplies the piece and reports. [Landfall.MovePassage.reached_iff][lean-MovePassage-reached_iff]
 
 **The blank hoop.** Lift the marks by whole turns to get the nondecreasing function $F(t)=\lfloor t\rfloor+f(2^{\{t\}})$ on the line. Then $F(j)=j$ at integers and $|F(t)-t|\le1$. At each lift of a checked start, $F(s+\theta)-F(s)=\rho$. For $k$ hops, choose checked starts just above the current point, with each gap smaller than $\varepsilon/k$. Order gives a final mark at least $F(t)+k\rho$ at a true phase between $t+k\theta$ and $t+k\theta+\varepsilon$. Checked starts just below give the corresponding lower chain, with final mark at most $F(t)+k\rho$ and true phase between $t+k\theta-\varepsilon$ and $t+k\theta$. At the root $t=0$, taking $\varepsilon<1$ gives $|k\rho-k\theta|\le2$ for every $k$, so $\rho=\theta$.
 
@@ -947,6 +961,7 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [lean-DependentControl-polynomial_relation]: ../formal/Arithmetic/DependentControl.lean#L47
 [lean-DependentControl-stride_irrational]: ../formal/Arithmetic/DependentControl.lean#L33
 [lean-DependentControl-recognizes_iff_dense]: ../formal/Arithmetic/DependentControl.lean#L57
+[lean-CheckSchedules-recognizes_of_long_runs]: ../formal/Arithmetic/CheckSchedules.lean#L40
 [lean-CheckSchedules-recognizing_residual]: ../formal/Arithmetic/CheckSchedules.lean#L49
 [lean-HalvingVisits-spaced_openings_dense]: ../formal/Arithmetic/HalvingVisits.lean#L44
 [lean-MovePassage-reached_iff]: ../formal/Arithmetic/MovePassage.lean#L40
