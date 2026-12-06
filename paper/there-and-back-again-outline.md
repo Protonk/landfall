@@ -14,6 +14,8 @@ The mathematical baseline is [Landfall at `36b13e7`][baseline], including the re
 
 **1.2. Put 1 and 2 at the same mark.** Ask where halfway belongs. Preserve both answers: $3/2$ divides the difference equally; $\sqrt2$ divides the ratio equally. The rim supplies a ruler, but joining the endpoints has not selected the scale.
 
+Once the reader has placed both marks, sound the octave from 440 to 880 Hz. Its frequency midpoint, 660 Hz, is a pure fifth above the starting tone. The reader who divides the octave into two equal pitch intervals lands at $440\sqrt2$ Hz, six equal-tempered semitones up. That interval is called a tritone.
+
 **1.3. Try the proposed halfway.** Two multiplications by $3/2$, with a halving on crossing 2, end at $9/8$. Two multiplications by $\sqrt2$ end at 1. Let the distinction between passing home and landing there establish the question the paper will pursue: which placement of the labels makes equal multiplicative steps pay equal pieces of rim?
 
 Catherine Bandle gives the merchant’s problem on p. 980 and the co-area formula on p. 983. [Bandle’s article](https://www.ams.org/journals/notices/201709/rnoti-p980.pdf) · [The author’s account of Niven](there-and-back-again-people.md#ivan-niven) · [Additive and logarithmic grids][circle-memo]
@@ -36,6 +38,10 @@ The logarithm describes a walk already running.
 
 **2.2. Which irrationality matters?** Revisit the parity proof for $\sqrt2$. Its defining equation also explains the two-move return. For the rational multiplier $3/2$, an exact return would require $3^q=2^{p+q}$. A rational logarithmic stride brings Eve back to her starting mark. An irrational stride brings her arbitrarily close to every mark. Place arrivals 12, 41, and 53 of the $3/2$ walk on the two sides of the seam. Then let the reader use two visits in one small cell to get within any prescribed distance on either side. This earns the near returns needed in §10.
 
+**Reader exercise. Which fifth comes home?** Hold a 440 Hz reference tone. On a twelve-tone equal-tempered keyboard, go up seven semitones twelve times, dropping an octave whenever the note reaches or exceeds 880 Hz. Repeat on a tone generator using Eve’s pure fifths, beginning $440\to660\to495$ Hz. Predict each ending before sounding it against the reference. Which gives a steady unison? Can the reader count the beats in the other and use the walk to decide whether it finished sharp or flat?
+
+On paper, twelve keyboard fifths cover $12\cdot7$ semitones, exactly seven octaves. Eve’s twelfth arrival is higher than her start by the frequency ratio $r=(3/2)^{12}/2^7=531441/524288$, the *Pythagorean comma*. Her final tone is about 446 Hz, giving about six beats per second against 440 Hz. A reader can reproduce both verdicts by counting keys and comparing $3^{12}$ with $2^{19}$. [Baez on Pythagorean tuning](https://math.ucr.edu/home/baez/tuning_book/) · [Hear beats between two tones](https://www.animations.physics.unsw.edu.au/jw/beats.htm)
+
 **2.3. What did we leave on the line?** Let $T(x)=x+1$ and $D(x)=2x$. Discover $DT=T^2D$ by doing the operations, then name $BS(1,2)$. On the base-two circle, 1 and 2 coincide but their translates 2 and 3 do not. Addition needs a representative on the line. Establish the lift as retained information, not a decorative second drawing; return to that fact when a receiver inherits only a message.
 
 *Formal anchor:* [`CarryClock`][carry-clock], especially the orbit identity, turn counts, rational-multiplier irrationality, and dense orbit.
@@ -51,6 +57,10 @@ $$
 Dido receives Alice’s two issued marks and this move’s halving bit. She compares the directed piece with $\rho$. This rule asks whether the motion can calibrate the whole ruler. The student can uncover the native labels on the board and compare powers to refute a proposed reading at a chosen label. Dido must find her evidence in the moves she is given.
 
 **3.2. Eight and ten, or nine and nine.** On the sixteen-notch hoop, labels $1,3/2,9/8$ at notches 0, 8, 2 give advances of eight and ten spaces. Moving the middle label to notch 9 gives nine and nine. At any fixed notch the two walks give the same two-move passage count. At notch 9 only the second walk has reached the watcher by the first tick. Develop the passage-count interpretation from Bandle’s co-area discussion.
+
+**Give Alice the keyboard.** Eve keeps taking pure fifths. At each arrival Alice records the highest equal-tempered key at or below Eve’s pitch. This gives the fixed nondecreasing reading $f(x)=\lfloor12\log_2 x\rfloor/12$. Place the twelve keys on the even notches of the 24-notch hoop, two quarter-tone spaces per semitone. Reconstruct the first five marks. On paper, the key at $x$ is the largest integer $j$ with $2^j\le x^{12}$. What can a partner certify given only the first piece, the two return endpoints, and the report “two moves, one wrap”?
+
+The writer’s check is $0,14,4,18,8$. The partner can certify 28 spaces in all. Uncovering notch 18 verifies two payments of 14. How long will that keep happening if Dido checks every move from the root? [The 24-notch card](../PAPER-READER.md#give-a-first-reader-this-record)
 
 **3.3. The same perimeter, a different pace.** Give each multiplication one unit of time and travel uniformly along the rim within each tick. In turns the energy is $\sum s_k^2$. For a fixed total advance over $n$ ticks, derive
 
@@ -119,6 +129,8 @@ Use the free tail to explain both composition and the remaining interval of unce
 **6.3. Three clocks on one computation.** Relate the physical carry tape, the mediant refinement word, and the completed continued-fraction digits. Five ticks have produced `01010`, but only the refinement word `100`; its last run remains open. Later opposite-side letters close digits. Read those refinement letters as binary places of $Q(\theta)$, not as the position of Eve or a verdict on Alice’s scale.
 
 **6.4. Two observers disagree correctly.** Test $3/5$ on the $3/2$ walk. At tick five it predicts a halving Eve does not make, but its rooted residual equals 1 and remains allowed by the closed-turn test. The latter first fails at tick 17. Then use $7/12$ and tick 53 to make the root count matter. Briefly contrast a restarted window, whose fresh starting mark changes what the same count can reject.
+
+Return to Alice’s keyboard. Read the convergents $3/5$, $7/12$, and $31/53$ as taking 3 of 5, 7 of 12, or 31 of 53 equal steps per octave to approximate a pure fifth. For the paper exercise the lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r$ the comma from §2.2. Comparing integer powers gives $1<r^{51}<2<r^{52}<4$. Thus Alice pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. Ask the reader to identify what each observer counted.
 
 *Formal anchors:* [`CarryCells`][carry-cells], [`CarryRateDigits`][carry-digits], and [`FreshWindows`][fresh-windows].
 
