@@ -4,7 +4,7 @@ The working title is *There and Back Again: Arithmetic Memory and Logarithmic Ri
 
 ## The opening and the return
 
-Babbage opens the paper after the abstract. Paintapu opens Part III with the credit to Lewis (1994), p. 285. Barbossa opens §13.4. All three epigraphs keep the wording of the earlier draft and stand on their own. The first question asks why addition is hard in scientific notation. At the end the reader hands on the chalk, gives the next reader a question and the evidence to judge it, and returns to the original sum. The earlier draft has one bibliographic entry. [Manuscript](paper/THERE-AND-BACK-AGAIN.md)
+Babbage opens the paper after the abstract. A cast list introduces Alice, Eve and Dido before Part I. Paintapu opens Part III with the credit to Lewis (1994), p. 285. Barbossa opens §13.4. All three epigraphs keep the wording of the earlier draft and stand on their own. The first question asks why addition is hard in scientific notation. At the end the reader hands on the chalk, gives the next reader a question and the evidence to judge it, and returns to the original sum. The earlier draft has one bibliographic entry. [Manuscript](paper/THERE-AND-BACK-AGAIN.md)
 
 ## Cancellation over two moves
 

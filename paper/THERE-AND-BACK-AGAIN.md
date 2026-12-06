@@ -16,6 +16,14 @@ The principal mathematical results are formalized in Lean. Together they investi
 > confusion of ideas that could provoke such a question."
 > — Charles Babbage
 
+## Dramatis personae
+
+**Alice**, a maker of scales. She sets the numbers in order around the rim and tries to keep pace with Eve, one equal arc for each multiplication.
+
+**Eve**, a walker. She starts at 1 and multiplies by the same number between 1 and 2 at every step. Whenever the product reaches or passes 2, she halves it.
+
+**Dido**, a queen with a length of string. She keeps the measure of Alice's first advance. As referee she judges from the marks and reports she receives whether Alice has paid that length again.
+
 ## I. The circle
 
 ### 1. A perimeter, a ruler, and a question
