@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — §2.3 — Which side of home?</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">PART II   /   §2.3</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <text x="39" y="75" text-anchor="start" class="head">Which side of home?</text>
+  <text x="573" y="765" text-anchor="end" class="foot">Reader   /   2</text>
+  <text x="39" y="105" text-anchor="start" class="body">Put a pencil on home. Three arrivals on the 3/2 walk lie close to its tip.</text>
+  <text x="39" y="122" text-anchor="start" class="body">Follow the rim clockwise. A label near 2 approaches home. A label just above 1 has passed it.</text>
+  <use x="146" y="230" fill="none" stroke="#191919" stroke-width="1.35" xlink:href="#rim" />
+  <circle cx="146" cy="158.38027560864708" r="3.3" fill="#191919" />
+  <line x1="154.2852860622256" y1="162.88978347800077" x2="154.89792432249666" y2="157.92745797859507" stroke="#191919" stroke-width="0.8" />
+  <line x1="138.9864069954251" y1="162.74498799398884" x2="138.46780143560477" y2="157.77195589341645" stroke="#191919" stroke-width="0.8" />
+  <line x1="147.27985242816345" y1="162.39238870863244" x2="147.37448845631081" y2="157.3932843866387" stroke="#191919" stroke-width="0.8" />
+  <path d="M 133.2318620781076 149.38514985607216 A 81.6197243913529 81.6197243913529 0 0 1 158.7681379218924 149.38514985607216" fill="none" stroke="#191919" stroke-width="0.7" />
+  <line x1="133.70116547322831" y1="152.34821487785757" x2="132.76255868298693" y2="146.42208483428675" stroke="#191919" stroke-width="0.7" />
+  <line x1="158.29883452677169" y1="152.34821487785757" x2="159.23744131701307" y2="146.42208483428675" stroke="#191919" stroke-width="0.7" />
+  <text x="257" y="178" text-anchor="start" class="col">Arrival</text>
+  <text x="320" y="178" text-anchor="start" class="col">Entered label x</text>
+  <text x="423" y="178" text-anchor="start" class="col">Exact bounds</text>
+  <line x1="257" y1="187" x2="573" y2="187" stroke="#929292" stroke-width="0.6" />
+  <text x="257" y="213" text-anchor="start" class="body">12</text>
+  <text x="320" y="213" text-anchor="start" class="body">3¹²/2¹⁹</text>
+  <text x="423" y="213" text-anchor="start" class="body">257/256 &lt; x &lt; 65/64</text>
+  <text x="257" y="244" text-anchor="start" class="body">41</text>
+  <text x="320" y="244" text-anchor="start" class="body">3⁴¹/2⁶⁴</text>
+  <text x="423" y="244" text-anchor="start" class="body">63/32 &lt; x &lt; 127/64</text>
+  <text x="257" y="275" text-anchor="start" class="body">53</text>
+  <text x="320" y="275" text-anchor="start" class="body">3⁵³/2⁸⁴</text>
+  <text x="423" y="275" text-anchor="start" class="body">1 &lt; x &lt; 257/256</text>
+  <text x="39" y="343" text-anchor="start" class="question">Open the short arc across the seam</text>
+  <text x="39" y="371" text-anchor="start" class="body">The bracket above spans 1/40 turn on each side of home. Below, that same arc is straightened</text>
+  <text x="39" y="387" text-anchor="start" class="body">and enlarged twentyfold. Use the fractions to identify the three arrivals. Write each arrival</text>
+  <text x="39" y="403" text-anchor="start" class="body">number under its tick.</text>
+  <line x1="81.0" y1="470" x2="531.0" y2="470" stroke="#191919" stroke-width="1.25" />
+  <text x="193.5" y="445" text-anchor="middle" class="small">before home</text>
+  <line x1="81.0" y1="466" x2="81.0" y2="474" stroke="#191919" stroke-width="1" />
+  <text x="418.5" y="445" text-anchor="middle" class="small">past home</text>
+  <line x1="531.0" y1="466" x2="531.0" y2="474" stroke="#191919" stroke-width="1" />
+  <line x1="306" y1="457" x2="306" y2="481" stroke="#191919" stroke-width="1.4" />
+  <text x="306" y="445" text-anchor="middle" class="col">home</text>
+  <line x1="481.9500778848676" y1="465" x2="481.9500778848676" y2="476" stroke="#191919" stroke-width="1" />
+  <line x1="462.9500778848676" y1="499" x2="500.9500778848676" y2="499" stroke="#929292" stroke-width="0.6" />
+  <line x1="157.16276610663164" y1="465" x2="157.16276610663164" y2="476" stroke="#191919" stroke-width="1" />
+  <line x1="138.16276610663164" y1="499" x2="176.16276610663164" y2="499" stroke="#929292" stroke-width="0.6" />
+  <line x1="333.11284399149855" y1="465" x2="333.11284399149855" y2="476" stroke="#191919" stroke-width="1" />
+  <line x1="314.11284399149855" y1="499" x2="352.11284399149855" y2="499" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="546" text-anchor="start" class="body">Which arrival still has a little way to go before home?</text>
+  <line x1="349" y1="548" x2="573" y2="548" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="582" text-anchor="start" class="body">Of the two just past home, which is closer?</text>
+  <line x1="297" y1="584" x2="573" y2="584" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="613" x2="573" y2="613" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="643" text-anchor="start" class="question">If I choose the arc</text>
+  <text x="39" y="670" text-anchor="start" class="body">Suppose I choose a smaller open arc and a later starting move. How small would the gaps</text>
+  <text x="39" y="687" text-anchor="start" class="body">between sampled arrivals have to be to guarantee a visit inside my arc?</text>
+  <line x1="39" y1="725" x2="573" y2="725" stroke="#929292" stroke-width="0.6" />
+</svg>

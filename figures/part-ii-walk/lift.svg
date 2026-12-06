@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — §§2.1–2.2 — Where did the whole turn go?</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">PART II   /   §§2.1–2.2</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <text x="39" y="75" text-anchor="start" class="head">Where did the whole turn go?</text>
+  <text x="573" y="765" text-anchor="end" class="foot">Reader   /   1</text>
+  <text x="39" y="105" text-anchor="start" class="col">Cover everything below the dotted line with a spare sheet.</text>
+  <text x="39" y="131" text-anchor="start" class="body">Eve starts at 1. Her first multiplication by 3/2 gives 3/2, with no halving. Make move 2.</text>
+  <text x="39" y="147" text-anchor="start" class="body">Multiply by 3/2. If the product reaches or exceeds 2, halve it and write 1. Otherwise keep</text>
+  <text x="39" y="163" text-anchor="start" class="body">the product and write 0. The number you enter is where the next move starts.</text>
+  <text x="39" y="194" text-anchor="start" class="body">Product</text>
+  <line x1="91" y1="196" x2="183" y2="196" stroke="#929292" stroke-width="0.6" />
+  <text x="210" y="194" text-anchor="start" class="body">Entered arrival</text>
+  <line x1="304" y1="196" x2="388" y2="196" stroke="#929292" stroke-width="0.6" />
+  <text x="416" y="194" text-anchor="start" class="body">Halving bit</text>
+  <line x1="485" y1="196" x2="573" y2="196" stroke="#929292" stroke-width="0.6" />
+  <text x="39" y="224" text-anchor="start" class="body">Move 3. Enter the next arrival</text>
+  <line x1="216" y1="226" x2="332" y2="226" stroke="#929292" stroke-width="0.6" />
+  <text x="360" y="224" text-anchor="start" class="body">and write its bit</text>
+  <line x1="455" y1="226" x2="573" y2="226" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="247" x2="573" y2="247" stroke="#777" stroke-width="0.7" stroke-dasharray="3.5 3" />
+  <g id="read-the-same-arrival">
+    <use x="146" y="355" fill="none" stroke="#191919" stroke-width="1.35" xlink:href="#rim" />
+    <circle cx="146" cy="283.3802756086471" r="3.3" fill="#191919" />
+    <text x="146" y="273.3802756086471" text-anchor="middle" class="small">home</text>
+    <circle cx="109.5571198543727" cy="416.654694943571" r="2.8" fill="#191919" />
+    <text x="100.5571198543727" y="428.654694943571" text-anchor="end" class="math">3/2</text>
+    <circle cx="208.74457706556183" cy="320.4673636865483" r="2.8" fill="#191919" />
+    <text x="218.74457706556183" y="320.4673636865483" text-anchor="start" class="math">9/8</text>
+    <text x="273" y="291" text-anchor="start" class="question">Find the second arrival on the rim</text>
+    <text x="273" y="318" text-anchor="start" class="body">Here a label x sits log₂ x turns clockwise from home.</text>
+    <text x="273" y="335" text-anchor="start" class="body">Start at home and trace to 3/2. Follow the next</text>
+    <text x="273" y="352" text-anchor="start" class="body">move across home to your move-2 label.</text>
+    <text x="273" y="382" text-anchor="start" class="body">Keep one finger there. With the other, find the</text>
+    <text x="273" y="399" text-anchor="start" class="body">same arrival on the line below.</text>
+    <text x="39" y="459" text-anchor="start" class="question">Cut at home and lay out the turns</text>
+    <text x="39" y="482" text-anchor="start" class="body">From 0 to 1 the line is one rim long. Bracket the completed turn. Run a pencil from the</text>
+    <text x="39" y="498" text-anchor="start" class="body">second home mark to Eve’s second arrival. That extra length is her phase within the turn.</text>
+    <line x1="42" y1="540" x2="568.4662506490406" y2="540" stroke="#191919" stroke-width="1.25" />
+    <line x1="42" y1="533" x2="42" y2="547" stroke="#191919" stroke-width="1" />
+    <line x1="492.0" y1="533" x2="492.0" y2="547" stroke="#191919" stroke-width="1" />
+    <circle cx="305.2331253245203" cy="540" r="2.7" fill="#191919" />
+    <circle cx="568.4662506490406" cy="540" r="2.7" fill="#191919" />
+    <text x="42" y="563" text-anchor="middle" class="small">0</text>
+    <text x="305.2331253245203" y="563" text-anchor="middle" class="small">move 1</text>
+    <text x="492.0" y="563" text-anchor="middle" class="small">1 turn</text>
+    <text x="568.4662506490406" y="563" text-anchor="end" class="small">move 2</text>
+    <text x="568.4662506490406" y="526" text-anchor="end" class="math">1 + log₂(9/8)</text>
+    <text x="39" y="600" text-anchor="start" class="body">Put the corner of a paper edge at 1 turn. Mark the arrival on the edge. Slide the corner</text>
+    <text x="39" y="616" text-anchor="start" class="body">back to 0 and pencil in the phase tick. What did the slide take away?</text>
+    <text x="39" y="648" text-anchor="start" class="body">Whole turns completed</text>
+    <line x1="180" y1="650" x2="276" y2="650" stroke="#929292" stroke-width="0.6" />
+    <text x="304" y="648" text-anchor="start" class="body">Phase in turns</text>
+    <line x1="392" y1="650" x2="573" y2="650" stroke="#929292" stroke-width="0.6" />
+    <line x1="39" y1="673" x2="573" y2="673" stroke="#929292" stroke-width="0.6" />
+    <text x="39" y="697" text-anchor="start" class="question">At the board  ·  Can the walk return exactly?</text>
+    <text x="39" y="719" text-anchor="start" class="small">Recall the Section I multipliers. Home after q &gt; 0 moves and p halvings means m<tspan baseline-shift="super" font-size="75%">q</tspan> = 2<tspan baseline-shift="super" font-size="75%">p</tspan>.</text>
+    <text x="39" y="736" text-anchor="start" class="small">Which trial gives that equality? Could any positive number of moves give it for 3/2?</text>
+  </g>
+</svg>

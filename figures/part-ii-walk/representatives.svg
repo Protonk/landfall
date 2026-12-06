@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 612 792">
+  <title>There and Back Again — §2.4 — One mark on the rim</title>
+  <style>
+    text { font-family: Arial, 'Liberation Sans', sans-serif; fill: #191919; }
+    .body { font-size: 12px; }
+    .head { font: 26px Georgia, 'Liberation Serif', serif; }
+    .question { font: 15px Georgia, 'Liberation Serif', serif; }
+    .math { font-size: 13px; }
+    .running { font-size: 9px; font-weight: bold; letter-spacing: 0.9px; }
+    .small { font-size: 10.5px; }
+    .col { font-size: 10px; font-weight: bold; }
+    .foot { font-size: 9px; }
+    </style>
+  <defs>
+    <circle id="rim" cx="0" cy="0" r="71.6197243913529" />
+  </defs>
+  <text x="39" y="29" text-anchor="start" class="running">THERE AND BACK AGAIN</text>
+  <text x="573" y="29" text-anchor="end" class="running">PART II   /   §2.4</text>
+  <line x1="39" y1="39" x2="573" y2="39" stroke="#191919" stroke-width="0.75" />
+  <text x="39" y="75" text-anchor="start" class="head">One mark on the rim</text>
+  <text x="573" y="765" text-anchor="end" class="foot">Reader   /   3</text>
+  <text x="39" y="106" text-anchor="start" class="col">Cover everything below the dotted line. The dot is all you receive.</text>
+  <use x="146" y="224" fill="none" stroke="#191919" stroke-width="1.35" xlink:href="#rim" />
+  <circle cx="146" cy="152.38027560864708" r="3.3" fill="#191919" />
+  <text x="268" y="195" text-anchor="start" class="question">Put your pencil on the dot.</text>
+  <text x="268" y="226" text-anchor="start" class="question">Add one. Where should the pencil go?</text>
+  <text x="268" y="264" text-anchor="start" class="small">My first answer</text>
+  <line x1="268" y1="292" x2="573" y2="292" stroke="#929292" stroke-width="0.6" />
+  <line x1="39" y1="331" x2="573" y2="331" stroke="#777" stroke-width="0.7" stroke-dasharray="3.5 3" />
+  <g id="uncover-representatives">
+    <text x="39" y="371" text-anchor="start" class="head">Uncover the starting number</text>
+    <text x="39" y="403" text-anchor="start" class="body">Each line gives a possible number behind the very same dot. From the filled starting point,</text>
+    <text x="39" y="420" text-anchor="start" class="body">draw a one-unit step to the right. Write the sum. To read its rim label, halve the sum</text>
+    <text x="39" y="437" text-anchor="start" class="body">until it lies in [1, 2).</text>
+    <text x="68" y="484" text-anchor="start" class="col">On the ordinary number line</text>
+    <text x="391" y="484" text-anchor="start" class="col">Sum</text>
+    <text x="481" y="484" text-anchor="start" class="col">Rim label</text>
+    <line x1="69" y1="521" x2="346" y2="521" stroke="#191919" stroke-width="1" />
+    <line x1="95" y1="517" x2="95" y2="526" stroke="#191919" stroke-width="1" />
+    <text x="95" y="543" text-anchor="middle" class="small">1</text>
+    <line x1="208" y1="517" x2="208" y2="526" stroke="#191919" stroke-width="1" />
+    <text x="208" y="543" text-anchor="middle" class="small">2</text>
+    <line x1="321" y1="517" x2="321" y2="526" stroke="#191919" stroke-width="1" />
+    <text x="321" y="543" text-anchor="middle" class="small">3</text>
+    <circle cx="95" cy="521" r="3" fill="#191919" />
+    <line x1="391" y1="522" x2="453" y2="522" stroke="#929292" stroke-width="0.6" />
+    <line x1="481" y1="522" x2="573" y2="522" stroke="#929292" stroke-width="0.6" />
+    <line x1="69" y1="591" x2="346" y2="591" stroke="#191919" stroke-width="1" />
+    <line x1="95" y1="587" x2="95" y2="596" stroke="#191919" stroke-width="1" />
+    <text x="95" y="613" text-anchor="middle" class="small">1</text>
+    <line x1="208" y1="587" x2="208" y2="596" stroke="#191919" stroke-width="1" />
+    <text x="208" y="613" text-anchor="middle" class="small">2</text>
+    <line x1="321" y1="587" x2="321" y2="596" stroke="#191919" stroke-width="1" />
+    <text x="321" y="613" text-anchor="middle" class="small">3</text>
+    <circle cx="208" cy="591" r="3" fill="#191919" />
+    <line x1="391" y1="592" x2="453" y2="592" stroke="#929292" stroke-width="0.6" />
+    <line x1="481" y1="592" x2="573" y2="592" stroke="#929292" stroke-width="0.6" />
+    <line x1="39" y1="642" x2="573" y2="642" stroke="#929292" stroke-width="0.6" />
+    <text x="39" y="678" text-anchor="start" class="question">What would you have to send along with the dot to settle the addition?</text>
+    <line x1="39" y1="721" x2="573" y2="721" stroke="#929292" stroke-width="0.6" />
+  </g>
+</svg>
