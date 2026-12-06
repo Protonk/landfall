@@ -16,7 +16,9 @@ The mathematical baseline is [Landfall at `36b13e7`][baseline], including the re
 
 Once the reader has placed both marks, sound the octave from 440 to 880 Hz. Its frequency midpoint, 660 Hz, is a pure fifth above the starting tone. The reader who divides the octave into two equal pitch intervals lands at $440\sqrt2$ Hz, six equal-tempered semitones up. That interval is called a tritone.
 
-**1.3. Try the proposed halfway.** Two multiplications by $3/2$, with a halving on crossing 2, end at $9/8$. Two multiplications by $\sqrt2$ end at 1. Let the distinction between passing home and landing there establish the question the paper will pursue: which placement of the labels makes equal multiplicative steps pay equal pieces of rim?
+**1.3. Try the proposed halfway.** Two multiplications by $3/2$, with a halving on crossing 2, end at $9/8$. Two multiplications by $\sqrt2$ end at 1. One walk passes home and the other lands there. Which placement of the labels makes equal multiplicative steps pay equal pieces of rim?
+
+*How can arithmetic explore indefinitely fine distinctions while retaining enough of each local act to make later comparisons legitimate?* Begin with what these two moves leave available for the next one.
 
 Catherine Bandle gives the merchant’s problem on p. 980 and the co-area formula on p. 983. [Bandle’s article](https://www.ams.org/journals/notices/201709/rnoti-p980.pdf) · [The author’s account of Niven](there-and-back-again-people.md#ivan-niven) · [Additive and logarithmic grids][circle-memo]
 
@@ -56,7 +58,7 @@ $$
 
 Dido receives Alice’s two issued marks and this move’s halving bit. She compares the directed piece with $\rho$. This rule asks whether the motion can calibrate the whole ruler. The student can uncover the native labels on the board and compare powers to refute a proposed reading at a chosen label. Dido must find her evidence in the moves she is given.
 
-**3.2. Eight and ten, or nine and nine.** On the sixteen-notch hoop, labels $1,3/2,9/8$ at notches 0, 8, 2 give advances of eight and ten spaces. Moving the middle label to notch 9 gives nine and nine. At any fixed notch the two walks give the same two-move passage count. At notch 9 only the second walk has reached the watcher by the first tick. Develop the passage-count interpretation from Bandle’s co-area discussion.
+**3.2. Eight and ten, or nine and nine.** On the sixteen-notch hoop, labels $1,3/2,9/8$ at notches 0, 8, 2 give advances of eight and ten spaces. Moving the middle label to notch 9 gives nine and nine. At any fixed notch the two walks give the same two-move passage count. At notch 9 only the second walk has reached the watcher by the first tick. Develop the passage-count interpretation from Bandle’s co-area discussion. Let the watcher at notch 9 hand over only the final tally of one passage. Can the next observer tell whether it came by the first tick? What else could the watcher have recorded to settle it?
 
 **Give Alice the keyboard.** Eve keeps taking pure fifths. At each arrival Alice records the highest equal-tempered key at or below Eve’s pitch. This gives the fixed nondecreasing reading $f(x)=\lfloor12\log_2 x\rfloor/12$. Place the twelve keys on the even notches of the 24-notch hoop, two quarter-tone spaces per semitone. Reconstruct the first five marks. On paper, the key at $x$ is the largest integer $j$ with $2^j\le x^{12}$. What can a partner certify given only the first piece, the two return endpoints, and the report “two moves, one wrap”?
 
@@ -70,7 +72,7 @@ $$
 
 with equality precisely for equal advances. Separate the circle’s static equality from this timed equality. The notch-9 scale passes the local test without becoming logarithmic.
 
-**3.4. Announce the destination.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Leave open how Dido’s comparisons could fix those readings in the first place.
+**3.4. Announce the recognition theorem.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Leave open how Dido’s comparisons could fix those readings in the first place. Enter the descent asking what Dido must observe at each check and what she must retain to use the successful comparisons together.
 
 *Formal anchors:* [`CarryClock.stride`, `energy`, and `energy_eq_iff`][carry-clock]; the exact recognition statement in [`DenseChecks`][dense-checks]. The circular-path interpretation receives its own paper derivation.
 
@@ -190,9 +192,9 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 **11.1. Play before naming the topology.** Alice and Eve append nonempty finite blocks of calls and silences. Give Eve a sequence of target intervals and let her force one checked start into each, regardless of Alice’s finite intervening blocks. Then introduce the topology of finite prefixes, open dense conditions, and the Banach–Mazur interpretation. Relate the explicit strategy to the comeagre class of recognizing schedules.
 
-**11.2. Replace coordinate instructions with heard events.** On the $3/2$ walk, flip a toggle at each witnessed halving to call every other return. Explain why the called openings are dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
+**11.2. Replace coordinate instructions with heard events.** On the $3/2$ walk, Eve can call every other return by flipping one bit at each witnessed halving. Explain why the walk makes the called openings dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
 
-**11.3. Settle the call.** Copy the retained piece from the actual departure, credit endpoint contact, hold the marker at closure, and rearm from that arrival. A hit supplies a lower bound; an exact total plus hits on every constituent move makes every payment exact. Replay the lower bend, logarithm, and upper bend through $9/8\to27/16\to81/64$. Conclude with the alternate-call recognition theorem under these explicit protocol rules.
+**11.3. Settle the call.** Suppose the controller receives a private arrival signal and may hold the marker at closure. Copy the retained piece from the actual departure, credit endpoint contact, and rearm from the held arrival. Each hit supplies a lower bound. If the controller reports “all reached” and the total equals the promised number of pieces, each move paid one piece. Replay the lower bend, logarithm, and upper bend through $9/8\to27/16\to81/64$. Their totals agree, and only the logarithm reaches both pegs. If every called return settles, the alternate-call theorem forces the fixed admissible reading to be logarithmic.
 
 **11.4. Stop after finitely many checks.** State what a finite record earns: a refutation, an enclosure, or an error bound controlled by coverage and comparison tolerance. Give the finite-tolerance argument in the paper and distinguish it from the exact infinite recognition statement. Carry the same commitments across the handoff rather than resetting the scale.
 
@@ -238,7 +240,7 @@ The reader can now reconstruct the sign, the shift, and an untuned offset. Integ
 
 **13.3. Refine rather than perform a second miracle.** Explain the role of Newton refinement and why tuning depends on the error being optimized and the refinement that follows. Connect this choice to the earlier distinction between the midpoint and the mediant: “best” requires a specified question.
 
-**13.4. Return the chalk.** Give the reader the two [board tasks](../PAPER-READER.md). On the 24-notch hoop, let someone else try Dido’s verdict. On a blank hoop, answer the visitor who thinks Alice could move an unvisited label. The reader should be able to give the sufficiency proof unaided, from equal payments to the rate, the visited marks, and the whole scale. Then ask why the rejected affine scale nevertheless gave the machine a useful first guess.
+**13.4. Return the chalk.** Give the reader the two [board tasks](../PAPER-READER.md). On the 24-notch hoop, place the labels, run Eve, and let someone else try Dido’s verdict. On a blank hoop, answer the visitor who thinks Alice could move an unvisited label. The reader should be able to give the sufficiency proof unaided, from equal payments to the rate, the visited marks, and the whole scale. Then ask why the rejected affine scale nevertheless gave the machine a useful first guess. With both answers on the same circle, let the reader choose a further comparison, say what they must retain to make it legitimate, and carry it out or name the observation still missing.
 
 *Anchors:* [`CarryClock`][carry-clock] for the two spacing rules; [`DayComparison.strict_maximum`][day-comparison] for the defect; [Coonen][coonen] and [Day][day] for the numerical constructions and refinement.
 
