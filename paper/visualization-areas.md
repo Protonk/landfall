@@ -28,11 +28,11 @@
 
 ## The non-logarithmic witness: what reaches the referee
 
-**Challenges.** An unrestricted view can give Dido information that only the author possesses. A visible trajectory may disclose a private arrival, an unreported coordinate, or an opportunity to rearm. Contact with a peg and occupation of that peg at arrival are different events; an animation can merge them. Apparent graphical coincidence cannot serve as a procedure for deciding equality of arbitrary reals. Any required arrival signal and hold must remain identifiable as rules of the experiment.
+**Challenges.** The refereed game in §11.3 gives the controller a private arrival signal and a held marker. Showing its view to Dido would answer the question before she receives the report. Keep contact, arrival, rearming, and publication of the bit visibly distinct. The equality of the endpoint total is supplied by the marks. A pair of coincident pixels could never certify it.
 
 **Learning objective.** Reconstruct a check from the two supplied readings, the move’s halving bit, and the retained first piece. Identify the evidence furnished by contact and the additional evidence needed to establish equality of advances.
 
-**Affordances.** On the H return from $9/8$ to $81/64$, the upper bend hits its first peg before the silent arrival at $27/16$, then misses the peg rearmed from the held marker. The logarithm hits both pegs at arrival. Give Dido the same endpoint marks, H, and the original piece in both replays. In the trial with the private controller, reveal its single “all reached” bit at H. It distinguishes the two readings even though both paid the exact two-copy total. [Three readings and the private closure](../PASSAGE-AT-A-SILENT-MOVE.md)
+**Affordances.** Give a reader playing Dido three identical cards for the H return from $9/8$ to $81/64$. Each shows the original piece, the same two endpoint marks, and H. Each total is exactly $2\rho$. On the controller’s side, run the lower bend, logarithm, and upper bend past the silent arrival at $27/16$. Mark their two hits or misses in order. The upper bend strikes early, so show the distance from that strike to the held arrival where the next peg is armed. At the closing halving turn over each card to reveal just the “all reached” bit, respectively 0, 1, and 0. Dido can now identify the run with two exact payments. [Three readings and the private closure](../PASSAGE-AT-A-SILENT-MOVE.md)
 
 ## Recognition: how a comparison travels
 
@@ -40,7 +40,7 @@
 
 **Learning objective.** Follow the passage from equal checked advances to transported comparisons, from bounded accumulated discrepancy to a forced rate, and from visited marks to every position by order. Identify the role of dense starting positions at each stage.
 
-**Affordances.** The two unhalved moves provide a small collection of marks whose relationships can be tracked throughout the argument. The gap between departures and the gap between arrivals acquire equal readings even though neither was itself checked. Upper and lower neighboring marks provide visible order constraints, and persistent identities distinguish observed comparisons from consequences carried onward.
+**Affordances.** Put the two unhalved moves $1\to3/2$ and $9/8\to27/16$ on the board. Bracket the gap between departures, then the equal gap between arrivals. For stage one give the verifier two lines unrolled from the root. On the upper line choose each next checked start just above the preceding arrival, on the lower line just below. Label $k$ as the number of checked hops used. At $k\theta$ mark one turn for the *total* slack on either chain and one more for the lifted endpoint reading. Order traps $k\rho$ in that band. Divide its half-width by $k$ to show the uncertainty $2/k$ in the mean. Keep the individual marks on the board once the rate is fixed. A near return tests a displaced mark against the root, and two known marks can squeeze an unvisited one. [Ordered hops and rate proof](../formal/Arithmetic/DenseChecks.lean#L136)
 
 ## Wrong scales: a finite pass and a permanent blind spot
 
@@ -68,7 +68,7 @@
 
 ## Carry observations: a tick, a new binary place, a completed digit
 
-**Challenges.** A shared horizontal axis can falsely identify physical time, refinement depth, and completed-digit count. Omitting forced carries makes genuine motion disappear; advancing every record at every tick invents information. A new refinement letter concerns the stride, not Eve’s current position or the correctness of Alice’s scale. Accelerating the presentation can also look like permission for a player to skip operations or decisions.
+**Challenges.** A shared horizontal axis can make physical ticks, refinement letters, and completed digits look interchangeable. Keep a place for each tick, including a forced carry that leaves the known interval for the stride unchanged. At tick $n$ put the mean of the carry bits, $C_n/n$, at the left edge of $[C_n/n,(C_n+1)/n)$. Label the width $1/n$. The reader now has a count to compare with the $k$ checked hops of §10.2.
 
 **Learning objective.** At each physical tick, identify what happened, what was learned, and whether an open continued-fraction digit closed. Read the three records as related accounts with different subjects and event times.
 
@@ -90,9 +90,11 @@
 
 **Affordances.** Keep the point at $11/8$ and draw a line at $\sqrt2$. The interval $[11/8,3/2)$ for `011` straddles that line. Appending two zeros brings the upper edge down to $45/32<\sqrt2$. The first logarithmic bit is now `0` for every continuation. In the separate $7/12$ trial, tick 53 gives a finite refutation after 52 passing ticks. [Point and continuation calculation](../RETAINED-MARKS.md#the-digit-at-011)
 
+For §11.4 put the rejected $7/12$ back on the board. Mark the twelve grid points $7j/12$ on a circle and shift each to $j\theta$ modulo one. The largest new gap is less than $2/12$ of a turn. Show the actual successful starts on a second copy of the circle so the reader can distinguish the verifier’s landmarks from the coverage the checks earned. Both enter the finite error estimate. [Finite-tolerance argument](../ALTERNATE-RETURNS.md#what-finitely-many-successful-returns-certify)
+
 ## Whose clock runs through a handoff?
 
-**Challenges.** A timeline with an unlabeled origin can turn a local record into an inherited count from the root. Restarting an animation can reset more information than the protocol allows; continuing one can silently preserve information that was discarded. Screen time may also imply a speed comparison between Eve’s moves and Alice’s arithmetic. A deadline is not operational merely because the author can place it on a global axis.
+**Challenges.** Show where a receiver joined the walk. A timeline with the rooted tick number still visible can silently give that number to someone who has heard only a window of reports. In §11 separate a call at the opening from its verdict at closure. In §12 put the rooted indices on the verifier’s replay and give Dido only the tags since her opening.
 
 **Learning objective.** Identify each clock’s starting event, witness, and surviving record. Read the difference between a rooted count and a fresh local count, and distinguish both from the single-move comparison that needs no running count.
 
@@ -100,15 +102,15 @@
 
 ## Handoffs: a best estimate that also remembers
 
-**Challenges.** Equal-sized message symbols conceal differences in encoding length, especially for exact fractions with growing integers. A visible history can remain available to the reader after it has vanished for the receiver. “Best” can drift between smallest absolute error and longest survival under a later test. Remembering a distinction and needing that distinction are separate facts; simply showing a richer record does not establish its necessity. The tick and reference mark require explicit ownership.
+**Challenges.** Carry the same handoff exercise from §§5 and 8 into §§11 and 12. Cover the old history, give a second reader exactly what survives, then reveal the question or the next public report. Keep the same underlying scale in §11 and the same two bookmarked occurrences in §12. Equal-sized cards can conceal how many bits a fraction takes to write or whether a measured piece is still within reach.
 
 **Learning objective.** Determine what can be reconstructed from the actual packet and use that reconstruction to continue. Recognize an insufficient packet through two compatible histories that demand different answers to the same later question.
 
-**Affordances.** The reduced midpoint $71/120$ supplies an explicit decoding operation that restores both endpoints of its cell. Its printed integers make the retained information inspectable. The rectangles’ common terminal value $1/2$ supplies the contrasting collision: the same value conceals different continuation orientations. Together they let a later operation reveal what a numerical report remembers.
+**Affordances.** Give the receiver $71/120$ in lowest terms. Subtracting and adding one to the numerator recovers $7/12$ and $3/5$ after reduction. Now hand over the two rectangle heads’ common terminal value $1/2$ and announce digit 2. The two results are $3/8$ and $5/8$. How could the receiver answer “above half?” Reuse the exercise at the H return. Hand over the endpoint cards from the upper bend and the logarithm and ask “did both moves pay exactly?” Anyone who must answer yes or no from the card alone will give the same answer twice.
 
 ## Circuit complexity: who gets to ask after the message is gone?
 
-**Challenges.** A network of arrows can look equally plausible as a one-way protocol, a finite-state machine, or a circuit with access to its original inputs, although these grant different resources. Crossing wires and crowded branches can suggest lower bounds that the picture has not established. A family of framed heads at fixed digit sum can appear to coexist at one physical tick. A separating question available for each pair of histories is also different from one question that separates every pair.
+**Challenges.** Draw what stays within reach after the handoff. For §8’s $S-1$ bound the receiver gets a bit string and the old head is covered. Put the later question beside the pair of heads it separates. Different pairs may need different questions. In §11 Alice’s installed ruler stays on the table and Dido keeps the measured piece she can copy. Label the caller’s toggle and the controller’s outgoing bit separately. Drawing the whole ruler or the length $\rho$ inside a one-bit box would give a false price for the game.
 
 **Learning objective.** Locate the communication boundary, identify what remains accessible after it, and explain why a late query forces a message to distinguish histories. State which change in access or query timing changes the information requirement.
 
@@ -132,17 +134,17 @@
 
 ## Bowen’s question: who authorized that average?
 
-**Challenges.** Equal screen areas, equal tile symbols, and equal numbers of samples can each impose a different weighting. Compression toward a hyperbolic boundary makes visible density especially liable to be mistaken for mathematical density. A preferred center, direction, or stopping frontier may quietly choose an averaging procedure. The binary-tree example is not Bowen’s proof, and visual proliferation does not establish a computational obstruction. Dido’s use of order must not be presented as an averaging method in disguise.
+**Challenges.** Equal screen areas, equal tile symbols, and equal numbers of samples can each impose a different weighting. Compression toward a hyperbolic boundary makes visible density especially liable to be mistaken for mathematical density. Put a stopping frontier on the colored tree and a stopping point on the verifier’s ordered chain. Both displays take an average. The pictures have to show what gives the last generation so much weight and what keeps the chain’s endpoint error bounded.
 
-**Learning objective.** Identify what is being counted, how it is weighted, and where the count stops. Explain how unchanged, accurate local reports can produce incompatible limiting averages, and distinguish that aggregation from combining comparisons by order.
+**Learning objective.** Identify the numerator, denominator, and stopping error in each picture. Explain why choosing even or odd depths changes the limiting black fraction and why choosing any growing sequence of hop counts forces the same rate.
 
-**Affordances.** The alternating generations preserve every local report while successive stopping frontiers change their aggregate proportions. The even and odd limits, $2/3$ and $1/3$, make the dependence on truncation explicit. Keeping the local reports fixed while varying only their inclusion gives the averaging question a concrete visual object.
+**Affordances.** Shade the newest generation and write its share $2^h/(2^{h+1}-1)$ beside the running black fraction. It still occupies about half the display when the even and odd fractions approach $2/3$ and $1/3$. Alongside it let the reader stop the ordered chains at $k$ or $2k$ checked hops. The endpoint allowance stays at two turns. On the per-hop scale it shrinks from $2/k$ to $1/k$. Keep this board comparison separate from Bowen’s binary tiling space.
 
 ## Later news about an earlier Day error
 
 **Challenges.** Moving the second bookmark when a fourth tag arrives would change the question. Keep the two occurrence names fixed. Rooted arrivals 11 and 42 yield identical G–H–H handoffs with opposite winners. Put those indices in the verifier’s replay. Dido sees only the tags heard since joining.
 
-**Learning objective.** Use a later report to decide which of two earlier bookmarks has the larger Day error. Point to the bound that changed and the bound Dido already held.
+**Learning objective.** Hand a fresh reader the occurrence names, the running factor and opening bounds, the frozen second factor, and the saved log bounds. Give them the fourth tag and ask them to name the winning bookmark. Have them point to the bound they updated and the bound they inherited.
 
 **Affordances.** Open §12 at the G–H–H handoff. Write $x$ for the unknown first position and $bx$ for the second, with $b=243/256$ frozen. On aligned rulers, draw the native span’s interval $[13/192,39/512)$ and Dido’s enclosure $[19/256,5/64)$ of the fixed log span. They overlap. On the next H, lower the upper edge of the native interval to $52/729$. Now $x-bx<52/729<19/256\le\log_2(256/243)$, so the first bookmark wins using the saved log bound. [Worked handoff](../DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair) · [Verdict with the saved bound](../formal/Arithmetic/BookmarkTrace.lean#L66)
 

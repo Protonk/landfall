@@ -20,7 +20,7 @@ Working notes for a reader who should leave able to teach the non-logarithmic wi
 
 ## Dido’s perimeter: the island, the rim, and the tick
 
-**Challenges.** The isoperimetric equality selects a shape, not a speed. Every forward traversal of the same circle encloses the same area and has the same length after one lap. The finite energy equality is checked in [Lean][energy]; interpreting that sum as the energy of travel uniform *within* each tick is a [geometric derivation][timed]. Neither supplies Eve’s ticks as a rule of play.
+**Challenges.** The isoperimetric equality selects the circular boundary. Every forward traversal of that circle encloses the same area and has the same length after one lap. The game supplies a clock by giving Eve one multiplication per tick. With equal tick durations and fixed total advance, the sum of squared advances is least when every tick buys the same distance. Interpreting that sum as travel energy assumes uniform motion *within* each tick. [Finite equality in Lean][energy] · [Geometric derivation][timed]
 
 **Learning objective.** Use a circumference to reject an impossible acreage without claiming to know the island’s area. Then measure two directed advances on a hoop, accounting for a wrap, and explain what a witness at the first tick can distinguish that an end-of-walk tally cannot.
 
@@ -28,11 +28,11 @@ Working notes for a reader who should leave able to teach the non-logarithmic wi
 
 ## The non-logarithmic witness: what reaches the referee
 
-**Challenges.** An author who knows where Eve is can unconsciously let Dido inspect a private mark. A peg struck during a move need not be occupied at arrival. And an exact comparison of real readings in a theorem is not a machine instruction deciding equality of arbitrary reals. Whether the wider chase grants a private arrival signal and holds the marker for rearming remains a question about its rules.
+**Challenges.** In §§3 and 10 Dido receives both readings of each checked move. In the refereed return game of §11.3 she can hear H after *two* moves while receiving only the opening and closing marks. The rules give the controller a private signal at each arrival. It credits contact through arrival and rearms from the held marker before the next move. At the closing halving it tells Dido whether every peg fired. The paper grants this observation for its game. Transferring the witness to the wider chase would require establishing those permissions there.
 
 **Learning objective.** Run one check with just Alice’s two readings, the move’s halving bit, and the piece retained from her first move. For $x\to y$ compare $f(y)-f(x)+c$ with that piece. Explain why no logarithm, tick number, or cumulative count is needed. For a peg-based check, say exactly what extra observation turns a lower bound into an equality.
 
-**Affordances.** Put one copy of the first piece ahead of the *actual departure*. For forward motion and a positive piece shorter than one turn, a hit says “at least this far.” Over a span with exactly the promised total, hits on every freshly armed peg leave no room for any overshoot. On the $3/2$ walk, a bent scale can cross the first peg early and miss the second; rearming from the first **strike** instead of the held **arrival** would erase the distinction. The [checked contact rule][peg] and [three-way replay][silent] let us remove one signal at a time rather than speculate about an ideal sensor.
+**Affordances.** Run $9/8\to27/16\to81/64$ with the lower bend, the logarithm, and the upper bend. Dido has the same first piece $\rho$, endpoint marks, H tag, and exact total $2\rho$ in all three runs. Put one copy of the piece ahead of each actual departure. For $0<\rho<1$ a hit means the advance was at least $\rho$. The lower bend misses then hits, the logarithm hits twice, and the upper bend hits early then misses. Only the logarithm returns a true “all reached” bit. Its two lower bounds exhaust the total, so each payment was exact. Even the first hit alone would leave the logarithm and the upper bend indistinguishable. [Checked contact rule][peg] · [Three-way replay][silent]
 
 ## Recognition: how a comparison travels
 
@@ -44,7 +44,13 @@ Working notes for a reader who should leave able to teach the non-logarithmic wi
 
 $$ f(9/8)-f(1)=f(27/16)-f(3/2). $$
 
-Neither side is a move Dido checked. The reader has carried the gap between two departures to the gap between two arrivals. In the [Lean proof][dense], an ordered mark just above or below a desired departure is enough to continue a chain. Bounded discrepancy over many hops pins down the rate; near returns let the root rule out a displaced mark. Squeezing between visited positions gives the final extension. Every other move can suffice even though no two checks touch.
+The reader has carried the gap between two departures to the gap between two arrivals. Stage one of §10.2 **does take an average**. The question is what lets the verifier compare the mean payment per hop with $\theta=\log_2 m$. Averaging a list of passing checks alone just gives back the retained piece $\rho$.
+
+Start at the root and choose any positive hop count $k$. On the lift, use dense checked starts just above each required departure to follow $k$ checked moves. Their payments and the intervening forward gaps give a final reading at least $k\rho$. Starting just below each time gives a reading at most $k\rho$. The verifier can make the *total* phase spent bridging gaps less than one turn on either chain, so both ends lie within one turn of $k\theta$. At an endpoint $x$ the lifted reading and the true phase count the same whole turns. Their within-turn readings $f(x)$ and $\log_2 x$ differ by at most one. Hence
+
+$$ |k\rho-k\theta|\le 2,\qquad |\rho-\theta|\le 2/k. $$
+
+The bound holds wherever the verifier stops, forcing $\rho=\theta$. Here $k$ counts checked hops assembled by order. Dido need never see $k$ consecutive checks or sample starts at any prescribed frequency. Knowing the rate still leaves the marks to prove. In stage two a near return would carry any displaced visited mark past a rooted whole turn in the wrong order. In stage three visited marks on either side squeeze the reading at every remaining point, even where Alice’s scale was allowed to jump. [Ordered hops, forced rate, and forced marks in Lean][dense]
 
 ## Wrong scales: a finite pass and a permanent blind spot
 
@@ -72,7 +78,7 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 ## Carry observations: a tick, a new binary place, a completed digit
 
-**Challenges.** Three records have different subjects: an input address names a position; a carry reports what happened on one multiplication; a refinement letter describes the *stride*. Learning Eve’s stride from her carries tests nothing about Alice’s installed scale. Nor does an accelerated account that skips uneventful ticks give a player the right to act fewer times.
+**Challenges.** An input address names a position, a carry reports one multiplication, and a refinement letter describes the stride. In §6.1 the mean of the first $n$ physical carry bits is $C_n/n$. The single unfinished turn gives $C_n/n\le\theta<(C_n+1)/n$. This is the first place to ask how much error survives division by the count. In §10.2 the count changes to checked hops and order supplies the bound. Whether Alice paid the right amount on an individual move still requires her readings.
 
 **Learning objective.** Use a short physical transcript to enclose the stride, distinguish a forced carry from one that narrows the interval, and identify the event that closes an open continued-fraction digit.
 
@@ -88,15 +94,17 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 ## Finite evidence: a point, a promise, or an error bound
 
-**Challenges.** “The digit is correct” needs a subject. It may refer to the named point or to every point still allowed by the prefix. Likewise, arbitrarily many finite successes need not belong to one committed scale. Dense exact recognition is not a finite stopping rule. The [finite tolerance argument for settled returns][alternate] is on paper; it needs both coverage by successful starts and control of their errors, not merely a large number of checks.
+**Challenges.** “The digit is correct” needs a subject. It may refer to the named point or to every point still allowed by the prefix. Likewise, a finite error bound in §11.4 refers to one committed scale. It depends on how well successful move starts cover the circle and how accurately their advances were checked. A long list of successes can leave a whole interval untested.
 
 **Learning objective.** Give a true point answer and decline an unwarranted continuation promise on the same input. Distinguish refuting a figure, bounding an error at stated precision, and identifying a scale from an infinite family of checks.
 
 **Affordances.** The address `011` names $11/8$. Its first fractional logarithmic bit is `0`: $(11/8)^2<2$. But its possible continuations fill $[11/8,3/2)$, which straddles $\sqrt2$, so the answer for *all* continuations is `?`. Append two zeros. The point has not moved, yet its smaller interval $[11/8,45/32)$ lies entirely below $\sqrt2$. The reader gains a promise without gaining a different point. On the separate, rooted $3/2$ walk, $7/12$ predicts 52 halving bits correctly; tick 53 refutes it. A finite failure is decisive in a way that any finite string of passes is not. [Point and promise][retained] · [The 53rd move][tick53]
 
+The same $7/12$ that failed as an exact stride is useful in §11.4 as a convergent. For a convergent $p/q$ of $\theta$, the points $jp/q\bmod 1$ for $0\le j<q$ form an exact grid. Moving them to $j\theta\bmod 1$ shifts them in one direction by amounts spanning $(q-1)|\theta-p/q|<1/q$. The largest new gap is less than $2/q$. Thus $7/12$ bounds the gaps between the first twelve orbit positions by $1/6$ of a turn. The verifier combines such a bound with the coverage and tolerance of the actual checks to bound the error of the whole reading. The caller can keep flipping its toggle without knowing $q$. [Finite-tolerance derivation for §11.4][finite-returns]
+
 ## Whose clock runs through a handoff?
 
-**Challenges.** A record of the last twelve moves is not a count of twelve moves from the original root. Calling either one “time” can create a deadline that the receiver cannot witness. Nor does counting Eve’s multiplications tell us how many of Alice’s arithmetic operations can finish between them. No speed comparison follows without rules that relate the two players’ actions.
+**Challenges.** A count from the root and a count since joining can refer to the same closing halving and support different verdicts. Which opening did the receiver witness, and what survived from it? Alice commits a scale and, in §11.1, appends blocks of calls and silences. The paper times Eve’s moves and counts witnessed reports. A rooted tick number available to the verifier can still be unknown to Dido.
 
 **Learning objective.** For a proposed deadline, name the starting event, who witnessed it, and what information survives the handoff. Distinguish a test of a constant rate against a running count from Dido’s single-move comparison of a committed scale, which needs no running count.
 
@@ -104,15 +112,17 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 ## Handoffs: a best estimate that also remembers
 
-**Challenges.** Whether a record is good depends on the question and the loss. The best number for worst-case absolute error need not survive the next pass-or-fail test longest. An exact rational number is not a bounded-size message. We must also say whether the receiver inherits the tick, a reference mark, or only the value printed on the card.
+**Challenges.** Whether a record is good depends on the question and the loss. The best number for worst-case absolute error need not survive the next pass-or-fail test longest. A reduced fraction can be sent exactly, but its numerator and denominator can grow. Across checks in §§10–11, Alice’s scale $f$ stays installed and Dido keeps the actual first piece $\rho$. Exact copying and comparison of the piece are resources the game grants. The one-bit toggle counts the caller’s memory. The controller’s bit reports whether every peg fired. The game assigns no bit price to the ruler or the piece.
 
 **Learning objective.** Tell whether a proposed report supports the next operation. Prove sufficiency by recovering what the receiver needs, or insufficiency by exhibiting two histories with the same report and different required answers.
 
 **Affordances.** After twelve ticks of the $3/2$ walk the carry-compatible rates fill $[7/12,3/5)$. Hand over just their midpoint, in lowest terms: $71/120$. Subtract and add one to its numerator and reduce: the receiver gets both endpoints back. Given the tick and subsequent carries, she can resume. The [midpoint recovery theorem][midpoint] uses the arithmetic of these particular neighboring fractions. Now hand over the rectangles’ common terminal value $1/2$ instead. Even with their common digit sum, it does not say which way the next digit moves the result. One exact number remembers; another forgets. The next question tells us which is which.
 
+What would it cost to take the ruler away? Fix $1<m<2$. Joining $(1,0),(m,r),(2,1)$ by straight segments gives an admissible scale with first piece $r$ for every $0<r<1$. Even with $r$ fixed, choose another label $m<u<2$ and vary its height between $r$ and 1. This gives uncountably many scales with that same piece. There are only countably many finite bit strings. A fresh receiver given bits alone therefore cannot recover an arbitrary piece or scale exactly from a finite message. A particular scale may have a short formula. To price a particular *verdict*, specify what the receiver can still observe and which later question the message must answer.
+
 ## Circuit complexity: who gets to ask after the message is gone?
 
-**Challenges.** A one-way handoff, a finite-state machine running from its state alone, and a circuit that can reread all its inputs are different resources. Public digit sum $S$ frames a completed head; it is not elapsed physical time. Counting all heads in that finite problem does not show they can all occur at one tick of Eve’s walk.
+**Challenges.** A one-way handoff, a finite-state machine running from its state alone, and a circuit that can reread all its inputs give the receiver different resources. The public digit sum $S$ specifies the family of heads whose messages must be distinguishable. A receiver indexed by physical tick would first have to establish which histories can reach that tick.
 
 **Learning objective.** Demonstrate a necessary bit with two histories and one common late question. State the [sharp $S-1$ bit bound][circuit] with its access rule: every framed head is allowed, the receiver gets one fixed-length deterministic message as its only information about the head, and the requested continuation and output bit may be chosen later. Identify the change of rules that makes the counting argument inapplicable.
 
@@ -136,11 +146,19 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 
 ## Bowen’s question: who authorized that average?
 
-**Challenges.** Accurate observations at every tile do not specify how to weight them. Conversely, failure of an invariant probability measure on a particular tiling space is not failure of every averaging procedure, much less a computational lower bound. The [old manuscript’s demon][demon] poses the right two questions—what did it learn, and how can it combine the reports?—without making its proposed obstruction a premise of recognition.
+**Challenges.** An accurate report from every tile leaves open how to weight the reports and where to stop counting. Bowen gives §9 a question to carry into §10.2. What makes a count safe to stop at any length? For the verifier’s chains the answer comes from order and a uniform bound on the endpoint error. No choice of an invariant probability measure over checked starts enters that argument. [The old manuscript’s demon][demon]
 
-**Learning objective.** Exhibit one collection of unambiguous local reports whose proposed average depends on where counting stops. Say what invariance a canonical average would require, and identify the different operation—comparison by order—that combines Dido’s observations.
+**Learning objective.** Stop both counts. How much of the tree lies in its last generation? After $k$ checked hops, how far could the mean payment lie from $\theta$? Then name what the forced rate still leaves to prove about individual marks.
 
-**Affordances.** Color the root and even generations of a binary tree black, odd generations white. The black fraction through successive generations is $1,1/3,5/7,5/15,21/31,\ldots$; the even and odd subsequences tend to $2/3$ and $1/3$. No tile gave a wrong answer. This is a board example, not Bowen’s proof. It gives us a reason to read the two passages the voyager actually used: [Bowen, *Density in Hyperbolic Spaces*][bowen], §2.1, equation (2.5), for integrating local densities against a measure, and §2.3.1 for the obstruction to an invariant probability under the full orientation-preserving isometry group on the binary tiling space in question. The tilings distinguish a direction at infinity; the averaging rule is not allowed to choose one in advance. Dido’s neighboring checks are put in order, not into an average.
+**Affordances.** Color the root and even generations of a binary tree black, odd generations white. At depth $h$ the last generation contributes $2^h$ of the $2^{h+1}-1$ vertices counted, about half the tally however deep one goes. The black fractions along even and odd depths tend to $2/3$ and $1/3$. Beside them write the possible error $2/k$ in the mean payment per hop. Here stopping farther out forces the two rates together. Bowen’s §2.1, equation (2.5), integrates local densities against a measure. His §2.3.1 gives an obstruction to an invariant probability under the full orientation-preserving isometry group for the binary tiling space in question. The colored tree is our board example. [Bowen, *Density in Hyperbolic Spaces*][bowen]
+
+## What comes back from the descent?
+
+**Challenges.** A reader going straight from Part II to §10 has the lift, near returns, and order needed for exact recognition. What the descent adds is a way to ask whether someone holding a particular record could act on the theorem. In §11.4 its convergents bound a finite error. In §§11–12 its handoff test applies twice. Cover the history, give a second reader the surviving record, and ask the same question of every history that could have produced it.
+
+**Learning objective.** Use the rectangle heads from §5 to teach that test. Evaluating either interrupted head at tail zero gives $1/2$. Resume the two heads with the same digit 2 and their completed question-mark readings are $3/8$ and $5/8$. Now ask “did both moves pay exactly?” of the identical H records from the logarithm and the upper bend. The extra controller bit earns its place by separating those two answers.
+
+**Affordances.** In §12 Dido gets only the public G/H tags after joining. Rooted arrivals 11 and 42 give the same G–H–H record and opposite answers about which bookmarked occurrence has the larger Day error. Even the exact logarithmic span agrees. Here the full record so far warrants “undecided.” To resume, pass on the two occurrence names and six rationals. For the unknown opening $x$ these are the current factor $a$, the bounds $[L,U)$ on $x$, the factor $b$ frozen at the second bookmark, and the two bounds on the log span. On the worked run the next H multiplies $a$ by $9/8$. Using $1\le ax<3/2$ brings the native span below $52/729$, which is below the *saved* log lower bound $19/256$. The receiver can now name the first bookmark. [Worked handoff and opposite winners][bookmarks]
 
 ## Fast reciprocal square root: erase the constant
 
@@ -169,6 +187,8 @@ Neither side is a move Dido checked. The reader has carried the gap between two 
 [biddercheck]: https://github.com/Protonk/landfall/blob/02259ee25f3fe46644204f2968956c276a2243a9/OPEN-QUESTIONS.md#two-verdicts-on-a-bidder-convergent
 [exposure]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryRateDigits.lean#L149
 [alternate]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/ALTERNATE-RETURNS.md
+[finite-returns]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/ALTERNATE-RETURNS.md#what-finitely-many-successful-returns-certify
+[bookmarks]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair
 [retained]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/RETAINED-MARKS.md#the-digit-at-011
 [tick53]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryClock.lean#L425
 [restart]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/UNBROKEN-COUNT.md#a-count-that-restarts-leaves-an-interval-of-figures-for-ever
