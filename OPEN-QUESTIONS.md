@@ -48,6 +48,10 @@ The author’s working title is *There and Back Again: Arithmetic Memory and Log
 
 **Resolved for this manuscript.** The owner chose a ZIP for direct submission. Include the rendered paper and the pinned Lean source in the packet. Give the source revision and archive identification in Appendix A and make the declaration links work after extraction. [Referee-copy requirement](paper/PAPER-MIGRATION-PLAN.md) · [Recognition question the supplement documents](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
+### May the reviewed one-lap episode go onto main?
+
+The review recommends merging `d7acb3e`. The original instruction was to push the working branch for review and stop before merge. May we now fast-forward `main` to that exact revision? The fourth-move exercise can be reviewed separately. [Reviewed episode](https://github.com/Protonk/landfall/commit/d7acb3e3d659d847afd52f3a530519001f887481) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+
 ## What binds the clock to the chase?
 
 In the peg trial Eve makes five multiplications and Alice performs five dependent squares. Alice can post her answer before Eve closes the peg or just after. The counts agree on both plays. Using the cost of Alice’s work to predict a catch requires a rule that excludes one of those orders. [Race at the peg](SPEND-AND-TIME.md#what-a-race-would-establish)

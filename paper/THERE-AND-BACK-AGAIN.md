@@ -243,7 +243,9 @@ $$
 $$
 Cover the repeated 16. Which entries lie strictly below 20? Just 16 and 18. Below 24 we also have 20 and 22. Put $5/4=20/16$ at $2/7$ of a turn and $3/2=24/16$ at $4/7$.
 
-There are only $N$ possible departures. When a numerator repeats, discard everything before its first occurrence and cover the repeat. Place $x$ at the fraction of that one lap spent strictly below $x$. One step merely permutes the visits on a lap. In phase the steps approach an irrational rotation, whose only invariant probability is uniform. As $N$ increases, the fraction therefore tends to $\log_2 x$ for every $1\le x\le2$, whichever cycle you take each time. On an even grid the visits below $3/2$ count the halvings, and the shortfall at that mark is less than $\log_2(1+1/N)$ of a turn. The lap places the labels. Hand Dido a hoop with labels already on it, and she must still ask whether each move paid the first piece. [Proof and finite bound](#one-lap)
+There are only $N$ possible departures. When a numerator repeats, discard everything before its first occurrence and cover the repeat. Place $x$ at the fraction of that one lap spent strictly below $x$. One step merely permutes the visits on a lap. In phase the steps approach an irrational rotation, whose only invariant probability is uniform. As $N$ increases, the fraction therefore tends to $\log_2 x$ for every $1\le x\le2$, whichever cycle you take each time. On an even grid the visits below $3/2$ count the halvings, and the shortfall at that mark is less than $\log_2(1+1/N)$ of a turn. [Proof and finite bound](#one-lap)
+
+**Keep the ruler you just made.** Number the seven visited mantissas in increasing order, starting at zero. Read those ranks in lap order and credit each wrap. Does every rounded move pay Dido her first piece? Give Eve back her exact fifth and start again at 1. On which move does Dido first hear a different payment? [Work it out](#fourth-fifth)
 
 ### 7. One near return, two waiting times
 
@@ -828,6 +830,16 @@ $$
 $$
 Taking logarithms and dividing by $p>0$ gives $0\le\log_2(3/2)-c/p<\log_2(1+1/N)$. At other labels the argument above gives a limit as the mesh shrinks.
 
+<a id="fourth-fifth"></a>
+
+**The same ruler on two walks.** The numerators in increasing order are $16,18,20,22,24,27,30$. Each rank counts the entries strictly below its label, so dividing it by seven gives the ruler reading. In lap order the ranks are
+$$
+0\to4\to1\to5\to2\to6\to3\to0.
+$$
+Each rise gains four places. Each drop loses three places on a halving, so crediting seven gives four again. Dido’s first piece is $4/7$ of a turn, and every rounded move pays it. [Landfall.NativeCycle.sixteenths_lap][nc-sixteenths_lap]
+
+Give Eve back her exact fifth. The first three arrivals in §2.1 are the same $24/16,18/16,27/16$, with the same halvings. On move four both walks halve. The rounded arrival is $20/16=80/64$ and the exact one is $81/64$. The strict count at $20/16$ includes only 16 and 18. At $81/64$ it picks up 20 as well, since $80/64<81/64<22/16$. From rank five Dido measures $(7+2-5)/7=4/7$ on the rounded walk and $(7+3-5)/7=5/7$ on Eve’s. The two pitches differ by $(81/64)/(80/64)=81/80$, the syntonic comma. The extra seventh of a turn comes from crossing that one visit. [Mark Lindley, “The Syntonic Comma”][lindley-comma]
+
 ### The two waiting times (§7)
 
 Let $T=10^{100}$. Read these ten groups from left to right, across the first line and then the second, as one 100-digit integer $D$.
@@ -1003,6 +1015,8 @@ Stefano Galatolo and Alfonso Sorrentino, *Quantitative statistical stability and
 
 Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2nd ed., University of Hawaii Press, 1994, p. 285. [Publisher’s edition](https://uhpress.hawaii.edu/title/we-the-navigators-the-ancient-art-of-landfinding-in-the-pacific/)
 
+Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wohl temperirte Clavier”*, part 1, Staatliches Institut für Musikforschung. Under “The Syntonic Comma,” Lindley derives the ratio $81/80$ by comparing two major thirds. [Calculation and tuning demonstration][lindley-comma]
+
 An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
 
 [lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/DenseChecks.lean#L575
@@ -1111,3 +1125,5 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [nc-three_halves_error]: ../formal/Arithmetic/NativeCycle.lean#L185
 [nc-sixteenths_lap]: ../formal/Arithmetic/NativeCycle.lean#L202
 [nc-sixteenths_counts]: ../formal/Arithmetic/NativeCycle.lean#L205
+
+[lindley-comma]: https://www.simpk.de/forschung/publikationen/online-publikationen/1-lindley.html
