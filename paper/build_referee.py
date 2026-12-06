@@ -22,8 +22,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parent
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
-REVISION = "36b13e753373fa3e449b5026ec38e2ab0fd75eac"
-FORMAL_TREE = "bcb0fc82e735d6dbb87b31a1499cd233144ee625"
+REVISION = "131ab0981bf24dd51508195aaa6e760f9b8bd60b"
+FORMAL_TREE = "a65567d6a4f1f6dd0073556b167f84caecfc4c6d"
 IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*"
 LEAN_NAME = re.compile(rf"Landfall\.{IDENTIFIER}")
 LEAN_CITATION = re.compile(r"\.\./(formal/(?:[\w]+/)*[\w]+\.lean)#L([1-9][0-9]*)")

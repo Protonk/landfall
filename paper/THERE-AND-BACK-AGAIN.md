@@ -228,6 +228,23 @@ Now enter $7/12$. The lower endpoint at tick twelve still survives through 52, w
 
 **Reader exercise. Return to Alice’s keyboard.** The convergents $3/5$, $7/12$ and $31/53$ take respectively 3 of 5, 7 of 12 and 31 of 53 equal pitch steps per octave to approximate a pure fifth. On the twelve-tone keyboard Alice's lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r=531441/524288$ from §2.3. Integer powers give $1<r^{51}<2<r^{52}<4$. Alice therefore pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. What did each observer count?
 
+**Use the rounded key as the next departure.** From any key, a pure fifth lands between the keys seven and eight semitones higher. Round down and play from there. Alice pays seven forever. Now take the equally spaced notches off the keyboard and put them on the native interval from 1 to 2. Moving one notch adds $1/N$ to the mantissa. Where should the labels go on a blank hoop?
+
+Store the numerator $k$ of $k/N$, with $N\le k<2N$. Multiply by $3/2$, halve if the product is at least 2, and take the notch at or just below the result as the next departure. In integers the new numerator is
+$$
+k'=\begin{cases}
+\lfloor 3k/2\rfloor & 3k<4N,\\
+\lfloor 3k/4\rfloor & 3k\ge4N.
+\end{cases}
+$$
+At $N=16$, start at 1 and write just the numerators.
+$$
+16\to24\to18\to27\to20\to30\to22\to16.
+$$
+Cover the repeated 16. Which entries lie strictly below 20? Just 16 and 18. Below 24 we also have 20 and 22. Put $5/4=20/16$ at $2/7$ of a turn and $3/2=24/16$ at $4/7$.
+
+There are only $N$ possible departures. When a numerator repeats, discard everything before its first occurrence and cover the repeat. Place $x$ at the fraction of that one lap spent strictly below $x$. One step merely permutes the visits on a lap. In phase the steps approach an irrational rotation, whose only invariant probability is uniform. As $N$ increases, the fraction therefore tends to $\log_2 x$ for every $1\le x\le2$, whichever cycle you take each time. On an even grid the visits below $3/2$ count the halvings, and the shortfall at that mark is less than $\log_2(1+1/N)$ of a turn. The lap places the labels. Hand Dido a hoop with labels already on it, and she must still ask whether each move paid the first piece. [Proof and finite bound](#one-lap)
+
 ### 7. One near return, two waiting times
 
 #### 7.1. Suppose the odd numbers were gone
@@ -590,7 +607,7 @@ I hope you know that now. I hope the voyage changes who you are. **That** is the
 
 ## Appendix A. Statements and their formal counterparts
 
-The accompanying archive is `there-and-back-again-referee.zip`. Open `index.html` after extracting it. Each linked Lean name in this copy opens its declaration in a line-numbered view of the archived source. The view also links to the original Lean file. The source identifier is Git tree `bcb0fc82e735d6dbb87b31a1499cd233144ee625`, the complete `formal/` directory from Landfall revision `36b13e753373fa3e449b5026ec38e2ab0fd75eac`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
+The accompanying archive is `there-and-back-again-referee.zip`. Open `index.html` after extracting it. Each linked Lean name in this copy opens its declaration in a line-numbered view of the archived source. The view also links to the original Lean file. The source identifier is Git tree `a65567d6a4f1f6dd0073556b167f84caecfc4c6d`, the complete `formal/` directory from Landfall revision `131ab0981bf24dd51508195aaa6e760f9b8bd60b`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -604,14 +621,15 @@ lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base \
   Mathlib.MeasureTheory.Constructions.BorelSpace.Real \
   Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime \
   Mathlib.Topology.Algebra.Group.SubmonoidClosure \
-  Mathlib.Topology.Instances.AddCircle.DenseSubgroup
+  Mathlib.Topology.Instances.AddCircle.DenseSubgroup \
+  Mathlib.Algebra.Order.Floor.Semifield Mathlib.Analysis.Normed.Group.AddCircle
 lake build
 lake env lean Audit.lean
 lake env leanchecker -v Arithmetic
 lake env lean ../CheckPaper.lean
 ~~~
 
-The reproduction used a fresh extraction of the project sources and a local cache of the nine dependency checkouts, each verified against the manifest. The build completed 2,282 jobs. The audit reported 1,350 declarations, and the kernel checker replayed all 92 project modules, including the root. On an Apple M5 with 16 GiB of RAM running macOS 26.7.1, the kernel replay took 80.93 seconds elapsed and reached a peak resident set of 5.02 GiB. We measured the checker after the build and audit with `lake env /usr/bin/time -l leanchecker -v Arithmetic` and the three-thread setting above. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 73 distinct declarations cited in the paper.
+The reproduction used a fresh extraction of the project sources and a local cache of the nine dependency checkouts, each verified against the manifest. The build completed 2,284 jobs. The audit reported 1,370 declarations, and the kernel checker replayed all 93 project modules, including the root. On an Apple M5 with 16 GiB of RAM running macOS 26.7.1, the kernel replay took 46.58 seconds elapsed and reached a peak resident set of 6.60 GiB. We measured the checker after the build and audit with `lake env /usr/bin/time -l leanchecker -v Arithmetic` and the three-thread setting above. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 85 distinct declarations cited in the paper.
 
 In the correspondence below, paths start at `formal/`. Lean uses total real functions restricted to the indicated interval. `Set.EqOn` asserts equality of their values on that interval. A carry numbered $n$ belongs to the move *out of* $x_n$, so its arrival has index $n+1$.
 
@@ -654,6 +672,14 @@ With a producing tape and irrational $\theta\in[0,1)$, `qmf_prefix` identifies t
 **6.4. Failure at the root and restarted windows**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/FreshWindows.lean`
 
 At arrival 53 the turn count is 31 and $7/12$ fails the closed test. The earliest failures for $7/12$ and $3/5$ are calculated in Appendix B. For irrational stride and $W>0$, `FitsFresh` gives each start and each length $1\le d\le W$ its own opening mark in $[0,1]$. [Landfall.CarryClock.seven_twelfths_fails][d-seven-twelfths] · [Landfall.FreshWindows.fitsFresh_iff_cell][d-fresh]
+
+**6.4. A ruler from one lap**  ·  `Arithmetic/NativeCycle.lean`
+
+The integer successor stays on the native grid, agrees with flooring the exact normalized step, and returns $N$ when $3k=4N$. Among the first $N+1$ positions two are equal. Lean checks the seven transitions and the two strict visit counts at $N=16$. [Landfall.NativeCycle.step_mem][nc-step_mem] · [Landfall.NativeCycle.step_eq_project][nc-step_eq_project] · [Landfall.NativeCycle.step_at_seam][nc-step_at_seam] · [Landfall.NativeCycle.repeats][nc-repeats] · [Landfall.NativeCycle.sixteenths_lap][nc-sixteenths_lap] · [Landfall.NativeCycle.sixteenths_counts][nc-sixteenths_counts]
+
+The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The weak limit for arbitrary cycles follows in Appendix B by applying Galatolo and Sorrentino’s Theorem 2 and passing to arcs with null boundary. [Landfall.NativeCycle.rounding_ratio][nc-rounding_ratio] · [Landfall.NativeCycle.phase_error][nc-phase_error] · [Theorem 2][gs-stability]
+
+Lean counts arrivals $1,\ldots,p$. On a closed lap, exchanging the closing arrival for the opening one gives the board count. On even grids the strict $3/2$ test detects exactly the halved moves. The product bound needs only a positive period and return to the start on a positive grid. On even grids Lean gives the resulting logarithmic error bound for the computed reading at $3/2$. [Landfall.NativeCycle.below_three_halves_iff][nc-below_three_halves_iff] · [Landfall.NativeCycle.reading_three_halves][nc-reading_three_halves] · [Landfall.NativeCycle.cycle_product][nc-cycle_product] · [Landfall.NativeCycle.three_halves_error][nc-three_halves_error]
 
 **7.3. The two deadlines**  ·  `Arithmetic/CarryRateDigits.lean`
 
@@ -779,6 +805,28 @@ For integer $n\ge1$ on the $3/2$ walk, find the integer $C_n$ from $2^{n+C_n}\le
 The update in §6.2 reproduces the table using just the bits. At tick 5 the upper endpoint $3/5$ first disagrees with the tape because its denominator is 5 and it gives count 3. The preceding four ticks agree since $3/5$ is interior to the preceding cell. At tick 16 the closed cell still contains $3/5$, and tick 17's new upper endpoint is $10/17<3/5$. The lower endpoint $7/12$ agrees with the floor tape through tick 52 because the cell at that tick is $[7/12,24/41)$. Tick 53 puts $7/12$ outside even the closed cell. The keyboard inequalities follow by checking $524288^{51}<531441^{51}<2\cdot524288^{51}$ and $2\cdot524288^{52}<531441^{52}<4\cdot524288^{52}$.
 
 For the midpoint handoff, the sender at tick 12 reports $71/120$, and the receiver decodes $70/120=7/12$ and $72/120=3/5$. The next five carries are $01010$, obtained from counts $7,8,8,9,9$ at ticks 13–17 and count 7 at tick 12. The receiver waits for $12+5=17$ and takes the left child on that zero. The resulting interval is $[7/12,10/17)$. [Landfall.CellMidpoint.handoff][d-worked-handoff]
+
+<a id="one-lap"></a>
+
+### A ruler from one lap (§6.4)
+
+Write $T$ for the exact normalized multiplication by $3/2$ of §2.1. Identify 2 with 1 and take each arrival’s representative $y$ in $[1,2)$. Put $P_N(y)=\lfloor Ny\rfloor/N$. Galatolo and Sorrentino’s discretization projects the output of a map onto the grid at each iteration. Here the grid is equally spaced in the native mantissa. The machine iterates $P_N\circ T$ using the two integer divisions in §6.4. At $3k=4N$ the product reaches 2 exactly and the second division returns $N$. [Galatolo and Sorrentino, §5, pp. 23–24][gs-grid]
+
+To see what one lap measures, use phase $h(y)=\log_2 y\bmod 1$. In this coordinate $T$ adds the irrational angle $\log_2(3/2)$ by §2. For every exact arrival $y$, we have $P_N(y)\ge1$ and $0\le y-P_N(y)<1/N$. Hence
+$$
+1\le\frac{y}{P_N(y)}<1+\frac1N.
+$$
+The circular distance between the phases of the two arrivals is at most their difference on the line, $\log_2(y/P_N(y))$. Thus on the whole phase circle the Borel map $h\circ P_N\circ T\circ h^{-1}$ lies within $\log_2(1+1/N)$ of that rotation.
+
+Give each visit on the chosen lap mass $1/p$, where $p$ is its length. One step shifts the visits cyclically, so their phase measure is invariant for the rounded map. As the phase error tends to zero, Theorem 2 of Galatolo and Sorrentino gives weak convergence of these measures to uniform measure on the circle. For $1<x<2$ the arc $h([1,x))$ has length $\log_2 x$. Its two boundary points have zero uniform mass, so weak convergence gives convergence of the actual strict counts divided by $p$. At $x=1$ the count is zero and at $x=2$ it is $p$ on every lap. The choice of lap at one precision places no condition on the next. [Galatolo and Sorrentino, Theorem 2, p. 6][gs-stability]
+
+One mark already gives a finite guarantee. On an even grid $3/2$ is a notch. An unhalved arrival is at least $3/2$ and stays at or above that notch under flooring. A halved arrival is strictly below $3/2$ because its departure was strictly below 2. The $c$ halvings therefore give exactly the $c$ visits below the notch in a lap of $p$ moves. To bound this reading, write $z_i$ for the stored positions, $c_i$ for the halving bits and $y_i=(3/2)z_i/2^{c_i}$ for the exact arrivals. Multiply the rounding ratios along the lap. Since $P_N(y_i)=z_{i+1}$ and $z_p=z_0$, all the stored factors cancel.
+$$
+1\le\prod_{i=0}^{p-1}\frac{y_i}{z_{i+1}}
+=\frac{(3/2)^p}{2^c}
+<\left(1+\frac1N\right)^p .
+$$
+Taking logarithms and dividing by $p>0$ gives $0\le\log_2(3/2)-c/p<\log_2(1+1/N)$. At other labels the argument above gives a limit as the mesh shrinks.
 
 ### The two waiting times (§7)
 
@@ -951,6 +999,8 @@ Catherine Bandle, *Dido’s Problem and Its Impact on Modern Mathematics* (2017)
 
 Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002), §2.1, equation (2.5), pp. 24–25, assumes an invariant packing measure and an equivariantly assigned tiling. Section 2.3.1, p. 43, sends a complete binary tiling to its preferred boundary point. Both arguments also appear in Bowen and Radin, *Optimally Dense Packings of Hyperbolic Space*, equation (21), pp. 11–12, and Example 6, pp. 13–14. [Density formula](https://arxiv.org/pdf/math/0211417#page=12) · [Endpoint argument](https://arxiv.org/pdf/math/0211417#page=14)
 
+Stefano Galatolo and Alfonso Sorrentino, *Quantitative statistical stability and linear response for irrational rotations and diffeomorphisms of the circle*, Discrete and Continuous Dynamical Systems 42 (2022), 815–839. In arXiv:2006.15937v2, §5 gives the projected iteration and Theorem 2 gives weak statistical stability for measurable perturbations of an irrational rotation. [Published article](https://doi.org/10.3934/dcds.2021138) · [Discretization, pp. 23–24][gs-grid] · [Theorem 2, p. 6][gs-stability]
+
 Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2nd ed., University of Hawaii Press, 1994, p. 285. [Publisher’s edition](https://uhpress.hawaii.edu/title/we-the-navigators-the-ancient-art-of-landfinding-in-the-pacific/)
 
 An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
@@ -1045,3 +1095,19 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [lean-CarryClock-sum_stride]: ../formal/Arithmetic/CarryClock.lean#L106
 [lean-CarryClock-energy]: ../formal/Arithmetic/CarryClock.lean#L139
 [lean-CarryClock-energy_eq_iff]: ../formal/Arithmetic/CarryClock.lean#L152
+
+[gs-grid]: https://arxiv.org/pdf/2006.15937v2#page=23
+[gs-stability]: https://arxiv.org/pdf/2006.15937v2#page=6
+
+[nc-step_mem]: ../formal/Arithmetic/NativeCycle.lean#L17
+[nc-step_at_seam]: ../formal/Arithmetic/NativeCycle.lean#L22
+[nc-step_eq_project]: ../formal/Arithmetic/NativeCycle.lean#L39
+[nc-rounding_ratio]: ../formal/Arithmetic/NativeCycle.lean#L54
+[nc-phase_error]: ../formal/Arithmetic/NativeCycle.lean#L74
+[nc-below_three_halves_iff]: ../formal/Arithmetic/NativeCycle.lean#L89
+[nc-repeats]: ../formal/Arithmetic/NativeCycle.lean#L106
+[nc-reading_three_halves]: ../formal/Arithmetic/NativeCycle.lean#L127
+[nc-cycle_product]: ../formal/Arithmetic/NativeCycle.lean#L140
+[nc-three_halves_error]: ../formal/Arithmetic/NativeCycle.lean#L185
+[nc-sixteenths_lap]: ../formal/Arithmetic/NativeCycle.lean#L202
+[nc-sixteenths_counts]: ../formal/Arithmetic/NativeCycle.lean#L205
