@@ -10,9 +10,25 @@ Following the arithmetic into continued fractions and Minkowski’s question-mar
 
 The principal mathematical results are formalized in Lean. Together they investigate how arithmetic can pursue arbitrarily fine distinctions while retaining the evidence needed to compare them.
 
+> "On two occasions I have been asked, – 'Pray, Mr. Babbage, if
+> you put into the machine wrong figures, will the right answers
+> come out?' ... I am not able rightly to apprehend the kind of
+> confusion of ideas that could provoke such a question."
+> — Charles Babbage
+
 ## I. The circle
 
 ### 1. A perimeter, a ruler, and a question
+
+Why is addition hard in scientific notation? In school we are generally shown three things, in this order.
+
+1. *Scale is easy*. Avogadro's number and the Planck length in metres fit on the same line, $6.02\times10^{23}$ and $1.616\times10^{-35}$.
+2. *Multiplication is easy*. Take just the two numbers on the page. Multiply $6.02$ by $1.616$ and add $23$ to $-35$.
+3. *Addition is hard*. Try adding those same two numbers. Where, under $6.02$, do you write the first $1$ of $1.616$?
+
+Students who ask why this must be are given a hoary allegation that the situation is "opposite" in a positional number system. Those who question such an assertion are told this is just how it is. For many, this is first contact with the beautiful inquisitiveness of the Sciences. We ask, if that is just how it is, why must it be *just* like that?
+
+Suppose we let the student lay out the ruler herself.
 
 #### 1.1. Dido buys an island
 
@@ -102,6 +118,9 @@ Equality holds precisely when each advance is $S/n$. On the unit circle the path
 At irrational stride we will prove that the checked moves force $f(x)=\log_2x$ throughout the octave exactly when their **starting positions** are dense there. Inverting that reading gives the curve $x=2^t$ on the binade, with $t$ measured in Alice's turns. To see what a proof owes, first put the marks for $9/8$ and $3/2$ in native order. Now add one turn to the first. Its native label is still smaller, but its lifted reading records a later arrival. Next put $\sqrt2$ between two visited labels. If their marks were known exactly and could approach $\sqrt2$ on both sides, how far could Alice move the stranger's label? Before answering, we need to know what a later observer can recover from an earlier calculation. [Theorem 10.1](#recognition-theorem)
 
 ## III. The descent
+
+> "The semisecret arts of navigation were usually handed down from father to son, but in default of a male offspring, a daughter was often trained. Such a one was Paintapu, the woman navigator of a war fleet that was returning from Tawara to Abemama sometimes around 1780. The incidents of the expedition partly hinge upon Paintapu's navigational methods, which were unfamiliar and strange to her uninitiated companions. She lay in the bottom of the canoe for hours gazing up at the heavens, giving orders when to tack, for the wind was contrary. The chief of the expedition, becoming convinced that she was conducting sorcery to frustrate their landfall, had her unceremoniously thrown overboard. The last canoe in the flotilla picked up the furious lady, who, not unnaturally, sulked for some days. In the end Paintapu relented and guided this one canoe to Abemama; none of the others were ever heard of again."
+> — Lewis (1994), p. 285
 
 ### 4. A number, its address, and its possible continuations
 
@@ -271,7 +290,7 @@ What if every tiling points somewhere? The protrusions in Penrose's decorated bi
 
 #### 9.2. What can Dido put together?
 
-The demon in *Landfall* could read one tile at a time. It needed a way to use what it learned across tiles. Dido has collected successful moves at scattered starts. She too owes us a way to put her observations together. What she has for this purpose is a common root, one order-preserving scale that stays installed, and one saved piece. A pair of equal payments then carries an order comparison from its two departures to its two arrivals. No probabilities have to be assigned to the starts for this operation. [Adam, *Landfall*, §6, p. 7](https://adampunk.com/documents/landfall.pdf#page=7)
+Dido has collected successful moves at scattered starts. They share one order-preserving scale, one root and the piece she saved. Put two of the moves side by side on the lifted ruler. Each arrival lies one piece ahead of its own departure. The gap between the departures is therefore also the gap between the arrivals, even if Dido witnessed the moves many turns apart.
 
 #### 9.3. Transport a comparison
 
@@ -529,11 +548,21 @@ Day also allows a freely chosen polynomial for the correction. With $z=xy_0^2$, 
 
 #### 13.4. Return the chalk
 
+> "You best start believing in ghost stories, Miss Turner...
+> you're in one."
+> — Hector Barbossa
+
 **A 24-notch hoop.** Eve starts at 1, takes a pure fifth each tick, and halves the product whenever it reaches 2. Number the notches $0$ through $23$. Alice may choose any one fixed increasing scale. She places 1 at notch 0 and $3/2$ at 14. The finitely many labels placed at notches must have their native order clockwise, and the scale can interpolate between those labels. Dido keeps the first piece of 14 spaces. At a later halving Dido sees notch 4. At the next halving she sees notch 8 and hears H, two moves and one wrap. The middle arrival was silent. Give a partner just that record. Did both moves pay 14 spaces? Ask them to defend the verdict with chalk, and, if two placements of the middle label fit, to draw both and name one observation that would tell them apart.
 
 **A blank hoop.** Eve's stride $\theta=\log_2m$ is irrational. Alice fixes one nondecreasing $f:[1,2)\to[0,1]$ with $f(1)=0$. The checked moves start in every open interval and each pays the retained piece $\rho=f(m)$. Someone points to a label Eve has never visited. Could Alice have put it in the wrong place? Hand over the chalk and ask for the argument with the book closed. It must give the rate, fix the visited marks, and then reach the stranger's label.
 
-Keep the writer's side in Appendix B covered until the two verdicts are in. Then ask why the affine ruler, rejected as a ruler for equal multiplicative payments, gave the machine a useful first guess. Choose one more comparison on either hoop. Say what must survive the handoff, then make the comparison or say which observation is still missing.
+Keep the writer's side in Appendix B covered until both verdicts are in. Ask why the affine ruler gave the machine a useful first guess. Now choose a comparison on either hoop. Write down just what Dido witnessed, cover the rest of the play, and hand over the chalk. Your partner must show how the record decides the question or draw two plays that fit it and give different answers. If there are two, let your partner ask for an observation that would tell them apart. The person who answered sets the next question and hands the chalk on.
+
+One last sum for the board. Write $9.8\times10^2+3\times10^1$. What do the $8$ and the $3$ count? Tens. Three tens make $0.3$ of a hundred. We have $9.8+0.3=10.1$ hundreds, which we write $1.01\times10^3$.
+
+Go back to the two numbers we started with. In base ten a full turn of the hoop takes $1$ to $10$, and the exponents count whole turns. In units of $10^{23}$ the two figures to add are $6.02$ and $1.616\times10^{-58}$. The first $1$ of the smaller number goes in the fifty-eighth place after the decimal point of $6.02$. To three significant digits the sum still reads $6.02\times10^{23}$. On a long enough board you can show where the $1$ went. When we multiplied, we added the exponents. When we added, their difference told us which digits belonged in the same column.
+
+I hope you know that now. I hope the voyage changes who you are. **That** is the beautiful inquisitiveness of the Sciences.
 
 ## Appendix A. Statements and their formal counterparts
 
@@ -890,11 +919,15 @@ Jerome Coonen, *Quake 3 Reciprocal Square Root: The Fun Parts*, 16 April 2022. P
 
 Mike Day, *Generalising the Fast Reciprocal Square Root Algorithm*, arXiv:2307.15600v1, 28 July 2023. The Quake implementation appears on p. 2, listing 1. Page 3, equations (3)–(6), gives the pseudolog and its inverse, and equations (7)–(10) give the correction problem. Page 6, figure 3, gives the exponentiated one-binade defect. The rescaled ideal minimax objective is on p. 8, §4.4 and equation (44), and the reciprocal-square-root intercept is on p. 12, §7.2. Page 14, equation (62) and §9.2, turns the intercept into an integer constant and discusses evaluation order and rounding. [Day, pp. 2–14][day-newton]
 
-### Sources for the island and the tiling
+### Further sources
 
 Catherine Bandle, *Dido’s Problem and Its Impact on Modern Mathematics* (2017), p. 980, gives the merchant's perimeter test. Her co-area formula on p. 983 integrates over the level sets of a function. The peg tally in §3.2 counts the lifts of a point in the traversed interval. [Bandle, p. 980](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=1) · [Co-area formula, p. 983](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=4)
 
 Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002), §2.1, equation (2.5), pp. 24–25, assumes an invariant packing measure and an equivariantly assigned tiling. Section 2.3.1, p. 43, sends a complete binary tiling to its preferred boundary point. Both arguments also appear in Bowen and Radin, *Optimally Dense Packings of Hyperbolic Space*, equation (21), pp. 11–12, and Example 6, pp. 13–14. [Density formula](https://arxiv.org/pdf/math/0211417#page=12) · [Endpoint argument](https://arxiv.org/pdf/math/0211417#page=14)
+
+Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2nd ed., University of Hawaii Press, 1994, p. 285. [Publisher’s edition](https://uhpress.hawaii.edu/title/we-the-navigators-the-ancient-art-of-landfinding-in-the-pacific/)
+
+An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
 
 [lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/DenseChecks.lean#L575
 [lean-DenseChecks-dense_checks_force_rate]: ../formal/Arithmetic/DenseChecks.lean#L187

@@ -2,6 +2,10 @@
 
 The working title is *There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle*. The owner retains the title, abstract wording, structure and voice. [Working outline](paper/there-and-back-again-outline.md) · [Reader brief](PAPER-READER.md) · [Teaching notes](paper/conceptual-areas.md) · [Visualization inventory](paper/visualization-areas.md) · [People to meet](paper/there-and-back-again-people.md) · [Title and abstract instructions](OPEN-QUESTIONS.md#which-title-and-abstract-instructions-should-the-ledger-preserve)
 
+## The opening and the return
+
+Babbage opens the paper after the abstract. Paintapu opens Part III with the credit to Lewis (1994), p. 285. Barbossa opens §13.4. All three epigraphs keep the wording of the earlier draft and stand on their own. The first question asks why addition is hard in scientific notation. At the end the reader hands on the chalk, gives the next reader a question and the evidence to judge it, and returns to the original sum. The earlier draft has one bibliographic entry. [Manuscript](paper/THERE-AND-BACK-AGAIN.md)
+
 ## Cancellation over two moves
 
 **Abstract priority.** On the rooted $3/2$ walk, a strictly increasing reading agrees with the logarithm at $9/8$ and $81/64$ and reads low at the intervening $27/16$. Along $9/8\to27/16\to81/64$ the first advance falls short of the original piece $\rho=\log_2(3/2)$ by exactly as much as the second exceeds it. Lean checks both strict inequalities and the correct total $2\rho$. [Worked cancellation](CONSECUTIVE-COPY-TESTS.md) · [three_arrivals](formal/Arithmetic/ConsecutiveCopies.lean#L167) · [halving_endpoint_counterexample](formal/Arithmetic/ConsecutiveCopies.lean#L175)

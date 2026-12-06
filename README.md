@@ -2,7 +2,7 @@
 
 ## The paper
 
-*There and Back Again* starts with two wrong advances whose errors cancel. It proves when checks of individual moves force the logarithmic scale and follows what Dido must keep to judge a later comparison. The direct-submission ZIP contains the rendered paper, its linked Lean declarations, the pinned sources and the checks in Appendix A. Extract it and open `index.html`. To rebuild the ZIP from this checkout with Python 3.9 or later, Git and Pandoc, run `python3 paper/build_referee.py`. [Manuscript](paper/THERE-AND-BACK-AGAIN.md) · [Referee ZIP](paper/there-and-back-again-referee.zip)
+*There and Back Again* asks why addition is hard in scientific notation. On a circle, two wrong advances can have the right sum. The paper proves when checks of individual moves force the logarithmic scale and follows what Dido must keep to judge a later comparison. The direct-submission ZIP contains the rendered paper, its linked Lean declarations, the pinned sources and the checks in Appendix A. Extract it and open `index.html`. To rebuild the ZIP from this checkout with Python 3.9 or later, Git and Pandoc, run `python3 paper/build_referee.py`. [Manuscript](paper/THERE-AND-BACK-AGAIN.md) · [Referee ZIP](paper/there-and-back-again-referee.zip)
 
 ## Aim
 
