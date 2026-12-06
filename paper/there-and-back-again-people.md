@@ -32,7 +32,7 @@ Retain him from the old manuscript’s coda, but give him an affirmative job. In
 
 ## David Champernowne, Arthur Copeland, and Paul Erdős
 
-BIDDER gives their work a small, concrete entrance: concatenate an explicitly generated sequence and ask what kind of real number results. Champernowne supplies the familiar construction; the [pinned Copeland–Erdős source memo][copeland] supplies the density-to-normality route used for the atom stream. The reader should remember that a completely specified, accessible sequence can have normal digits. BIDDER’s namesake, **George Parker Bidder**, belongs briefly beside the human practice of calculating logarithms, not as the originator of this monoid construction.
+Champernowne concatenated all the positive integers. In §7 the reader concatenates $2,6,10,14,\ldots$ and applies the density theorem of Copeland and Erdős to show that this decimal, too, is normal. [Copeland and Erdős, p. 857][copeland]
 
 ## Marston Morse and Gustav Hedlund
 
@@ -80,7 +80,7 @@ Source trail: the current Lean development and its accompanying accounts at [`c2
 [panti]: https://arxiv.org/abs/0705.0584
 [ks]: https://arxiv.org/abs/0706.0453
 [gosper]: https://www.inwap.com/pdp10/hbaker/hakmem/cf.html#item101b
-[copeland]: https://github.com/Protonk/BIDDER/blob/cb4cf7de0bc6dc77df219a09ed7dd1b357187aac/sources/COPELAND-ERDOS.md
+[copeland]: https://users.renyi.hu/~p_erdos/1946-01.pdf#page=1
 [morse]: https://github.com/Protonk/landfall/blob/c2b4338c77580d0faff9c906e08739b3bf9fdbe4/CLASSICAL-NAMES.md#the-carry-stream-is-a-sturmian-word
 [nerode]: https://github.com/Protonk/landfall/blob/c2b4338c77580d0faff9c906e08739b3bf9fdbe4/CLASSICAL-NAMES.md#two-histories-one-record-one-request
 [barrington]: https://people.cs.umass.edu/~barring/publications/bwbp.pdf

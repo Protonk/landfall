@@ -146,15 +146,15 @@ Return to Alice’s keyboard. Read the convergents $3/5$, $7/12$, and $31/53$ as
 
 *Formal anchors:* [`CarryCells`][carry-cells], [`CarryRateDigits`][carry-digits], and [`FreshWindows`][fresh-windows].
 
-### 7. BIDDER: one near return, two waiting times
+### 7. One near return, two waiting times
 
 **7.1. Suppose the odd numbers were gone.** Let the reader find the first atoms among the positive even numbers. Exhibit $36=2\cdot18=6\cdot6$, then index the atoms directly as $4j+2$. Losing unique factorization has not cost random access to this sequence.
 
-**7.2. Make a rate from the sequence.** Concatenate the decimal atoms to form $\theta=0.261014182226\ldots$. Distinguish that decimal stream from the carry stream with cumulative counts $\lfloor n\theta\rfloor$. Use a hundred-digit decimal enclosure to certify the continued-fraction digits needed for the example. Supply the stream’s irrationality from the [pinned concatenation argument][bidder-normality], separately from this finite certificate.
+**7.2. Make a rate from the sequence.** Concatenate the decimal atoms to form $\theta=0.261014182226\ldots$. Distinguish that decimal stream from the carry stream with cumulative counts $\lfloor n\theta\rfloor$. Use a hundred-digit decimal enclosure to certify the continued-fraction digits needed for the example. Apply the counting condition of Copeland and Erdős to $4j+2$ to prove normality and hence irrationality. [Copeland and Erdős, p. 857][copeland-erdos]
 
 **7.3. Give each observer a stopping condition.** Enter $12791/49005$. The observer waiting for the first wrong predicted carry stops at 49,005. The observer waiting for the residual to leave the closed interval $[0,1]$ waits until $q_9+q_{10}\approx2.20\times10^{43}$. Explain the 39-digit next partial quotient through the long unresolved run the reader now understands. End with the information learned at the near return, not with the size of the number.
 
-*Anchors:* the [pinned BIDDER construction][bidder], its [spike record][bidder-spike], the [exact comparison inputs][bidder-comparison], and [`CarryRateDigits`’ convergent-exposure theorem][carry-digits]. The paper retains the finite certificate needed to reproduce this particular comparison.
+Use Euclidean division on the two rational endpoints of the decimal enclosure to recover the tenth partial quotient. The determinant and integer comparisons give the two stopping times. [Appendix B](THERE-AND-BACK-AGAIN.md#the-two-waiting-times-7) · [Lean exposure theorem][carry-digits]
 
 ### 8. What can cross a handoff?
 
@@ -232,7 +232,7 @@ $$
 
 The first bookmark wins using the logarithmic lower bound already saved. For the verifier, joining at rooted arrival 11 or 42 gives the same three tags, the same handoff and the same exact log span. The first bookmark wins from arrival 11 and the second from arrival 42. Dido hears only the tags since joining. [The two rooted histories][opposite-histories]
 
-**12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. The two distinct positions have a rational difference. Their larger-to-smaller ratio is rational and strictly between 1 and 2, so its binary logarithm is irrational. The advances cannot tie. Prove eventual decision. Then give the paper argument that even with the second bookmark fixed at the G–H–H closing, no uniform number of further reports suffices. Revisit BIDDER’s two observers and specify what Dido is waiting to separate here.
+**12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. The two distinct positions have a rational difference. Their larger-to-smaller ratio is rational and strictly between 1 and 2, so its binary logarithm is irrational. The advances cannot tie. Prove eventual decision. Then give the paper argument that even with the second bookmark fixed at the G–H–H closing, no uniform number of further reports suffices. Revisit the two observers in §7 and specify what Dido is waiting to separate here.
 
 *Formal anchors:* [`DayComparison`][day-comparison], [`BookmarkReceiver`][bookmark-receiver], [`HalvingBookmarks`][halving-bookmarks], and [`BookmarkTrace`][bookmark-trace]. The [current worked comparison][day-account] supplies the no-uniform-deadline argument to be incorporated into the paper.
 
@@ -262,7 +262,7 @@ Provide a compact concordance from each paper theorem, counterexample, and execu
 
 ### B. Finite certificates and worked records
 
-Collect the exact inputs and short certificates for the $3/2$ traces, rectangle continuations, BIDDER convergent and separating thresholds, communication collision, and G–H–H–H bookmark handoff. For each printed record, give a hand-checkable certificate or an exact executable specification, and identify the maintained Lean examples where present. Give direct source passages for Bandle, Telgársky, Bowen, Coonen, and Day. No mathematical step required by the paper is delegated to a development memo that will be archived.
+Collect the exact inputs and short certificates for the $3/2$ traces, rectangle continuations, two waiting times in §7, communication collision, and G–H–H–H bookmark handoff. For each printed record, give a hand-checkable certificate or an exact executable specification, and identify the maintained Lean examples where present. Give direct source passages for Bandle, Telgársky, Bowen, Coonen, and Day. No mathematical step required by the paper is delegated to a development memo that will be archived.
 
 [baseline]: https://github.com/Protonk/landfall/tree/36b13e753373fa3e449b5026ec38e2ab0fd75eac
 [circle-memo]: https://github.com/Protonk/wedoincircles/blob/6a215d98692fc066fc6683216d93f06f3f2a497a/BNHA/SirNighteye/DONT-BELIEVE-ME-JUST-WATCH.md
@@ -276,10 +276,7 @@ Collect the exact inputs and short certificates for the $3/2$ traces, rectangle 
 [carry-cells]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryCells.lean
 [carry-digits]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryRateDigits.lean
 [fresh-windows]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/FreshWindows.lean
-[bidder]: https://github.com/Protonk/BIDDER/blob/cb4cf7de0bc6dc77df219a09ed7dd1b357187aac/README.md#what-this-is
-[bidder-normality]: https://github.com/Protonk/BIDDER/blob/cb4cf7de0bc6dc77df219a09ed7dd1b357187aac/sources/COPELAND-ERDOS.md#L78-L98
-[bidder-spike]: https://github.com/Protonk/BIDDER/blob/cb4cf7de0bc6dc77df219a09ed7dd1b357187aac/experiments/acm/cf/cf_spikes.csv
-[bidder-comparison]: https://github.com/Protonk/landfall/blob/02259ee25f3fe46644204f2968956c276a2243a9/OPEN-QUESTIONS.md#two-verdicts-on-a-bidder-convergent
+[copeland-erdos]: https://users.renyi.hu/~p_erdos/1946-01.pdf#page=1
 [carry-midpoint]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CarryCellMidpoint.lean
 [circuit-interface]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/CircuitInterface.lean
 [prefix-parity]: https://github.com/Protonk/landfall/blob/36b13e753373fa3e449b5026ec38e2ab0fd75eac/formal/Arithmetic/PrefixParity.lean

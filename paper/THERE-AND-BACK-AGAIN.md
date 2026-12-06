@@ -218,19 +218,17 @@ Now enter $7/12$. The lower endpoint at tick twelve still survives through 52, w
 
 **Reader exercise. Return to Alice’s keyboard.** The convergents $3/5$, $7/12$ and $31/53$ take respectively 3 of 5, 7 of 12 and 31 of 53 equal pitch steps per octave to approximate a pure fifth. On the twelve-tone keyboard Alice's lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r=531441/524288$ from §2.2. Integer powers give $1<r^{51}<2<r^{52}<4$. Alice therefore pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. What did each observer count?
 
-### 7. BIDDER: one near return, two waiting times
+### 7. One near return, two waiting times
 
 #### 7.1. Suppose the odd numbers were gone
 
 Multiply in the set $\{1\}\cup2\mathbb Z_{>0}$. Which positive even numbers cannot be split into two even factors? A multiple of four splits into $2$ and another even number. An even number with an odd half cannot split, since any product of two even numbers is divisible by four. So the atoms are $2,6,10,14,\ldots$, and $36=2\cdot18=6\cdot6$ gives two factorizations into atoms. Even with this ambiguity, finding the atom at index $j$ starting from zero takes just $4j+2$.
 
-The example takes its name from George Parker Bidder. In his lecture on mental calculation, Bidder described the operations behind an answer that a listener heard all at once. Here the sequence of atoms lets us make every input to the calculation explicit. [Bidder, *On Mental Calculation*, opening address](https://www.devonperspectives.co.uk/georgebidder/OnMentalCalculation.pdf#page=1)
-
 #### 7.2. Make a rate from the sequence
 
-In decimal, concatenate the atom names to form $\theta=0.261014182226\ldots$. Give Eve a carry tape with counts $C_n=\lfloor n\theta\rfloor$. Its successive differences are the bits seen by the observers. The decimal atoms construct the slope, and the tape reports multiplications by $2^\theta$ with the usual halvings.
+Write the atoms in order after a decimal point to make the rate $\theta=0.261014182226\ldots$. Start Eve at 1 with multiplier $2^\theta$. By Proposition 2.1 she has made $C_n=\lfloor n\theta\rfloor$ halvings after $n$ moves. The two observers hear one bit per move, the difference between successive counts.
 
-David Champernowne concatenated all positive integers to construct a normal decimal. Arthur Copeland and Paul Erdős proved that concatenating the members of an increasing sequence of positive integers in base ten gives a normal number if, for every $0<\gamma<1$, the number of terms at most $X$ exceeds $X^\gamma$ for all sufficiently large $X$. Here the counting function for $X\ge2$ is $\lfloor(X+2)/4\rfloor$. Its ratio to $X$ tends to $1/4$, while $X^{\gamma-1}$ tends to zero, proving the required inequality. A rational decimal is eventually periodic. If its period is $p$, at most $p$ words of length $k$ recur arbitrarily far along it. Normality gives all $10^k$ such words, even for $10^k>p$, so the concatenation is irrational. The separate finite certificate in Appendix B encloses $\theta$ using 100 decimal places and extracts its first ten continued-fraction digits. [Copeland and Erdős, theorem on p. 857][d-copeland]
+David Champernowne concatenated all positive integers to construct a normal decimal. Arthur Copeland and Paul Erdős proved that concatenating the members of an increasing sequence of positive integers in base ten gives a normal number if, for every $0<\gamma<1$, the number of terms at most $X$ exceeds $X^\gamma$ for all sufficiently large $X$. Here the counting function for $X\ge2$ is $\lfloor(X+2)/4\rfloor$. Its ratio to $X$ tends to $1/4$, while $X^{\gamma-1}$ tends to zero, proving the required inequality. A rational decimal is eventually periodic. If its period is $p$, at most $p$ words of length $k$ recur arbitrarily far along it. Normality gives all $10^k$ such words, even for $10^k>p$, so the concatenation is irrational. [Copeland and Erdős, theorem on p. 857][d-copeland]
 
 #### 7.3. Give each observer a stopping condition
 
@@ -239,9 +237,9 @@ $$
 q_9+q_{10}=21974984081914379426520868298129245937548421
 \approx 2.20\times10^{43}.
 $$
-At that tick a mediant first separates the candidate from the true rate strictly. Lean gives this deadline for the closed test on any convergent of an irrational slope in $(0,1)$. Appendix B verifies the convergents, separation inequalities and earliest ticks for this tape. [Landfall.CarryRateDigits.convergent_exposure][d-convergent]
+At that tick a mediant first separates the candidate from the true rate strictly. Lean gives this deadline for the closed test on any convergent of an irrational slope in $(0,1)$. The first 100 decimal places give integer checks of both waiting times for this tape. [Landfall.CarryRateDigits.convergent_exposure][d-convergent] · [Calculation in Appendix B](#the-two-waiting-times-7)
 
-At the stage with $p_8/q_8$ and $p_9/q_9$, the tenth partial quotient has 39 decimal digits. Appendix B gives the exact value. It counts consecutive refinement letters that keep $p_9/q_9$ as an endpoint. Each letter replaces the other endpoint by the mediant, adding $q_9$ to its denominator. This run can carry on so long because the true rate is so close to $p_9/q_9$. In fact, writing $v=[a_{10};a_{11},\ldots]$ gives $\theta=(p_8+vp_9)/(q_8+vq_9)$ and a distance $1/[q_9(q_8+vq_9)]$ from that endpoint by the determinant identity. At tick 49,005 the lifted phase $q_9\theta$ falls short of 12,791 by about $4.55\times10^{-44}$ of a turn. The single physical bit already distinguishes the tapes at that near return. The closed turn still has room for both endpoints. The tenth digit is also recorded in BIDDER’s continued-fraction spike table at revision `cb4cf7d`.
+At the stage with $p_8/q_8$ and $p_9/q_9$, the tenth partial quotient has 39 decimal digits. It counts consecutive refinement letters that keep $p_9/q_9$ as an endpoint. Each letter replaces the other endpoint by the mediant, adding $q_9$ to its denominator. This run can carry on so long because the true rate is so close to $p_9/q_9$. In fact, writing $v=[a_{10};a_{11},\ldots]$ gives $\theta=(p_8+vp_9)/(q_8+vq_9)$ and a distance $1/[q_9(q_8+vq_9)]$ from that endpoint by the determinant identity. At tick 49,005 the lifted phase $q_9\theta$ falls short of 12,791 by about $4.55\times10^{-44}$ of a turn. The single physical bit already distinguishes the tapes at that near return. The closed turn still has room for both endpoints.
 
 ### 8. What can cross a handoff?
 
@@ -510,7 +508,7 @@ Its unique zero is $x_*=(256/13)\log_2(256/243)$. The worked rooted openings on 
 
 After a prefix $w$, the current coordinate is $a_w x$ for a rational product $a_w$ of the return factors. The next tag is decided at the rational cut $4/(3a_w)$. For a fixed $N$ there are finitely many words of length less than $3+N$ and hence finitely many such cuts. Choose an open interval about $x_*$ within $(4/3,3/2)$ avoiding all of them. For any two openings in this interval, induction through the first $3+N$ comparisons gives the same tags. By density, choose actual rooted halving openings on both sides of $x_*$ in the interval. They give identical bookmark choices, tag records, and even $\lambda$, while the sign of $D(x)-D(243x/256)$ differs. A verdict from that record would name the same bookmark on the two runs. The two witness openings can depend on $N$. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
 
-At BIDDER's near return one observer waited for a carry mismatch and the other for a count residual to leave a closed turn. Here Dido waits for two spans of a fixed pair to separate. The ratio is already known at selection. It is the unknown original opening, and hence the native span of that pair, that new tags can locate.
+At the near return in §7, one observer waited for a carry mismatch and the other for a count residual to leave a closed turn. Here Dido waits for two spans of a fixed pair to separate. The ratio is already known at selection. It is the unknown original opening, and hence the native span of that pair, that new tags can locate.
 
 ### 13. The first guess, seen again
 
@@ -635,7 +633,7 @@ With a producing tape and irrational $\theta\in[0,1)$, `qmf_prefix` identifies t
 
 At arrival 53 the turn count is 31 and $7/12$ fails the closed test. The earliest failures for $7/12$ and $3/5$ are calculated in Appendix B. For irrational stride and $W>0$, `FitsFresh` gives each start and each length $1\le d\le W$ its own opening mark in $[0,1]$. [Landfall.CarryClock.seven_twelfths_fails][d-seven-twelfths] · [Landfall.FreshWindows.fitsFresh_iff_cell][d-fresh]
 
-**7.3. BIDDER’s two deadlines**  ·  `Arithmetic/CarryRateDigits.lean`
+**7.3. The two deadlines**  ·  `Arithmetic/CarryRateDigits.lean`
 
 For irrational $\theta\in(0,1)$, `convergent_exposure` gives the least positive tick at which the older endpoint of stage $i$ fails the closed residual test. Stage $i$ has convergents $i,i+1$. Take $i=9$ here. Normality follows from the cited density theorem. The 100-digit interval and both earliest failures are certified in Appendix B. [Landfall.CarryRateDigits.convergent_exposure][d-convergent]
 
@@ -762,7 +760,7 @@ The update in §6.2 reproduces the table using just the bits. At tick 5 the uppe
 
 For the midpoint handoff, the sender at tick 12 reports $71/120$, and the receiver decodes $70/120=7/12$ and $72/120=3/5$. The next five carries are $01010$, obtained from counts $7,8,8,9,9$ at ticks 13–17 and count 7 at tick 12. The receiver waits for $12+5=17$ and takes the left child on that zero. The resulting interval is $[7/12,10/17)$. [Landfall.CellMidpoint.handoff][d-worked-handoff]
 
-### BIDDER certificate (§7)
+### The two waiting times (§7)
 
 Let $T=10^{100}$. Read these ten groups from left to right, across the first line and then the second, as one 100-digit integer $D$.
 
@@ -772,7 +770,7 @@ Let $T=10^{100}$. Read these ten groups from left to right, across the first lin
 ~~~
 These digits come from concatenating $4j+2$ in increasing order starting at $j=0$, cutting after the first digit of 170. Thus $D/T<\theta<(D+1)/T$. The lower and upper endpoints differ only in the last place, where the upper ends in 2.
 
-The continued fraction through the tenth digit is
+To recover the partial quotients, divide $T$ by $D$, then divide each divisor by its remainder until ten quotients have been recorded. Repeat with $D+1$ as the first divisor. Both endpoints give the same continued-fraction prefix.
 $$
 [0;\ 3,1,4,1,12,4,13,2,1,\ 448423305416067328364878447059060217069,\ \ldots].
 $$
