@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 300" width="910" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">Two moves with the same total advance</title>
+  <desc id="desc">The two rulers agree at 9/8 and 81/64. At 27/16 the bent ruler reads low by d. Its first move is shorter by d and its second longer by d.</desc>
+  <rect x="0" y="0" width="910" height="300" fill="white" />
+  <text x="180.000" y="32" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="22" fill="#202e34">9/8</text>
+  <line x1="180.000" y1="42" x2="180.000" y2="83" stroke="#acb9b9" stroke-width="1.500" />
+  <text x="505.000" y="32" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="22" fill="#202e34">27/16</text>
+  <line x1="505.000" y1="42" x2="505.000" y2="83" stroke="#acb9b9" stroke-width="1.500" />
+  <text x="830.000" y="32" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="22" fill="#202e34">81/64</text>
+  <line x1="830.000" y1="42" x2="830.000" y2="83" stroke="#acb9b9" stroke-width="1.500" />
+  <line x1="180.000" y1="99" x2="180.000" y2="241" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <line x1="830.000" y1="99" x2="830.000" y2="241" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <line x1="641.182" y1="42" x2="641.182" y2="54" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <line x1="641.182" y1="87" x2="641.182" y2="167" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <line x1="641.182" y1="200" x2="641.182" y2="215" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <text x="641.182" y="32" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#202e34">seam</text>
+  <text x="17" y="97" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#202e34">Logarithmic ruler</text>
+  <line x1="180.000" y1="91" x2="830.000" y2="91" stroke="#14655f" stroke-width="4" />
+  <circle cx="180.000" cy="91" r="5" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="505.000" cy="91" r="5" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="830.000" cy="91" r="5" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <text x="342.500" y="79" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="23" fill="#202e34">ρ</text>
+  <text x="667.500" y="79" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="23" fill="#202e34">ρ</text>
+  <text x="17" y="210" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#202e34">Bent ruler</text>
+  <line x1="180.000" y1="204" x2="830.000" y2="204" stroke="#994422" stroke-width="4" />
+  <circle cx="180.000" cy="204" r="5" stroke="#994422" stroke-width="2" fill="#994422" />
+  <circle cx="447.310" cy="204" r="5" stroke="#994422" stroke-width="2" fill="#994422" />
+  <circle cx="830.000" cy="204" r="5" stroke="#994422" stroke-width="2" fill="#994422" />
+  <text x="313.655" y="192" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="23" fill="#202e34">ρ − d</text>
+  <text x="638.655" y="192" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="23" fill="#202e34">ρ + d</text>
+  <line x1="505.000" y1="98" x2="505.000" y2="152.500" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 4" />
+  <line x1="447.310" y1="142.500" x2="447.310" y2="197" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 4" />
+  <line x1="447.310" y1="147.500" x2="505.000" y2="147.500" stroke="#202e34" stroke-width="1.500" />
+  <line x1="447.310" y1="147.500" x2="453.310" y2="143.500" stroke="#202e34" stroke-width="1.500" />
+  <line x1="447.310" y1="147.500" x2="453.310" y2="151.500" stroke="#202e34" stroke-width="1.500" />
+  <text x="476.155" y="138.500" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">d</text>
+  <line x1="180.000" y1="250" x2="830.000" y2="250" stroke="#202e34" stroke-width="1.500" />
+  <line x1="180.000" y1="243" x2="180.000" y2="251" stroke="#202e34" stroke-width="1.500" />
+  <line x1="830.000" y1="243" x2="830.000" y2="251" stroke="#202e34" stroke-width="1.500" />
+  <text x="505.000" y="280" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#202e34">Total lifted advance   2ρ</text>
+</svg>

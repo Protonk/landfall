@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 300" width="910" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">The fourth report separates the two spans</title>
+  <desc id="desc">The native interval after G–H–H overlaps the saved log interval. After one more H the native upper edge is 52/729, below the saved lower edge 19/256.</desc>
+  <rect x="0" y="0" width="910" height="300" fill="white" />
+  <text x="17" y="35" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#202e34">Enclosures for the same two bookmarks</text>
+  <rect x="611.375" y="58" width="215.625" height="203" fill="#e8f2ef" />
+  <line x1="611.375" y1="97" x2="611.375" y2="261" stroke="#14655f" stroke-width="1.250" stroke-dasharray="4 4" />
+  <text x="17" y="97" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#202e34">Saved log span</text>
+  <line x1="611.375" y1="91" x2="827.000" y2="91" stroke="#14655f" stroke-width="4" />
+  <circle cx="611.375" cy="91" r="5" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="827.000" cy="91" r="5" stroke="#14655f" stroke-width="2" fill="white" />
+  <text x="611.375" y="78" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">19/256</text>
+  <text x="827.000" y="78" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">5/64</text>
+  <text x="17" y="168" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#202e34">Native after G–H–H</text>
+  <line x1="252.000" y1="162" x2="719.188" y2="162" stroke="#202e34" stroke-width="4" />
+  <circle cx="252.000" cy="162" r="5" stroke="#202e34" stroke-width="2" fill="#202e34" />
+  <circle cx="719.188" cy="162" r="5" stroke="#202e34" stroke-width="2" fill="white" />
+  <text x="252.000" y="149" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">13/192</text>
+  <text x="719.188" y="149" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">39/512</text>
+  <text x="17" y="239" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#202e34">Native after G–H–H–H</text>
+  <line x1="252.000" y1="233" x2="451.949" y2="233" stroke="#994422" stroke-width="4" />
+  <circle cx="252.000" cy="233" r="5" stroke="#994422" stroke-width="2" fill="#994422" />
+  <circle cx="451.949" cy="233" r="5" stroke="#994422" stroke-width="2" fill="white" />
+  <text x="252.000" y="220" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">13/192</text>
+  <text x="451.949" y="220" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">52/729</text>
+  <line x1="451.949" y1="242" x2="451.949" y2="261" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 4" />
+  <line x1="451.949" y1="261" x2="611.375" y2="261" stroke="#acb9b9" stroke-width="1.500" />
+  <text x="531.662" y="285" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="21" fill="#202e34">52/729 &lt; 19/256</text>
+</svg>

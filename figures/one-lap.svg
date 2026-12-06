@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 345" width="910" height="345" role="img" aria-labelledby="title desc">
+  <title id="title">A ruler made from one rounded lap</title>
+  <desc id="desc">The fraction of visits strictly below x rises just after each visited label. At the fourth rounded arrival, 80/64, it is 2/7. At the exact arrival, 81/64, it is 3/7 on the same ruler.</desc>
+  <rect x="0" y="0" width="910" height="345" fill="white" />
+  <text x="17" y="36" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#202e34">Fraction of one lap strictly below x</text>
+  <line x1="538" y1="20" x2="538" y2="320" stroke="#acb9b9" stroke-width="1.500" />
+  <text x="48" y="281" text-anchor="end" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">0</text>
+  <line x1="66.000" y1="275" x2="496.000" y2="275" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="48" y="227" text-anchor="end" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">2/7</text>
+  <line x1="66.000" y1="221" x2="496.000" y2="221" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="48" y="173" text-anchor="end" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">4/7</text>
+  <line x1="66.000" y1="167" x2="496.000" y2="167" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="48" y="92" text-anchor="end" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">1</text>
+  <line x1="66.000" y1="86" x2="496.000" y2="86" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 5" />
+  <text x="66.000" y="305" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">1</text>
+  <text x="173.500" y="305" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">5/4</text>
+  <text x="281.000" y="305" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">3/2</text>
+  <text x="496.000" y="305" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">2</text>
+  <text x="281.000" y="333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#202e34">Native mantissa x</text>
+  <line x1="66.000" y1="275" x2="66.000" y2="248" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="66.000" y1="248" x2="119.750" y2="248" stroke="#14655f" stroke-width="3" />
+  <circle cx="66.000" cy="275" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="66.000" cy="248" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <line x1="119.750" y1="248" x2="119.750" y2="221" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="119.750" y1="221" x2="173.500" y2="221" stroke="#14655f" stroke-width="3" />
+  <circle cx="119.750" cy="248" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="119.750" cy="221" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <line x1="173.500" y1="221" x2="173.500" y2="194" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="173.500" y1="194" x2="227.250" y2="194" stroke="#14655f" stroke-width="3" />
+  <circle cx="173.500" cy="221" r="3.800" stroke="#994422" stroke-width="2" fill="#994422" />
+  <circle cx="173.500" cy="194" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <line x1="227.250" y1="194" x2="227.250" y2="167" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="227.250" y1="167" x2="281.000" y2="167" stroke="#14655f" stroke-width="3" />
+  <circle cx="227.250" cy="194" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="227.250" cy="167" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <line x1="281.000" y1="167" x2="281.000" y2="140" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="281.000" y1="140" x2="361.625" y2="140" stroke="#14655f" stroke-width="3" />
+  <circle cx="281.000" cy="167" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="281.000" cy="140" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <line x1="361.625" y1="140" x2="361.625" y2="113" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="361.625" y1="113" x2="442.250" y2="113" stroke="#14655f" stroke-width="3" />
+  <circle cx="361.625" cy="140" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="361.625" cy="113" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <line x1="442.250" y1="113" x2="442.250" y2="86" stroke="#acb9b9" stroke-width="1" stroke-dasharray="2 4" />
+  <line x1="442.250" y1="86" x2="496.000" y2="86" stroke="#14655f" stroke-width="3" />
+  <circle cx="442.250" cy="113" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="442.250" cy="86" r="3.800" stroke="#14655f" stroke-width="2" fill="white" />
+  <circle cx="496.000" cy="86" r="3.800" stroke="#14655f" stroke-width="2" fill="#14655f" />
+  <circle cx="180.219" cy="194" r="2.600" stroke="#994422" stroke-width="2" fill="#994422" />
+  <text x="562" y="36" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#202e34">Fourth arrival, enlarged</text>
+  <text x="610" y="225" text-anchor="end" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">2/7</text>
+  <text x="610" y="129" text-anchor="end" font-family="Georgia, DejaVu Serif, serif" font-size="19" fill="#202e34">3/7</text>
+  <line x1="625" y1="219" x2="678.000" y2="219" stroke="#14655f" stroke-width="3" />
+  <line x1="678.000" y1="219" x2="678.000" y2="123" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <line x1="678.000" y1="123" x2="884" y2="123" stroke="#14655f" stroke-width="3" />
+  <line x1="803.000" y1="129" x2="803.000" y2="251" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <line x1="678.000" y1="225" x2="678.000" y2="251" stroke="#acb9b9" stroke-width="1.500" stroke-dasharray="3 5" />
+  <circle cx="678.000" cy="123" r="5" stroke="#14655f" stroke-width="2" fill="white" />
+  <circle cx="678.000" cy="219" r="5" stroke="#994422" stroke-width="2" fill="#994422" />
+  <circle cx="803.000" cy="123" r="5" stroke="#994422" stroke-width="2" fill="#994422" />
+  <text x="678.000" y="275" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="21" fill="#202e34">80/64</text>
+  <text x="678.000" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#202e34">rounded</text>
+  <text x="803.000" y="275" text-anchor="middle" font-family="Georgia, DejaVu Serif, serif" font-size="21" fill="#202e34">81/64</text>
+  <text x="803.000" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#202e34">exact</text>
+</svg>
