@@ -289,9 +289,11 @@ The carry receiver in §6 can enlarge its four integers, and it learns the side 
 
 ### 9. Putting the observations together
 
+Dido checked the move from $1$ to $3/2$, let the next move go, and checked the move from $9/8$ to $27/16$. Both paid her piece. What do those two checks tell her together that either one alone could not?
+
 #### 9.1. Hear Bowen’s question
 
-Color the root of a full binary tree black, its two children white, their four children black, and continue alternating. What fraction of the vertices are black? If you count through depth $2k$, the black count is $1+4+\cdots+4^k=(4^{k+1}-1)/3$ out of $2^{2k+1}-1$. Stop one generation later and the numerator is unchanged while the denominator becomes $2^{2k+2}-1$. The answers tend to $2/3$ and $1/3$ respectively. Every vertex gave a perfectly definite report. Who chose where the count should stop?
+On the walk we counted every tick from the root. The fraction with a halving, $C_n/n$, settled to a limit. Now color the root of a full binary tree black, its two children white, their four children black, and continue alternating. What fraction of the vertices are black? If you count through depth $2k$, the black count is $1+4+\cdots+4^k=(4^{k+1}-1)/3$ out of $2^{2k+1}-1$. Stop one generation later and the numerator is unchanged while the denominator becomes $2^{2k+2}-1$. The answers tend to $2/3$ and $1/3$ respectively. Every vertex gave a perfectly definite report. Who chose where the count should stop?
 
 Lewis Bowen asks how to average a local measurement in hyperbolic space. Suppose $P$ is a packing and a rule assigns a tiling to it in such a way that moving the packing moves the tiling with it. For a fixed point $p$ let $\tau_p(P)$ be its tile, defined almost everywhere for the integration. In each tile measure the fraction of its volume occupied by the packing. Given a probability measure $\mu$ on packings invariant under the orientation-preserving isometries, Bowen obtains
 $$
@@ -304,15 +306,17 @@ What if every tiling points somewhere? The protrusions in Penrose's decorated bi
 
 #### 9.2. What can Dido put together?
 
-We chose the cutoff when we counted the tree, and about half the weight fell on the last generation. Dido needs neither an average nor a probability distribution over Alice’s errors. The root fixes zero on her lifted ruler, and Alice’s scale puts the departures in order. Lay two successful moves side by side. Each arrival lies one copy of the saved piece ahead of its own departure, so the gap between the departures is also the gap between the arrivals. This comparison holds however many turns apart Dido witnessed the moves.
+We chose the cutoff when we counted the tree, and about half the weight fell on the last generation. Dido needs neither an average nor a probability distribution over Alice’s errors. The root fixes zero on her lifted ruler, Alice’s scale puts all four marks in order, and Dido has the piece she laid against both moves.
 
 #### 9.3. Transport a comparison
 
-Try two checked moves with no wrap, $1\to3/2$ and $9/8\to27/16$. If both pay $\rho$, subtract their payments and rearrange to obtain
+Neither of Dido’s two moves wrapped. Write down their payments, $f(3/2)-f(1)=\rho$ and $f(27/16)-f(9/8)=\rho$. Subtract the first equation from the second. Where else on the ruler do you find the gap from $1$ to $9/8$?
+
 $$
 f(9/8)-f(1)=f(27/16)-f(3/2).
 $$
-Dido never called a move from 1 to $9/8$, yet she has transported that gap to a new pair of marks. Across the seam the same subtraction works after adding the whole turns. If two labels can only be placed in order, the subtraction gives a bound in the corresponding direction. To make a chain across an entire octave, Dido will need checked starts close enough to put one on whichever side the argument calls for.
+
+The gap between the departures reappears between the arrivals. Dido never called either gap as a move. The same subtraction works for calls made many turns apart. If a move crosses the seam, credit its whole turn first. If two labels can only be placed in order, the subtraction gives a bound in the corresponding direction. To make a chain across an entire octave, Dido will need checked starts close enough to put one on whichever side the argument calls for.
 
 ### 10. Why only the logarithm remains
 

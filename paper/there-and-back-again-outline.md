@@ -174,6 +174,8 @@ Use Euclidean division on the two rational endpoints of the decimal enclosure to
 
 ### 9. Putting the observations together
 
+Open with Dido checking the first and third moves of the $3/2$ walk. What can these two checks establish together? Give the reader the two payments to subtract in §9.3.
+
 **9.1. Hear Bowen’s question.** Color alternate generations of a binary tree and count the black proportion through each generation. The two subsequences tend to $2/3$ and $1/3$ although every local report is unambiguous. Use this elementary example to introduce Bowen’s actual averaging construction and its invariance requirement, then the binary-tiling obstruction in the passage the old manuscript used. Keep the tree calculation and Bowen’s theorem distinct.
 
 **9.2. Ask what kind of combination Dido needs.** Recover the old demon’s productive question: how can individually meaningful reports be used together? Neither a canonical average nor a distribution over Alice’s errors is required for the present recognition argument. The retained root, the order of the marks, and the common piece provide another means of combination.
