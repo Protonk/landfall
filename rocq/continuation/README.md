@@ -27,7 +27,7 @@ witnessed pair. Its frozen factor is 243/256. Selecting immediately at join
 would give `b = 1` and log lower edge zero. Lean’s first separation test
 then accepts equality and selects the second handle. Rocq waits. This
 zero-report selection falls outside the comparison of two distinct witnessed
-halvings. [Lean verdict](../../formal/Arithmetic/BookmarkReceiver.lean#L54) · [Rocq verdict](../Receiver.v)
+halvings. [Lean verdict](../../formal/Arithmetic/Bookmarks/Receiver.lean#L55) · [Rocq verdict](../Receiver.v)
 
 ## What a later question can distinguish
 
@@ -35,7 +35,7 @@ The heads `[2]` and `[1,1]` act by `1/2 − t/4` and `1/2 + t/4`.
 Stopping gives both the scaled integer 4. Appending digit 2 sets the tail to
 `1/2` and gives 3 and 5. Asking for bit 2, with bit 0 least significant,
 returns false and true. Both spellings of the original head are legal.
-[Paper, §8.3](../../paper/THERE-AND-BACK-AGAIN.md#83-find-the-exact-cost-of-the-handoff) · [Arithmetic checks](HeadAction.v)
+[Paper, §8.3](../../paper/THERE-AND-BACK-AGAIN.md#83-find-the-exact-cost-of-the-handoff) · [Arithmetic checks](Examples.v)
 
 **Protocol.** The public sum is `S ≥ 1`. Alice receives any list of positive
 digits summing to `S` and commits exactly `b` bits. Dido then sends the
@@ -47,10 +47,10 @@ sum, independently of its occurrence on Eve’s walk. [Interface and correctness
 
 | Kernel-checked claim | Rocq | Lean |
 | --- | --- | --- |
-| Each digit applies `(2−t)/2^a`. The scaled evaluator computes the exact integer for either tail. | [`scaled_action`, `padded_bit`](HeadAction.v) | [`scaled_eq`, `answer_spec`, `unused_index`](../../formal/Arithmetic/CircuitInterface.lean#L93) |
-| All cut patterns give positive heads, and both conversions round-trip. | [`digits_legal`, `digits_cuts`, `cuts_digits`](GapQueries.v) | [`cuts_blocks`, `blocks_cuts`, `digit_sum`](../../formal/Arithmetic/CircuitInterface.lean#L33) |
-| A computable digit-2 query separates any distinct masks of equal length. | [`appended_injective`, `distinguish_correct`](GapQueries.v) | [`answer_true_prefix`, `first_gap_separates`](../../formal/Arithmetic/PrefixParity.lean#L116) |
-| The minimum fixed width is `S−1`, including zero at sum one. | [`handoff_lower`, `handoff_upper`, `exact_cost`, `sum_one`](Handoff.v) | [`handoff_lower`, `keepMask_correct`](../../formal/Arithmetic/CircuitInterface.lean#L184) |
+| Each digit applies `(2−t)/2^a`. The scaled evaluator computes the exact integer for either tail. | [`scaled_action`, `padded_bit`](HeadAction.v) | [`scaled_eq`, `answer_spec`](../../formal/Arithmetic/Continuation/ScaledAction.lean#L28) · [`unused_index`](../../formal/Arithmetic/Continuation/Frame.lean) |
+| All cut patterns give positive heads, and both conversions round-trip. | [`digits_legal`, `digits_cuts`, `cuts_digits`](GapQueries.v) | [`cuts_blocks`, `blocks_cuts`, `digit_sum`](../../formal/Arithmetic/Continuation/Frame.lean#L33) |
+| A computable digit-2 query separates any distinct masks of equal length. | [`appended_injective`, `highest_differing_bit_separates`](GapQueries.v) | [`answer_true_prefix`, `first_gap_separates`](../../formal/Arithmetic/Continuation/FirstGap.lean#L118) |
+| The minimum fixed width is `S−1`, including zero at sum one. | [`exact_cost`](Handoff.v) · [sum one](Examples.v) | [`exact_cost`](../../formal/Arithmetic/Continuation/FixedWidth.lean) |
 
 For a tail head of sum `s`, write `F = 2^(s+1)`. Its digit-2 result `v`
 satisfies `0 < v < F`. Prepending an uncut gap lengthens the first digit
@@ -60,7 +60,7 @@ then the tail by induction. Rocq chooses the highest set bit of the XOR of
 the two different integers. Lean locates a separating bit from the first
 differing gap using the parity of the gaps through it. For masks `01` and
 `10` in left-to-right order, the digit-2 integers are 5 and 13. Their bit
-2 agrees and bit 3 distinguishes them. [Rocq separator](GapQueries.v) · [Lean orientation check](../../formal/Arithmetic/PrefixParity.lean#L224)
+2 agrees and bit 3 distinguishes them. [Highest differing bit](GapQueries.v) · [Lean orientation check](../../formal/Arithmetic/PrefixParity.lean#L8)
 
 Any correct fixed record must distinguish all `2^(S−1)` masks. Sending the
 gaps attains the bound for every later query. The checker prints assumptions

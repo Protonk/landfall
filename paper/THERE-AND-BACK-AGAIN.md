@@ -615,7 +615,7 @@ Nothing is ever done alone, though Math can feel awfully lonely sometimes. This 
 
 ## Appendix A. Statements and their formal counterparts
 
-The accompanying archive is `there-and-back-again-referee.zip`. Open `index.html` after extracting it. In the archived article, each Lean citation opens the declaration in a line-numbered view of the source. The view also links to the original Lean file. The source identifier is Git tree `a65567d6a4f1f6dd0073556b167f84caecfc4c6d`, the complete `formal/` directory from Landfall revision `131ab0981bf24dd51508195aaa6e760f9b8bd60b`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
+The accompanying archive is `there-and-back-again-referee.zip`. Open `index.html` after extracting it. In the archived article, each Lean citation opens the declaration in a line-numbered view of the source. The view also links to the original Lean file. The source identifier is Git tree `e2930e31d467d9c1cc87c73900250dd7e8d86051`, the complete `formal/` directory from Landfall revision `3fda0a19c15cdc31d1858db4dff5f71d73ba75da`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -637,7 +637,7 @@ lake env leanchecker -v Arithmetic
 lake env lean ../CheckPaper.lean
 ~~~
 
-The reproduction used a fresh extraction of the project sources and a local cache of the nine dependency checkouts, each verified against the manifest. The build completed 2,284 jobs. The audit reported 1,370 declarations, and the kernel checker replayed all 93 project modules, including the root. On an Apple M5 with 16 GiB of RAM running macOS 26.7.1, the kernel replay took 46.58 seconds elapsed and reached a peak resident set of 6.60 GiB. We measured the checker after the build and audit with `lake env /usr/bin/time -l leanchecker -v Arithmetic` and the three-thread setting above. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 85 distinct declarations cited in the paper.
+The review build uses the nine dependency checkouts pinned in the manifest. The audit reports 1,372 declarations. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 87 distinct declarations cited in the paper.
 
 In the correspondence below, paths start at `formal/`. Lean uses total real functions restricted to the indicated interval. `Set.EqOn` asserts equality of their values on that interval. A carry numbered $n$ belongs to the move *out of* $x_n$, so its arrival has index $n+1$.
 
@@ -665,7 +665,7 @@ Lean takes $g(k)=s_k$ for $0\le k<n$. The inequality holds for real advances, an
 
 `ReadingPair.mark` names the dyadic point of a Boolean address, with `false` denoting zero. Padding assumes the second word is at least as long. The rigidity theorem prescribes $j/2^n$ for $0\le j\le2^n$, including the lift at 2, and assumes monotonicity on $[1,2]$. (*Lean* · [when two addresses name one mark][d-padding] · [equal dyadic spacing forces the affine scale][d-affine])
 
-**5.4. Action of an unfinished head**  ·  `Arithmetic/SternBrocot.lean` · `Arithmetic/ChangeEvaluation.lean`
+**5.4. Action of an unfinished head**  ·  `Arithmetic/SternBrocot.lean` · `Arithmetic/ChangeEvaluation.lean` · `Arithmetic/Continuation/HeadAction.lean`
 
 The endpoint theorems send a cell with address $w$ to the dyadic interval with left endpoint `Reader.address w` divided by $2^{|w|}$. The function `fraction ds u` evaluates the positive digits `ds` at a supplied $u\in[0,1]$. Its image is `ofDigits ds` applied to $Q(u)$, and appending digits composes these actions. (*Lean* · [the left endpoint under the question-mark map][d-q-left] · [the right endpoint under the question-mark map][d-q-right] · [changing coordinates with the tail free][d-conjugate] · [appending digits composes the two actions][d-append])
 
@@ -701,31 +701,31 @@ The lists `[2]` and `[1,1]` use terminal tail 0. Appending 2 and terminating sup
 
 The worked words for $m=3/2$ and $151/100$ agree through tick 16. The packet is $71/120$ at tick 12. The decoder inverts the midpoint on any bit tape. Resumption and unique minimax recovery use a producing tape, $\theta\in[0,1)$ and $N>0$, with optimal radius $1/(2bd)$. The next-cut lemma tests every true slope in the current half-open cell at tick $b+d$. (*Lean* · [the handoff at tick 12][d-worked-handoff] · [recovering the endpoints from the midpoint][d-midpoint-decode] · [resuming from the midpoint][d-midpoint-follow] · [the unique minimax report][d-midpoint-forced] · [the mediant survives the next cut for every slope][d-survival])
 
-**8.3. Exact cost of a handoff**  ·  `Arithmetic/PrefixParity.lean` · `Arithmetic/CircuitInterface.lean` · `Arithmetic/ContinuationMenu.lean`
+**8.3. Exact cost of a handoff**  ·  `Arithmetic/Continuation/FixedWidth.lean` · `Arithmetic/Continuation/FirstGap.lean` · `Arithmetic/CircuitInterface.lean` · `Arithmetic/Continuation/Frame.lean` · `Arithmetic/ContinuationMenu.lean`
 
-Lean’s $n=S-1$ counts gaps. The mask has type `Fin n → Bool`, the fixed record has $b$ bits, and `e = true` appends digit 2. If the first differing gap has zero-based index $i$, query $j=n+1-i$ separates the masks. `Handoff.Correct` allows all encoded indices and both selectors. `keepMask` sends all gaps. For the menu, `T : Finset (Fin n)` encodes public lengths $i+1$ and correctness is tested only on their queries. (*Lean* · [the first differing gap decides a query][d-first-gap] · [the message length lower bound][d-handoff-lower] · [one bit per gap suffices][d-keep-mask] · [the exact cost of a fixed menu][d-menu])
+Lean’s $n=S-1$ counts gaps. The mask has type `Fin n → Bool`, the fixed record has $b$ bits, and `e = true` appends digit 2. If the first differing gap has zero-based index $i$, query $j=n+1-i$ separates the masks. `Handoff.Correct` allows all encoded indices and both selectors. `keepMask` sends all gaps. For the menu, `T : Finset (Fin n)` encodes public lengths $i+1$ and correctness is tested only on their queries. (*Lean* · [the exact fixed width for both selectors][d-exact-width] · [the exact width with digit 2 public][d-appended-width] · [the first differing gap decides a query][d-first-gap] · [the message length lower bound][d-handoff-lower] · [one bit per gap suffices][d-keep-mask] · [the exact cost of a fixed menu][d-menu])
 
 **8.4. An autonomous carry predictor**  ·  `Arithmetic/CarryClock.lean`
 
 The machine has a finite state type, a fixed transition `next`, and a fixed initial state. An irrational logarithmic stride gives $i<j$ with identical states and some $t$ with different carries out of $i+t$ and $j+t$. (*Lean* · [one state with two different futures][d-finite-machine])
 
-**Appendix B. Bits of the framed head**  ·  `Arithmetic/CircuitInterface.lean`
+**Appendix B. Bits of the framed head**  ·  `Arithmetic/Continuation/ScaledAction.lean` · `Arithmetic/Continuation/Frame.lean`
 
 `answer` selects an unsigned bit of $2^{n+2}H_h(e/2)$, with $n=S-1$. The scaled integer is at most $2^{n+2}$. Encoded indices $j\ge n+3$ therefore return zero. (*Lean* · [the bit selected by the query][d-answer-spec] · [queries above the highest bit][d-unused-index])
 
-**10.1. Recognition by checked starts**  ·  `Arithmetic/DenseChecks.lean`
+**10.1. Recognition by checked starts**  ·  `Arithmetic/Recognition/DenseStarts.lean`
 
 `Recognizes m I` tests `stride f m (orbit m n)` against $f(m)-f(1)$ at each $n\in I$. `DenselyChecked` asks for a checked start in every open interval. `Rooted` includes the zero root and the closed range $[0,1]$. The fixed reading is nondecreasing on $[1,2)$ and the multiplier has irrational logarithmic stride. (*Lean* · [the dense-start criterion][lean-DenseChecks-recognizes_iff_dense])
 
-**10.2. Rate, visited marks and the whole reading**  ·  `Arithmetic/DenseChecks.lean`
+**10.2. Rate, visited marks and the whole reading**  ·  `Arithmetic/Recognition/OrderedHops.lean`
 
 The first two declarations use a bounded sequence $q_n$ rooted at zero and ordered by the native orbit positions. A common payment on densely started moves fixes the rate, then all the $q_n$. Restricting a fixed nondecreasing $f$ to the arrivals recovers its values on the whole half-open binade. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
-**10.3. The bent middle mark and the general rival**  ·  `Arithmetic/ConsecutiveCopies.lean` · `Arithmetic/DenseChecks.lean`
+**10.3. The bent middle mark and the general rival**  ·  `Arithmetic/ConsecutiveCopies.lean` · `Arithmetic/Recognition/DenseStarts.lean`
 
 `X 2`, `X 3` and `X 4` are the three arrivals. `firstPiece rival` is $\log_2(3/2)$. The exact error $\log_2(72/67)$ follows by subtracting the two middle readings. `gap_admits_rival` gives a strictly increasing rival with the same first piece for any interior gap $1<a<b<2$. A missed interval meeting the seam contains such a gap. (*Lean* · [the three arrivals][lean-ConsecutiveCopies-three_arrivals] · [two errors with the right total][lean-ConsecutiveCopies-halving_endpoint_counterexample] · [a rival scale in an unchecked interval][lean-DenseChecks-gap_admits_rival])
 
-**10.4. Alternate moves and a dependent multiplier**  ·  `Arithmetic/DenseChecks.lean` · `Arithmetic/DependentControl.lean`
+**10.4. Alternate moves and a dependent multiplier**  ·  `Arithmetic/Recognition/DenseStarts.lean` · `Arithmetic/DependentControl.lean`
 
 The first declaration uses checked move indices $2k$. `DependentControl.multiplier` solves $(m-1)+\log_2m=1$. Its nonzero relation is $X+Y-2$ over $\mathbb Q$. The stride is irrational, so the recognition criterion applies to each set of checked indices for this multiplier. (*Lean* · [checking every other move][lean-DenseChecks-alternate_checks_force_reading] · [the unique multiplier][lean-DependentControl-existsUnique_multiplier] · [the polynomial relation][lean-DependentControl-polynomial_relation] · [irrationality of its stride][lean-DependentControl-stride_irrational] · [recognition on this walk][lean-DependentControl-recognizes_iff_dense])
 
@@ -745,11 +745,11 @@ Strikes lie in the half-open lifted arc $(a,b]$. `reached_iff` assumes $0<\rho<1
 
 This is a paper proof. The covering radius $\delta$ concerns the starts of all covered constituent moves on the whole circle. The same $\varepsilon$ bounds the possible shortfall on a credited hit and the error on the total. The $N$ landmarks used to define $G_N$ come from the verifier’s rotation. Appendix B checks the sample bounds by rational arithmetic.
 
-**12.1. Comparing the ends of one return**  ·  `Arithmetic/DayComparison.lean`
+**12.1. Comparing the ends of one return**  ·  `Arithmetic/Bookmarks/DayDifference.lean` · `Arithmetic/DayComparison.lean`
 
 Paper $D$ is `correction`. Lean’s `L` is `Real.logb 2`. When move $n$ halves, its arrival is $n+1$. G closes at $n+2$ and H at $n+3$. The return theorem gives the native coordinate ordering and the strict correction ordering for each tag. (*Lean* · [the change in Day’s error][lean-DayComparison-advance_difference] · [which end of a return has the larger error][lean-DayComparison-return_comparison])
 
-**12.2. Bounds and soundness**  ·  `Arithmetic/HalvingBookmarks.lean` · `Arithmetic/BookmarkReceiver.lean`
+**12.2. Bounds and soundness**  ·  `Arithmetic/HalvingBookmarks.lean` · `Arithmetic/Bookmarks/Enclosures.lean`
 
 The opening is the arrival of a move with `Halves first`. The second bookmark is at report $j>0$ and the verdict uses $k$ further reports. The opening record fields `a`, `lo` and `hi` are $a,\ell,h$. The ratio is `orderedRatio b`, its log cell has undergone $8+k$ bisections, and both upper edges are open. The verdict names the first or second *occurrence in selection order*. (*Lean* · [bounds on the opening position][lean-HalvingBookmarks-opening_spec] · [bounds on the logarithmic span][lean-BookmarkReceiver-logCell_spec] · [the record of the two bookmarks][lean-HalvingBookmarks-pair_record] · [correctness of a definite verdict][lean-HalvingBookmarks-verdict_sound])
 
@@ -765,13 +765,13 @@ Spacing $d=1$ visits all future halvings. Every later witnessed occurrence has a
 
 In the paper proof in §12.5, Proposition 2.2 places the tie at an irrational opening. All cuts for the first $3+N$ reports are rational, and density gives rooted openings on both sides of the tie in the same interval between cuts. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor] · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
-**13.1. The two spacing rules and their largest separation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/DenseChecks.lean` · `Arithmetic/DayComparison.lean`
+**13.1. The two spacing rules and their largest separation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/Recognition/DenseStarts.lean` · `Arithmetic/DayComparison.lean`
 
 The dyadic prescription uses monotonicity on $[1,2]$ and includes both seam lifts. The dense-move theorem uses a rooted nondecreasing scale on $[1,2)$, irrational logarithmic stride and a set of checked move indices. (*Lean* · [equal dyadic spacing forces the affine scale][lean-CarryClock-dyadic_marks_force_affine] · [the dense-start criterion][lean-DenseChecks-recognizes_iff_dense])
 
 Paper $c$ is `peak`. The bracket inequalities assume $0<u<v$. The maximum lies in $(1,2)$ and its value strictly exceeds the correction at every other positive input. (*Lean* · [bracketing the peak error][lean-DayComparison-bracket_peak] · [the unique maximum of Day’s error][lean-DayComparison-strict_maximum])
 
-**13.4. The two board tasks**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/DenseChecks.lean`
+**13.4. The two board tasks**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/Recognition/OrderedHops.lean`
 
 The 24-notch example uses an interior piece and counts contact at closure. Its arithmetic is a paper calculation. The blank-hoop argument uses the same rooted order, range and density hypotheses as the rate, mark and reading declarations. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff] · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
@@ -1025,14 +1025,14 @@ Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wo
 
 An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
 
-[lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/DenseChecks.lean#L575 "Landfall.DenseChecks.recognizes_iff_dense"
-[lean-DenseChecks-dense_checks_force_rate]: ../formal/Arithmetic/DenseChecks.lean#L187 "Landfall.DenseChecks.dense_checks_force_rate"
-[lean-DenseChecks-dense_checks_force_marks]: ../formal/Arithmetic/DenseChecks.lean#L207 "Landfall.DenseChecks.dense_checks_force_marks"
-[lean-DenseChecks-dense_checks_force_reading]: ../formal/Arithmetic/DenseChecks.lean#L252 "Landfall.DenseChecks.dense_checks_force_reading"
+[lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/Recognition/DenseStarts.lean#L339 "Landfall.DenseChecks.recognizes_iff_dense"
+[lean-DenseChecks-dense_checks_force_rate]: ../formal/Arithmetic/Recognition/OrderedHops.lean#L172 "Landfall.DenseChecks.dense_checks_force_rate"
+[lean-DenseChecks-dense_checks_force_marks]: ../formal/Arithmetic/Recognition/OrderedHops.lean#L192 "Landfall.DenseChecks.dense_checks_force_marks"
+[lean-DenseChecks-dense_checks_force_reading]: ../formal/Arithmetic/Recognition/OrderedHops.lean#L237 "Landfall.DenseChecks.dense_checks_force_reading"
 [lean-ConsecutiveCopies-three_arrivals]: ../formal/Arithmetic/ConsecutiveCopies.lean#L167 "Landfall.ConsecutiveCopies.three_arrivals"
 [lean-ConsecutiveCopies-halving_endpoint_counterexample]: ../formal/Arithmetic/ConsecutiveCopies.lean#L175 "Landfall.ConsecutiveCopies.halving_endpoint_counterexample"
-[lean-DenseChecks-gap_admits_rival]: ../formal/Arithmetic/DenseChecks.lean#L470 "Landfall.DenseChecks.gap_admits_rival"
-[lean-DenseChecks-alternate_checks_force_reading]: ../formal/Arithmetic/DenseChecks.lean#L311 "Landfall.DenseChecks.alternate_checks_force_reading"
+[lean-DenseChecks-gap_admits_rival]: ../formal/Arithmetic/Recognition/DenseStarts.lean#L234 "Landfall.DenseChecks.gap_admits_rival"
+[lean-DenseChecks-alternate_checks_force_reading]: ../formal/Arithmetic/Recognition/DenseStarts.lean#L75 "Landfall.DenseChecks.alternate_checks_force_reading"
 [lean-DependentControl-existsUnique_multiplier]: ../formal/Arithmetic/DependentControl.lean#L18 "Landfall.DependentControl.existsUnique_multiplier"
 [lean-DependentControl-polynomial_relation]: ../formal/Arithmetic/DependentControl.lean#L47 "Landfall.DependentControl.polynomial_relation"
 [lean-DependentControl-stride_irrational]: ../formal/Arithmetic/DependentControl.lean#L33 "Landfall.DependentControl.stride_irrational"
@@ -1040,30 +1040,30 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [lean-CheckSchedules-recognizes_of_long_runs]: ../formal/Arithmetic/CheckSchedules.lean#L40 "Landfall.CheckSchedules.recognizes_of_long_runs"
 [lean-CheckSchedules-recognizing_residual]: ../formal/Arithmetic/CheckSchedules.lean#L49 "Landfall.CheckSchedules.recognizing_residual"
 [lean-HalvingVisits-spaced_openings_dense]: ../formal/Arithmetic/HalvingVisits.lean#L44 "Landfall.HalvingVisits.spaced_openings_dense"
-[lean-MovePassage-reached_iff]: ../formal/Arithmetic/MovePassage.lean#L40 "Landfall.MovePassage.reached_iff"
-[lean-MovePassage-exact_of_settled_return]: ../formal/Arithmetic/MovePassage.lean#L203 "Landfall.MovePassage.exact_of_settled_return"
+[lean-MovePassage-reached_iff]: ../formal/Arithmetic/MovePassage.lean#L41 "Landfall.MovePassage.reached_iff"
+[lean-MovePassage-exact_of_settled_return]: ../formal/Arithmetic/MovePassage.lean#L193 "Landfall.MovePassage.exact_of_settled_return"
 [lean-SilentPassage-three_rows]: ../formal/Arithmetic/SilentPassage.lean#L135 "Landfall.SilentPassage.three_rows"
 [lean-SilentPassage-no_return_decoder]: ../formal/Arithmetic/SilentPassage.lean#L157 "Landfall.SilentPassage.no_return_decoder"
 [lean-DenseReturns-alternate_calls_force_reading]: ../formal/Arithmetic/DenseReturns.lean#L63 "Landfall.DenseReturns.alternate_calls_force_reading"
 [telgarsky-blocks]: https://web.archive.org/web/20261202173704/https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-17/issue-2/Topological-games--On-the-50th-anniversary-of-the-Banach/10.1216/RMJ-1987-17-2-227.pdf#page=15
-[lean-DayComparison-advance_difference]: ../formal/Arithmetic/DayComparison.lean#L13 "Landfall.DayComparison.advance_difference"
-[lean-DayComparison-return_comparison]: ../formal/Arithmetic/DayComparison.lean#L98 "Landfall.DayComparison.return_comparison"
-[lean-HalvingBookmarks-opening_spec]: ../formal/Arithmetic/HalvingBookmarks.lean#L176 "Landfall.HalvingBookmarks.opening_spec"
-[lean-BookmarkReceiver-logCell_spec]: ../formal/Arithmetic/BookmarkReceiver.lean#L101 "Landfall.BookmarkReceiver.logCell_spec"
-[lean-HalvingBookmarks-pair_record]: ../formal/Arithmetic/HalvingBookmarks.lean#L251 "Landfall.HalvingBookmarks.pair_record"
-[lean-HalvingBookmarks-verdict_sound]: ../formal/Arithmetic/HalvingBookmarks.lean#L311 "Landfall.HalvingBookmarks.verdict_sound"
+[lean-DayComparison-advance_difference]: ../formal/Arithmetic/Bookmarks/DayDifference.lean#L7 "Landfall.DayComparison.advance_difference"
+[lean-DayComparison-return_comparison]: ../formal/Arithmetic/DayComparison.lean#L94 "Landfall.DayComparison.return_comparison"
+[lean-HalvingBookmarks-opening_spec]: ../formal/Arithmetic/HalvingBookmarks.lean#L177 "Landfall.HalvingBookmarks.opening_spec"
+[lean-BookmarkReceiver-logCell_spec]: ../formal/Arithmetic/Bookmarks/Enclosures.lean#L21 "Landfall.BookmarkReceiver.logCell_spec"
+[lean-HalvingBookmarks-pair_record]: ../formal/Arithmetic/HalvingBookmarks.lean#L252 "Landfall.HalvingBookmarks.pair_record"
+[lean-HalvingBookmarks-verdict_sound]: ../formal/Arithmetic/HalvingBookmarks.lean#L312 "Landfall.HalvingBookmarks.verdict_sound"
 [lean-BookmarkTrace-worked_handoff]: ../formal/Arithmetic/BookmarkTrace.lean#L20 "Landfall.BookmarkTrace.worked_handoff"
 [lean-BookmarkTrace-fourth_report_with_saved_log]: ../formal/Arithmetic/BookmarkTrace.lean#L66 "Landfall.BookmarkTrace.fourth_report_with_saved_log"
 [lean-BookmarkTrace-opposite_histories]: ../formal/Arithmetic/BookmarkTrace.lean#L42 "Landfall.BookmarkTrace.opposite_histories"
-[lean-HalvingBookmarks-Halves]: ../formal/Arithmetic/HalvingBookmarks.lean#L41 "Landfall.HalvingBookmarks.Halves"
-[lean-HalvingBookmarks-opening_width_tendsto]: ../formal/Arithmetic/HalvingBookmarks.lean#L211 "Landfall.HalvingBookmarks.opening_width_tendsto"
-[lean-HalvingBookmarks-no_tie]: ../formal/Arithmetic/HalvingBookmarks.lean#L302 "Landfall.HalvingBookmarks.no_tie"
-[lean-HalvingBookmarks-verdict_eventually]: ../formal/Arithmetic/HalvingBookmarks.lean#L351 "Landfall.HalvingBookmarks.verdict_eventually"
-[lean-HalvingBookmarks-compare_bookmarks]: ../formal/Arithmetic/HalvingBookmarks.lean#L394 "Landfall.HalvingBookmarks.compare_bookmarks"
+[lean-HalvingBookmarks-Halves]: ../formal/Arithmetic/HalvingBookmarks.lean#L42 "Landfall.HalvingBookmarks.Halves"
+[lean-HalvingBookmarks-opening_width_tendsto]: ../formal/Arithmetic/HalvingBookmarks.lean#L212 "Landfall.HalvingBookmarks.opening_width_tendsto"
+[lean-HalvingBookmarks-no_tie]: ../formal/Arithmetic/HalvingBookmarks.lean#L303 "Landfall.HalvingBookmarks.no_tie"
+[lean-HalvingBookmarks-verdict_eventually]: ../formal/Arithmetic/HalvingBookmarks.lean#L352 "Landfall.HalvingBookmarks.verdict_eventually"
+[lean-HalvingBookmarks-compare_bookmarks]: ../formal/Arithmetic/HalvingBookmarks.lean#L395 "Landfall.HalvingBookmarks.compare_bookmarks"
 [lean-CarryClock-rational_factor]: ../formal/Arithmetic/CarryClock.lean#L263 "Landfall.CarryClock.rational_factor"
 [lean-CarryClock-dyadic_marks_force_affine]: ../formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
-[lean-DayComparison-bracket_peak]: ../formal/Arithmetic/DayComparison.lean#L166 "Landfall.DayComparison.bracket_peak"
-[lean-DayComparison-strict_maximum]: ../formal/Arithmetic/DayComparison.lean#L200 "Landfall.DayComparison.strict_maximum"
+[lean-DayComparison-bracket_peak]: ../formal/Arithmetic/DayComparison.lean#L162 "Landfall.DayComparison.bracket_peak"
+[lean-DayComparison-strict_maximum]: ../formal/Arithmetic/DayComparison.lean#L196 "Landfall.DayComparison.strict_maximum"
 [day-eta]: https://arxiv.org/pdf/2307.15600v1#page=6
 [day-pseudolog]: https://arxiv.org/pdf/2307.15600v1#page=3
 [day-constant]: https://arxiv.org/pdf/2307.15600v1#page=14
@@ -1078,8 +1078,8 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [d-affine]: ../formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
 [d-q-left]: ../formal/Arithmetic/SternBrocot.lean#L362 "Landfall.SternBrocot.questionMark_left"
 [d-q-right]: ../formal/Arithmetic/SternBrocot.lean#L404 "Landfall.SternBrocot.questionMark_right"
-[d-conjugate]: ../formal/Arithmetic/ChangeEvaluation.lean#L113 "Landfall.ChangeEvaluation.conjugate"
-[d-append]: ../formal/Arithmetic/ChangeEvaluation.lean#L61 "Landfall.ChangeEvaluation.ofDigits_append"
+[d-conjugate]: ../formal/Arithmetic/ChangeEvaluation.lean#L41 "Landfall.ChangeEvaluation.conjugate"
+[d-append]: ../formal/Arithmetic/Continuation/HeadAction.lean#L60 "Landfall.ChangeEvaluation.ofDigits_append"
 [d-denominator]: ../formal/Arithmetic/CarryCells.lean#L11 "Landfall.CarryCells.denominator_bound"
 [d-direction]: ../formal/Arithmetic/CarryCells.lean#L91 "Landfall.CarryCells.threshold_direction"
 [d-read-cell]: ../formal/Arithmetic/CarryCells.lean#L123 "Landfall.CarryCells.read_cell"
@@ -1090,19 +1090,19 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [d-seven-twelfths]: ../formal/Arithmetic/CarryClock.lean#L425 "Landfall.CarryClock.seven_twelfths_fails"
 [d-fresh]: ../formal/Arithmetic/FreshWindows.lean#L30 "Landfall.FreshWindows.fitsFresh_iff_cell"
 [d-convergent]: ../formal/Arithmetic/CarryRateDigits.lean#L151 "Landfall.CarryRateDigits.convergent_exposure"
-[d-half-controls]: ../formal/Arithmetic/ChangeEvaluation.lean#L383 "Landfall.ChangeEvaluation.half_controls"
+[d-half-controls]: ../formal/Arithmetic/ChangeEvaluation.lean#L311 "Landfall.ChangeEvaluation.half_controls"
 [d-worked-handoff]: ../formal/Arithmetic/CellMidpoint.lean#L951 "Landfall.CellMidpoint.handoff"
 [d-midpoint-decode]: ../formal/Arithmetic/CarryCellMidpoint.lean#L23 "Landfall.CarryCellMidpoint.decodeCell_midpoint_read"
 [d-midpoint-follow]: ../formal/Arithmetic/CarryCellMidpoint.lean#L102 "Landfall.CarryCellMidpoint.follow_midpoint"
 [d-midpoint-forced]: ../formal/Arithmetic/CarryCellMidpoint.lean#L55 "Landfall.CarryCellMidpoint.midpoint_forced"
 [d-survival]: ../formal/Arithmetic/CellMidpoint.lean#L301 "Landfall.CellMidpoint.mediant_passes_iff"
-[d-first-gap]: ../formal/Arithmetic/PrefixParity.lean#L178 "Landfall.PrefixParity.first_gap_separates"
-[d-handoff-lower]: ../formal/Arithmetic/CircuitInterface.lean#L184 "Landfall.CircuitInterface.handoff_lower"
-[d-keep-mask]: ../formal/Arithmetic/CircuitInterface.lean#L192 "Landfall.CircuitInterface.keepMask_correct"
+[d-first-gap]: ../formal/Arithmetic/Continuation/FirstGap.lean#L180 "Landfall.PrefixParity.first_gap_separates"
+[d-handoff-lower]: ../formal/Arithmetic/CircuitInterface.lean#L48 "Landfall.CircuitInterface.handoff_lower"
+[d-keep-mask]: ../formal/Arithmetic/Continuation/Frame.lean#L99 "Landfall.CircuitInterface.keepMask_correct"
 [d-menu]: ../formal/Arithmetic/ContinuationMenu.lean#L51 "Landfall.ContinuationMenu.answer_menu_iff"
 [d-finite-machine]: ../formal/Arithmetic/CarryClock.lean#L573 "Landfall.CarryClock.finite_machine_merges"
-[d-answer-spec]: ../formal/Arithmetic/CircuitInterface.lean#L131 "Landfall.CircuitInterface.answer_spec"
-[d-unused-index]: ../formal/Arithmetic/CircuitInterface.lean#L141 "Landfall.CircuitInterface.unused_index"
+[d-answer-spec]: ../formal/Arithmetic/Continuation/ScaledAction.lean#L54 "Landfall.CircuitInterface.answer_spec"
+[d-unused-index]: ../formal/Arithmetic/Continuation/Frame.lean#L84 "Landfall.CircuitInterface.unused_index"
 [d-day-coarse]: https://arxiv.org/pdf/2307.15600v1#page=2
 [d-coonen-coarse]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=2
 [d-coonen-history]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=5
@@ -1133,3 +1133,6 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [nc-sixteenths_counts]: ../formal/Arithmetic/NativeCycle.lean#L205 "Landfall.NativeCycle.sixteenths_counts"
 
 [lindley-comma]: https://www.simpk.de/forschung/publikationen/online-publikationen/1-lindley.html
+
+[d-exact-width]: ../formal/Arithmetic/Continuation/FixedWidth.lean#L7 "Landfall.CircuitInterface.exact_cost"
+[d-appended-width]: ../formal/Arithmetic/Continuation/FirstGap.lean#L218 "Landfall.PrefixParity.fixed_handoff_iff"

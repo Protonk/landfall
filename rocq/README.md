@@ -53,11 +53,11 @@ H (one more split) | x [4/3, 1024/729) | log [19/256, 39/512) | opening
 
 | Claim | Rocq | Lean |
 | --- | --- | --- |
-| Genuine reports enclose the original opening | [`next_report`, `report_step`, `opening_enclosure`](Rooted.v) | [`public_report`, `opening_spec`](../formal/Arithmetic/HalvingBookmarks.lean#L176) |
-| Each log cell contains the true log span | [`power_cut_spec`, `grid_enclosure`](LogBounds.v) | [`above_iff`, `logCell_spec`](../formal/Arithmetic/BookmarkReceiver.lean#L87) |
-| Every definite handle wins strictly on every compatible play | [`record_enclosure`, `verdict_sound`, `named_order`](Soundness.v#L87) | [`pair_record`, `verdict_sound`](../formal/Arithmetic/HalvingBookmarks.lean#L311) |
+| Genuine reports enclose the original opening | [`next_report`, `report_step`, `opening_enclosure`](Rooted.v) | [`public_report`, `opening_spec`](../formal/Arithmetic/HalvingBookmarks.lean#L177) |
+| Each log cell contains the true log span | [`power_cut_spec`, `grid_enclosure`](LogBounds.v) | [`above_iff`, `logCell_spec`](../formal/Arithmetic/Bookmarks/Enclosures.lean#L7) |
+| Every definite handle wins strictly on every compatible play | [`record_enclosure`, `verdict_sound`, `named_order`](Soundness.v#L87) | [`pair_record`, `verdict_sound`](../formal/Arithmetic/HalvingBookmarks.lean#L312) |
 | Ambiguous handoff, opposite winners, fourth report with either log cell | [`worked_handoff`, `opposite_histories`, `fourth_report`, `fourth_with_saved_log`](Trace.v) | [`worked_handoff`, `opposite_histories`, `fourth_report_with_saved_log`](../formal/Arithmetic/BookmarkTrace.lean#L20) |
-| Eventual decision for every distinct witnessed pair | Finite-prefix soundness here | [`verdict_eventually`, `compare_bookmarks`](../formal/Arithmetic/HalvingBookmarks.lean#L351) |
+| Eventual decision for every distinct witnessed pair | Finite-prefix soundness here | [`verdict_eventually`, `compare_bookmarks`](../formal/Arithmetic/HalvingBookmarks.lean#L352) |
 
 Rocq waits when `b = 1`, so each definite branch has a strictly positive
 native-span coefficient. Lean remains the paper’s principal formalization.

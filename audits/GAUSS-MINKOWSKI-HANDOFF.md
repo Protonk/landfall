@@ -8,7 +8,7 @@ On the multiply-and-halve walk from 1 with $1<m<2$, Alice receives only carries 
 
 At $m=3/2$, ticks 17, 29 and 41 keep the total at $19/32$ while the enclosure width halves twice. Tick 53 closes digit 3 and raises the total to $153/256$. Completed digit blocks compose as signed affine maps on a free tail. The lists $(2)$ and $(1,1)$ both terminate at $1/2$. Appending digit 2 gives $3/8$ and $5/8$ respectively. [Signed transcript and substitution tests](../CHANGE-EVALUATION.md)
 
-At a common public tick, equal exact actions of **all** digits issued so far imply equal rate addresses, open run included. This holds across valid carry streams of slopes in $[0,1)$. The executable receiver restores the cell from the complete list and tick. A digit-only game would pass over intervening opportunities to act. At a rational endpoint the convention also matters. Address `01` closes run 2, while its named point $1/3$ has fractional-part digit 3. [Complete-action theorem](../formal/Arithmetic/ChangeEvaluation.lean#L574) · [Receiver](../experiments/gauss-minkowski/carry_bracket.py)
+At a common public tick, equal exact actions of **all** digits issued so far imply equal rate addresses, open run included. This holds across valid carry streams of slopes in $[0,1)$. The executable receiver restores the cell from the complete list and tick. A digit-only game would pass over intervening opportunities to act. At a rational endpoint the convention also matters. Address `01` closes run 2, while its named point $1/3$ has fractional-part digit 3. [Complete-action theorem](../formal/Arithmetic/ChangeEvaluation.lean#L502) · [Receiver](../experiments/gauss-minkowski/carry_bracket.py)
 
 ## Self-audit and integration
 
