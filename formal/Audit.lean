@@ -2935,3 +2935,8 @@ open Landfall.LastBit
 #print axioms NativeCycle.three_halves_error
 #print axioms NativeCycle.sixteenths_lap
 #print axioms NativeCycle.sixteenths_counts
+
+#check Landfall.CircuitInterface.exact_cost
+#print axioms Landfall.CircuitInterface.exact_cost
+#check Landfall.PrefixParity.first_differing_gap_separates
+#print axioms Landfall.PrefixParity.first_differing_gap_separates

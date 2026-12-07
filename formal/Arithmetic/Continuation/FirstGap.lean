@@ -1,6 +1,6 @@
 import Arithmetic.Continuation.Frame
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.WellFounded
+import Mathlib.Data.Fin.Tuple.Basic
 
 /-! The bits of a completed head are parities of prefixes of its gap mask.
 As in `CircuitInterface`, `n` counts gaps and the public digit sum is `n + 1`. -/
@@ -197,11 +197,22 @@ theorem first_gap_separates {n : ℕ} {x y : Fin n → Bool} (i : Fin n)
     prefix_succ _ _ (by simp), prefix_succ _ _ (by simp), equalParity]
   simpa only [List.getElem_ofFn, ne_eq, Bool.xor_right_inj] using diff
 
+/-- Locate the first unequal gap of two distinct, equally framed heads. -/
+def firstDifferingGap {n : ℕ} (x y : Fin n → Bool) (hne : x ≠ y) : Fin n :=
+  Fin.find (fun i => x i ≠ y i) (Function.ne_iff.mp hne)
+
+theorem first_differing_gap_separates {n : ℕ} {x y : Fin n → Bool} (hne : x ≠ y) :
+    let j := queryAtGap (firstDifferingGap x y hne)
+    answer x true j ≠ answer y true j := by
+  apply first_gap_separates
+  · intro k earlier
+    exact not_not.mp (Fin.find_min (Function.ne_iff.mp hne) earlier)
+  · exact Fin.find_spec (Function.ne_iff.mp hne)
+
 /-- One common index, on one digit-2 play, separates any distinct masks. -/
 theorem exists_gap_query {n : ℕ} {x y : Fin n → Bool} (hne : x ≠ y) :
     ∃ i : Fin n, answer x true (queryAtGap i) ≠ answer y true (queryAtGap i) := by
-  obtain ⟨i, hi, first⟩ := wellFounded_lt.has_min {i | x i ≠ y i} (Function.ne_iff.mp hne)
-  exact ⟨i, first_gap_separates i (fun k hk => by_contra fun ne => first k ne hk) hi⟩
+  exact ⟨firstDifferingGap x y hne, first_differing_gap_separates hne⟩
 
 /-- With digit 2 public, the receiver takes just a b-bit record and a late index. -/
 theorem fixed_handoff_iff (n b : ℕ) :

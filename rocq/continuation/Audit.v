@@ -39,3 +39,6 @@ Check sum_two_query.
 Print Assumptions sum_two_query.
 Check sum_three_query.
 Print Assumptions sum_three_query.
+
+Check highest_differing_bit_separates.
+Print Assumptions highest_differing_bit_separates.

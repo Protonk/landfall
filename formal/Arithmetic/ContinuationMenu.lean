@@ -1,6 +1,6 @@
 import Arithmetic.ParityMenu
 import Arithmetic.ParityScan
-import Arithmetic.PrefixParity
+import Arithmetic.Continuation.FirstGap
 import Mathlib.Order.Interval.Finset.Fin
 
 /-! A public menu of nonempty prefixes, asked through the actual encoded
@@ -153,7 +153,8 @@ theorem scanAnswer_eq_answer {n : ℕ} (x : Fin n → Bool) (e : Bool) (j : BitV
   rw [ParityScan.balanced_eq_scanl]
   have entry (k : ℕ) (hk : k ≤ n) :
       ((List.ofFn x).scanl Bool.xor false)[k]?.getD false = prefixXor (List.ofFn x) k := by
-    simp [hk, prefixXor, List.foldr_eq_foldl]
+    rw [List.getElem?_eq_getElem (by simpa using Nat.lt_succ_of_le hk)]
+    simp [List.getElem_scanl, prefixXor, List.foldr_eq_foldl]
   match j.toNat with
   | 0 => rfl
   | 1 | 2 => simp only [entry n le_rfl]

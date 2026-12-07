@@ -62,6 +62,7 @@ import Arithmetic.MinimaxReport
 import Arithmetic.CellMidpoint
 import Arithmetic.CarryCellMidpoint
 import Arithmetic.MinimaxReading
+import Arithmetic.Continuation.FixedWidth
 import Arithmetic.CircuitInterface
 import Arithmetic.PrefixParity
 import Arithmetic.ParityMenu
@@ -76,5 +77,6 @@ import Arithmetic.CheckSchedules
 import Arithmetic.FreshWindows
 import Arithmetic.DependentControl
 import Arithmetic.DayComparison
+import Arithmetic.BookmarkReceiver
 import Arithmetic.BookmarkTrace
 import Arithmetic.NativeCycle

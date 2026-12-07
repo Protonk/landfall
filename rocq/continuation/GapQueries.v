@@ -98,15 +98,18 @@ Proof.
 Qed.
 
 Record query := Ask { selector : continuation; index : nat }.
-Definition distinguish xs ys :=
+Definition highest_differing_bit_query xs ys :=
   Ask AppendTwo (Nat.log2 (Nat.lxor (appended xs) (appended ys))).
+
+(* Original interface name. *)
+Definition distinguish := highest_differing_bit_query.
 
 Theorem distinguish_correct xs ys : length xs = length ys -> xs <> ys ->
   let q := distinguish xs ys in
   index q <= S (S (length xs)) /\ fits (S (length xs)) (index q) /\
   answer (digits xs) (selector q) (index q) <> answer (digits ys) (selector q) (index q).
 Proof.
-  intros size diff. cbn [distinguish index selector].
+  intros size diff. cbn [distinguish highest_differing_bit_query index selector].
   set (z := Nat.lxor (appended xs) (appended ys)).
   assert (nonzero : z <> 0).
   { intro E. apply diff, appended_injective; [exact size|now apply Nat.lxor_eq]. }
@@ -123,3 +126,9 @@ Proof.
   rewrite Nat.lxor_spec in top. unfold answer; fold (appended xs) (appended ys).
   intro same. rewrite same, Bool.xorb_nilpotent in top. discriminate.
 Qed.
+
+Corollary highest_differing_bit_separates xs ys : length xs = length ys -> xs <> ys ->
+  let q := highest_differing_bit_query xs ys in
+  index q <= S (S (length xs)) /\ fits (S (length xs)) (index q) /\
+  answer (digits xs) (selector q) (index q) <> answer (digits ys) (selector q) (index q).
+Proof. apply distinguish_correct. Qed.
