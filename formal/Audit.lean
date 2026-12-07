@@ -2940,3 +2940,22 @@ open Landfall.LastBit
 #print axioms Landfall.CircuitInterface.exact_cost
 #check Landfall.PrefixParity.first_differing_gap_separates
 #print axioms Landfall.PrefixParity.first_differing_gap_separates
+
+#check Landfall.ThreeMoveReplay.alternating_record_iff
+#print axioms Landfall.ThreeMoveReplay.alternating_record_iff
+#check Landfall.ThreeMoveReplay.two_move_deficit
+#print axioms Landfall.ThreeMoveReplay.two_move_deficit
+#check Landfall.ThreeMoveReplay.first_reversal_iff
+#print axioms Landfall.ThreeMoveReplay.first_reversal_iff
+#check Landfall.ThreeMoveReplay.second_reversal_iff
+#print axioms Landfall.ThreeMoveReplay.second_reversal_iff
+#check Landfall.ThreeMoveReplay.rooted_GH
+#print axioms Landfall.ThreeMoveReplay.rooted_GH
+#check Landfall.ThreeMoveReplay.total_of_fits
+#print axioms Landfall.ThreeMoveReplay.total_of_fits
+#check Landfall.ThreeMoveReplay.rooted_realization
+#print axioms Landfall.ThreeMoveReplay.rooted_realization
+#check Landfall.ThreeMoveReplay.possible_hidden_marks_iff
+#print axioms Landfall.ThreeMoveReplay.possible_hidden_marks_iff
+#check Landfall.ThreeMoveReplay.same_record_opposite_verdicts
+#print axioms Landfall.ThreeMoveReplay.same_record_opposite_verdicts

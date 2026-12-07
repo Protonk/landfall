@@ -29,4 +29,5 @@ compile() {
 compile "$src" Bookmark Receiver Rooted LogBounds Soundness
 compile "$src/continuation" Continuation HeadAction GapQueries Handoff
 compile "$src/dense" Dense Game Coordinates RightLimits Forcing ShortReturn Tents Rival Criterion
-rocq check -silent -Q . '' Bookmark.Soundness Continuation.Handoff Dense.Criterion
+compile "$src/board" Board ThreeMoves
+rocq check -silent -Q . '' Bookmark.Soundness Continuation.Handoff Dense.Criterion Board.ThreeMoves
