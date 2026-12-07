@@ -9,14 +9,6 @@ Fixpoint head_action h t :=
   match h with [] => t | a :: tail => digit a (head_action tail t) end.
 Definition probe e := match e with Stop => 0%Q | AppendTwo => head_action [2] 0%Q end.
 
-(* At sum two the scale is eight. Keep both spellings of the terminal value. *)
-Example two_heads :
-  (8 * head_action [2%nat] (probe Stop) == 4)%Q /\
-  (8 * head_action [1%nat;1%nat] (probe Stop) == 4)%Q /\
-  (8 * head_action [2%nat] (probe AppendTwo) == 3)%Q /\
-  (8 * head_action [1%nat;1%nat] (probe AppendTwo) == 5)%Q.
-Proof. vm_compute; repeat split. Qed.
-
 Definition total := fold_right Nat.add 0.
 Definition legal s h := Forall (lt 0) h /\ total h = s.
 Definition frame s := 2^(S s).
@@ -28,10 +20,6 @@ Fixpoint scaled h e :=
   | _ :: tail => 2 * frame (total tail) - scaled tail e
   end.
 Definition answer h e j := Nat.testbit (scaled h e) j.
-
-Example bit_two :
-  answer [2] AppendTwo 2 = false /\ answer [1;1] AppendTwo 2 = true.
-Proof. split; reflexivity. Qed.
 
 Lemma frame_plus a s : frame (a+s) = 2^a * frame s.
 Proof. unfold frame. rewrite <- Nat.pow_add_r. f_equal; lia. Qed.

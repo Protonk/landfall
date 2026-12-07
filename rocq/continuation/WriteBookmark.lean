@@ -1,4 +1,4 @@
-import Arithmetic.BookmarkReceiver
+import Arithmetic.Bookmarks.Receiver
 
 open Landfall.BookmarkReceiver Landfall.MovePassage
 

@@ -1,5 +1,5 @@
 From Stdlib Require Import List QArith.
-From Continuation Require Import HeadAction GapQueries Handoff.
+From Continuation Require Import HeadAction GapQueries Handoff Examples.
 Import ListNotations.
 Local Open Scope nat_scope.
 

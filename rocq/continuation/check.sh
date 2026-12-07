@@ -8,7 +8,7 @@ sh "$rocqdir/check.sh"
 work=$(mktemp -d "$rocqdir/_build/continuation.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 cd "$rocqdir/../formal"
-lake build Arithmetic.BookmarkReceiver
+lake build Arithmetic.Bookmarks.Receiver
 lake env lean --run "$src/WriteBookmark.lean" "$work/handoff" "$first" "$second"
 cd "$work"
 "$rocqdir/_build/bookmark" inspect handoff > actual
@@ -21,7 +21,7 @@ EXPECTED
 cat actual
 
 cp "$src"/*.v .
-for unit in HeadAction GapQueries Handoff Audit; do
+for unit in HeadAction GapQueries Handoff Examples Audit; do
   rocq c -q -Q . Continuation "$unit.v"
 done
 rocq check -silent -Q . Continuation Continuation.Audit

@@ -1,4 +1,5 @@
-import Arithmetic.BookmarkReceiver
+import Arithmetic.Bookmarks.Enclosures
+import Arithmetic.Bookmarks.HalvingGap
 import Arithmetic.HalvingVisits
 
 /-! Verification on the rooted walk. Ticks and native coordinates in this

@@ -113,6 +113,3 @@ Proof.
   split; [intros [p correct]; exact (handoff_lower n b p correct)|].
   intro enough. exists (keep_mask n b). now apply handoff_upper.
 Qed.
-
-Example sum_one : send (keep_mask 0 0) [1] = [] /\ adequate 1 0 (keep_mask 0 0).
-Proof. split; [reflexivity|apply handoff_upper; lia]. Qed.

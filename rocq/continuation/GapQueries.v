@@ -123,14 +123,3 @@ Proof.
   rewrite Nat.lxor_spec in top. unfold answer; fold (appended xs) (appended ys).
   intro same. rewrite same, Bool.xorb_nilpotent in top. discriminate.
 Qed.
-
-Example sum_two_query : digits [false] = [2] /\ digits [true] = [1;1] /\
-  distinguish [false] [true] = Ask AppendTwo 2.
-Proof. repeat split. Qed.
-
-(* Two gaps are enough to distinguish left-to-right mask order from the
-   least-significant-first numbering of the result bits. *)
-Example sum_three_query :
-  appended [false;true] = 5 /\ appended [true;false] = 13 /\
-  distinguish [false;true] [true;false] = Ask AppendTwo 3.
-Proof. repeat split. Qed.

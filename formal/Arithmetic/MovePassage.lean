@@ -1,3 +1,4 @@
+import Arithmetic.Bookmarks.HalvingGap
 import Arithmetic.ConsecutiveCopies
 
 /-! A contact with the armed peg is a payload-free strike. A move closure latches
@@ -118,17 +119,6 @@ theorem span_settled_iff {f : ℝ → ℝ} {i d : ℕ} {contacts : Fin d → Lis
     rw [(armed j).2, move_reached_iff piece]
   rw [← strides_sum f i d, bits]
   exact exact_span_iff _ _
-
-inductive Tag | G | H deriving DecidableEq, Repr
-
-def Tag.moves : Tag → ℕ | .G => 1 | .H => 2
-
-/-- Move `n` halves and opens the interval at arrival `n+1`. The tag describes
-all subsequent moves through the next halving. These indices belong to the proof. -/
-def HalvingGap (n : ℕ) (tag : Tag) : Prop :=
-  carry m (X n) = 1 ∧ match tag with
-    | .G => carry m (X (n + 1)) = 1
-    | .H => carry m (X (n + 1)) = 0 ∧ carry m (X (n + 2)) = 1
 
 /-- Everything the endpoint receiver holds for one return interval. -/
 structure ReturnRecord where

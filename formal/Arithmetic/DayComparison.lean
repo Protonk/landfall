@@ -1,3 +1,4 @@
+import Arithmetic.Bookmarks.DayDifference
 import Arithmetic.MovePassage
 import Arithmetic.AffinePower
 
@@ -9,11 +10,6 @@ namespace Landfall.DayComparison
 open CarryClock
 
 local notation "L" => Real.logb 2
-
-theorem advance_difference (u v : ℝ) :
-    correction v - correction u = (L v - L u) - (v - u) := by
-  unfold correction
-  ring
 
 /-- A displacement word gives a half-open cell. Its upper endpoint can
 equal the affine difference and still certify a strict decrease. -/
