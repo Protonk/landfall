@@ -68,5 +68,7 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: "save" :: path :: first :: second :: (_ :: _ as tags) ->
       select path first second tags
+  | [_; "inspect"; path] ->
+      let s = restore path in show "restored" s (R.winner s)
   | [_; "resume"; path; tag] -> resume path tag
-  | _ -> failwith "usage: bookmark save FILE FIRST SECOND TAG... | bookmark resume FILE TAG"
+  | _ -> failwith "usage: bookmark save FILE FIRST SECOND TAG... | bookmark inspect FILE | bookmark resume FILE TAG"
