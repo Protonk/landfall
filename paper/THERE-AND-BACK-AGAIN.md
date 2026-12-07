@@ -77,7 +77,7 @@ Choose $1<m<2$. At position $x_n$, multiply by $m$. If the product is at least 2
 $$
 x_n2^{C_n}=m^n,\qquad C_n=\lfloor n\theta\rfloor,\qquad \log_2 x_n=\{n\theta\}.
 $$
-Indeed, $x_{n+1}2^{c_n}=mx_n$. Multiplication cancels the intermediate positions, and $0\le\log_2 x_n<1$ identifies the integer and fractional parts. The fractional part $\{t\}=t-\lfloor t\rfloor$ is the position in a single turn, which we call the phase. The logarithm describes a walk Eve has already carried out using multiplication, comparison and halving. [Landfall.CarryClock.orbit_pow][lean-CarryClock-orbit_pow] · [Landfall.CarryClock.turns_floor][lean-CarryClock-turns_floor]
+Indeed, $x_{n+1}2^{c_n}=mx_n$. Multiplication cancels the intermediate positions, and $0\le\log_2 x_n<1$ identifies the integer and fractional parts. The fractional part $\{t\}=t-\lfloor t\rfloor$ is the position in a single turn, which we call the phase. The logarithm describes a walk Eve has already carried out using multiplication, comparison and halving. (*Lean* · [recovering the power from the position and turn count][lean-CarryClock-orbit_pow] · [the turn count as a floor][lean-CarryClock-turns_floor])
 
 The count also gives a rotation number. After $n$ moves, $C_n/n$ differs from the angular rate $\theta$ by less than $1/n$. Henri Poincaré located a common limiting rate by trapping the normalized count of orbit points on a lifted arc in intervals whose widths tend to zero. Here the carry identity gives those bounds directly. [Poincaré, ch. XV, p. 233](https://henripoincarepapers.univ-nantes.fr/chp/hp-pdf/hp1885jm.pdf#page=67)
 
@@ -87,13 +87,13 @@ Suppose $\sqrt2=a/b$ in lowest terms. From $a^2=2b^2$, $a$ is even, and substitu
 
 <a id="rational-multiplier"></a>
 
-**Proposition 2.2 (rational multipliers have irrational stride).** For every rational $1<m<2$, the stride $\log_2m$ is irrational. Write $m=a/b$ in lowest terms with $a,b>0$. A rational stride $p/q$ with $q>0$ would have $p>0$ and give $a^q=2^p b^q$. Every prime divisor of $b$ would divide $a$, so $b=1$. This leaves an integer strictly between 1 and 2. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor]
+**Proposition 2.2 (rational multipliers have irrational stride).** For every rational $1<m<2$, the stride $\log_2m$ is irrational. Write $m=a/b$ in lowest terms with $a,b>0$. A rational stride $p/q$ with $q>0$ would have $p>0$ and give $a^q=2^p b^q$. Every prime divisor of $b$ would divide $a$, so $b=1$. This leaves an integer strictly between 1 and 2. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor])
 
 #### 2.3. Visiting an arc
 
 The twelfth arrival on the $3/2$ walk is $3^{12}/2^{19}$, a little above 1. Arrival 41, at $3^{41}/2^{64}$, is a little below 2. At arrival 53, $3^{53}/2^{84}$ is back above 1, closer than at arrival 12. On the rim the two sides of the seam are neighbors.
 
-**Proposition 2.3 (visiting an arc).** At irrational stride the forward walk enters every open phase interval, even if one discards a finite beginning. Divide one turn into $N$ equal cells and inspect the $N+1$ phases of the first arrivals including zero. Two lie in the same cell and are distinct. Their positive index difference $q$ advances by $h$ or $-h$ modulo one, where $0<h<1/N$. Starting anywhere, the phases at intervals of $q$ moves make a grid of gaps at most $h$ on the first circuit. Take the phases at steps numbered $0$ through $\lfloor1/h\rfloor$. Choose $1/N$ smaller than the desired arc. The argument works from any later departure as well. [Landfall.CarryClock.dense_orbit][lean-CarryClock-dense_orbit]
+**Proposition 2.3 (visiting an arc).** At irrational stride the forward walk enters every open phase interval, even if one discards a finite beginning. Divide one turn into $N$ equal cells and inspect the $N+1$ phases of the first arrivals including zero. Two lie in the same cell and are distinct. Their positive index difference $q$ advances by $h$ or $-h$ modulo one, where $0<h<1/N$. Starting anywhere, the phases at intervals of $q$ moves make a grid of gaps at most $h$ on the first circuit. Take the phases at steps numbered $0$ through $\lfloor1/h\rfloor$. Choose $1/N$ smaller than the desired arc. The argument works from any later departure as well. (*Lean* · [visits to every open arc][lean-CarryClock-dense_orbit])
 
 **Which fifth comes home?** Hold a reference tone of 440 Hz. Play twelve keyboard fifths, seven equal-tempered semitones each, dropping an octave at 880 Hz. Then try twelve pure fifths, beginning $440\to660\to495$ Hz. Predict the two endings before listening. The keyboard goes up 84 semitones, exactly seven octaves. Eve comes home sharp by the ratio $r=531441/524288$, the Pythagorean comma. Against the reference her final tone beats about six times a second, since the frequency difference is $440(r-1)$ Hz. Counting keys and comparing the two integers suffice to check the ear.
 
@@ -109,9 +109,9 @@ Alice installs one nondecreasing scale $f:[1,2)\to[0,1]$ with $f(1)=0$. A readin
 $$
 s_n=f(x_{n+1})-f(x_n)+c_n.
 $$
-She passes that move if $s_n=\rho$. Adding the bit credits the turn across the seam. For the logarithm the product rule gives $s_n=\log_2m$. Adding successive advances cancels all intervening marks. That gives a referee a convenient total and gives Alice room to make a mistake. [Landfall.CarryClock.log_stride][lean-CarryClock-log_stride] · [Landfall.CarryClock.sum_stride][lean-CarryClock-sum_stride]
+She passes that move if $s_n=\rho$. Adding the bit credits the turn across the seam. For the logarithm the product rule gives $s_n=\log_2m$. Adding successive advances cancels all intervening marks. That gives a referee a convenient total and gives Alice room to make a mistake. (*Lean* · [equal logarithmic advances][lean-CarryClock-log_stride] · [the sum of successive advances][lean-CarryClock-sum_stride])
 
-**Example 3.1 (the middle mark).** Put the logarithmic marks on $1,9/8,81/64,3/2$ and read low at $27/16$. Decreasing that middle reading by $d>0$ shortens $9/8\to27/16$ by $d$ and lengthens $27/16\to81/64$ by $d$. Dido still measures $2\rho$ over the two moves, including the halving on the way to $81/64$. Section 10.3 constructs one increasing scale that does this and pays the right total between *every* pair of post-halving arrivals. [Landfall.ConsecutiveCopies.three_arrivals][lean-ConsecutiveCopies-three_arrivals] · [Landfall.ConsecutiveCopies.halving_endpoint_counterexample][lean-ConsecutiveCopies-halving_endpoint_counterexample]
+**Example 3.1 (the middle mark).** Put the logarithmic marks on $1,9/8,81/64,3/2$ and read low at $27/16$. Decreasing that middle reading by $d>0$ shortens $9/8\to27/16$ by $d$ and lengthens $27/16\to81/64$ by $d$. Dido still measures $2\rho$ over the two moves, including the halving on the way to $81/64$. Section 10.3 constructs one increasing scale that does this and pays the right total between *every* pair of post-halving arrivals. (*Lean* · [the three arrivals][lean-ConsecutiveCopies-three_arrivals] · [two errors with the right total][lean-ConsecutiveCopies-halving_endpoint_counterexample])
 
 #### 3.2. Eight and ten, or nine and nine
 
@@ -127,7 +127,7 @@ Give Alice the keyboard. At each pure-fifth arrival she takes the highest equal-
 $$
 n\sum_{k<n}s_k^2-S^2=n\sum_{k<n}(s_k-S/n)^2\ge0.
 $$
-Equality holds precisely when each advance is $S/n$. On the unit circle the path has phase $F$ in turns and velocity of magnitude $2\pi|F'|$, so its energy is $4\pi^2\sum s_k^2$. The rim itself has perimeter $2\pi$ and encloses area $\pi$, whatever labels Alice installs. Choosing multiplication ticks supplies the additional comparison of speeds. The notch-9 trial attains timed equality on its first two moves. [Landfall.CarryClock.energy][lean-CarryClock-energy] · [Landfall.CarryClock.energy_eq_iff][lean-CarryClock-energy_eq_iff]
+Equality holds precisely when each advance is $S/n$. On the unit circle the path has phase $F$ in turns and velocity of magnitude $2\pi|F'|$, so its energy is $4\pi^2\sum s_k^2$. The rim itself has perimeter $2\pi$ and encloses area $\pi$, whatever labels Alice installs. Choosing multiplication ticks supplies the additional comparison of speeds. The notch-9 trial attains timed equality on its first two moves. (*Lean* · [the energy bound][lean-CarryClock-energy] · [equality for equal arcs][lean-CarryClock-energy_eq_iff])
 
 #### 3.4. What would recognize a scale?
 
@@ -144,9 +144,9 @@ The theorem takes a checked payment as given. What can Dido check if she hears o
 
 #### 4.1. Descend by binary choices
 
-Start with $[1,2)$ and take the left half on 0, the right half on 1. A word $w$ of length $n$ and binary address $j$ names the left endpoint $x_w=1+j/2^n$. The numbers that still have that address fill $I_w=[x_w,x_w+2^{-n})$. A dyadic endpoint takes its expansion ending in zeros. Appending a zero leaves $x_w$ where it was and halves $I_w$. Conversely, two finite words naming the same point agree once the shorter is padded with zeros. An operation on the address can still need its length. [Landfall.CoordinateReading.same_mark_iff_padding][d-padding]
+Start with $[1,2)$ and take the left half on 0, the right half on 1. A word $w$ of length $n$ and binary address $j$ names the left endpoint $x_w=1+j/2^n$. The numbers that still have that address fill $I_w=[x_w,x_w+2^{-n})$. A dyadic endpoint takes its expansion ending in zeros. Appending a zero leaves $x_w$ where it was and halves $I_w$. Conversely, two finite words naming the same point agree once the shorter is padded with zeros. An operation on the address can still need its length. (*Lean* · [when two addresses name one mark][d-padding])
 
-Extend the rooted reading to the closed binade by setting its value at 2 equal to one. Suppose the reading is nondecreasing and places each depth-$n$ mark at $j/2^n$, in turns. At every dyadic point that reading is $x-1$. Bracketing any other point by dyadics as closely as we please forces the reading there as well. Equal arcs at every binary subdivision therefore select the affine ruler. [Landfall.CarryClock.dyadic_marks_force_affine][d-affine]
+Extend the rooted reading to the closed binade by setting its value at 2 equal to one. Suppose the reading is nondecreasing and places each depth-$n$ mark at $j/2^n$, in turns. At every dyadic point that reading is $x-1$. Bracketing any other point by dyadics as closely as we please forces the reading there as well. Equal arcs at every binary subdivision therefore select the affine ruler. (*Lean* · [equal dyadic spacing forces the affine scale][d-affine])
 
 #### 4.2. A correct answer that is not a promise
 
@@ -186,7 +186,7 @@ These are the values of Minkowski's question-mark function $Q$ at $2/5$ and $3/5
 
 #### 5.4. Descend in one coordinate and evaluate in another
 
-Hermann Minkowski put two subdivisions side by side. Giovanni Panti uses that pairing to construct the function on the closed unit interval. Pair the mediant cells of $[0,1]$ with the dyadic cells of the same left-right address, matching endpoints and sending a mediant to the dyadic midpoint. The resulting reading is $Q$. Indeed, each mediant split preserves $bc-ad=1$. After $n$ splits, $b+d\ge n+2$ and $bd\ge b+d-1$, so slope cells have width $1/(bd)\le 1/(n+1)$. Dyadic cells shrink as $2^{-n}$. The matching endpoint rules agree on shared endpoints, and nested cells determine the pairing everywhere. [Landfall.SternBrocot.questionMark_left][d-q-left] · [Landfall.SternBrocot.questionMark_right][d-q-right] · [Minkowski, pp. 171–172, discussion of fig. 7](https://jordanbell.info/gs/Minkowski/Minkowski1904.pdf#page=8) · [Minkowski’s plate, fig. 7](https://jordanbell.info/gs/Minkowski/Doppeltafel.pdf#page=3) · [Panti, §1, pp. 1–2](https://arxiv.org/pdf/0705.0584#page=1)
+Hermann Minkowski put two subdivisions side by side. Giovanni Panti uses that pairing to construct the function on the closed unit interval. Pair the mediant cells of $[0,1]$ with the dyadic cells of the same left-right address, matching endpoints and sending a mediant to the dyadic midpoint. The resulting reading is $Q$. Indeed, each mediant split preserves $bc-ad=1$. After $n$ splits, $b+d\ge n+2$ and $bd\ge b+d-1$, so slope cells have width $1/(bd)\le 1/(n+1)$. Dyadic cells shrink as $2^{-n}$. The matching endpoint rules agree on shared endpoints, and nested cells determine the pairing everywhere. (*Lean* · [the left endpoint under the question-mark map][d-q-left] · [the right endpoint under the question-mark map][d-q-right]) · [Minkowski, pp. 171–172, discussion of fig. 7](https://jordanbell.info/gs/Minkowski/Minkowski1904.pdf#page=8) · [Minkowski’s plate, fig. 7](https://jordanbell.info/gs/Minkowski/Doppeltafel.pdf#page=3) · [Panti, §1, pp. 1–2](https://arxiv.org/pdf/0705.0584#page=1)
 
 The map $M(u)=u/(1+u)$ sends the root cell to its left child and preserves order. The map $F_1(u)=1/(1+u)$ sends it to the right child and reverses order. To see what happens to subsequent cuts, write their actions on numerator and denominator pairs as $(p,q)\mapsto(p,p+q)$ and $(p,q)\mapsto(q,p+q)$. Both commute with adding the pairs that define a mediant. The corresponding dyadic maps are $t\mapsto t/2$ and $t\mapsto1-t/2$. Since $F_a=M^{a-1}\circ F_1$, we get
 $$
@@ -194,7 +194,7 @@ Q(F_a(u))=H_a(Q(u)),\qquad H_a(t)=\frac{2-t}{2^a}\quad(0\le u\le1).
 $$
 The first $a-1$ binary places stay at zero, followed by a one and the complemented tail. Shared dyadic endpoints allow either expansion. Iteration gives the changes of state at the cumulative counts in §5.3. Equivalently, if $s_i=a_1+\cdots+a_i$, those changes contribute $2\sum_i(-1)^{i-1}2^{-s_i}$, with a finite sum for a completed list. Kesseböhmer and Stratmann give the signed series and the mediant rule in this normalization. [Kesseböhmer and Stratmann, eq. (3.1)](https://arxiv.org/pdf/0706.0453v2#page=6) · [Mediants, Remark 3.2(2)](https://arxiv.org/pdf/0706.0453v2#page=8)
 
-**Proposition 5.4 (an unfinished head).** For any finite list of positive digits the same argument gives $Q(F_{a_1}\circ\cdots\circ F_{a_k}(u))=H_{a_1}\circ\cdots\circ H_{a_k}(Q(u))$. Lean checks this equality with the tail free in $[0,1]$. If its whole range remains possible, the image of that interval in question-mark coordinates has length $2^{-(a_1+\cdots+a_k)}$. The covered strip still has a place in the calculation. Bill Gosper’s continued-fraction arithmetic makes the same operational distinction. It asks for another input term when the unread remainder can still change the next output. [Landfall.ChangeEvaluation.conjugate][d-conjugate] · [Landfall.ChangeEvaluation.ofDigits_append][d-append] · [Gosper, *HAKMEM*, item 101B, p. 40](https://dspace.mit.edu/server/api/core/bitstreams/2a2c547a-f943-4030-9060-e15b1423e474/content#page=41) · [Item 101B in the HTML transcription](https://www.inwap.com/pdp10/hbaker/hakmem/cf.html#item101b)
+**Proposition 5.4 (an unfinished head).** For any finite list of positive digits the same argument gives $Q(F_{a_1}\circ\cdots\circ F_{a_k}(u))=H_{a_1}\circ\cdots\circ H_{a_k}(Q(u))$. Lean checks this equality with the tail free in $[0,1]$. If its whole range remains possible, the image of that interval in question-mark coordinates has length $2^{-(a_1+\cdots+a_k)}$. The covered strip still has a place in the calculation. Bill Gosper’s continued-fraction arithmetic makes the same operational distinction. It asks for another input term when the unread remainder can still change the next output. (*Lean* · [changing coordinates with the tail free][d-conjugate] · [appending digits composes the two actions][d-append]) · [Gosper, *HAKMEM*, item 101B, p. 40](https://dspace.mit.edu/server/api/core/bitstreams/2a2c547a-f943-4030-9060-e15b1423e474/content#page=41) · [Item 101B in the HTML transcription](https://www.inwap.com/pdp10/hbaker/hakmem/cf.html#item101b)
 
 ### 6. Read the stride from the halvings
 
@@ -208,15 +208,15 @@ The receiver starts at $[0/1,1/1)$ and keeps a half-open cell $[a/b,c/d)$ with $
 $$
 q=d(bp-aq)+b(cq-dp)\ge b+d.
 $$
-Thus a grid of denominator $n<b+d$ cannot split the remaining interval. At $q=b+d$, the mediant $P/q$ with $P=a+c$ is the only interior grid point. The cumulative count at tick $q-1$ is the same across this cell. Using its interior point $P/q$ gives $\lfloor(q-1)P/q\rfloor=P-1$. A zero carry at $q$ leaves the left child. A one leaves the right child, including a tie at the mediant. Both children have determinant one, and their next cut comes strictly later. Induction from the root gives the exact receiver. It needs the elapsed tick and four endpoint integers. The next possible distinction is already scheduled, and its direction comes from the carry. [Landfall.CarryCells.denominator_bound][d-denominator] · [Landfall.CarryCells.threshold_direction][d-direction] · [Landfall.CarryCells.read_cell][d-read-cell]
+Thus a grid of denominator $n<b+d$ cannot split the remaining interval. At $q=b+d$, the mediant $P/q$ with $P=a+c$ is the only interior grid point. The cumulative count at tick $q-1$ is the same across this cell. Using its interior point $P/q$ gives $\lfloor(q-1)P/q\rfloor=P-1$. A zero carry at $q$ leaves the left child. A one leaves the right child, including a tie at the mediant. Both children have determinant one, and their next cut comes strictly later. Induction from the root gives the exact receiver. It needs the elapsed tick and four endpoint integers. The next possible distinction is already scheduled, and its direction comes from the carry. (*Lean* · [the least possible denominator][d-denominator] · [the carry selects the next cell][d-direction] · [reconstructing the cell from carries][d-read-cell])
 
-For a producing tape through tick $N\ge1$, the cell's endpoints are $\max_{1\le n\le N}C_n/n$ and $\min_{1\le n\le N}(C_n+1)/n$. A candidate rate $\rho$ reproduces the tape if $\lfloor n\rho\rfloor=C_n$ on those ticks, which gives the half-open cell. Keeping the residual $n\rho-C_n$ in the closed interval $[0,1]$ gives the corresponding closed cell. This second test checks whether the proposed lift lays every mark somewhere on a closed turn. It is a test on the candidate rate and the counts. [Landfall.CarryCells.extrema][d-extrema] · [Landfall.CarryCells.candidates][d-candidates]
+For a producing tape through tick $N\ge1$, the cell's endpoints are $\max_{1\le n\le N}C_n/n$ and $\min_{1\le n\le N}(C_n+1)/n$. A candidate rate $\rho$ reproduces the tape if $\lfloor n\rho\rfloor=C_n$ on those ticks, which gives the half-open cell. Keeping the residual $n\rho-C_n$ in the closed interval $[0,1]$ gives the corresponding closed cell. This second test checks whether the proposed lift lays every mark somewhere on a closed turn. It is a test on the candidate rate and the counts. (*Lean* · [the sharp bounds from the counts][d-extrema] · [which rates pass each test][d-candidates])
 
 #### 6.3. Three clocks on one computation
 
-Five physical ticks produce $01010$. The only refinements so far came at ticks 2, 3 and 5, giving the word $100$. For an irrational rate the refinement word names a dyadic cell strictly enclosing $Q(\theta)$, so those are its first three binary places. The coordinate describes the stride. Eve's position is still $x_n$. [Landfall.CarryCells.qmf_prefix][d-q-prefix]
+Five physical ticks produce $01010$. The only refinements so far came at ticks 2, 3 and 5, giving the word $100$. For an irrational rate the refinement word names a dyadic cell strictly enclosing $Q(\theta)$, so those are its first three binary places. The coordinate describes the stride. Eve's position is still $x_n$. (*Lean* · [the binary prefix of the question-mark reading][d-q-prefix])
 
-Put one implicit zero before the refinement word. For $\theta=[0;a_1,a_2,\ldots]$ the successive run lengths are then $a_1,a_2,\ldots$. Indeed, each application of $F_a$ prefixes $0^{a-1}1$ and complements the tail word. The first letter of the opposite side certifies the length of the run just completed. On successive tails the change of orientation alternates the sides. Equivalently the refinement word for an irrational slope is $0^{a_1-1}1^{a_2}0^{a_3}\cdots$. The observed word with the implicit zero is now $0100$. The two runs of length one have closed, and the last run contains at least two zeros. A further zero extends it. An opposite letter closes it and tells us the exact next digit. Write $p_i/q_i$ for the $i$th convergent, with $p_0/q_0=0/1$. At the end of the $a_i$ run the cell has endpoints $p_{i-1}/q_{i-1}$ and $p_i/q_i$. One sees this by starting with $[0,1/a_1]$ after $a_1-1$ left letters. At each such stage the pair for the slope is proportional to the older endpoint pair plus the newer endpoint pair multiplied by the next complete quotient $v=[a_{i+1};a_{i+2},\ldots]>1$. The next $\lfloor v\rfloor$ cuts keep the newer endpoint and add its pair to the older pair each time, yielding the next convergent pair. Interchange the endpoints and the new coefficient is $1/(v-\lfloor v\rfloor)$. The first of those cuts turns toward $p_i/q_i$ and closes digit $a_i$ at tick $q_{i-1}+q_i$. [Landfall.CarryRateDigits.digit_closure][d-close]
+Put one implicit zero before the refinement word. For $\theta=[0;a_1,a_2,\ldots]$ the successive run lengths are then $a_1,a_2,\ldots$. Indeed, each application of $F_a$ prefixes $0^{a-1}1$ and complements the tail word. The first letter of the opposite side certifies the length of the run just completed. On successive tails the change of orientation alternates the sides. Equivalently the refinement word for an irrational slope is $0^{a_1-1}1^{a_2}0^{a_3}\cdots$. The observed word with the implicit zero is now $0100$. The two runs of length one have closed, and the last run contains at least two zeros. A further zero extends it. An opposite letter closes it and tells us the exact next digit. Write $p_i/q_i$ for the $i$th convergent, with $p_0/q_0=0/1$. At the end of the $a_i$ run the cell has endpoints $p_{i-1}/q_{i-1}$ and $p_i/q_i$. One sees this by starting with $[0,1/a_1]$ after $a_1-1$ left letters. At each such stage the pair for the slope is proportional to the older endpoint pair plus the newer endpoint pair multiplied by the next complete quotient $v=[a_{i+1};a_{i+2},\ldots]>1$. The next $\lfloor v\rfloor$ cuts keep the newer endpoint and add its pair to the older pair each time, yielding the next convergent pair. Interchange the endpoints and the new coefficient is $1/(v-\lfloor v\rfloor)$. The first of those cuts turns toward $p_i/q_i$ and closes digit $a_i$ at tick $q_{i-1}+q_i$. (*Lean* · [the tick that closes a digit][d-close])
 
 For an irrational input $x$ with first digit $a$, completing one such run takes the fraction to the new tail $1/x-a$. This is one step of the Gauss map. In the binary coordinate the step sends $t$ to $2-2^a t$, by solving $t=H_a(t_{\mathrm{tail}})$. Bettin, Drappeau and Spiegelhofer describe the two accelerated maps together. [Bettin, Drappeau and Spiegelhofer, §2.2, eqs. (2.11)–(2.14)](https://arxiv.org/pdf/1704.05253#page=6)
 
@@ -224,7 +224,7 @@ For an irrational input $x$ with first digit $a$, completing one such run takes 
 
 Enter $\rho=3/5$ against this same tape. The first wrong predicted carry comes at tick five, when $C_5=2$ and $5\rho=3$. The residual is 1, still inside the closed turn. At tick twelve the closed cell is $[7/12,3/5]$. Its next cut at $10/17$ is strictly below the proposed $3/5$ and strictly above $\theta$. On tick 17 the residual $17(3/5)-9=6/5$ proves failure for the second observer. Earlier ticks keep $3/5$ in the closed cell.
 
-Now enter $7/12$. The lower endpoint at tick twelve still survives through 52, with upper endpoint $24/41$ by then. Tick 53 raises the lower endpoint to $31/53$ and both observers can reject. The rooted residual is $53(7/12)-31=-1/12$. If the one comparison on a 53-tick window gives the candidate a fresh opening mark, an opening $1/12$ makes that same terminal residual zero. Checking all windows through a bounded length $W$, with a separately chosen opening each time, is a different rule. In an irrational walk a window of each length $d$ can have either $\lfloor d\theta\rfloor$ or $\lfloor d\theta\rfloor+1$ halvings, by density of the opening phases. Each total $T$ individually permits $d\rho\in[T-1,T+1]$. Intersecting both possibilities for each $d\le W$ recovers the closed cell through rooted tick $W$. [Landfall.CarryClock.seven_twelfths_fails][d-seven-twelfths] · [Landfall.FreshWindows.fitsFresh_iff_cell][d-fresh]
+Now enter $7/12$. The lower endpoint at tick twelve still survives through 52, with upper endpoint $24/41$ by then. Tick 53 raises the lower endpoint to $31/53$ and both observers can reject. The rooted residual is $53(7/12)-31=-1/12$. If the one comparison on a 53-tick window gives the candidate a fresh opening mark, an opening $1/12$ makes that same terminal residual zero. Checking all windows through a bounded length $W$, with a separately chosen opening each time, is a different rule. In an irrational walk a window of each length $d$ can have either $\lfloor d\theta\rfloor$ or $\lfloor d\theta\rfloor+1$ halvings, by density of the opening phases. Each total $T$ individually permits $d\rho\in[T-1,T+1]$. Intersecting both possibilities for each $d\le W$ recovers the closed cell through rooted tick $W$. (*Lean* · [seven twelfths fails at tick 53][d-seven-twelfths] · [rates that fit every restarted window][d-fresh])
 
 **Reader exercise. Return to Alice’s keyboard.** The convergents $3/5$, $7/12$ and $31/53$ take respectively 3 of 5, 7 of 12 and 31 of 53 equal pitch steps per octave to approximate a pure fifth. On the twelve-tone keyboard Alice's lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r=531441/524288$ from §2.3. Integer powers give $1<r^{51}<2<r^{52}<4$. Alice therefore pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. What did each observer count?
 
@@ -266,7 +266,7 @@ $$
 q_9+q_{10}=21974984081914379426520868298129245937548421
 \approx 2.20\times10^{43}.
 $$
-At that tick a mediant first separates the candidate from the true rate strictly. Lean gives this deadline for the closed test on any convergent of an irrational slope in $(0,1)$. The first 100 decimal places give integer checks of both waiting times for this tape. [Landfall.CarryRateDigits.convergent_exposure][d-convergent] · [Calculation in Appendix B](#the-two-waiting-times-7)
+At that tick a mediant first separates the candidate from the true rate strictly. Lean gives this deadline for the closed test on any convergent of an irrational slope in $(0,1)$. The first 100 decimal places give integer checks of both waiting times for this tape. (*Lean* · [the first tick that rules out a convergent][d-convergent]) · [Calculation in Appendix B](#the-two-waiting-times-7)
 
 At the stage with $p_8/q_8$ and $p_9/q_9$, the tenth partial quotient has 39 decimal digits. It counts consecutive refinement letters that keep $p_9/q_9$ as an endpoint. Each letter replaces the other endpoint by the mediant, adding $q_9$ to its denominator. This run can carry on so long because the true rate is so close to $p_9/q_9$. In fact, writing $v=[a_{10};a_{11},\ldots]$ gives $\theta=(p_8+vp_9)/(q_8+vq_9)$ and a distance $1/[q_9(q_8+vq_9)]$ from that endpoint by the determinant identity. At tick 49,005 the lifted phase $q_9\theta$ falls short of 12,791 by about $4.55\times10^{-44}$ of a turn. The single physical bit already distinguishes the tapes at that near return. The closed turn still has room for both endpoints.
 
@@ -274,17 +274,17 @@ At the stage with $p_8/q_8$ and $p_9/q_9$, the tenth partial quotient has 39 dec
 
 #### 8.1. Hand over the wrong summary
 
-Write down the two covered heads $(2)$ and $(1,1)$ in question-mark coordinates. At tail zero they both report $1/2$. As operations, they are $1/2-t/4$ and $1/2+t/4$. Append digit 2 and ask if the resulting value exceeds one half. That digit with a terminal tail supplies $t=H_2(0)=1/2$. The first old head now reports $3/8$, the second $5/8$. A receiver who sees only $1/2$ and the common appended digit owes opposite answers from the same message. [Landfall.ChangeEvaluation.half_controls][d-half-controls]
+Write down the two covered heads $(2)$ and $(1,1)$ in question-mark coordinates. At tail zero they both report $1/2$. As operations, they are $1/2-t/4$ and $1/2+t/4$. Append digit 2 and ask if the resulting value exceeds one half. That digit with a terminal tail supplies $t=H_2(0)=1/2$. The first old head now reports $3/8$, the second $5/8$. A receiver who sees only $1/2$ and the common appended digit owes opposite answers from the same message. (*Lean* · [two names for one half give different continuations][d-half-controls])
 
 #### 8.2. Hand over a number that remembers
 
-After twelve ticks of the $3/2$ walk the bracket is $[7/12,3/5)$. Hand over its midpoint $71/120$ as a reduced fraction. Subtract one from 71 to obtain $70/120=7/12$, and add one to obtain $72/120=3/5$. More generally the midpoint of $a/b<c/d$ with determinant one has numerator $ad+bc=2ad+1$ and denominator $2bd$. The numerator is odd and is coprime to both $b$ and $d$, since it is $-1$ modulo $b$ and $1$ modulo $d$. So the fraction is already reduced and the same decoder recovers the original ends. The receiver given the fraction, tick 12, and later carries can resume at the next cut, tick 17. At every positive tick of a producing tape this handoff gives the later receiver the original receiver's exact later cell. [Landfall.CellMidpoint.handoff][d-worked-handoff] · [Landfall.CarryCellMidpoint.decodeCell_midpoint_read][d-midpoint-decode] · [Landfall.CarryCellMidpoint.follow_midpoint][d-midpoint-follow]
+After twelve ticks of the $3/2$ walk the bracket is $[7/12,3/5)$. Hand over its midpoint $71/120$ as a reduced fraction. Subtract one from 71 to obtain $70/120=7/12$, and add one to obtain $72/120=3/5$. More generally the midpoint of $a/b<c/d$ with determinant one has numerator $ad+bc=2ad+1$ and denominator $2bd$. The numerator is odd and is coprime to both $b$ and $d$, since it is $-1$ modulo $b$ and $1$ modulo $d$. So the fraction is already reduced and the same decoder recovers the original ends. The receiver given the fraction, tick 12, and later carries can resume at the next cut, tick 17. At every positive tick of a producing tape this handoff gives the later receiver the original receiver's exact later cell. (*Lean* · [the handoff at tick 12][d-worked-handoff] · [recovering the endpoints from the midpoint][d-midpoint-decode] · [resuming from the midpoint][d-midpoint-follow])
 
 The midpoint also uniquely minimizes the worst absolute error in the rate. Write $c=(l+h)/2$ and $r=(h-l)/2$ for a half-open interval $[l,h)$. Its worst error is
 $$
 \sup_{l\le u<h}|z-u|=\max(|z-l|,|z-h|)=r+|z-c|.
 $$
-In the worked example its minimum is $1/120$. Change the question and ask for a candidate that still passes the closed-turn test on the next informative tick, regardless of the bit. The two possible closed brackets meet exactly at the mediant, here $10/17$, which is the unique report that survives either next outcome. [Landfall.CarryCellMidpoint.midpoint_forced][d-midpoint-forced] · [Landfall.CellMidpoint.mediant_passes_iff][d-survival]
+In the worked example its minimum is $1/120$. Change the question and ask for a candidate that still passes the closed-turn test on the next informative tick, regardless of the bit. The two possible closed brackets meet exactly at the mediant, here $10/17$, which is the unique report that survives either next outcome. (*Lean* · [the unique minimax report][d-midpoint-forced] · [the mediant survives the next cut for every slope][d-survival])
 
 Simon Foucart and Chunyang Liao, following Charles Micchelli and Theodore Rivlin, call the first task *optimal recovery*. The smallest closed ball containing all the values still possible tells us both its center and the error of reporting it. Back at Dido's halfway mark, one can also choose *where* to average. Averaging the two endpoint coordinates and then applying the inverse coordinate gives the quasi-arithmetic mean. On the ordinary line it returns $3/2$, and in the logarithmic coordinate it returns $\sqrt2$. [Foucart and Liao, §1.1, eq. (2)](https://arxiv.org/pdf/2111.02601#page=2) · [Pasteczka, §1](https://arxiv.org/pdf/1811.04865#page=1)
 
@@ -292,9 +292,9 @@ Simon Foucart and Chunyang Liao, following Charles Micchelli and Theodore Rivlin
 
 Fix a public sum $S\ge1$. The inputs are lists of positive digits of total $S$, including lists that end in 1. Alice has to answer for the list she received. Write $S$ positions in a row, and cut between consecutive groups of sizes equal to the digits. There are $n=S-1$ gaps and every binary cut mask is possible. After Alice commits a fixed $b$-bit record, Dido can name a continuation, either empty or a single digit 2, and a bit index. The receiver has only the record, the public frame and this query. For head $h$ and selector $e=0$ or $1$ she must give the selected bit of $K=2^{S+1}H_h(e/2)$. Each composed action has intercept a multiple of $2^{-S}$ and slope $\pm2^{-S}$, by the formula for $H_a$ in §5.4. Thus $K$ is an integer. The index is counted from zero at the least significant end. Appendix B gives the encoding and the legal indices.
 
-**Theorem 8.3 (cost of a fixed-length message).** Serving every later query takes exactly $S-1$ bits. If digit 2 is fixed and only $t$ distinct prefix lengths are announced, it takes exactly $t$ bits. To prove the first lower bound it suffices to consider digit 2. For $1\le k\le S-1$, the $k$th fractional binary place of the value is the parity of the first $k$ gaps, since those are precisely the possible switch points through place $k$. The appended digit puts the final switch at $S+2$, two places beyond the mandatory cut at $S$. Consequently either dyadic spelling gives the same digits through $S-1$. In the scaled integer this is bit $j=S+1-k$. Two masks first differing at their $k$th gap have opposite answers to that same query. Their records must distinguish them, so $2^b\ge2^{S-1}$. For the two heads of §8.1, $S=2$ and the scaled integers after appending 2 are 3 and 5. Bit 2 distinguishes them. Sending the mask attains $S-1$ bits, even if Dido gets to choose either continuation. The same lower bound holds if digit 2 is known in advance and all prefix queries remain available. [Landfall.PrefixParity.first_gap_separates][d-first-gap] · [Landfall.CircuitInterface.handoff_lower][d-handoff-lower] · [Landfall.CircuitInterface.keepMask_correct][d-keep-mask]
+**Theorem 8.3 (cost of a fixed-length message).** Serving every later query takes exactly $S-1$ bits. If digit 2 is fixed and only $t$ distinct prefix lengths are announced, it takes exactly $t$ bits. To prove the first lower bound it suffices to consider digit 2. For $1\le k\le S-1$, the $k$th fractional binary place of the value is the parity of the first $k$ gaps, since those are precisely the possible switch points through place $k$. The appended digit puts the final switch at $S+2$, two places beyond the mandatory cut at $S$. Consequently either dyadic spelling gives the same digits through $S-1$. In the scaled integer this is bit $j=S+1-k$. Two masks first differing at their $k$th gap have opposite answers to that same query. Their records must distinguish them, so $2^b\ge2^{S-1}$. For the two heads of §8.1, $S=2$ and the scaled integers after appending 2 are 3 and 5. Bit 2 distinguishes them. Sending the mask attains $S-1$ bits, even if Dido gets to choose either continuation. The same lower bound holds if digit 2 is known in advance and all prefix queries remain available. (*Lean* · [the first differing gap decides a query][d-first-gap] · [the message length lower bound][d-handoff-lower] · [one bit per gap suffices][d-keep-mask])
 
-With digit 2 fixed, suppose Dido announces a menu of $t$ distinct lengths from $1$ to $S-1$ before the handoff and will later choose one length from it. Sending the $t$ queried parities in menu order suffices. Every pattern of those parities occurs. Assign any values at the other lengths, set the parity at length zero to zero, and use consecutive XOR differences for the gaps. Thus the shortest record has $t$ bits. A circuit allowed to use all the original inputs when processing the query can still access the gaps themselves and calculate the needed parity. The record bound concerns the receiver whose access to those inputs ends at the handoff. [Landfall.ContinuationMenu.answer_menu_iff][d-menu]
+With digit 2 fixed, suppose Dido announces a menu of $t$ distinct lengths from $1$ to $S-1$ before the handoff and will later choose one length from it. Sending the $t$ queried parities in menu order suffices. Every pattern of those parities occurs. Assign any values at the other lengths, set the parity at length zero to zero, and use consecutive XOR differences for the gaps. Thus the shortest record has $t$ bits. A circuit allowed to use all the original inputs when processing the query can still access the gaps themselves and calculate the needed parity. The record bound concerns the receiver whose access to those inputs ends at the handoff. (*Lean* · [the exact cost of a fixed menu][d-menu])
 
 John Myhill and Anil Nerode studied the analogous test for finite automata. A common continuation that makes one history accepted and the other rejected distinguishes the histories. In the proof above, the first differing cut tells Dido which continuation and bit to request. [Rabin and Scott, Theorem 2 and Corollary 2.1](https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf#page=5)
 
@@ -302,7 +302,7 @@ For a concrete change in access, take David Barrington's five-state AND program.
 
 #### 8.4. Return to the running walk
 
-Suppose an autonomous machine is initialized once, advances by a fixed deterministic transition each tick and predicts the next carry from its current state. A finite set of states forces the state after some tick $i$ to recur after tick $j>i$. These states would owe identical predictions forever from then on. That would make the carry tape eventually periodic with period $j-i$. A periodic tail with $P$ ones per period $q$ has limiting count per tick $P/q$. But $C_n/n\to\theta$ since $C_n=\lfloor n\theta\rfloor$. Hence for irrational $\theta$ some later carry distinguishes the merged histories. [Landfall.CarryClock.finite_machine_merges][d-finite-machine]
+Suppose an autonomous machine is initialized once, advances by a fixed deterministic transition each tick and predicts the next carry from its current state. A finite set of states forces the state after some tick $i$ to recur after tick $j>i$. These states would owe identical predictions forever from then on. That would make the carry tape eventually periodic with period $j-i$. A periodic tail with $P$ ones per period $q$ has limiting count per tick $P/q$. But $C_n/n\to\theta$ since $C_n=\lfloor n\theta\rfloor$. Hence for irrational $\theta$ some later carry distinguishes the merged histories. (*Lean* · [one state with two different futures][d-finite-machine])
 
 The carry receiver in §6 can enlarge its four integers, and it learns the side of a new cut from the arriving bit. Its clock may be a growing private count or a public tick supplied on each move. The autonomous predictor had to produce each bit from its repeated state alone. Recall why the line representative mattered in §2.4. The circle let 1 and 2 share a name. Their translates required different names as soon as addition was allowed.
 
@@ -347,7 +347,7 @@ The gap between the departures reappears between the arrivals. Dido never called
 
 Fix the multiplier $1<m<2$ and the set $I$ of move indices that Dido will check. Alice commits to one nondecreasing reading $f:[1,2)\to[0,1]$ with $f(1)=0$. Dido saves the first piece $\rho=f(m)-f(1)$. When move $n$ is called she receives the two issued marks and the halving bit $c_n$. She asks whether $f(x_{n+1})-f(x_n)+c_n=\rho$. Exact comparison of pieces is a permission of this game. The proof may use the multiplication count and logarithms to locate a check. Dido can judge a supplied check without either.
 
-**Theorem 10.1 (recognition).** Suppose $\theta=\log_2m$ is irrational. The logarithm is the unique admissible reading that passes every check in $I$ if and only if the starts $\{x_n:n\in I\}$ meet every open interval in $[1,2)$. The logarithm itself passes because $x_{n+1}2^{c_n}=mx_n$. The next two sections prove forcing and construct the rival when an interval is missed. [Landfall.DenseChecks.recognizes_iff_dense][lean-DenseChecks-recognizes_iff_dense]
+**Theorem 10.1 (recognition).** Suppose $\theta=\log_2m$ is irrational. The logarithm is the unique admissible reading that passes every check in $I$ if and only if the starts $\{x_n:n\in I\}$ meet every open interval in $[1,2)$. The logarithm itself passes because $x_{n+1}2^{c_n}=mx_n$. The next two sections prove forcing and construct the rival when an interval is missed. (*Lean* · [the dense-start criterion][lean-DenseChecks-recognizes_iff_dense])
 
 #### 10.2. Follow a checked move from either side
 
@@ -357,15 +357,15 @@ Fix the multiplier $1<m<2$ and the set $I$ of move indices that Dido will check.
 
 Start at $(t_a,Q_a)$ and choose a positive integer $k$ and a gap allowance $b>0$. The translates of checked starts are dense on the line. Step right to one less than $b/k$ away and follow its move. From the arrival step right again to a checked start less than $b/k$ away. After $k$ moves the final coordinate $u$ satisfies $t_a+k\theta\le u<t_a+k\theta+b$, and its height is at least $Q_a+k\rho$. Each step to the right preserved or increased the height. Making the steps to the left instead gives $t_a+k\theta-b<v\le t_a+k\theta$ with final height at most $Q_a+k\rho$. These are comparisons of marks from the same play. Reordering them in a proof asks nothing further of Dido.
 
-Take $a=0$, $b=1$. The height at $u$ is at most $u+1$ and the height at $v$ is at least $v-1$. Thus $|k\rho-k\theta|\le2$ for all $k$. Divide by $k$ and let $k$ increase. [Landfall.DenseChecks.dense_checks_force_rate][lean-DenseChecks-dense_checks_force_rate]
+Take $a=0$, $b=1$. The height at $u$ is at most $u+1$ and the height at $v$ is at least $v-1$. Thus $|k\rho-k\theta|\le2$ for all $k$. Divide by $k$ and let $k$ increase. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate])
 
-*Next, locate a visited mark.* Suppose $Q_a=t_a+\eta$ with $\eta>0$. The forward irrational rotation enters every open arc (Proposition 2.3), so choose $k>0$ and an integer $J$ with $0<J-(t_a+k\theta)<\eta/2$. Use the rightward construction with $b<J-(t_a+k\theta)$. Its endpoint lies below $J$ and has height at least $Q_a+k\theta>J$. The root translated to $J$ has height $J$, contradicting order. If $Q_a=t_a-\eta$, choose $0<t_a+k\theta-J<\eta/2$ and use leftward steps with $b<t_a+k\theta-J$. This endpoint lies above $J$ and its height is below $J$. Thus $Q_a=t_a$ at every arrival. [Landfall.DenseChecks.dense_checks_force_marks][lean-DenseChecks-dense_checks_force_marks]
+*Next, locate a visited mark.* Suppose $Q_a=t_a+\eta$ with $\eta>0$. The forward irrational rotation enters every open arc (Proposition 2.3), so choose $k>0$ and an integer $J$ with $0<J-(t_a+k\theta)<\eta/2$. Use the rightward construction with $b<J-(t_a+k\theta)$. Its endpoint lies below $J$ and has height at least $Q_a+k\theta>J$. The root translated to $J$ has height $J$, contradicting order. If $Q_a=t_a-\eta$, choose $0<t_a+k\theta-J<\eta/2$ and use leftward steps with $b<t_a+k\theta-J$. This endpoint lies above $J$ and its height is below $J$. Thus $Q_a=t_a$ at every arrival. (*Lean* · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks])
 
-*Finally, place the stranger’s label.* Take any $1<x<2$ and write $s=\log_2x$. For arbitrarily small $b>0$ there are visited phases on each side of $s$ at distances less than $b$. Their issued readings equal those phases. Order now confines $f(x)$ to $[s-b,s+b]$. At $x=1$ the root already gives the answer. This last step uses the commitment to a reading at the stranger’s label. Order supplies the squeeze even at a possible jump. [Landfall.DenseChecks.dense_checks_force_reading][lean-DenseChecks-dense_checks_force_reading]
+*Finally, place the stranger’s label.* Take any $1<x<2$ and write $s=\log_2x$. For arbitrarily small $b>0$ there are visited phases on each side of $s$ at distances less than $b$. Their issued readings equal those phases. Order now confines $f(x)$ to $[s-b,s+b]$. At $x=1$ the root already gives the answer. This last step uses the commitment to a reading at the stranger’s label. Order supplies the squeeze even at a possible jump. (*Lean* · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
 #### 10.3. A scale that Dido can miss
 
-At $m=3/2$, keep $h(x)=x$ through $m$, and above $m$ put $h(x)=m+2(x-m)^2$. The two pieces join and increase strictly from $h(1)=1$ to $h(2)=2$. Take $f(x)=\log_2 h(x)$. A halving from $x<2$ lands at $mx/2<m$. At every such arrival $n$, the lifted mark is $n\theta$, so every total between post-halving endpoints pays one first piece per multiplication. Along $9/8\to27/16\to81/64$ the middle input becomes $201/128$ in place of $216/128$. Its reading is low by $d=\log_2(72/67)>0$. The payments are $\theta-d$ and $\theta+d$. [Landfall.ConsecutiveCopies.three_arrivals][lean-ConsecutiveCopies-three_arrivals] · [Landfall.ConsecutiveCopies.halving_endpoint_counterexample][lean-ConsecutiveCopies-halving_endpoint_counterexample]
+At $m=3/2$, keep $h(x)=x$ through $m$, and above $m$ put $h(x)=m+2(x-m)^2$. The two pieces join and increase strictly from $h(1)=1$ to $h(2)=2$. Take $f(x)=\log_2 h(x)$. A halving from $x<2$ lands at $mx/2<m$. At every such arrival $n$, the lifted mark is $n\theta$, so every total between post-halving endpoints pays one first piece per multiplication. Along $9/8\to27/16\to81/64$ the middle input becomes $201/128$ in place of $216/128$. Its reading is low by $d=\log_2(72/67)>0$. The payments are $\theta-d$ and $\theta+d$. (*Lean* · [the three arrivals][lean-ConsecutiveCopies-three_arrivals] · [two errors with the right total][lean-ConsecutiveCopies-halving_endpoint_counterexample])
 
 **Lemma 10.3 (a rival for a missed interval).** At irrational stride, for any open subinterval strictly inside the binade there is a strictly increasing rooted scale, different from the logarithm, whose first piece is $\theta$ and whose advance from every start outside that interval is $\theta$.
 
@@ -383,13 +383,13 @@ Sliding the sum one stride cancels every intermediate term, leaving
 $$
 e(s+\theta)-e(s)=\tau(s)-\tau(s-k\theta).
 $$
-The two tents on the right are centred at $c$ and $c+w$. Their supports lie inside $(\alpha,\beta)$, and at $c$ only the first is positive. The move from zero therefore pays $\theta$, every move starting outside the gap pays $\theta$, and the move from $c$ pays more. The sum $E$ is Lipschitz with constant at most $k/(2k)=1/2$. Hence $s+e(s)$ increases by at least $(v-u)/2$ from $s=u$ to $s=v>u$. It takes the values $0,1$ at the ends of $[0,1]$ by periodicity and the subtraction of $E(0)$. We have constructed an admissible rival. For a missed interval touching the seam first take a smaller interval strictly inside it. This proves the converse of Theorem 10.1. [Landfall.DenseChecks.gap_admits_rival][lean-DenseChecks-gap_admits_rival]
+The two tents on the right are centred at $c$ and $c+w$. Their supports lie inside $(\alpha,\beta)$, and at $c$ only the first is positive. The move from zero therefore pays $\theta$, every move starting outside the gap pays $\theta$, and the move from $c$ pays more. The sum $E$ is Lipschitz with constant at most $k/(2k)=1/2$. Hence $s+e(s)$ increases by at least $(v-u)/2$ from $s=u$ to $s=v>u$. It takes the values $0,1$ at the ends of $[0,1]$ by periodicity and the subtraction of $E(0)$. We have constructed an admissible rival. For a missed interval touching the seam first take a smaller interval strictly inside it. This proves the converse of Theorem 10.1. (*Lean* · [a rival scale in an unchecked interval][lean-DenseChecks-gap_admits_rival])
 
 #### 10.4. Which reading has to keep its promise?
 
-Even-numbered moves alone recognize because $2\theta$ is irrational and the starts $\{2j\theta\}$ are dense. Comparing totals between every pair of halving endpoints, however far apart, allowed the bend of §10.3. On a recognizing schedule a particular wrong installation must fail at some finite check. Conversely, any specified finite list of starts misses an interval, and Lemma 10.3 supplies a rival for that list. One cannot change tomorrow’s reading and count yesterday’s payments as evidence for the new installation. [Landfall.DenseChecks.alternate_checks_force_reading][lean-DenseChecks-alternate_checks_force_reading]
+Even-numbered moves alone recognize because $2\theta$ is irrational and the starts $\{2j\theta\}$ are dense. Comparing totals between every pair of halving endpoints, however far apart, allowed the bend of §10.3. On a recognizing schedule a particular wrong installation must fail at some finite check. Conversely, any specified finite list of starts misses an interval, and Lemma 10.3 supplies a rival for that list. One cannot change tomorrow’s reading and count yesterday’s payments as evidence for the new installation. (*Lean* · [checking every other move][lean-DenseChecks-alternate_checks_force_reading])
 
-**Example 10.4 (a dependent multiplier).** There is exactly one $m_*\in(1,2)$ with $m_*+\log_2m_*=2$ because the left side increases continuously from $1$ to $3$. If the stride were rational, $m_*=2-\log_2m_*$ would be rational too, and Proposition 2.2 would make its stride irrational. Thus Theorem 10.1 applies even though the nonzero polynomial $X+Y-2$ vanishes on this pair. [Landfall.DependentControl.existsUnique_multiplier][lean-DependentControl-existsUnique_multiplier] · [Landfall.DependentControl.polynomial_relation][lean-DependentControl-polynomial_relation] · [Landfall.DependentControl.stride_irrational][lean-DependentControl-stride_irrational] · [Landfall.DependentControl.recognizes_iff_dense][lean-DependentControl-recognizes_iff_dense]
+**Example 10.4 (a dependent multiplier).** There is exactly one $m_*\in(1,2)$ with $m_*+\log_2m_*=2$ because the left side increases continuously from $1$ to $3$. If the stride were rational, $m_*=2-\log_2m_*$ would be rational too, and Proposition 2.2 would make its stride irrational. Thus Theorem 10.1 applies even though the nonzero polynomial $X+Y-2$ vanishes on this pair. (*Lean* · [the unique multiplier][lean-DependentControl-existsUnique_multiplier] · [the polynomial relation][lean-DependentControl-polynomial_relation] · [irrationality of its stride][lean-DependentControl-stride_irrational] · [recognition on this walk][lean-DependentControl-recognizes_iff_dense])
 
 ### 11. Choose checks that can be carried out
 
@@ -397,9 +397,9 @@ Even-numbered moves alone recognize because $2\theta$ is irrational and the star
 
 Write a public schedule from left to right. Alice and Eve take turns appending nonempty finite strings. A 1 calls for comparison on the corresponding move. A 0 lets it go. On her first turn Eve writes 1, on her second 11, on her third 111. On her $j$th turn she writes $j$ consecutive ones. Whatever Alice writes between turns, the finished schedule contains a run of calls of every length. Eve need only count her own turns.
 
-**Proposition 11.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. [Landfall.CheckSchedules.recognizes_of_long_runs][lean-CheckSchedules-recognizes_of_long_runs]
+**Proposition 11.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs])
 
-A finite prefix specifies a *cylinder* of possible completions. For each $j\ge1$, the schedules containing a run of $j$ calls form an open set because a finite prefix witnesses the run. The set is dense because any prefix can be extended by $j$ ones. The intersection over $j$ is comeagre, meaning its complement is a countable union of sets whose closures have empty interior. Every schedule in the intersection recognizes, so the recognizing schedules are comeagre too. Telgársky identifies this game of appending finite binary strings with the Banach–Mazur game on binary sequence space. [Landfall.CheckSchedules.recognizing_residual][lean-CheckSchedules-recognizing_residual] · [Telgársky, §5, p. 241, discussion of Davis’s game][telgarsky-blocks]
+A finite prefix specifies a *cylinder* of possible completions. For each $j\ge1$, the schedules containing a run of $j$ calls form an open set because a finite prefix witnesses the run. The set is dense because any prefix can be extended by $j$ ones. The intersection over $j$ is comeagre, meaning its complement is a countable union of sets whose closures have empty interior. Every schedule in the intersection recognizes, so the recognizing schedules are comeagre too. Telgársky identifies this game of appending finite binary strings with the Banach–Mazur game on binary sequence space. (*Lean* · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual]) · [Telgársky, §5, p. 241, discussion of Davis’s game][telgarsky-blocks]
 
 #### 11.2. Call at a sound
 
@@ -412,13 +412,13 @@ T(x)=
 \end{cases}
 $$
 
-**Proposition 11.2 (where alternate calls open).** From any first called halving, alternate calls open densely in $[1,3/2)$. In phase $s=\log_2x$ the opening interval has length $\theta=\log_2(3/2)$. A return adds $2\theta-1$ on H and $\theta-1$ on G. These agree modulo $\theta$. Two successive returns therefore give one rotation by $4-2/\theta$ on the opening circle rescaled to length one. This number is irrational because $\theta$ is irrational. Its orbit from either initial phase is dense. The report ordinals used to prove density need never be announced. [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
+**Proposition 11.2 (where alternate calls open).** From any first called halving, alternate calls open densely in $[1,3/2)$. In phase $s=\log_2x$ the opening interval has length $\theta=\log_2(3/2)$. A return adds $2\theta-1$ on H and $\theta-1$ on G. These agree modulo $\theta$. Two successive returns therefore give one rotation by $4-2/\theta$ on the opening circle rescaled to length one. This number is irrational because $\theta$ is irrational. Its orbit from either initial phase is dense. The report ordinals used to prove density need never be announced. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
 #### 11.3. What settles the silent move?
 
 Suppose the controller can receive a **private arrival signal** at the end of each multiplication during a called return. The sender holds the marker there until acknowledged. On each move the marker sweeps forward, and the controller has armed a peg one original piece ahead of the *actual* departure. Credit contact at the closing endpoint. Fold the strike latch into a running “all reached” bit, disarm the peg and clear the latch. At a silent arrival, rearm from the held marker before releasing it. At the closing halving publish the accumulated bit. Dido receives the original piece, the two return endpoint marks, the tag G or H, and this one bit. She hears nothing at the silent middle arrival. Jens Sparsø describes the timing of such an acknowledgement. The sender presents valid data and waits for the receiver to take them before starting another transfer. Here holding the marker and crediting contact at closure are permissions of the proposed controller. Dido hears only the public result. [Sparsø, §2.1.1, fig. 2.1](https://backend.orbit.dtu.dk/ws/files/424861944/JSPA-async-book-2020-PDF.pdf#page=27)
 
-For $0<\rho<1$, a sweep on the lift from $a$ to $b$ meets the armed peg if and only if $b-a\ge\rho$. Its copies are $a+\rho+j$ with $j$ integral, and the first one strictly past $a$ is $a+\rho$. Including $b$ credits exact arrival. A true bit therefore gives a lower bound $s_i\ge\rho$ on each covered payment. Even for a boundary piece $\rho\in\{0,1\}$ a credited strike strictly after departure implies this lower bound. The converse contact test above assumes an interior piece. Dido separately compares the public total, closing mark minus opening mark plus one wrap, with $d\rho$, where $d=1$ for G and $d=2$ for H. A return *settles* if this equality holds and the bit is true. Then the nonnegative numbers $s_i-\rho$ sum to zero. Each payment must equal $\rho$. [Landfall.MovePassage.reached_iff][lean-MovePassage-reached_iff] · [Landfall.MovePassage.exact_of_settled_return][lean-MovePassage-exact_of_settled_return]
+For $0<\rho<1$, a sweep on the lift from $a$ to $b$ meets the armed peg if and only if $b-a\ge\rho$. Its copies are $a+\rho+j$ with $j$ integral, and the first one strictly past $a$ is $a+\rho$. Including $b$ credits exact arrival. A true bit therefore gives a lower bound $s_i\ge\rho$ on each covered payment. Even for a boundary piece $\rho\in\{0,1\}$ a credited strike strictly after departure implies this lower bound. The converse contact test above assumes an interior piece. Dido separately compares the public total, closing mark minus opening mark plus one wrap, with $d\rho$, where $d=1$ for G and $d=2$ for H. A return *settles* if this equality holds and the bit is true. Then the nonnegative numbers $s_i-\rho$ sum to zero. Each payment must equal $\rho$. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff] · [each move in a settled return pays its due][lean-MovePassage-exact_of_settled_return])
 
 Replay $9/8\to27/16\to81/64$. Use the lower bend $h_-$ from §10.3, $h(x)=x$, and the upper bend $h_+(x)=2x-h_-(x)$. The latter agrees with $x$ through $3/2$ and equals $2-2(2-x)^2$ thereafter, increasing to $2$. Express a local lifted mark $q$ as $2^q$, choosing the opening as $9/8$. One copy multiplies these numbers by $3/2$. The first peg is $216/128$ and the common closing mark is $648/256$. Can a receiver armed only with the old peg tell the second and third rows apart?
 
@@ -428,9 +428,9 @@ Replay $9/8\to27/16\to81/64$. Use the lower bend $h_-$ from §10.3, $h(x)=x$, an
 | $\log_2 x$ | $216/128$ | at arrival | $648/256$ | at arrival | 1 |
 | $\log_2h_+$ | $231/128$ | before arrival | $693/256$ | missed | 0 |
 
-All three pay exactly $2\rho$ over the span. Both the logarithm and the upper reading hit the first peg. Rearming at that strike would discard the distance the upper marker still travels before closure. Their ordinary return records agree, so no function of that record alone decides whether both moves were exact. The two peg columns are for a reader auditing the apparatus. Dido gets their conjunction. [Landfall.SilentPassage.three_rows][lean-SilentPassage-three_rows] · [Landfall.SilentPassage.no_return_decoder][lean-SilentPassage-no_return_decoder]
+All three pay exactly $2\rho$ over the span. Both the logarithm and the upper reading hit the first peg. Rearming at that strike would discard the distance the upper marker still travels before closure. Their ordinary return records agree, so no function of that record alone decides whether both moves were exact. The two peg columns are for a reader auditing the apparatus. Dido gets their conjunction. (*Lean* · [the peg strikes on the three scales][lean-SilentPassage-three_rows] · [what the ordinary return record cannot decide][lean-SilentPassage-no_return_decoder])
 
-**Theorem 11.3 (recognition by alternate returns).** If every alternate call settles for the same admissible reading, then $\rho=\log_2(3/2)$ and $f(x)=\log_2x$ throughout $[1,2)$. Indeed the covered first moves start densely below $3/2$ by Proposition 11.2. The called openings below $4/3$ are dense in $[1,4/3)$. Each opens an H whose second move starts at $3x/2$. These second starts are dense in $[3/2,2)$. Together the covered moves meet every open interval, and settlement establishes each individual payment. Lemma 10.2 applies. Across a handoff the toggle, the original piece and the commitment to $f$ must continue. Within an open call its opening mark, armed peg, strike latch, accumulated bit and demand through closure must also survive. The theorem assumes these permissions whenever the corresponding record is needed. [Landfall.DenseReturns.alternate_calls_force_reading][lean-DenseReturns-alternate_calls_force_reading]
+**Theorem 11.3 (recognition by alternate returns).** If every alternate call settles for the same admissible reading, then $\rho=\log_2(3/2)$ and $f(x)=\log_2x$ throughout $[1,2)$. Indeed the covered first moves start densely below $3/2$ by Proposition 11.2. The called openings below $4/3$ are dense in $[1,4/3)$. Each opens an H whose second move starts at $3x/2$. These second starts are dense in $[3/2,2)$. Together the covered moves meet every open interval, and settlement establishes each individual payment. Lemma 10.2 applies. Across a handoff the toggle, the original piece and the commitment to $f$ must continue. Within an open call its opening mark, armed peg, strike latch, accumulated bit and demand through closure must also survive. The theorem assumes these permissions whenever the corresponding record is needed. (*Lean* · [recognition from settled alternate returns][lean-DenseReturns-alternate_calls_force_reading])
 
 #### 11.4. What can a finite record earn?
 
@@ -480,11 +480,11 @@ $$
 D(v)-D(u)=\log_2(v/u)-(v-u).
 $$
 
-The first term measures the advance on the log-circle from the smaller coordinate to the larger. The second measures the same pair on the affine scale. Whichever advance is greater tells Dido which endpoint has the greater error. She compares the two positions on one binade, even when Eve took a longer way around the circle to get from one to the other. [Landfall.DayComparison.advance_difference][lean-DayComparison-advance_difference]
+The first term measures the advance on the log-circle from the smaller coordinate to the larger. The second measures the same pair on the affine scale. Whichever advance is greater tells Dido which endpoint has the greater error. She compares the two positions on one binade, even when Eve took a longer way around the circle to get from one to the other. (*Lean* · [the change in Day’s error][lean-DayComparison-advance_difference])
 
 **Claim 12.1 (Consecutive halvings).** For the two ends of one witnessed return on the $3/2$ walk, G gives the greater Day error at the opening and H at the closing.
 
-All post-halving positions lie in $[1,3/2)$. On G the opening $x$ is at least $4/3$ and the closing is $3x/4$. On H the opening is below $4/3$ and the closing is $9x/8$. Indeed, one multiplication takes a G opening to the halving threshold or beyond, and on H the second multiplication reaches it since $(3/2)^2>2$. Write $\theta=\log_2(3/2)$. The error change from opening to closing is $\theta-1+x/4$ on G and $2\theta-1-x/8$ on H. The integer comparisons $3^8<2^{13}$ and $3^{12}>2^{19}$ give $\theta<5/8$ and $\theta>7/12$. Hence the first change is less than $5/8-1+3/8=0$ and the second exceeds $2(7/12)-1-(4/3)/8=0$. Dido can answer at closure from the tag. [Landfall.DayComparison.return_comparison][lean-DayComparison-return_comparison]
+All post-halving positions lie in $[1,3/2)$. On G the opening $x$ is at least $4/3$ and the closing is $3x/4$. On H the opening is below $4/3$ and the closing is $9x/8$. Indeed, one multiplication takes a G opening to the halving threshold or beyond, and on H the second multiplication reaches it since $(3/2)^2>2$. Write $\theta=\log_2(3/2)$. The error change from opening to closing is $\theta-1+x/4$ on G and $2\theta-1-x/8$ on H. The integer comparisons $3^8<2^{13}$ and $3^{12}>2^{19}$ give $\theta<5/8$ and $\theta>7/12$. Hence the first change is less than $5/8-1+3/8=0$ and the second exceeds $2(7/12)-1-(4/3)/8=0$. Dido can answer at closure from the tag. (*Lean* · [which end of a return has the larger error][lean-DayComparison-return_comparison])
 
 #### 12.2. Save the question with the calculation
 
@@ -496,11 +496,11 @@ $$
 [\ell,h)\cap[1/a,\,3/(2a)).
 $$
 
-This test captures the tag itself. For the preceding position $y\in[1,3/2)$, the next candidate $3y/4$ is in the band exactly when $y\ge4/3$, and $9y/8$ is in it exactly when $y<4/3$. At selection of the second bookmark, freeze $b=a$. When the running $a$ changes again, the two selected positions are still $x$ and $bx$. In increasing coordinate order the native span $d=|b-1|x$ lies in $[|b-1|\ell,|b-1|h)$, and the logarithmic span is $\lambda=\log_2 r$ for $r=\max(b,1/b)$. Both selected positions lie in $[1,3/2)$, so $1\le r<2$. At selection Dido bisects $[0,1)$ eight times for $\lambda$. At a midpoint $p/q$ she compares the integer powers obtained by clearing denominators in $2^p\le r^q$. If the inequality holds, she keeps the upper half, including its lower edge. Otherwise she keeps the lower half, excluding its upper edge. She passes the two names, the running $a,\ell,h$, the frozen $b$, and the two log edges. The next receiver uses each new tag to tighten the opening interval and make one more bisection. [Landfall.HalvingBookmarks.opening_spec][lean-HalvingBookmarks-opening_spec] · [Landfall.BookmarkReceiver.logCell_spec][lean-BookmarkReceiver-logCell_spec] · [Landfall.HalvingBookmarks.pair_record][lean-HalvingBookmarks-pair_record]
+This test captures the tag itself. For the preceding position $y\in[1,3/2)$, the next candidate $3y/4$ is in the band exactly when $y\ge4/3$, and $9y/8$ is in it exactly when $y<4/3$. At selection of the second bookmark, freeze $b=a$. When the running $a$ changes again, the two selected positions are still $x$ and $bx$. In increasing coordinate order the native span $d=|b-1|x$ lies in $[|b-1|\ell,|b-1|h)$, and the logarithmic span is $\lambda=\log_2 r$ for $r=\max(b,1/b)$. Both selected positions lie in $[1,3/2)$, so $1\le r<2$. At selection Dido bisects $[0,1)$ eight times for $\lambda$. At a midpoint $p/q$ she compares the integer powers obtained by clearing denominators in $2^p\le r^q$. If the inequality holds, she keeps the upper half, including its lower edge. Otherwise she keeps the lower half, excluding its upper edge. She passes the two names, the running $a,\ell,h$, the frozen $b$, and the two log edges. The next receiver uses each new tag to tighten the opening interval and make one more bisection. (*Lean* · [bounds on the opening position][lean-HalvingBookmarks-opening_spec] · [bounds on the logarithmic span][lean-BookmarkReceiver-logCell_spec] · [the record of the two bookmarks][lean-HalvingBookmarks-pair_record])
 
 **Claim 12.2 (A definite answer is sound).** At every prefix, compare the two half-open enclosures. If the native upper edge is at most the log lower edge, name the bookmark with the larger coordinate. If the log upper edge is at most the native lower edge, name the bookmark with the smaller coordinate. Otherwise wait.
 
-Each update contains the actual $x$ by the return rule and the actual $\lambda$ by the power comparison. The bookmarks have distinct positions, since repeating a coordinate would make a positive integer multiple of the irrational $\theta$ a whole turn. Thus $|b-1|>0$ and the native span has an open upper edge too. The first test gives $d<\lambda$, the second $\lambda<d$, including when the compared edges coincide. The sign of $\lambda-d$ gives the winner by the advance identity. When $b<1$ the larger coordinate is the *first* bookmark. [Landfall.HalvingBookmarks.verdict_sound][lean-HalvingBookmarks-verdict_sound]
+Each update contains the actual $x$ by the return rule and the actual $\lambda$ by the power comparison. The bookmarks have distinct positions, since repeating a coordinate would make a positive integer multiple of the irrational $\theta$ a whole turn. Thus $|b-1|>0$ and the native span has an open upper edge too. The first test gives $d<\lambda$, the second $\lambda<d$, including when the compared edges coincide. The sign of $\lambda-d$ gives the winner by the advance identity. When $b<1$ the larger coordinate is the *first* bookmark. (*Lean* · [correctness of a definite verdict][lean-HalvingBookmarks-verdict_sound])
 
 #### 12.3. Use the saved lower edge
 
@@ -519,17 +519,17 @@ $$
 x-bx<\frac{52}{729}<\frac{19}{256}\le\log_2(256/243).
 $$
 
-The first bookmark has the greater coordinate, so Dido names it. The ninth bisection would lower the log upper edge to $39/512$. Her verdict has already used the old lower edge. Appendix B gives the rational state and power comparisons for the handoff. [Landfall.BookmarkTrace.worked_handoff][lean-BookmarkTrace-worked_handoff] · [Landfall.BookmarkTrace.fourth_report_with_saved_log][lean-BookmarkTrace-fourth_report_with_saved_log]
+The first bookmark has the greater coordinate, so Dido names it. The ninth bisection would lower the log upper edge to $39/512$. Her verdict has already used the old lower edge. Appendix B gives the rational state and power comparisons for the handoff. (*Lean* · [the saved G–H–H record][lean-BookmarkTrace-worked_handoff] · [the fourth report decides the pair][lean-BookmarkTrace-fourth_report_with_saved_log])
 
-To verify that the public record admits both winners, start one trial at rooted arrival 11 and another at rooted arrival 42. Each is a witnessed halving. Both give G–H–H and the same exact logarithmic span. At arrival 11 the first bookmark wins, and at arrival 42 the second wins. The next tag on the first run is H. The reader can compute these coordinates. Dido names the two occurrences by their roles, the opening and the third closing. These names and her calculation agree between trials through report three. Even an exact log span would leave her waiting then. [Landfall.BookmarkTrace.opposite_histories][lean-BookmarkTrace-opposite_histories]
+To verify that the public record admits both winners, start one trial at rooted arrival 11 and another at rooted arrival 42. Each is a witnessed halving. Both give G–H–H and the same exact logarithmic span. At arrival 11 the first bookmark wins, and at arrival 42 the second wins. The next tag on the first run is H. The reader can compute these coordinates. Dido names the two occurrences by their roles, the opening and the third closing. These names and her calculation agree between trials through report three. Even an exact log span would leave her waiting then. (*Lean* · [the same three reports with opposite winners][lean-BookmarkTrace-opposite_histories])
 
 #### 12.4. Wait for the two spans to separate
 
 **Claim 12.4 (Pointwise decision).** For any two distinct witnessed halvings chosen in this order on the rooted walk, Dido eventually names the bookmark with the greater Day error and gives the same answer at every sufficiently late prefix.
 
-The future halving arrivals are dense in $[1,3/2)$. In fact, the $s$th halving arrives at tick $n=\lceil s/\theta\rceil$. By the turn identity from §2, its log position divided by $\theta$ is $n-s/\theta=\{-s/\theta\}$. Since $1/\theta$ is irrational, the density of irrational rotation applies also after any finite initial segment. In the enclosure calculation a visit at $y=ax$ near 1 brings the candidate lower edge $x/y$ near $x$. A visit near $3/2$ brings the candidate upper edge $(3/2)x/y$ near $x$. The intersections keep both improvements. Thus the width of the native enclosure tends to zero. The log enclosure after $k$ more reports has width $2^{-(8+k)}$. [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense] · [Landfall.HalvingBookmarks.opening_width_tendsto][lean-HalvingBookmarks-opening_width_tendsto]
+The future halving arrivals are dense in $[1,3/2)$. In fact, the $s$th halving arrives at tick $n=\lceil s/\theta\rceil$. By the turn identity from §2, its log position divided by $\theta$ is $n-s/\theta=\{-s/\theta\}$. Since $1/\theta$ is irrational, the density of irrational rotation applies also after any finite initial segment. In the enclosure calculation a visit at $y=ax$ near 1 brings the candidate lower edge $x/y$ near $x$. A visit near $3/2$ brings the candidate upper edge $(3/2)x/y$ near $x$. The intersections keep both improvements. Thus the width of the native enclosure tends to zero. The log enclosure after $k$ more reports has width $2^{-(8+k)}$. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense] · [the opening interval shrinks to a point][lean-HalvingBookmarks-opening_width_tendsto])
 
-Both positions are rational by the multiplication and halving rule, so $d$ is rational. Their ordered ratio is rational and strictly between 1 and 2, so its binary logarithm $\lambda$ is irrational. The gap $|\lambda-d|$ is therefore positive. Once the sum of the two enclosure widths is smaller than that gap, the enclosures must be separated. They remain separated as the bounds tighten. [Proposition 2.2](#rational-multiplier) · [Landfall.HalvingBookmarks.no_tie][lean-HalvingBookmarks-no_tie] · [Landfall.HalvingBookmarks.verdict_eventually][lean-HalvingBookmarks-verdict_eventually] · [Landfall.HalvingBookmarks.compare_bookmarks][lean-HalvingBookmarks-compare_bookmarks]
+Both positions are rational by the multiplication and halving rule, so $d$ is rational. Their ordered ratio is rational and strictly between 1 and 2, so its binary logarithm $\lambda$ is irrational. The gap $|\lambda-d|$ is therefore positive. Once the sum of the two enclosure widths is smaller than that gap, the enclosures must be separated. They remain separated as the bounds tighten. [Proposition 2.2](#rational-multiplier) · (*Lean* · [distinct bookmarks cannot tie][lean-HalvingBookmarks-no_tie] · [a verdict after finitely many reports][lean-HalvingBookmarks-verdict_eventually] · [the larger error for any two bookmarks][lean-HalvingBookmarks-compare_bookmarks])
 
 #### 12.5. How long can two records agree?
 
@@ -543,7 +543,7 @@ $$
 
 Its unique zero is $x_*=(256/13)\log_2(256/243)$. The worked rooted openings on opposite sides of the comparison put $x_*$ strictly inside $[4/3,3/2)$. The ratio $256/243$ is rational and lies strictly between 1 and 2. Its stride is therefore irrational, and so is its nonzero rational multiple $x_*$. [Proposition 2.2](#rational-multiplier)
 
-After a prefix $w$, the current coordinate is $a_w x$ for a rational product $a_w$ of the return factors. The next tag is decided at the rational cut $4/(3a_w)$. For a fixed $N$ there are finitely many words of length less than $3+N$ and hence finitely many such cuts. Choose an open interval about $x_*$ within $(4/3,3/2)$ avoiding all of them. For any two openings in this interval, induction through the first $3+N$ comparisons gives the same tags. By density, choose actual rooted halving openings on both sides of $x_*$ in the interval. They give identical bookmark choices, tag records, and even $\lambda$, while the sign of $D(x)-D(243x/256)$ differs. A verdict from that record would name the same bookmark on the two runs. The two witness openings can depend on $N$. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
+After a prefix $w$, the current coordinate is $a_w x$ for a rational product $a_w$ of the return factors. The next tag is decided at the rational cut $4/(3a_w)$. For a fixed $N$ there are finitely many words of length less than $3+N$ and hence finitely many such cuts. Choose an open interval about $x_*$ within $(4/3,3/2)$ avoiding all of them. For any two openings in this interval, induction through the first $3+N$ comparisons gives the same tags. By density, choose actual rooted halving openings on both sides of $x_*$ in the interval. They give identical bookmark choices, tag records, and even $\lambda$, while the sign of $D(x)-D(243x/256)$ differs. A verdict from that record would name the same bookmark on the two runs. The two witness openings can depend on $N$. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor] · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
 At the near return in §7, one observer waited for a carry mismatch and the other for a count residual to leave a closed turn. Here Dido waits for two spans of a fixed pair to separate. The ratio is already known at selection. It is the unknown original opening, and hence the native span of that pair, that new tags can locate.
 
@@ -551,11 +551,11 @@ At the near return in §7, one observer waited for a carry mismatch and the othe
 
 #### 13.1. Two rulers on the hoop
 
-On $1\le u\le2$ the binary-address marks divide the interval of labels into equal pieces. At every depth $n$, $1+j/2^n$ has the prescribed phase $j/2^n$. Order traps the reading at any $u$ between the two neighboring marks at that depth. Their separation tends to zero, giving the affine ruler $u-1$. On the same hoop with the multiplication clock, equal payments at dense checked starts give the logarithmic ruler by §10. The two tests measure spacing of different objects. [Landfall.CarryClock.dyadic_marks_force_affine][lean-CarryClock-dyadic_marks_force_affine] · [Landfall.DenseChecks.recognizes_iff_dense][lean-DenseChecks-recognizes_iff_dense]
+On $1\le u\le2$ the binary-address marks divide the interval of labels into equal pieces. At every depth $n$, $1+j/2^n$ has the prescribed phase $j/2^n$. Order traps the reading at any $u$ between the two neighboring marks at that depth. Their separation tends to zero, giving the affine ruler $u-1$. On the same hoop with the multiplication clock, equal payments at dense checked starts give the logarithmic ruler by §10. The two tests measure spacing of different objects. (*Lean* · [equal dyadic spacing forces the affine scale][lean-CarryClock-dyadic_marks_force_affine] · [the dense-start criterion][lean-DenseChecks-recognizes_iff_dense])
 
 **Claim 13.1 (The largest separation).** The difference $D(u)=\log_2u-(u-1)$ has a unique maximum at $c=1/\ln 2\in(1,2)$.
 
-The derivative on the positive line is $D'(u)=1/(u\ln2)-1$. It is positive below $c$ and negative above it. Since $1/2<\int_1^2 dt/t=\ln2<1$, the maximum lies in the interior of the binade. The rulers meet at both ends and $D(u)>0$ between them. The peak separation is about $0.0861$ turns. For $0<u<v$, a certified $D(u)\le D(v)$ places $u<c$, since beyond the peak the error strictly decreases. A certified $D(v)\le D(u)$ places $c<v$ by the increasing part of the curve. A tie brackets the peak from both sides. Dido's bookmarks give comparisons of this kind, while the derivative identifies the peak itself. [Landfall.DayComparison.bracket_peak][lean-DayComparison-bracket_peak] · [Landfall.DayComparison.strict_maximum][lean-DayComparison-strict_maximum] · [Day, §4.3, fig. 3][day-eta]
+The derivative on the positive line is $D'(u)=1/(u\ln2)-1$. It is positive below $c$ and negative above it. Since $1/2<\int_1^2 dt/t=\ln2<1$, the maximum lies in the interior of the binade. The rulers meet at both ends and $D(u)>0$ between them. The peak separation is about $0.0861$ turns. For $0<u<v$, a certified $D(u)\le D(v)$ places $u<c$, since beyond the peak the error strictly decreases. A certified $D(v)\le D(u)$ places $c<v$ by the increasing part of the curve. A tie brackets the peak from both sides. Dido's bookmarks give comparisons of this kind, while the derivative identifies the peak itself. (*Lean* · [bracketing the peak error][lean-DayComparison-bracket_peak] · [the unique maximum of Day’s error][lean-DayComparison-strict_maximum]) · [Day, §4.3, fig. 3][day-eta]
 
 #### 13.2. Erase the hexadecimal constant
 
@@ -609,7 +609,7 @@ I hope you know that now. I hope the voyage changes who you are. **That** is the
 
 ## Appendix A. Statements and their formal counterparts
 
-The accompanying archive is `there-and-back-again-referee.zip`. Open `index.html` after extracting it. Each linked Lean name in this copy opens its declaration in a line-numbered view of the archived source. The view also links to the original Lean file. The source identifier is Git tree `a65567d6a4f1f6dd0073556b167f84caecfc4c6d`, the complete `formal/` directory from Landfall revision `131ab0981bf24dd51508195aaa6e760f9b8bd60b`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
+The accompanying archive is `there-and-back-again-referee.zip`. Open `index.html` after extracting it. In the archived article, each Lean citation opens the declaration in a line-numbered view of the source. The view also links to the original Lean file. The source identifier is Git tree `a65567d6a4f1f6dd0073556b167f84caecfc4c6d`, the complete `formal/` directory from Landfall revision `131ab0981bf24dd51508195aaa6e760f9b8bd60b`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -637,103 +637,103 @@ In the correspondence below, paths start at `formal/`. Lean uses total real func
 
 **2.1. Rooted turn count**  ·  `Arithmetic/CarryClock.lean`
 
-In Lean `orbit m n` is $x_n$ and `turns m n` is $C_n$. The product identity follows from the recurrence for any real multiplier. Taking the floor uses $1\le m<2$, which keeps the orbit on the binade. [Landfall.CarryClock.orbit_pow][lean-CarryClock-orbit_pow] · [Landfall.CarryClock.turns_floor][lean-CarryClock-turns_floor]
+In Lean `orbit m n` is $x_n$ and `turns m n` is $C_n$. The product identity follows from the recurrence for any real multiplier. Taking the floor uses $1\le m<2$, which keeps the orbit on the binade. (*Lean* · [recovering the power from the position and turn count][lean-CarryClock-orbit_pow] · [the turn count as a floor][lean-CarryClock-turns_floor])
 
 **2.2. Rational multipliers have irrational stride**  ·  `Arithmetic/CarryClock.lean`
 
-The input is a rational multiplier strictly between 1 and 2. Lean proves its base-two logarithm is irrational. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor]
+The input is a rational multiplier strictly between 1 and 2. Lean proves its base-two logarithm is irrational. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor])
 
 **2.3. Visiting an arc**  ·  `Arithmetic/CarryClock.lean`
 
-The density theorem uses irrational `Real.logb 2 m` and gives a forward visit to every open phase interval with endpoints in $[0,1]$. The translated rotation argument in the text treats tails. [Landfall.CarryClock.dense_orbit][lean-CarryClock-dense_orbit]
+The density theorem uses irrational `Real.logb 2 m` and gives a forward visit to every open phase interval with endpoints in $[0,1]$. The translated rotation argument in the text treats tails. (*Lean* · [visits to every open arc][lean-CarryClock-dense_orbit])
 
 **3.1. Lift and cancellation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/ConsecutiveCopies.lean`
 
-`stride f m (orbit m n)` is $s_n$. The logarithmic stride identity assumes $m,x_n\in[1,2)$. Example 3.1 uses arrivals 2, 3 and 4 at $m=3/2$. The counterexample covers every pair of post-halving endpoints. [Landfall.CarryClock.sum_stride][lean-CarryClock-sum_stride] · [Landfall.CarryClock.log_stride][lean-CarryClock-log_stride] · [Landfall.ConsecutiveCopies.three_arrivals][lean-ConsecutiveCopies-three_arrivals] · [Landfall.ConsecutiveCopies.halving_endpoint_counterexample][lean-ConsecutiveCopies-halving_endpoint_counterexample]
+`stride f m (orbit m n)` is $s_n$. The logarithmic stride identity assumes $m,x_n\in[1,2)$. Example 3.1 uses arrivals 2, 3 and 4 at $m=3/2$. The counterexample covers every pair of post-halving endpoints. (*Lean* · [the sum of successive advances][lean-CarryClock-sum_stride] · [equal logarithmic advances][lean-CarryClock-log_stride] · [the three arrivals][lean-ConsecutiveCopies-three_arrivals] · [two errors with the right total][lean-ConsecutiveCopies-halving_endpoint_counterexample])
 
 **3.3. Timed equality**  ·  `Arithmetic/CarryClock.lean`
 
-Lean takes $g(k)=s_k$ for $0\le k<n$. The inequality holds for real advances, and the equality characterization assumes $n>0$. The passage from turn units to the energy of the circle traversal is the calculation in §3.3. [Landfall.CarryClock.energy][lean-CarryClock-energy] · [Landfall.CarryClock.energy_eq_iff][lean-CarryClock-energy_eq_iff]
+Lean takes $g(k)=s_k$ for $0\le k<n$. The inequality holds for real advances, and the equality characterization assumes $n>0$. The passage from turn units to the energy of the circle traversal is the calculation in §3.3. (*Lean* · [the energy bound][lean-CarryClock-energy] · [equality for equal arcs][lean-CarryClock-energy_eq_iff])
 
 **4.1. Addresses and the affine reading**  ·  `Arithmetic/CoordinateReading.lean` · `Arithmetic/CarryClock.lean`
 
-`ReadingPair.mark` names the dyadic point of a Boolean address, with `false` denoting zero. Padding assumes the second word is at least as long. The rigidity theorem prescribes $j/2^n$ for $0\le j\le2^n$, including the lift at 2, and assumes monotonicity on $[1,2]$. [Landfall.CoordinateReading.same_mark_iff_padding][d-padding] · [Landfall.CarryClock.dyadic_marks_force_affine][d-affine]
+`ReadingPair.mark` names the dyadic point of a Boolean address, with `false` denoting zero. Padding assumes the second word is at least as long. The rigidity theorem prescribes $j/2^n$ for $0\le j\le2^n$, including the lift at 2, and assumes monotonicity on $[1,2]$. (*Lean* · [when two addresses name one mark][d-padding] · [equal dyadic spacing forces the affine scale][d-affine])
 
 **5.4. Action of an unfinished head**  ·  `Arithmetic/SternBrocot.lean` · `Arithmetic/ChangeEvaluation.lean`
 
-The endpoint theorems send a cell with address $w$ to the dyadic interval with left endpoint `Reader.address w` divided by $2^{|w|}$. The function `fraction ds u` evaluates the positive digits `ds` at a supplied $u\in[0,1]$. Its image is `ofDigits ds` applied to $Q(u)$, and appending digits composes these actions. [Landfall.SternBrocot.questionMark_left][d-q-left] · [Landfall.SternBrocot.questionMark_right][d-q-right] · [Landfall.ChangeEvaluation.conjugate][d-conjugate] · [Landfall.ChangeEvaluation.ofDigits_append][d-append]
+The endpoint theorems send a cell with address $w$ to the dyadic interval with left endpoint `Reader.address w` divided by $2^{|w|}$. The function `fraction ds u` evaluates the positive digits `ds` at a supplied $u\in[0,1]$. Its image is `ofDigits ds` applied to $Q(u)$, and appending digits composes these actions. (*Lean* · [the left endpoint under the question-mark map][d-q-left] · [the right endpoint under the question-mark map][d-q-right] · [changing coordinates with the tail free][d-conjugate] · [appending digits composes the two actions][d-append])
 
 **6.2. Reconstructing the carry cell**  ·  `Arithmetic/CarryCells.lean`
 
-`cell (read bit N)` holds $a,b,c,d$, with positive denominators and $bc-ad=1$. Under `Produces θ bit`, `bit i` is the carry into arrival $i+1$. At tick $b+d$, the bit at index $b+d-1$ selects the right child on or above the mediant. For $\theta\in[0,1)$ and $N>0$, `Fits` allows the closed residual and `Reproduces` requires the exact floor counts. [Landfall.CarryCells.denominator_bound][d-denominator] · [Landfall.CarryCells.threshold_direction][d-direction] · [Landfall.CarryCells.read_cell][d-read-cell] · [Landfall.CarryCells.extrema][d-extrema] · [Landfall.CarryCells.candidates][d-candidates]
+`cell (read bit N)` holds $a,b,c,d$, with positive denominators and $bc-ad=1$. Under `Produces θ bit`, `bit i` is the carry into arrival $i+1$. At tick $b+d$, the bit at index $b+d-1$ selects the right child on or above the mediant. For $\theta\in[0,1)$ and $N>0$, `Fits` allows the closed residual and `Reproduces` requires the exact floor counts. (*Lean* · [the least possible denominator][d-denominator] · [the carry selects the next cell][d-direction] · [reconstructing the cell from carries][d-read-cell] · [the sharp bounds from the counts][d-extrema] · [which rates pass each test][d-candidates])
 
 **6.3. Digits on three clocks**  ·  `Arithmetic/CarryCells.lean` · `Arithmetic/CarryRateDigits.lean`
 
-With a producing tape and irrational $\theta\in[0,1)$, `qmf_prefix` identifies the dyadic prefix of $Q(\theta)$. In `digit_closure`, a valid stage has an irrational complete quotient greater than one. The two reads are at ticks $q-1$ and $q$, where $q$ is the sum of the endpoint denominators. The recurrence in §6.3 identifies those endpoints with the successive convergents. [Landfall.CarryCells.qmf_prefix][d-q-prefix] · [Landfall.CarryRateDigits.digit_closure][d-close]
+With a producing tape and irrational $\theta\in[0,1)$, `qmf_prefix` identifies the dyadic prefix of $Q(\theta)$. In `digit_closure`, a valid stage has an irrational complete quotient greater than one. The two reads are at ticks $q-1$ and $q$, where $q$ is the sum of the endpoint denominators. The recurrence in §6.3 identifies those endpoints with the successive convergents. (*Lean* · [the binary prefix of the question-mark reading][d-q-prefix] · [the tick that closes a digit][d-close])
 
 **6.4. Failure at the root and restarted windows**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/FreshWindows.lean`
 
-At arrival 53 the turn count is 31 and $7/12$ fails the closed test. The earliest failures for $7/12$ and $3/5$ are calculated in Appendix B. For irrational stride and $W>0$, `FitsFresh` gives each start and each length $1\le d\le W$ its own opening mark in $[0,1]$. [Landfall.CarryClock.seven_twelfths_fails][d-seven-twelfths] · [Landfall.FreshWindows.fitsFresh_iff_cell][d-fresh]
+At arrival 53 the turn count is 31 and $7/12$ fails the closed test. The earliest failures for $7/12$ and $3/5$ are calculated in Appendix B. For irrational stride and $W>0$, `FitsFresh` gives each start and each length $1\le d\le W$ its own opening mark in $[0,1]$. (*Lean* · [seven twelfths fails at tick 53][d-seven-twelfths] · [rates that fit every restarted window][d-fresh])
 
 **6.4. A ruler from one lap**  ·  `Arithmetic/NativeCycle.lean`
 
-The integer successor stays on the native grid, agrees with flooring the exact normalized step, and returns $N$ when $3k=4N$. Among the first $N+1$ positions two are equal. Lean checks the seven transitions and the two strict visit counts at $N=16$. [Landfall.NativeCycle.step_mem][nc-step_mem] · [Landfall.NativeCycle.step_eq_project][nc-step_eq_project] · [Landfall.NativeCycle.step_at_seam][nc-step_at_seam] · [Landfall.NativeCycle.repeats][nc-repeats] · [Landfall.NativeCycle.sixteenths_lap][nc-sixteenths_lap] · [Landfall.NativeCycle.sixteenths_counts][nc-sixteenths_counts]
+The integer successor stays on the native grid, agrees with flooring the exact normalized step, and returns $N$ when $3k=4N$. Among the first $N+1$ positions two are equal. Lean checks the seven transitions and the two strict visit counts at $N=16$. (*Lean* · [the step stays on the grid][nc-step_mem] · [rounding the exact step down][nc-step_eq_project] · [landing on the seam][nc-step_at_seam] · [a grid position repeats][nc-repeats] · [the seven moves on the sixteenths grid][nc-sixteenths_lap] · [the two visit counts][nc-sixteenths_counts])
 
-The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The weak limit for arbitrary cycles follows in Appendix B by applying Galatolo and Sorrentino’s Theorem 2 and passing to arcs with null boundary. [Landfall.NativeCycle.rounding_ratio][nc-rounding_ratio] · [Landfall.NativeCycle.phase_error][nc-phase_error] · [Theorem 2][gs-stability]
+The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The weak limit for arbitrary cycles follows in Appendix B by applying Galatolo and Sorrentino’s Theorem 2 and passing to arcs with null boundary. (*Lean* · [the rounding ratio bound][nc-rounding_ratio] · [the phase error bound][nc-phase_error]) · [Theorem 2][gs-stability]
 
-Lean counts arrivals $1,\ldots,p$. On a closed lap, exchanging the closing arrival for the opening one gives the board count. On even grids the strict $3/2$ test detects exactly the halved moves. The product bound needs only a positive period and return to the start on a positive grid. On even grids Lean gives the resulting logarithmic error bound for the computed reading at $3/2$. [Landfall.NativeCycle.below_three_halves_iff][nc-below_three_halves_iff] · [Landfall.NativeCycle.reading_three_halves][nc-reading_three_halves] · [Landfall.NativeCycle.cycle_product][nc-cycle_product] · [Landfall.NativeCycle.three_halves_error][nc-three_halves_error]
+Lean counts arrivals $1,\ldots,p$. On a closed lap, exchanging the closing arrival for the opening one gives the board count. On even grids the strict $3/2$ test detects exactly the halved moves. The product bound needs only a positive period and return to the start on a positive grid. On even grids Lean gives the resulting logarithmic error bound for the computed reading at $3/2$. (*Lean* · [detecting a halving on an even grid][nc-below_three_halves_iff] · [reading three halves from the count][nc-reading_three_halves] · [the product bound over a lap][nc-cycle_product] · [the error at three halves][nc-three_halves_error])
 
 **7.3. The two deadlines**  ·  `Arithmetic/CarryRateDigits.lean`
 
-For irrational $\theta\in(0,1)$, `convergent_exposure` gives the least positive tick at which the older endpoint of stage $i$ fails the closed residual test. Stage $i$ has convergents $i,i+1$. Take $i=9$ here. Normality follows from the cited density theorem. The 100-digit interval and both earliest failures are certified in Appendix B. [Landfall.CarryRateDigits.convergent_exposure][d-convergent]
+For irrational $\theta\in(0,1)$, `convergent_exposure` gives the least positive tick at which the older endpoint of stage $i$ fails the closed residual test. Stage $i$ has convergents $i,i+1$. Take $i=9$ here. Normality follows from the cited density theorem. The 100-digit interval and both earliest failures are certified in Appendix B. (*Lean* · [the first tick that rules out a convergent][d-convergent])
 
 **8.1. Two heads with the same terminal value**  ·  `Arithmetic/ChangeEvaluation.lean`
 
-The lists `[2]` and `[1,1]` use terminal tail 0. Appending 2 and terminating supplies $t=1/2$ in question-mark coordinates. The declaration gives the two affine actions for any $t$ and the two numerical outputs. [Landfall.ChangeEvaluation.half_controls][d-half-controls]
+The lists `[2]` and `[1,1]` use terminal tail 0. Appending 2 and terminating supplies $t=1/2$ in question-mark coordinates. The declaration gives the two affine actions for any $t$ and the two numerical outputs. (*Lean* · [two names for one half give different continuations][d-half-controls])
 
 **8.2. Midpoint handoff and the next question**  ·  `Arithmetic/CellMidpoint.lean` · `Arithmetic/CarryCellMidpoint.lean`
 
-The worked words for $m=3/2$ and $151/100$ agree through tick 16. The packet is $71/120$ at tick 12. The decoder inverts the midpoint on any bit tape. Resumption and unique minimax recovery use a producing tape, $\theta\in[0,1)$ and $N>0$, with optimal radius $1/(2bd)$. The next-cut lemma tests every true slope in the current half-open cell at tick $b+d$. [Landfall.CellMidpoint.handoff][d-worked-handoff] · [Landfall.CarryCellMidpoint.decodeCell_midpoint_read][d-midpoint-decode] · [Landfall.CarryCellMidpoint.follow_midpoint][d-midpoint-follow] · [Landfall.CarryCellMidpoint.midpoint_forced][d-midpoint-forced] · [Landfall.CellMidpoint.mediant_passes_iff][d-survival]
+The worked words for $m=3/2$ and $151/100$ agree through tick 16. The packet is $71/120$ at tick 12. The decoder inverts the midpoint on any bit tape. Resumption and unique minimax recovery use a producing tape, $\theta\in[0,1)$ and $N>0$, with optimal radius $1/(2bd)$. The next-cut lemma tests every true slope in the current half-open cell at tick $b+d$. (*Lean* · [the handoff at tick 12][d-worked-handoff] · [recovering the endpoints from the midpoint][d-midpoint-decode] · [resuming from the midpoint][d-midpoint-follow] · [the unique minimax report][d-midpoint-forced] · [the mediant survives the next cut for every slope][d-survival])
 
 **8.3. Exact cost of a handoff**  ·  `Arithmetic/PrefixParity.lean` · `Arithmetic/CircuitInterface.lean` · `Arithmetic/ContinuationMenu.lean`
 
-Lean’s $n=S-1$ counts gaps. The mask has type `Fin n → Bool`, the fixed record has $b$ bits, and `e = true` appends digit 2. If the first differing gap has zero-based index $i$, query $j=n+1-i$ separates the masks. `Handoff.Correct` allows all encoded indices and both selectors. `keepMask` sends all gaps. For the menu, `T : Finset (Fin n)` encodes public lengths $i+1$ and correctness is tested only on their queries. [Landfall.PrefixParity.first_gap_separates][d-first-gap] · [Landfall.CircuitInterface.handoff_lower][d-handoff-lower] · [Landfall.CircuitInterface.keepMask_correct][d-keep-mask] · [Landfall.ContinuationMenu.answer_menu_iff][d-menu]
+Lean’s $n=S-1$ counts gaps. The mask has type `Fin n → Bool`, the fixed record has $b$ bits, and `e = true` appends digit 2. If the first differing gap has zero-based index $i$, query $j=n+1-i$ separates the masks. `Handoff.Correct` allows all encoded indices and both selectors. `keepMask` sends all gaps. For the menu, `T : Finset (Fin n)` encodes public lengths $i+1$ and correctness is tested only on their queries. (*Lean* · [the first differing gap decides a query][d-first-gap] · [the message length lower bound][d-handoff-lower] · [one bit per gap suffices][d-keep-mask] · [the exact cost of a fixed menu][d-menu])
 
 **8.4. An autonomous carry predictor**  ·  `Arithmetic/CarryClock.lean`
 
-The machine has a finite state type, a fixed transition `next`, and a fixed initial state. An irrational logarithmic stride gives $i<j$ with identical states and some $t$ with different carries out of $i+t$ and $j+t$. [Landfall.CarryClock.finite_machine_merges][d-finite-machine]
+The machine has a finite state type, a fixed transition `next`, and a fixed initial state. An irrational logarithmic stride gives $i<j$ with identical states and some $t$ with different carries out of $i+t$ and $j+t$. (*Lean* · [one state with two different futures][d-finite-machine])
 
 **Appendix B. Bits of the framed head**  ·  `Arithmetic/CircuitInterface.lean`
 
-`answer` selects an unsigned bit of $2^{n+2}H_h(e/2)$, with $n=S-1$. The scaled integer is at most $2^{n+2}$. Encoded indices $j\ge n+3$ therefore return zero. [Landfall.CircuitInterface.answer_spec][d-answer-spec] · [Landfall.CircuitInterface.unused_index][d-unused-index]
+`answer` selects an unsigned bit of $2^{n+2}H_h(e/2)$, with $n=S-1$. The scaled integer is at most $2^{n+2}$. Encoded indices $j\ge n+3$ therefore return zero. (*Lean* · [the bit selected by the query][d-answer-spec] · [queries above the highest bit][d-unused-index])
 
 **10.1. Recognition by checked starts**  ·  `Arithmetic/DenseChecks.lean`
 
-`Recognizes m I` tests `stride f m (orbit m n)` against $f(m)-f(1)$ at each $n\in I$. `DenselyChecked` asks for a checked start in every open interval. `Rooted` includes the zero root and the closed range $[0,1]$. The fixed reading is nondecreasing on $[1,2)$ and the multiplier has irrational logarithmic stride. [Landfall.DenseChecks.recognizes_iff_dense][lean-DenseChecks-recognizes_iff_dense]
+`Recognizes m I` tests `stride f m (orbit m n)` against $f(m)-f(1)$ at each $n\in I$. `DenselyChecked` asks for a checked start in every open interval. `Rooted` includes the zero root and the closed range $[0,1]$. The fixed reading is nondecreasing on $[1,2)$ and the multiplier has irrational logarithmic stride. (*Lean* · [the dense-start criterion][lean-DenseChecks-recognizes_iff_dense])
 
 **10.2. Rate, visited marks and the whole reading**  ·  `Arithmetic/DenseChecks.lean`
 
-The first two declarations use a bounded sequence $q_n$ rooted at zero and ordered by the native orbit positions. A common payment on densely started moves fixes the rate, then all the $q_n$. Restricting a fixed nondecreasing $f$ to the arrivals recovers its values on the whole half-open binade. [Landfall.DenseChecks.dense_checks_force_rate][lean-DenseChecks-dense_checks_force_rate] · [Landfall.DenseChecks.dense_checks_force_marks][lean-DenseChecks-dense_checks_force_marks] · [Landfall.DenseChecks.dense_checks_force_reading][lean-DenseChecks-dense_checks_force_reading]
+The first two declarations use a bounded sequence $q_n$ rooted at zero and ordered by the native orbit positions. A common payment on densely started moves fixes the rate, then all the $q_n$. Restricting a fixed nondecreasing $f$ to the arrivals recovers its values on the whole half-open binade. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
 **10.3. The bent middle mark and the general rival**  ·  `Arithmetic/ConsecutiveCopies.lean` · `Arithmetic/DenseChecks.lean`
 
-`X 2`, `X 3` and `X 4` are the three arrivals. `firstPiece rival` is $\log_2(3/2)$. The exact error $\log_2(72/67)$ follows by subtracting the two middle readings. `gap_admits_rival` gives a strictly increasing rival with the same first piece for any interior gap $1<a<b<2$. A missed interval meeting the seam contains such a gap. [Landfall.ConsecutiveCopies.three_arrivals][lean-ConsecutiveCopies-three_arrivals] · [Landfall.ConsecutiveCopies.halving_endpoint_counterexample][lean-ConsecutiveCopies-halving_endpoint_counterexample] · [Landfall.DenseChecks.gap_admits_rival][lean-DenseChecks-gap_admits_rival]
+`X 2`, `X 3` and `X 4` are the three arrivals. `firstPiece rival` is $\log_2(3/2)$. The exact error $\log_2(72/67)$ follows by subtracting the two middle readings. `gap_admits_rival` gives a strictly increasing rival with the same first piece for any interior gap $1<a<b<2$. A missed interval meeting the seam contains such a gap. (*Lean* · [the three arrivals][lean-ConsecutiveCopies-three_arrivals] · [two errors with the right total][lean-ConsecutiveCopies-halving_endpoint_counterexample] · [a rival scale in an unchecked interval][lean-DenseChecks-gap_admits_rival])
 
 **10.4. Alternate moves and a dependent multiplier**  ·  `Arithmetic/DenseChecks.lean` · `Arithmetic/DependentControl.lean`
 
-The first declaration uses checked move indices $2k$. `DependentControl.multiplier` solves $(m-1)+\log_2m=1$. Its nonzero relation is $X+Y-2$ over $\mathbb Q$. The stride is irrational, so the recognition criterion applies to each set of checked indices for this multiplier. [Landfall.DenseChecks.alternate_checks_force_reading][lean-DenseChecks-alternate_checks_force_reading] · [Landfall.DependentControl.existsUnique_multiplier][lean-DependentControl-existsUnique_multiplier] · [Landfall.DependentControl.polynomial_relation][lean-DependentControl-polynomial_relation] · [Landfall.DependentControl.stride_irrational][lean-DependentControl-stride_irrational] · [Landfall.DependentControl.recognizes_iff_dense][lean-DependentControl-recognizes_iff_dense]
+The first declaration uses checked move indices $2k$. `DependentControl.multiplier` solves $(m-1)+\log_2m=1$. Its nonzero relation is $X+Y-2$ over $\mathbb Q$. The stride is irrational, so the recognition criterion applies to each set of checked indices for this multiplier. (*Lean* · [checking every other move][lean-DenseChecks-alternate_checks_force_reading] · [the unique multiplier][lean-DependentControl-existsUnique_multiplier] · [the polynomial relation][lean-DependentControl-polynomial_relation] · [irrationality of its stride][lean-DependentControl-stride_irrational] · [recognition on this walk][lean-DependentControl-recognizes_iff_dense])
 
 **11.1. Schedules**  ·  `Arithmetic/CheckSchedules.lean`
 
-In Lean, `HasRun j s` means that somewhere in schedule `s` there are $j$ consecutive calls. Eve supplies such a run on her $j$th turn for every positive $j$. Lean proves that every completed schedule with arbitrarily long runs recognizes at irrational stride, and that recognizing schedules are comeagre in the product topology on `ℕ → Bool`. [Landfall.CheckSchedules.recognizes_of_long_runs][lean-CheckSchedules-recognizes_of_long_runs] · [Landfall.CheckSchedules.recognizing_residual][lean-CheckSchedules-recognizing_residual]
+In Lean, `HasRun j s` means that somewhere in schedule `s` there are $j$ consecutive calls. Eve supplies such a run on her $j$th turn for every positive $j$. Lean proves that every completed schedule with arbitrarily long runs recognizes at irrational stride, and that recognizing schedules are comeagre in the product topology on `ℕ → Bool`. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs] · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual])
 
 **11.2. Dense return openings**  ·  `Arithmetic/HalvingVisits.lean`
 
-`spaced_openings_dense` finds a post-halving opening in $(a,b)$ whose halving number is `first + d * j`, for $1\le a<b\le m$, positive `first` and $d\ne0$. The return opens at arrival $n+1$ after a halving on move $n$. Here $m=3/2$ and $d=2$. [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
+`spaced_openings_dense` finds a post-halving opening in $(a,b)$ whose halving number is `first + d * j`, for $1\le a<b\le m$, positive `first` and $d\ne0$. The return opens at arrival $n+1$ after a halving on move $n$. Here $m=3/2$ and $d=2$. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
 **11.3. Settlement under the private controller**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/SilentPassage.lean` · `Arithmetic/DenseReturns.lean`
 
-Strikes lie in the half-open lifted arc $(a,b]$. `reached_iff` assumes $0<\rho<1$. `SettledReturn` includes a halving gap, contacts on the appropriate moves, arming from actual departures, an exact total and a true aggregate bit. Settlement implies exact payments for every rooted piece. `three_rows` checks both hits and the span, and the two upper readings give the same ordinary return record. `alternate_calls_force_reading` assumes each halving numbered $\mathrm{first}+2j$ opens a settled return of the same rooted nondecreasing $f$. The private signal and the hold at closure are permissions of the game. [Landfall.MovePassage.reached_iff][lean-MovePassage-reached_iff] · [Landfall.MovePassage.exact_of_settled_return][lean-MovePassage-exact_of_settled_return] · [Landfall.SilentPassage.three_rows][lean-SilentPassage-three_rows] · [Landfall.SilentPassage.no_return_decoder][lean-SilentPassage-no_return_decoder] · [Landfall.DenseReturns.alternate_calls_force_reading][lean-DenseReturns-alternate_calls_force_reading]
+Strikes lie in the half-open lifted arc $(a,b]$. `reached_iff` assumes $0<\rho<1$. `SettledReturn` includes a halving gap, contacts on the appropriate moves, arming from actual departures, an exact total and a true aggregate bit. Settlement implies exact payments for every rooted piece. `three_rows` checks both hits and the span, and the two upper readings give the same ordinary return record. `alternate_calls_force_reading` assumes each halving numbered $\mathrm{first}+2j$ opens a settled return of the same rooted nondecreasing $f$. The private signal and the hold at closure are permissions of the game. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff] · [each move in a settled return pays its due][lean-MovePassage-exact_of_settled_return] · [the peg strikes on the three scales][lean-SilentPassage-three_rows] · [what the ordinary return record cannot decide][lean-SilentPassage-no_return_decoder] · [recognition from settled alternate returns][lean-DenseReturns-alternate_calls_force_reading])
 
 **11.4. Finite tolerance**
 
@@ -741,33 +741,33 @@ This is a paper proof. The covering radius $\delta$ concerns the starts of all c
 
 **12.1. Comparing the ends of one return**  ·  `Arithmetic/DayComparison.lean`
 
-Paper $D$ is `correction`. Lean’s `L` is `Real.logb 2`. When move $n$ halves, its arrival is $n+1$. G closes at $n+2$ and H at $n+3$. The return theorem gives the native coordinate ordering and the strict correction ordering for each tag. [Landfall.DayComparison.advance_difference][lean-DayComparison-advance_difference] · [Landfall.DayComparison.return_comparison][lean-DayComparison-return_comparison]
+Paper $D$ is `correction`. Lean’s `L` is `Real.logb 2`. When move $n$ halves, its arrival is $n+1$. G closes at $n+2$ and H at $n+3$. The return theorem gives the native coordinate ordering and the strict correction ordering for each tag. (*Lean* · [the change in Day’s error][lean-DayComparison-advance_difference] · [which end of a return has the larger error][lean-DayComparison-return_comparison])
 
 **12.2. Bounds and soundness**  ·  `Arithmetic/HalvingBookmarks.lean` · `Arithmetic/BookmarkReceiver.lean`
 
-The opening is the arrival of a move with `Halves first`. The second bookmark is at report $j>0$ and the verdict uses $k$ further reports. The opening record fields `a`, `lo` and `hi` are $a,\ell,h$. The ratio is `orderedRatio b`, its log cell has undergone $8+k$ bisections, and both upper edges are open. The verdict names the first or second *occurrence in selection order*. [Landfall.HalvingBookmarks.opening_spec][lean-HalvingBookmarks-opening_spec] · [Landfall.BookmarkReceiver.logCell_spec][lean-BookmarkReceiver-logCell_spec] · [Landfall.HalvingBookmarks.pair_record][lean-HalvingBookmarks-pair_record] · [Landfall.HalvingBookmarks.verdict_sound][lean-HalvingBookmarks-verdict_sound]
+The opening is the arrival of a move with `Halves first`. The second bookmark is at report $j>0$ and the verdict uses $k$ further reports. The opening record fields `a`, `lo` and `hi` are $a,\ell,h$. The ratio is `orderedRatio b`, its log cell has undergone $8+k$ bisections, and both upper edges are open. The verdict names the first or second *occurrence in selection order*. (*Lean* · [bounds on the opening position][lean-HalvingBookmarks-opening_spec] · [bounds on the logarithmic span][lean-BookmarkReceiver-logCell_spec] · [the record of the two bookmarks][lean-HalvingBookmarks-pair_record] · [correctness of a definite verdict][lean-HalvingBookmarks-verdict_sound])
 
 **12.3. G–H–H and the fourth report**  ·  `Arithmetic/BookmarkTrace.lean` · `Arithmetic/HalvingBookmarks.lean`
 
-`saved` holds two occurrence names and the report-three calculation. The ordinary H update refines both enclosures. The saved-bound theorem updates only the opening and compares the native upper edge $52/729$ to the retained $19/256$. `Halves 10` and `Halves 41` enter rooted arrivals 11 and 42. [Landfall.BookmarkTrace.worked_handoff][lean-BookmarkTrace-worked_handoff] · [Landfall.BookmarkTrace.fourth_report_with_saved_log][lean-BookmarkTrace-fourth_report_with_saved_log] · [Landfall.BookmarkTrace.opposite_histories][lean-BookmarkTrace-opposite_histories] · [Landfall.HalvingBookmarks.Halves][lean-HalvingBookmarks-Halves]
+`saved` holds two occurrence names and the report-three calculation. The ordinary H update refines both enclosures. The saved-bound theorem updates only the opening and compares the native upper edge $52/729$ to the retained $19/256$. `Halves 10` and `Halves 41` enter rooted arrivals 11 and 42. (*Lean* · [the saved G–H–H record][lean-BookmarkTrace-worked_handoff] · [the fourth report decides the pair][lean-BookmarkTrace-fourth_report_with_saved_log] · [the same three reports with opposite winners][lean-BookmarkTrace-opposite_histories] · [which move counts as a halving][lean-HalvingBookmarks-Halves])
 
 **12.4. Eventual decision on each pair**  ·  `Arithmetic/HalvingVisits.lean` · `Arithmetic/HalvingBookmarks.lean`
 
-Spacing $d=1$ visits all future halvings. Every later witnessed occurrence has a positive report offset $j$ from the opening. The two enclosures shrink and the spans cannot tie. `verdict_eventually` gives some $N$ for which every $k\ge N$ yields a definite verdict. `verdict_sound` identifies the winning bookmark. [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense] · [Landfall.HalvingBookmarks.opening_width_tendsto][lean-HalvingBookmarks-opening_width_tendsto] · [Landfall.HalvingBookmarks.no_tie][lean-HalvingBookmarks-no_tie] · [Landfall.HalvingBookmarks.verdict_eventually][lean-HalvingBookmarks-verdict_eventually] · [Landfall.HalvingBookmarks.compare_bookmarks][lean-HalvingBookmarks-compare_bookmarks]
+Spacing $d=1$ visits all future halvings. Every later witnessed occurrence has a positive report offset $j$ from the opening. The two enclosures shrink and the spans cannot tie. `verdict_eventually` gives some $N$ for which every $k\ge N$ yields a definite verdict. `verdict_sound` identifies the winning bookmark. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense] · [the opening interval shrinks to a point][lean-HalvingBookmarks-opening_width_tendsto] · [distinct bookmarks cannot tie][lean-HalvingBookmarks-no_tie] · [a verdict after finitely many reports][lean-HalvingBookmarks-verdict_eventually] · [the larger error for any two bookmarks][lean-HalvingBookmarks-compare_bookmarks])
 
 **12.5. No uniform report deadline**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/HalvingVisits.lean`
 
-In the paper proof in §12.5, Proposition 2.2 places the tie at an irrational opening. All cuts for the first $3+N$ reports are rational, and density gives rooted openings on both sides of the tie in the same interval between cuts. [Landfall.CarryClock.rational_factor][lean-CarryClock-rational_factor] · [Landfall.HalvingVisits.spaced_openings_dense][lean-HalvingVisits-spaced_openings_dense]
+In the paper proof in §12.5, Proposition 2.2 places the tie at an irrational opening. All cuts for the first $3+N$ reports are rational, and density gives rooted openings on both sides of the tie in the same interval between cuts. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor] · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
 **13.1. The two spacing rules and their largest separation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/DenseChecks.lean` · `Arithmetic/DayComparison.lean`
 
-The dyadic prescription uses monotonicity on $[1,2]$ and includes both seam lifts. The dense-move theorem uses a rooted nondecreasing scale on $[1,2)$, irrational logarithmic stride and a set of checked move indices. [Landfall.CarryClock.dyadic_marks_force_affine][lean-CarryClock-dyadic_marks_force_affine] · [Landfall.DenseChecks.recognizes_iff_dense][lean-DenseChecks-recognizes_iff_dense]
+The dyadic prescription uses monotonicity on $[1,2]$ and includes both seam lifts. The dense-move theorem uses a rooted nondecreasing scale on $[1,2)$, irrational logarithmic stride and a set of checked move indices. (*Lean* · [equal dyadic spacing forces the affine scale][lean-CarryClock-dyadic_marks_force_affine] · [the dense-start criterion][lean-DenseChecks-recognizes_iff_dense])
 
-Paper $c$ is `peak`. The bracket inequalities assume $0<u<v$. The maximum lies in $(1,2)$ and its value strictly exceeds the correction at every other positive input. [Landfall.DayComparison.bracket_peak][lean-DayComparison-bracket_peak] · [Landfall.DayComparison.strict_maximum][lean-DayComparison-strict_maximum]
+Paper $c$ is `peak`. The bracket inequalities assume $0<u<v$. The maximum lies in $(1,2)$ and its value strictly exceeds the correction at every other positive input. (*Lean* · [bracketing the peak error][lean-DayComparison-bracket_peak] · [the unique maximum of Day’s error][lean-DayComparison-strict_maximum])
 
 **13.4. The two board tasks**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/DenseChecks.lean`
 
-The 24-notch example uses an interior piece and counts contact at closure. Its arithmetic is a paper calculation. The blank-hoop argument uses the same rooted order, range and density hypotheses as the rate, mark and reading declarations. [Landfall.MovePassage.reached_iff][lean-MovePassage-reached_iff] · [Landfall.DenseChecks.dense_checks_force_rate][lean-DenseChecks-dense_checks_force_rate] · [Landfall.DenseChecks.dense_checks_force_marks][lean-DenseChecks-dense_checks_force_marks] · [Landfall.DenseChecks.dense_checks_force_reading][lean-DenseChecks-dense_checks_force_reading]
+The 24-notch example uses an interior piece and counts contact at closure. Its arithmetic is a paper calculation. The blank-hoop argument uses the same rooted order, range and density hypotheses as the rate, mark and reading declarations. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff] · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
 ## Appendix B. Finite certificates and worked records
 
@@ -784,7 +784,7 @@ For a 24-notch keyboard mark at $x=a/b$, find $j$ with $2^j b^{12}\le a^{12}<2^{
 
 At depth 3 the address $011$ has $j=3$. At depth 5 the padded address $01100$ has $j=12$. Both name $11/8$ and their upper endpoints are $3/2$ and $45/32$. The square comparisons are $121/64<2<9/4$ and $2025/1024<2$. Appending 1 immediately would give different advances, $1/16$ after $011$ and $1/64$ after $01100$. It would reach $23/16$ with first logarithmic bit 1 in the first case, or $89/64$ with first bit 0 in the second, since $529>512$ and $7921<8192$.
 
-The divisions are $5=2\cdot2+1$ and $5=1\cdot3+2,\ 3=1\cdot2+1$. The common final division is $2=2\cdot1$. With a free tail $u$, the two covered ratios are $1/(2+u)$ and $(1+u)/(2+u)$. At $u=0$ both are $1/2$. At $u=1/2$ they are $2/5$ and $3/5$. In the question-mark coordinate, $H_2(t)=(2-t)/4$ and $H_1(H_1(t))=(2+t)/4$, so appending a completed 2 supplies $t=H_2(0)=1/2$ and gives $3/8$ and $5/8$. The free-tail identity is checked by [Landfall.ChangeEvaluation.conjugate][d-conjugate], and the pair of actions and outputs by [Landfall.ChangeEvaluation.half_controls][d-half-controls].
+The divisions are $5=2\cdot2+1$ and $5=1\cdot3+2,\ 3=1\cdot2+1$. The common final division is $2=2\cdot1$. With a free tail $u$, the two covered ratios are $1/(2+u)$ and $(1+u)/(2+u)$. At $u=0$ both are $1/2$. At $u=1/2$ they are $2/5$ and $3/5$. In the question-mark coordinate, $H_2(t)=(2-t)/4$ and $H_1(H_1(t))=(2+t)/4$, so appending a completed 2 supplies $t=H_2(0)=1/2$ and gives $3/8$ and $5/8$. The free-tail identity is checked by (*Lean* · [changing coordinates with the tail free][d-conjugate]), and the pair of actions and outputs by (*Lean* · [two names for one half give different continuations][d-half-controls]).
 
 ### Carry comparisons and midpoint handoff (§§6 and 8.2)
 
@@ -806,7 +806,7 @@ For integer $n\ge1$ on the $3/2$ walk, find the integer $C_n$ from $2^{n+C_n}\le
 
 The update in §6.2 reproduces the table using just the bits. At tick 5 the upper endpoint $3/5$ first disagrees with the tape because its denominator is 5 and it gives count 3. The preceding four ticks agree since $3/5$ is interior to the preceding cell. At tick 16 the closed cell still contains $3/5$, and tick 17's new upper endpoint is $10/17<3/5$. The lower endpoint $7/12$ agrees with the floor tape through tick 52 because the cell at that tick is $[7/12,24/41)$. Tick 53 puts $7/12$ outside even the closed cell. The keyboard inequalities follow by checking $524288^{51}<531441^{51}<2\cdot524288^{51}$ and $2\cdot524288^{52}<531441^{52}<4\cdot524288^{52}$.
 
-For the midpoint handoff, the sender at tick 12 reports $71/120$, and the receiver decodes $70/120=7/12$ and $72/120=3/5$. The next five carries are $01010$, obtained from counts $7,8,8,9,9$ at ticks 13–17 and count 7 at tick 12. The receiver waits for $12+5=17$ and takes the left child on that zero. The resulting interval is $[7/12,10/17)$. [Landfall.CellMidpoint.handoff][d-worked-handoff]
+For the midpoint handoff, the sender at tick 12 reports $71/120$, and the receiver decodes $70/120=7/12$ and $72/120=3/5$. The next five carries are $01010$, obtained from counts $7,8,8,9,9$ at ticks 13–17 and count 7 at tick 12. The receiver waits for $12+5=17$ and takes the left child on that zero. The resulting interval is $[7/12,10/17)$. (*Lean* · [the handoff at tick 12][d-worked-handoff])
 
 <a id="one-lap"></a>
 
@@ -836,7 +836,7 @@ Taking logarithms and dividing by $p>0$ gives $0\le\log_2(3/2)-c/p<\log_2(1+1/N)
 $$
 0\to4\to1\to5\to2\to6\to3\to0.
 $$
-Each rise gains four places. Each drop loses three places on a halving, so crediting seven gives four again. Dido’s first piece is $4/7$ of a turn, and every rounded move pays it. [Landfall.NativeCycle.sixteenths_lap][nc-sixteenths_lap]
+Each rise gains four places. Each drop loses three places on a halving, so crediting seven gives four again. Dido’s first piece is $4/7$ of a turn, and every rounded move pays it. (*Lean* · [the seven moves on the sixteenths grid][nc-sixteenths_lap])
 
 Give Eve back her exact fifth. The first three arrivals in §2.1 are the same $24/16,18/16,27/16$, with the same halvings. On move four both walks halve. The rounded arrival is $20/16=80/64$ and the exact one is $81/64$. The strict count at $20/16$ includes only 16 and 18. At $81/64$ it picks up 20 as well, since $80/64<81/64<22/16$. From rank five Dido measures $(7+2-5)/7=4/7$ on the rounded walk and $(7+3-5)/7=5/7$ on Eve’s. The two pitches differ by $(81/64)/(80/64)=81/80$, the syntonic comma. The extra seventh of a turn comes from crossing that one visit. [Mark Lindley, “The Syntonic Comma”][lindley-comma]
 
@@ -889,13 +889,13 @@ For the closed deadline, irrationality places $k\theta$ strictly between its flo
 $$
  P-1<Np_{10}/q_{10}<N\theta<P<Np_9/q_9=P+1/q_9.
 $$
-Thus the residual at the first failure is $N\rho-(P-1)=1+1/q_9=49006/49005$. In Lean’s stage numbering, stage $0$ uses the pair $(p_0/q_0,p_1/q_1)$, so stage $9$ supplies this closed deadline. [Landfall.CarryRateDigits.convergent_exposure][d-convergent]
+Thus the residual at the first failure is $N\rho-(P-1)=1+1/q_9=49006/49005$. In Lean’s stage numbering, stage $0$ uses the pair $(p_0/q_0,p_1/q_1)$, so stage $9$ supplies this closed deadline. (*Lean* · [the first tick that rules out a convergent][d-convergent])
 
 ### The handoff of a framed head (§§8.1 and 8.3)
 
-The public length is $S$, the sum of the head digits, so there are $n=S-1$ gap bits. Use selector $e=0$ for no appended digit, $e=1$ for appended digit 2. Given the mask $x$, form its head $h$, and return the selected bit of the integer $K=2^{n+2}H_h(e/2)$, where $H_h$ denotes the composition in §5.4. The index $j$ is an unsigned binary integer on $\lfloor\log_2(n+2)\rfloor+1$ wires, with the low bit of $K$ at index zero. Indices $j\ge n+3$ return zero. For public digit 2, the nonempty prefix lengths $k=1,\ldots,n$ are exactly the queries $j=n+2-k$. With zero-based gap index $i=k-1$ the corresponding query is $j=n+1-i$. Every cut mask is a possible input, including masks whose digit lists end in 1. The record has a fixed number $b$ of bits and the receiver gets only that record and the late query in addition to the frame. [Landfall.CircuitInterface.answer_spec][d-answer-spec] · [Landfall.CircuitInterface.unused_index][d-unused-index] · [Landfall.PrefixParity.first_gap_separates][d-first-gap]
+The public length is $S$, the sum of the head digits, so there are $n=S-1$ gap bits. Use selector $e=0$ for no appended digit, $e=1$ for appended digit 2. Given the mask $x$, form its head $h$, and return the selected bit of the integer $K=2^{n+2}H_h(e/2)$, where $H_h$ denotes the composition in §5.4. The index $j$ is an unsigned binary integer on $\lfloor\log_2(n+2)\rfloor+1$ wires, with the low bit of $K$ at index zero. Indices $j\ge n+3$ return zero. For public digit 2, the nonempty prefix lengths $k=1,\ldots,n$ are exactly the queries $j=n+2-k$. With zero-based gap index $i=k-1$ the corresponding query is $j=n+1-i$. Every cut mask is a possible input, including masks whose digit lists end in 1. The record has a fixed number $b$ of bits and the receiver gets only that record and the late query in addition to the frame. (*Lean* · [the bit selected by the query][d-answer-spec] · [queries above the highest bit][d-unused-index] · [the first differing gap decides a query][d-first-gap])
 
-In the rectangle collision $S=2$ and the two one-bit masks are $0$ and $1$. With $e=0$, the scaled integer is $4$ in both cases. With $e=1$, the two integers are $3$ and $5$. Query $j=2$ returns zero and one, respectively. For the menu theorem, the allowed query indices are the images of the lengths announced before the record is sent, and there is a separate query for each such length. [Landfall.ContinuationMenu.answer_menu_iff][d-menu]
+In the rectangle collision $S=2$ and the two one-bit masks are $0$ and $1$. With $e=0$, the scaled integer is $4$ in both cases. With $e=1$, the two integers are $3$ and $5$. Query $j=2$ returns zero and one, respectively. For the menu theorem, the allowed query indices are the images of the lengths announced before the record is sent, and there is a separate query for each such length. (*Lean* · [the exact cost of a fixed menu][d-menu])
 
 ### The middle peg and finite phase coverage (§§10–11)
 
@@ -973,7 +973,7 @@ The first two give the unique depth-eight half-open dyadic cell, and the last pl
 | Midpoint | $1/2$ | $1/4$ | $1/8$ | $1/16$ | $3/32$ | $5/64$ | $9/128$ | $19/256$ | $39/512$ |
 | Keep upper half? | no | no | no | yes | no | no | yes | yes | no |
 
-Stop at the first definite verdict under the rule in Claim 12.2. The original log lower edge suffices at report four, since $52\cdot256<19\cdot729$. The frozen $b$ identifies the opening as the larger coordinate. Folding all four tags into the running receiver and restoring the state after three before hearing H give the same calculation. [Landfall.BookmarkTrace.worked_handoff][lean-BookmarkTrace-worked_handoff] · [Landfall.BookmarkTrace.fourth_report_with_saved_log][lean-BookmarkTrace-fourth_report_with_saved_log]
+Stop at the first definite verdict under the rule in Claim 12.2. The original log lower edge suffices at report four, since $52\cdot256<19\cdot729$. The frozen $b$ identifies the opening as the larger coordinate. Folding all four tags into the running receiver and restoring the state after three before hearing H give the same calculation. (*Lean* · [the saved G–H–H record][lean-BookmarkTrace-worked_handoff] · [the fourth report decides the pair][lean-BookmarkTrace-fourth_report_with_saved_log])
 
 The referee can verify both rooted openings by normalizing $x_n=3^n/2^{n+C_n}$. The listed $C_n$ are the unique integers giving $1\le x_n<2$. In each row $x_n\in[4/3,3/2)$, and the previous normalized position is $4x_n/3$, certifying a witnessed halving on arrival. Each therefore begins with G–H–H. The fourth report is H precisely when $x_n<1024/729$.
 
@@ -982,7 +982,7 @@ The referee can verify both rooted openings by normalizing $x_n=3^n/2^{n+C_n}$. 
 | 11 | 6 | $3^{11}/2^{17}$ | G–H–H–H | $13\cdot14\cdot3^{11}<2^{25}$, so the span is less than $1/14$ |
 | 42 | 24 | $3^{42}/2^{66}$ | G–H–H–G | $13\cdot93\cdot3^{42}>7\cdot2^{74}$, so the span exceeds $7/93$ |
 
-The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ and $256^{93}<2^7\cdot243^{93}$. Thus the smaller native span at arrival 11 gives the opening the larger error. At arrival 42 the larger native span gives the closing the larger error. These are referee inputs only. Lean's *Halves 10* and *Halves 41* name the moves into the two arrivals. [Landfall.HalvingBookmarks.Halves][lean-HalvingBookmarks-Halves] · [Landfall.BookmarkTrace.opposite_histories][lean-BookmarkTrace-opposite_histories]
+The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ and $256^{93}<2^7\cdot243^{93}$. Thus the smaller native span at arrival 11 gives the opening the larger error. At arrival 42 the larger native span gives the closing the larger error. These are referee inputs only. Lean's *Halves 10* and *Halves 41* name the moves into the two arrivals. (*Lean* · [which move counts as a halving][lean-HalvingBookmarks-Halves] · [the same three reports with opposite winners][lean-BookmarkTrace-opposite_histories])
 
 ### The writer's side of the two hoops (§13.4)
 
@@ -993,11 +993,11 @@ The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ an
 | 18 | 14 | 14 | Yes |
 | 19 | 15 | 13 | No |
 
-The first peg at 18 is reached in both trials. If a private controller can hold the marker at the silent closure and rearm 14 spaces ahead, the next peg is at 8 in the first trial and 9 in the second. The first trial reaches its peg at the closing endpoint. The second stops one space short. The controller's single “all reached” bit resolves the question. This is a paper calculation with the checked contact rule. The student may also use the native label and $3^{12}>2^{19}$ to see that $14/24$ is below the exact logarithmic stride. Dido's board record supplies the piece and reports. [Landfall.MovePassage.reached_iff][lean-MovePassage-reached_iff]
+The first peg at 18 is reached in both trials. If a private controller can hold the marker at the silent closure and rearm 14 spaces ahead, the next peg is at 8 in the first trial and 9 in the second. The first trial reaches its peg at the closing endpoint. The second stops one space short. The controller's single “all reached” bit resolves the question. This is a paper calculation with the checked contact rule. The student may also use the native label and $3^{12}>2^{19}$ to see that $14/24$ is below the exact logarithmic stride. Dido's board record supplies the piece and reports. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff])
 
 **The blank hoop.** Lift the marks by whole turns to get the nondecreasing function $F(t)=\lfloor t\rfloor+f(2^{\{t\}})$ on the line. Then $F(j)=j$ at integers and $|F(t)-t|\le1$. At each lift of a checked start, $F(s+\theta)-F(s)=\rho$. For $k$ hops, choose checked starts just above the current point, with each gap smaller than $\varepsilon/k$. Order gives a final mark at least $F(t)+k\rho$ at a true phase between $t+k\theta$ and $t+k\theta+\varepsilon$. Checked starts just below give the corresponding lower chain, with final mark at most $F(t)+k\rho$ and true phase between $t+k\theta-\varepsilon$ and $t+k\theta$. At the root $t=0$, taking $\varepsilon<1$ gives $|k\rho-k\theta|\le2$ for every $k$, so $\rho=\theta$.
 
-If a visited phase $t$ reads high by $\eta>0$, choose a later phase $t+k\theta$ less than $\eta$ below an integer $j$ by irrational recurrence. Choose an upper chain with total gaps small enough to finish below $j$. Its final mark is at least $t+k\theta+\eta>j$, against order and $F(j)=j$. A low mark gives the reverse contradiction just above an integer using a lower chain. The visited labels are dense. Squeeze the unvisited label from both sides between visited ones with known logarithmic readings. [Landfall.DenseChecks.dense_checks_force_rate][lean-DenseChecks-dense_checks_force_rate] · [Landfall.DenseChecks.dense_checks_force_marks][lean-DenseChecks-dense_checks_force_marks] · [Landfall.DenseChecks.dense_checks_force_reading][lean-DenseChecks-dense_checks_force_reading]
+If a visited phase $t$ reads high by $\eta>0$, choose a later phase $t+k\theta$ less than $\eta$ below an integer $j$ by irrational recurrence. Choose an upper chain with total gaps small enough to finish below $j$. Its final mark is at least $t+k\theta+\eta>j$, against order and $F(j)=j$. A low mark gives the reverse contradiction just above an integer using a lower chain. The visited labels are dense. Squeeze the unvisited label from both sides between visited ones with known logarithmic readings. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
 ### Sources for the coarse step and refinement (§13)
 
@@ -1019,45 +1019,45 @@ Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wo
 
 An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
 
-[lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/DenseChecks.lean#L575
-[lean-DenseChecks-dense_checks_force_rate]: ../formal/Arithmetic/DenseChecks.lean#L187
-[lean-DenseChecks-dense_checks_force_marks]: ../formal/Arithmetic/DenseChecks.lean#L207
-[lean-DenseChecks-dense_checks_force_reading]: ../formal/Arithmetic/DenseChecks.lean#L252
-[lean-ConsecutiveCopies-three_arrivals]: ../formal/Arithmetic/ConsecutiveCopies.lean#L167
-[lean-ConsecutiveCopies-halving_endpoint_counterexample]: ../formal/Arithmetic/ConsecutiveCopies.lean#L175
-[lean-DenseChecks-gap_admits_rival]: ../formal/Arithmetic/DenseChecks.lean#L470
-[lean-DenseChecks-alternate_checks_force_reading]: ../formal/Arithmetic/DenseChecks.lean#L311
-[lean-DependentControl-existsUnique_multiplier]: ../formal/Arithmetic/DependentControl.lean#L18
-[lean-DependentControl-polynomial_relation]: ../formal/Arithmetic/DependentControl.lean#L47
-[lean-DependentControl-stride_irrational]: ../formal/Arithmetic/DependentControl.lean#L33
-[lean-DependentControl-recognizes_iff_dense]: ../formal/Arithmetic/DependentControl.lean#L57
-[lean-CheckSchedules-recognizes_of_long_runs]: ../formal/Arithmetic/CheckSchedules.lean#L40
-[lean-CheckSchedules-recognizing_residual]: ../formal/Arithmetic/CheckSchedules.lean#L49
-[lean-HalvingVisits-spaced_openings_dense]: ../formal/Arithmetic/HalvingVisits.lean#L44
-[lean-MovePassage-reached_iff]: ../formal/Arithmetic/MovePassage.lean#L40
-[lean-MovePassage-exact_of_settled_return]: ../formal/Arithmetic/MovePassage.lean#L203
-[lean-SilentPassage-three_rows]: ../formal/Arithmetic/SilentPassage.lean#L135
-[lean-SilentPassage-no_return_decoder]: ../formal/Arithmetic/SilentPassage.lean#L157
-[lean-DenseReturns-alternate_calls_force_reading]: ../formal/Arithmetic/DenseReturns.lean#L63
+[lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/DenseChecks.lean#L575 "Landfall.DenseChecks.recognizes_iff_dense"
+[lean-DenseChecks-dense_checks_force_rate]: ../formal/Arithmetic/DenseChecks.lean#L187 "Landfall.DenseChecks.dense_checks_force_rate"
+[lean-DenseChecks-dense_checks_force_marks]: ../formal/Arithmetic/DenseChecks.lean#L207 "Landfall.DenseChecks.dense_checks_force_marks"
+[lean-DenseChecks-dense_checks_force_reading]: ../formal/Arithmetic/DenseChecks.lean#L252 "Landfall.DenseChecks.dense_checks_force_reading"
+[lean-ConsecutiveCopies-three_arrivals]: ../formal/Arithmetic/ConsecutiveCopies.lean#L167 "Landfall.ConsecutiveCopies.three_arrivals"
+[lean-ConsecutiveCopies-halving_endpoint_counterexample]: ../formal/Arithmetic/ConsecutiveCopies.lean#L175 "Landfall.ConsecutiveCopies.halving_endpoint_counterexample"
+[lean-DenseChecks-gap_admits_rival]: ../formal/Arithmetic/DenseChecks.lean#L470 "Landfall.DenseChecks.gap_admits_rival"
+[lean-DenseChecks-alternate_checks_force_reading]: ../formal/Arithmetic/DenseChecks.lean#L311 "Landfall.DenseChecks.alternate_checks_force_reading"
+[lean-DependentControl-existsUnique_multiplier]: ../formal/Arithmetic/DependentControl.lean#L18 "Landfall.DependentControl.existsUnique_multiplier"
+[lean-DependentControl-polynomial_relation]: ../formal/Arithmetic/DependentControl.lean#L47 "Landfall.DependentControl.polynomial_relation"
+[lean-DependentControl-stride_irrational]: ../formal/Arithmetic/DependentControl.lean#L33 "Landfall.DependentControl.stride_irrational"
+[lean-DependentControl-recognizes_iff_dense]: ../formal/Arithmetic/DependentControl.lean#L57 "Landfall.DependentControl.recognizes_iff_dense"
+[lean-CheckSchedules-recognizes_of_long_runs]: ../formal/Arithmetic/CheckSchedules.lean#L40 "Landfall.CheckSchedules.recognizes_of_long_runs"
+[lean-CheckSchedules-recognizing_residual]: ../formal/Arithmetic/CheckSchedules.lean#L49 "Landfall.CheckSchedules.recognizing_residual"
+[lean-HalvingVisits-spaced_openings_dense]: ../formal/Arithmetic/HalvingVisits.lean#L44 "Landfall.HalvingVisits.spaced_openings_dense"
+[lean-MovePassage-reached_iff]: ../formal/Arithmetic/MovePassage.lean#L40 "Landfall.MovePassage.reached_iff"
+[lean-MovePassage-exact_of_settled_return]: ../formal/Arithmetic/MovePassage.lean#L203 "Landfall.MovePassage.exact_of_settled_return"
+[lean-SilentPassage-three_rows]: ../formal/Arithmetic/SilentPassage.lean#L135 "Landfall.SilentPassage.three_rows"
+[lean-SilentPassage-no_return_decoder]: ../formal/Arithmetic/SilentPassage.lean#L157 "Landfall.SilentPassage.no_return_decoder"
+[lean-DenseReturns-alternate_calls_force_reading]: ../formal/Arithmetic/DenseReturns.lean#L63 "Landfall.DenseReturns.alternate_calls_force_reading"
 [telgarsky-blocks]: https://web.archive.org/web/20261202173704/https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-17/issue-2/Topological-games--On-the-50th-anniversary-of-the-Banach/10.1216/RMJ-1987-17-2-227.pdf#page=15
-[lean-DayComparison-advance_difference]: ../formal/Arithmetic/DayComparison.lean#L13
-[lean-DayComparison-return_comparison]: ../formal/Arithmetic/DayComparison.lean#L98
-[lean-HalvingBookmarks-opening_spec]: ../formal/Arithmetic/HalvingBookmarks.lean#L176
-[lean-BookmarkReceiver-logCell_spec]: ../formal/Arithmetic/BookmarkReceiver.lean#L101
-[lean-HalvingBookmarks-pair_record]: ../formal/Arithmetic/HalvingBookmarks.lean#L251
-[lean-HalvingBookmarks-verdict_sound]: ../formal/Arithmetic/HalvingBookmarks.lean#L311
-[lean-BookmarkTrace-worked_handoff]: ../formal/Arithmetic/BookmarkTrace.lean#L20
-[lean-BookmarkTrace-fourth_report_with_saved_log]: ../formal/Arithmetic/BookmarkTrace.lean#L66
-[lean-BookmarkTrace-opposite_histories]: ../formal/Arithmetic/BookmarkTrace.lean#L42
-[lean-HalvingBookmarks-Halves]: ../formal/Arithmetic/HalvingBookmarks.lean#L41
-[lean-HalvingBookmarks-opening_width_tendsto]: ../formal/Arithmetic/HalvingBookmarks.lean#L211
-[lean-HalvingBookmarks-no_tie]: ../formal/Arithmetic/HalvingBookmarks.lean#L302
-[lean-HalvingBookmarks-verdict_eventually]: ../formal/Arithmetic/HalvingBookmarks.lean#L351
-[lean-HalvingBookmarks-compare_bookmarks]: ../formal/Arithmetic/HalvingBookmarks.lean#L394
-[lean-CarryClock-rational_factor]: ../formal/Arithmetic/CarryClock.lean#L263
-[lean-CarryClock-dyadic_marks_force_affine]: ../formal/Arithmetic/CarryClock.lean#L436
-[lean-DayComparison-bracket_peak]: ../formal/Arithmetic/DayComparison.lean#L166
-[lean-DayComparison-strict_maximum]: ../formal/Arithmetic/DayComparison.lean#L200
+[lean-DayComparison-advance_difference]: ../formal/Arithmetic/DayComparison.lean#L13 "Landfall.DayComparison.advance_difference"
+[lean-DayComparison-return_comparison]: ../formal/Arithmetic/DayComparison.lean#L98 "Landfall.DayComparison.return_comparison"
+[lean-HalvingBookmarks-opening_spec]: ../formal/Arithmetic/HalvingBookmarks.lean#L176 "Landfall.HalvingBookmarks.opening_spec"
+[lean-BookmarkReceiver-logCell_spec]: ../formal/Arithmetic/BookmarkReceiver.lean#L101 "Landfall.BookmarkReceiver.logCell_spec"
+[lean-HalvingBookmarks-pair_record]: ../formal/Arithmetic/HalvingBookmarks.lean#L251 "Landfall.HalvingBookmarks.pair_record"
+[lean-HalvingBookmarks-verdict_sound]: ../formal/Arithmetic/HalvingBookmarks.lean#L311 "Landfall.HalvingBookmarks.verdict_sound"
+[lean-BookmarkTrace-worked_handoff]: ../formal/Arithmetic/BookmarkTrace.lean#L20 "Landfall.BookmarkTrace.worked_handoff"
+[lean-BookmarkTrace-fourth_report_with_saved_log]: ../formal/Arithmetic/BookmarkTrace.lean#L66 "Landfall.BookmarkTrace.fourth_report_with_saved_log"
+[lean-BookmarkTrace-opposite_histories]: ../formal/Arithmetic/BookmarkTrace.lean#L42 "Landfall.BookmarkTrace.opposite_histories"
+[lean-HalvingBookmarks-Halves]: ../formal/Arithmetic/HalvingBookmarks.lean#L41 "Landfall.HalvingBookmarks.Halves"
+[lean-HalvingBookmarks-opening_width_tendsto]: ../formal/Arithmetic/HalvingBookmarks.lean#L211 "Landfall.HalvingBookmarks.opening_width_tendsto"
+[lean-HalvingBookmarks-no_tie]: ../formal/Arithmetic/HalvingBookmarks.lean#L302 "Landfall.HalvingBookmarks.no_tie"
+[lean-HalvingBookmarks-verdict_eventually]: ../formal/Arithmetic/HalvingBookmarks.lean#L351 "Landfall.HalvingBookmarks.verdict_eventually"
+[lean-HalvingBookmarks-compare_bookmarks]: ../formal/Arithmetic/HalvingBookmarks.lean#L394 "Landfall.HalvingBookmarks.compare_bookmarks"
+[lean-CarryClock-rational_factor]: ../formal/Arithmetic/CarryClock.lean#L263 "Landfall.CarryClock.rational_factor"
+[lean-CarryClock-dyadic_marks_force_affine]: ../formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
+[lean-DayComparison-bracket_peak]: ../formal/Arithmetic/DayComparison.lean#L166 "Landfall.DayComparison.bracket_peak"
+[lean-DayComparison-strict_maximum]: ../formal/Arithmetic/DayComparison.lean#L200 "Landfall.DayComparison.strict_maximum"
 [day-eta]: https://arxiv.org/pdf/2307.15600v1#page=6
 [day-pseudolog]: https://arxiv.org/pdf/2307.15600v1#page=3
 [day-constant]: https://arxiv.org/pdf/2307.15600v1#page=14
@@ -1068,62 +1068,62 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 [coonen-newton]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=4
 [coonen-history]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=5
 [kahan-history]: https://archive.computerhistory.org/resources/access/text/2023/09/102803612-05-01-acc.pdf#page=79
-[d-padding]: ../formal/Arithmetic/CoordinateReading.lean#L41
-[d-affine]: ../formal/Arithmetic/CarryClock.lean#L436
-[d-q-left]: ../formal/Arithmetic/SternBrocot.lean#L362
-[d-q-right]: ../formal/Arithmetic/SternBrocot.lean#L404
-[d-conjugate]: ../formal/Arithmetic/ChangeEvaluation.lean#L113
-[d-append]: ../formal/Arithmetic/ChangeEvaluation.lean#L61
-[d-denominator]: ../formal/Arithmetic/CarryCells.lean#L11
-[d-direction]: ../formal/Arithmetic/CarryCells.lean#L91
-[d-read-cell]: ../formal/Arithmetic/CarryCells.lean#L123
-[d-extrema]: ../formal/Arithmetic/CarryCells.lean#L169
-[d-candidates]: ../formal/Arithmetic/CarryCells.lean#L190
-[d-q-prefix]: ../formal/Arithmetic/CarryCells.lean#L400
-[d-close]: ../formal/Arithmetic/CarryRateDigits.lean#L123
-[d-seven-twelfths]: ../formal/Arithmetic/CarryClock.lean#L425
-[d-fresh]: ../formal/Arithmetic/FreshWindows.lean#L30
-[d-convergent]: ../formal/Arithmetic/CarryRateDigits.lean#L151
-[d-half-controls]: ../formal/Arithmetic/ChangeEvaluation.lean#L383
-[d-worked-handoff]: ../formal/Arithmetic/CellMidpoint.lean#L951
-[d-midpoint-decode]: ../formal/Arithmetic/CarryCellMidpoint.lean#L23
-[d-midpoint-follow]: ../formal/Arithmetic/CarryCellMidpoint.lean#L102
-[d-midpoint-forced]: ../formal/Arithmetic/CarryCellMidpoint.lean#L55
-[d-survival]: ../formal/Arithmetic/CellMidpoint.lean#L301
-[d-first-gap]: ../formal/Arithmetic/PrefixParity.lean#L178
-[d-handoff-lower]: ../formal/Arithmetic/CircuitInterface.lean#L184
-[d-keep-mask]: ../formal/Arithmetic/CircuitInterface.lean#L192
-[d-menu]: ../formal/Arithmetic/ContinuationMenu.lean#L51
-[d-finite-machine]: ../formal/Arithmetic/CarryClock.lean#L573
-[d-answer-spec]: ../formal/Arithmetic/CircuitInterface.lean#L131
-[d-unused-index]: ../formal/Arithmetic/CircuitInterface.lean#L141
+[d-padding]: ../formal/Arithmetic/CoordinateReading.lean#L41 "Landfall.CoordinateReading.same_mark_iff_padding"
+[d-affine]: ../formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
+[d-q-left]: ../formal/Arithmetic/SternBrocot.lean#L362 "Landfall.SternBrocot.questionMark_left"
+[d-q-right]: ../formal/Arithmetic/SternBrocot.lean#L404 "Landfall.SternBrocot.questionMark_right"
+[d-conjugate]: ../formal/Arithmetic/ChangeEvaluation.lean#L113 "Landfall.ChangeEvaluation.conjugate"
+[d-append]: ../formal/Arithmetic/ChangeEvaluation.lean#L61 "Landfall.ChangeEvaluation.ofDigits_append"
+[d-denominator]: ../formal/Arithmetic/CarryCells.lean#L11 "Landfall.CarryCells.denominator_bound"
+[d-direction]: ../formal/Arithmetic/CarryCells.lean#L91 "Landfall.CarryCells.threshold_direction"
+[d-read-cell]: ../formal/Arithmetic/CarryCells.lean#L123 "Landfall.CarryCells.read_cell"
+[d-extrema]: ../formal/Arithmetic/CarryCells.lean#L169 "Landfall.CarryCells.extrema"
+[d-candidates]: ../formal/Arithmetic/CarryCells.lean#L190 "Landfall.CarryCells.candidates"
+[d-q-prefix]: ../formal/Arithmetic/CarryCells.lean#L400 "Landfall.CarryCells.qmf_prefix"
+[d-close]: ../formal/Arithmetic/CarryRateDigits.lean#L123 "Landfall.CarryRateDigits.digit_closure"
+[d-seven-twelfths]: ../formal/Arithmetic/CarryClock.lean#L425 "Landfall.CarryClock.seven_twelfths_fails"
+[d-fresh]: ../formal/Arithmetic/FreshWindows.lean#L30 "Landfall.FreshWindows.fitsFresh_iff_cell"
+[d-convergent]: ../formal/Arithmetic/CarryRateDigits.lean#L151 "Landfall.CarryRateDigits.convergent_exposure"
+[d-half-controls]: ../formal/Arithmetic/ChangeEvaluation.lean#L383 "Landfall.ChangeEvaluation.half_controls"
+[d-worked-handoff]: ../formal/Arithmetic/CellMidpoint.lean#L951 "Landfall.CellMidpoint.handoff"
+[d-midpoint-decode]: ../formal/Arithmetic/CarryCellMidpoint.lean#L23 "Landfall.CarryCellMidpoint.decodeCell_midpoint_read"
+[d-midpoint-follow]: ../formal/Arithmetic/CarryCellMidpoint.lean#L102 "Landfall.CarryCellMidpoint.follow_midpoint"
+[d-midpoint-forced]: ../formal/Arithmetic/CarryCellMidpoint.lean#L55 "Landfall.CarryCellMidpoint.midpoint_forced"
+[d-survival]: ../formal/Arithmetic/CellMidpoint.lean#L301 "Landfall.CellMidpoint.mediant_passes_iff"
+[d-first-gap]: ../formal/Arithmetic/PrefixParity.lean#L178 "Landfall.PrefixParity.first_gap_separates"
+[d-handoff-lower]: ../formal/Arithmetic/CircuitInterface.lean#L184 "Landfall.CircuitInterface.handoff_lower"
+[d-keep-mask]: ../formal/Arithmetic/CircuitInterface.lean#L192 "Landfall.CircuitInterface.keepMask_correct"
+[d-menu]: ../formal/Arithmetic/ContinuationMenu.lean#L51 "Landfall.ContinuationMenu.answer_menu_iff"
+[d-finite-machine]: ../formal/Arithmetic/CarryClock.lean#L573 "Landfall.CarryClock.finite_machine_merges"
+[d-answer-spec]: ../formal/Arithmetic/CircuitInterface.lean#L131 "Landfall.CircuitInterface.answer_spec"
+[d-unused-index]: ../formal/Arithmetic/CircuitInterface.lean#L141 "Landfall.CircuitInterface.unused_index"
 [d-day-coarse]: https://arxiv.org/pdf/2307.15600v1#page=2
 [d-coonen-coarse]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=2
 [d-coonen-history]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=5
 [d-kahan]: https://archive.computerhistory.org/resources/access/text/2023/09/102803612-05-01-acc.pdf#page=79
 [d-copeland]: https://users.renyi.hu/~p_erdos/1946-01.pdf#page=1
-[lean-CarryClock-orbit_pow]: ../formal/Arithmetic/CarryClock.lean#L57
-[lean-CarryClock-turns_floor]: ../formal/Arithmetic/CarryClock.lean#L79
-[lean-CarryClock-dense_orbit]: ../formal/Arithmetic/CarryClock.lean#L305
-[lean-CarryClock-log_stride]: ../formal/Arithmetic/CarryClock.lean#L116
-[lean-CarryClock-sum_stride]: ../formal/Arithmetic/CarryClock.lean#L106
-[lean-CarryClock-energy]: ../formal/Arithmetic/CarryClock.lean#L139
-[lean-CarryClock-energy_eq_iff]: ../formal/Arithmetic/CarryClock.lean#L152
+[lean-CarryClock-orbit_pow]: ../formal/Arithmetic/CarryClock.lean#L57 "Landfall.CarryClock.orbit_pow"
+[lean-CarryClock-turns_floor]: ../formal/Arithmetic/CarryClock.lean#L79 "Landfall.CarryClock.turns_floor"
+[lean-CarryClock-dense_orbit]: ../formal/Arithmetic/CarryClock.lean#L305 "Landfall.CarryClock.dense_orbit"
+[lean-CarryClock-log_stride]: ../formal/Arithmetic/CarryClock.lean#L116 "Landfall.CarryClock.log_stride"
+[lean-CarryClock-sum_stride]: ../formal/Arithmetic/CarryClock.lean#L106 "Landfall.CarryClock.sum_stride"
+[lean-CarryClock-energy]: ../formal/Arithmetic/CarryClock.lean#L139 "Landfall.CarryClock.energy"
+[lean-CarryClock-energy_eq_iff]: ../formal/Arithmetic/CarryClock.lean#L152 "Landfall.CarryClock.energy_eq_iff"
 
 [gs-grid]: https://arxiv.org/pdf/2006.15937v2#page=23
 [gs-stability]: https://arxiv.org/pdf/2006.15937v2#page=6
 
-[nc-step_mem]: ../formal/Arithmetic/NativeCycle.lean#L17
-[nc-step_at_seam]: ../formal/Arithmetic/NativeCycle.lean#L22
-[nc-step_eq_project]: ../formal/Arithmetic/NativeCycle.lean#L39
-[nc-rounding_ratio]: ../formal/Arithmetic/NativeCycle.lean#L54
-[nc-phase_error]: ../formal/Arithmetic/NativeCycle.lean#L74
-[nc-below_three_halves_iff]: ../formal/Arithmetic/NativeCycle.lean#L89
-[nc-repeats]: ../formal/Arithmetic/NativeCycle.lean#L106
-[nc-reading_three_halves]: ../formal/Arithmetic/NativeCycle.lean#L127
-[nc-cycle_product]: ../formal/Arithmetic/NativeCycle.lean#L140
-[nc-three_halves_error]: ../formal/Arithmetic/NativeCycle.lean#L185
-[nc-sixteenths_lap]: ../formal/Arithmetic/NativeCycle.lean#L202
-[nc-sixteenths_counts]: ../formal/Arithmetic/NativeCycle.lean#L205
+[nc-step_mem]: ../formal/Arithmetic/NativeCycle.lean#L17 "Landfall.NativeCycle.step_mem"
+[nc-step_at_seam]: ../formal/Arithmetic/NativeCycle.lean#L22 "Landfall.NativeCycle.step_at_seam"
+[nc-step_eq_project]: ../formal/Arithmetic/NativeCycle.lean#L39 "Landfall.NativeCycle.step_eq_project"
+[nc-rounding_ratio]: ../formal/Arithmetic/NativeCycle.lean#L54 "Landfall.NativeCycle.rounding_ratio"
+[nc-phase_error]: ../formal/Arithmetic/NativeCycle.lean#L74 "Landfall.NativeCycle.phase_error"
+[nc-below_three_halves_iff]: ../formal/Arithmetic/NativeCycle.lean#L89 "Landfall.NativeCycle.below_three_halves_iff"
+[nc-repeats]: ../formal/Arithmetic/NativeCycle.lean#L106 "Landfall.NativeCycle.repeats"
+[nc-reading_three_halves]: ../formal/Arithmetic/NativeCycle.lean#L127 "Landfall.NativeCycle.reading_three_halves"
+[nc-cycle_product]: ../formal/Arithmetic/NativeCycle.lean#L140 "Landfall.NativeCycle.cycle_product"
+[nc-three_halves_error]: ../formal/Arithmetic/NativeCycle.lean#L185 "Landfall.NativeCycle.three_halves_error"
+[nc-sixteenths_lap]: ../formal/Arithmetic/NativeCycle.lean#L202 "Landfall.NativeCycle.sixteenths_lap"
+[nc-sixteenths_counts]: ../formal/Arithmetic/NativeCycle.lean#L205 "Landfall.NativeCycle.sixteenths_counts"
 
 [lindley-comma]: https://www.simpk.de/forschung/publikationen/online-publikationen/1-lindley.html

@@ -197,14 +197,15 @@ def render_paper(manuscript, sources):
         _, label, target = node["c"]
         url = target[0]
         match = LEAN_CITATION.fullmatch(url)
-        name = citation_label(label)
+        title = target[1]
+        name = title if LEAN_NAME.fullmatch(title) else citation_label(label)
         if not match:
             if LEAN_NAME.fullmatch(name):
                 errors.append(f"{name} must link to its declaration in the pinned formal tree, found {url}")
             continue
         path, line = match.groups()
         if not LEAN_NAME.fullmatch(name):
-            errors.append(f"{url} requires a fully qualified Lean declaration name as its link text")
+            errors.append(f"{url} requires a fully qualified Lean declaration name in its title or link text")
             continue
         if path not in sources:
             errors.append(f"{url} is absent from pinned formal tree {FORMAL_TREE}")
@@ -307,6 +308,9 @@ class PageLinks(HTMLParser):
             raise ValueError(f"{self.path} includes unsupported <{tag}> markup")
         if tag == "a" and (href := dict(attrs).get("href")):
             self.current_link = (href, [])
+            title = dict(attrs).get("title") or ""
+            if LEAN_NAME.fullmatch(title):
+                self.claims.append((title, href))
         for key, value in attrs:
             if not value:
                 continue
