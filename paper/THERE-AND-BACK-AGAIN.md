@@ -1,5 +1,7 @@
 # There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle
 
+Adam (adam@adampunk.com)
+
 ## Abstract
 
 Start at 1, repeatedly multiply by $3/2$, and halve whenever the product reaches or exceeds 2. Consider the two successive moves $9/8\to27/16\to81/64$. A strictly increasing scale can measure their combined advance correctly while measuring both individual advances incorrectly. Indeed, a nonlogarithmic scale can survive every comparison between successive halving endpoints.
@@ -606,6 +608,10 @@ One last sum for the board. Write $9.8\times10^2+3\times10^1$. What do the $8$ a
 Go back to the two numbers we started with. In base ten a full turn of the hoop takes $1$ to $10$, and the exponents count whole turns. In units of $10^{23}$ the two figures to add are $6.02$ and $1.616\times10^{-58}$. The first $1$ of the smaller number goes in the fifty-eighth place after the decimal point of $6.02$. To three significant digits the sum still reads $6.02\times10^{23}$. On a long enough board you can show where the $1$ went. When we multiplied, we added the exponents. When we added, their difference told us which digits belonged in the same column.
 
 I hope you know that now. I hope the voyage changes who you are. **That** is the beautiful inquisitiveness of the Sciences.
+
+## Acknowledgements
+
+TBD
 
 ## Appendix A. Statements and their formal counterparts
 
