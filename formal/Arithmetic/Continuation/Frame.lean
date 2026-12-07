@@ -73,6 +73,17 @@ Natural testBit reads from the least significant end, zero above the word. -/
 def answer {n : ℕ} (x : Fin n → Bool) (e : Bool) (j : BitVec (indexWidth n)) : Bool :=
   (scaled e (List.ofFn x)).val.testBit j.toNat
 
+theorem scaled_le {n : ℕ} (x : Fin n → Bool) (e : Bool) :
+    (scaled e (List.ofFn x)).val ≤ 2 ^ (n + 2) := by
+  simpa only [List.length_ofFn] using Nat.le_of_lt_succ (scaled e (List.ofFn x)).isLt
+
+theorem high_bit {n i : ℕ} (x : Fin n → Bool) (e : Bool) (hi : n + 3 ≤ i) :
+    (scaled e (List.ofFn x)).val.testBit i = false :=
+  Nat.testBit_lt_two_pow ((scaled_le x e).trans_lt (Nat.pow_lt_pow_right (by decide) (by omega)))
+
+theorem unused_index {n : ℕ} (x : Fin n → Bool) (e : Bool) (j : BitVec (indexWidth n))
+    (hj : n + 3 ≤ j.toNat) : answer x e j = false := high_bit x e hj
+
 /-- All information available to the second party before the late query is
 in the `b` binary coordinates of `send x`. -/
 structure Handoff (n b : ℕ) where

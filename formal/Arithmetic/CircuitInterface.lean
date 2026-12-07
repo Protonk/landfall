@@ -1,5 +1,5 @@
 import Arithmetic.ChangeEvaluation
-import Arithmetic.Continuation.Frame
+import Arithmetic.Continuation.ScaledAction
 
 /-! One cut bit per gap of a completed head. The selector and the binary index
 arrive after the mask. In this file `n` counts gaps, so the public digit sum is
@@ -13,69 +13,6 @@ private theorem digits_injective : Function.Injective digits := by
   intro xs ys eq
   obtain ⟨head, tail⟩ := List.cons.inj eq
   rw [← cuts_blocks xs, head, tail, cuts_blocks]
-
-private theorem digit_apply (a : ℕ+) (ds : List ℕ+) (t : ℝ) :
-    (ofDigits (a :: ds)).apply t = weight a * (2 - (ofDigits ds).apply t) := by
-  rw [ofDigits, apply_compose]
-  simp [digit, Action.apply, sign]
-  ring
-
-private theorem no_cut (xs : List Bool) (t : ℝ) :
-    (ofDigits (digits (false :: xs))).apply t = (ofDigits (digits xs)).apply t / 2 := by
-  simp only [digits, blocks, Bool.false_eq_true, reduceIte, digit_apply, PNat.add_coe,
-    PNat.val_ofNat, weight, pow_succ]
-  ring
-
-private theorem cut (xs : List Bool) (t : ℝ) :
-    (ofDigits (digits (true :: xs))).apply t = 1 - (ofDigits (digits xs)).apply t / 2 := by
-  change (ofDigits (1 :: digits xs)).apply t = _
-  rw [digit_apply]
-  norm_num [weight]
-  ring
-
-/-- The integer evaluator implements both real continuation probes exactly. -/
-theorem scaled_eq (e : Bool) (xs : List Bool) :
-    ((scaled e xs).val : ℝ) =
-      2 ^ (xs.length + 2) * (ofDigits (digits xs)).apply (e.toNat / 2) := by
-  induction xs with
-  | nil =>
-    cases e <;> norm_num [scaled, digits, blocks, ofDigits, digit, Action.compose,
-      Action.apply, identity, sign, weight]
-  | cons b xs ih =>
-    have bound : (scaled e xs).val ≤ 2 ^ (xs.length + 3) :=
-      (Nat.le_of_lt_succ (scaled e xs).isLt).trans (Nat.pow_le_pow_right (by decide) (by omega))
-    cases b with
-    | false =>
-      rw [no_cut]
-      change ((scaled e xs).val : ℝ) = 2 ^ (xs.length + 3) * _
-      rw [ih, pow_succ]
-      ring
-    | true =>
-      rw [cut]
-      change ((2 ^ (xs.length + 3) - (scaled e xs).val : ℕ) : ℝ) = 2 ^ (xs.length + 3) * _
-      rw [Nat.cast_sub bound, Nat.cast_pow, ih]
-      norm_num
-      rw [pow_succ (2 : ℝ) (xs.length + 2)]
-      ring
-
-private theorem scaled_le {n : ℕ} (x : Fin n → Bool) (e : Bool) :
-    (scaled e (List.ofFn x)).val ≤ 2 ^ (n + 2) := by
-  simpa only [List.length_ofFn] using Nat.le_of_lt_succ (scaled e (List.ofFn x)).isLt
-
-/-- The stated real quantity has a bounded natural witness whose selected bit
-is the output on the actual input wires. -/
-theorem answer_spec {n : ℕ} (x : Fin n → Bool) (e : Bool) (j : BitVec (indexWidth n)) :
-    ∃ k : ℕ, k ≤ 2 ^ (n + 2) ∧
-      (k : ℝ) = 2 ^ (n + 2) * (ofDigits (digits (List.ofFn x))).apply (e.toNat / 2) ∧
-      answer x e j = k.testBit j.toNat := by
-  exact ⟨_, scaled_le x e, by simpa only [List.length_ofFn] using scaled_eq e (List.ofFn x), rfl⟩
-
-private theorem high_bit {n i : ℕ} (x : Fin n → Bool) (e : Bool) (hi : n + 3 ≤ i) :
-    (scaled e (List.ofFn x)).val.testBit i = false :=
-  Nat.testBit_lt_two_pow ((scaled_le x e).trans_lt (Nat.pow_lt_pow_right (by decide) (by omega)))
-
-theorem unused_index {n : ℕ} (x : Fin n → Bool) (e : Bool) (j : BitVec (indexWidth n))
-    (hj : n + 3 ≤ j.toNat) : answer x e j = false := high_bit x e hj
 
 /-- Each pair of distinct masks disagrees on a legal, binary-encoded one-bit query. -/
 theorem exists_query {n : ℕ} {x y : Fin n → Bool} (hne : x ≠ y) :
@@ -100,6 +37,7 @@ theorem exists_query {n : ℕ} {x y : Fin n → Bool} (hne : x ≠ y) :
   apply digits_injective
   apply ofDigits_injective
   exact (two_tests _ _).2 ⟨by simpa using probe false, by simpa using probe true⟩
+
 theorem record_injective {n b : ℕ} (p : Handoff n b) (h : p.Correct) :
     Function.Injective p.send := by
   intro x y merge
