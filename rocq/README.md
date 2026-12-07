@@ -76,3 +76,5 @@ proof. [Assumption audit](Audit.v) · [Extraction](Extract.v) · [Driver](driver
 
 The next episode passes this record from Lean to Rocq and proves the exact
 cost of the continued-fraction handoff in §8.3. [Continuation handoff and clean check](continuation/README.md)
+
+The single-move test in §10 asks which checked starts force a committed reading to be the logarithm. [Dense recognition and clean check](dense/README.md)
