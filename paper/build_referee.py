@@ -269,7 +269,7 @@ def typeset_pdf(article, revision_time, *, online):
         is_appendix_heading = anchor.startswith(("appendix-a.", "appendix-b."))
         if is_appendix_heading:
             appendix = anchor.split(".")[0]
-        if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk"}:
+        if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk", "conclusion"}:
             blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
         if appendix == "appendix-a" and block["t"] == "Para" and block["c"][0]["t"] == "Strong":
             # Keep each entry's declaration paths with the first lines of its statement.

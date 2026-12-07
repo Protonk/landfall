@@ -631,7 +631,9 @@ Day also allows a freely chosen polynomial for the correction. With $z=xy_0^2$, 
 
 Keep the writer's side in Appendix B covered until both verdicts are in. Ask why the affine ruler gave the machine a useful first guess. Now choose a comparison on either hoop. Write down just what Dido witnessed, cover the rest of the play, and hand over the chalk. Your partner must show how the record decides the question or draw two plays that fit it and give different answers. If there are two, let your partner ask for an observation that would tell them apart. The person who answered sets the next question and hands the chalk on.
 
-One last sum for the board. Write $9.8\times10^2+3\times10^1$. What do the $8$ and the $3$ count? Tens. Three tens make $0.3$ of a hundred. We have $9.8+0.3=10.1$ hundreds, which we write $1.01\times10^3$.
+### 14. Conclusion
+
+One last sum for the board. Write $9.8\times10^2+3\times10^1$. What do the $8$ and the $3$ count? Tens. Three tens make $0.3$ of a hundred. We have $9.8+0.3=10.1$ hundreds, which we write $1.01\times10^3$. Dido is counting turns, and when we count tens like that, so are we.
 
 Go back to the two numbers we started with. In base ten a full turn of the hoop takes $1$ to $10$, and the exponents count whole turns. In units of $10^{23}$ the two figures to add are $6.02$ and $1.616\times10^{-58}$. The first $1$ of the smaller number goes in the fifty-eighth place after the decimal point of $6.02$. To three significant digits the sum still reads $6.02\times10^{23}$. On a long enough board you can show where the $1$ went. When we multiplied, we added the exponents. When we added, their difference told us which digits belonged in the same column.
 
