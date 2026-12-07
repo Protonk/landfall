@@ -14,7 +14,7 @@ work=$(mktemp -d "$rocqdir/_build/dense.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 cp "$src"/*.v "$work/"
 cd "$work"
-for unit in Game Coordinates RightLimits Forcing Audit; do
+for unit in Game Coordinates RightLimits Forcing ShortReturn Tents Rival Criterion SharedError Audit; do
   rocq c -q -Q . Dense "$unit.v"
 done
 rocq check -silent -Q . Dense Dense.Audit
