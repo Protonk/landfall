@@ -70,11 +70,13 @@ lake env lean Audit.lean
 lake env leanchecker -v Arithmetic
 ```
 
-The checked-in PDF and referee ZIP on this review branch contain the earlier editions. For a self-contained copy with linked, line-numbered Lean sources, extract the referee ZIP and open `index.html`. The archive includes `CheckPaper.lean` for checking the declarations cited in the paper. To build the review edition in a temporary location, run `python3 paper/build_referee.py --output /tmp/landfall-review.zip` with Python 3.9 or later, Git and Pandoc. Refresh the submission archive when the review merges. [Referee ZIP](paper/there-and-back-again-referee.zip)
+The [referee ZIP](paper/there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, line-numbered Lean sources and `CheckPaper.lean`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to the local declarations. The separately distributed PDF has the same pages and links to the pinned source on GitHub.
+
+Run `python3 paper/build_referee.py` to build the pair from the manuscript. Use Python 3.9 or later, Git, Pandoc, XeLaTeX with its standard table and math packages, and DejaVu Sans Mono. For a temporary build, `--output /tmp/landfall-review.zip` writes the ZIP and the standalone PDF in that directory. Adding `--html-only` builds just the HTML and Lean packet with Git and Pandoc.
 
 ## Supporting material
 
-- [Claims, clients and pencil tests](audits/claim-review/REPORT.md) records the two-prover review and the page-ordered editorial recommendations.
+- [Claims, clients and pencil tests](audits/claim-review/REPORT.md) records the original audit. The [two readings of the revised body](audits/claim-review/evidence/repaired-body.md) give the readers’ calculations and the checks on the published packet.
 - [Figures and teaching handouts](figures/README.md) accompany the worked examples.
 - [Audit handoff](AUDIT-HANDOFF.md) records the experiments, their assumptions and their verification commands.
 - [Landfall research plan](LANDFALL-LEAN-PLAN.md) traces the paper’s origins and its longer arithmetic question. [Open questions](OPEN-QUESTIONS.md) records what remains to be settled.

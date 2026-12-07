@@ -1,20 +1,23 @@
 #!/usr/bin/env python3
-"""Build the referee ZIP from the repository root with python3 paper/build_referee.py.
+"""Build the paper PDF and referee ZIP with python3 paper/build_referee.py.
 
-Requires Git and Pandoc with native MathML output. The Git object database
-must include the pinned revision. Rebuilding with the same inputs and tool
-versions produces the same ZIP bytes.
+Requires Git, Pandoc, XeLaTeX and DejaVu Sans Mono. Use --html-only for Git
+and Pandoc alone. The Git object database must include the pinned revision.
+Rebuilding with the same inputs and tool versions produces the same ZIP bytes.
 """
 
 import argparse
+from copy import deepcopy
+from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import posixpath
 import re
 import subprocess
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -22,7 +25,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parent
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
-REVISION = "3fda0a19c15cdc31d1858db4dff5f71d73ba75da"
+REVISION = "602753a25c30dca2c5bb2568d65c67e71259895d"
 FORMAL_TREE = "e2930e31d467d9c1cc87c73900250dd7e8d86051"
 IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*"
 LEAN_NAME = re.compile(rf"Landfall\.{IDENTIFIER}")
@@ -91,10 +94,11 @@ SOURCE_STYLE = """
 """
 
 
-def run(*command, data=None):
-    result = subprocess.run(command, cwd=ROOT, input=data, capture_output=True, check=False)
+def run(*command, data=None, env=None, cwd=ROOT):
+    result = subprocess.run(command, cwd=cwd, input=data, capture_output=True, check=False, env=env)
     if result.returncode:
-        raise ValueError(f"{' '.join(command)}\n{result.stderr.decode().strip()}")
+        diagnostic = result.stderr or result.stdout[-4000:]
+        raise ValueError(f"{' '.join(command)}\n{diagnostic.decode(errors='replace').strip()}")
     return result.stdout
 
 
@@ -235,7 +239,85 @@ def render_paper(manuscript, sources):
     html = SCROLLABLE.sub(scrollable, html)
     html = html.replace("</head>", f"{STYLE}</head>", 1)
     html = html.replace("<body>", "<body>\n<main>", 1).replace("</body>", "</main>\n</body>", 1)
-    return html, citations, cited_sources
+
+    return document, html, citations, cited_sources
+
+
+def typeset_pdf(article, revision_time, *, online):
+    """Both print editions use one layout. Only their source-link destinations differ."""
+    doc = deepcopy(article)
+    heading, byline = doc["blocks"][:2]
+    if heading["t"] != "Header" or byline["t"] != "Para":
+        raise ValueError("Expected the title and byline before the abstract")
+    title = heading["c"][2]
+    colon = next((i for i, word in enumerate(title) if word["t"] == "Str" and word["c"].endswith(":")), None)
+    if colon is None:
+        raise ValueError("Expected the paper title and subtitle separated by a colon")
+    subtitle = title[colon + 2:]
+    doc["meta"].update({
+        "title": {"t": "MetaInlines", "c": title[:colon + 1]},
+        "subtitle": {"t": "MetaInlines", "c": [
+            {"t": "RawInline", "c": ["latex", r"\parbox{.50\linewidth}{\centering "]},
+            *subtitle, {"t": "RawInline", "c": ["latex", "}"]},
+        ]},
+        "author": {"t": "MetaInlines", "c": byline["c"]},
+    })
+    blocks = []
+    appendix = ""
+    for block in doc["blocks"][2:]:
+        anchor = block["c"][1][0] if block["t"] == "Header" else ""
+        is_appendix_heading = anchor.startswith(("appendix-a.", "appendix-b."))
+        if is_appendix_heading:
+            appendix = anchor.split(".")[0]
+        if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk"}:
+            blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
+        if appendix == "appendix-a" and block["t"] == "Para" and block["c"][0]["t"] == "Strong":
+            # Keep each entry's declaration paths with the first lines of its statement.
+            blocks.extend([{"t": "RawBlock", "c": ["latex", r"\begin{samepage}"]}, block,
+                           {"t": "RawBlock", "c": ["latex", r"\end{samepage}\nopagebreak[4]"]}])
+        else:
+            blocks.append(block)
+        if anchor.startswith("appendix-b."):
+            # Leave the bottom rule of the eleven-row carry table on its data page.
+            blocks.append({"t": "RawBlock", "c": ["latex", r"\renewcommand{\arraystretch}{0.92}"]})
+    doc["blocks"] = blocks
+    for node in pandoc_nodes(doc["blocks"]):
+        if node.get("t") == "Link" and online:
+            target = node["c"][2]
+            match = re.fullmatch(r"lean/(.+\.lean)\.html(#L[0-9]+)", target[0])
+            if match:
+                target[0] = f"https://github.com/Protonk/landfall/blob/{REVISION}/formal/{match[1]}{match[2]}"
+        elif node.get("t") == "Code" and re.fullmatch(r"[\w./-]+\.lean", node["c"][1]):
+            # Long lists of module paths in Appendix A can break at a directory separator.
+            node.update(t="RawInline", c=["latex", r"\texttt{\nolinkurl{" + node["c"][1] + "}}"])
+        elif node.get("t") == "RawInline" and node["c"][0] == "html":
+            anchor = re.fullmatch(r'<a id="([\w-]+)">', node["c"][1])
+            if anchor:
+                node["c"] = ["latex", rf"\phantomsection\label{{{anchor[1]}}}"]
+            elif node["c"][1] == "</a>":
+                node["c"] = ["latex", ""]
+
+    data = json.dumps(doc).encode()
+    identity = sha256(data).hexdigest()[:32]
+    latex = run(
+        "pandoc", "--from=json", "--to=latex", "--standalone", "--pdf-engine=xelatex", "--fail-if-warnings",
+        "-V", "papersize=letter", "-V", "geometry=margin=0.85in", "-V", "fontsize=11pt",
+        "-V", "monofont=DejaVuSansMono.ttf",
+        "-V", "monofontoptions=Scale=0.85,BoldFont=DejaVuSansMono-Bold.ttf,"
+              "ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf",
+        "-V", "colorlinks=true", "-V", "urlcolor=blue", "-V", "linkcolor=blue", "-V", "filecolor=blue",
+        "-V", f"title-meta={TITLE}", "-V", f"pdf-trailer-id=<{identity}> <{identity}>", data=data,
+    )
+    environment = {**os.environ, "SOURCE_DATE_EPOCH": revision_time, "FORCE_SOURCE_DATE": "1", "TZ": "UTC"}
+    with TemporaryDirectory() as directory:
+        # xdvipdfmx includes the input/output names in the font subset tags.
+        # Relative names stay stable across temporary directories and concurrent builds.
+        source = Path(directory) / f"paper-{identity}.tex"
+        source.write_bytes(latex)
+        for _ in range(2):  # The second pass resolves the manuscript's cross-references.
+            run("xelatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode",
+                source.name, cwd=directory, env=environment)
+        return source.with_suffix(".pdf").read_bytes()
 
 
 def place_contents(html):
@@ -395,17 +477,32 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manuscript", type=Path, default=PAPER / "THERE-AND-BACK-AGAIN.md")
     parser.add_argument("--output", type=Path, default=PAPER / "there-and-back-again-referee.zip")
+    parser.add_argument("--html-only", action="store_true", help="build the HTML and Lean packet without either PDF")
     args = parser.parse_args()
     try:
         files = pinned_sources()
-        article, citations, sources = render_paper(args.manuscript.resolve(), files)
+        document, article, citations, sources = render_paper(args.manuscript.resolve(), files)
         pages = {"index.html": article}
         pages.update({source_view_path(path): source_view(path, source) for path, source in sources.items()})
         files.update({path: (html.encode("utf-8"), 0o100644) for path, html in pages.items()})
         check_file = ["import Arithmetic", "", *(f"#check {name}" for name in sorted(citations)), ""]
         files["CheckPaper.lean"] = ("\n".join(check_file).encode("utf-8"), 0o100644)
         check_links(pages, files, citations)
-        write_zip(args.output.resolve(), files)
+        archive = args.output.resolve()
+        if args.html_only:
+            write_zip(archive, files)
+        else:
+            pdf_name = args.manuscript.with_suffix(".pdf").name
+            pdf_path = archive.with_name(pdf_name)
+            if archive == pdf_path or pdf_path.is_dir():
+                raise ValueError(f"Expected separate PDF and archive file paths, got {pdf_path} and {archive}")
+            revision_time = run("git", "show", "-s", "--format=%ct", REVISION).decode().strip()
+            files[pdf_name] = (typeset_pdf(document, revision_time, online=False), 0o100644)
+            with TemporaryDirectory(dir=archive.parent) as staging:
+                standalone = Path(staging) / pdf_name
+                standalone.write_bytes(typeset_pdf(document, revision_time, online=True))
+                write_zip(archive, files)
+                standalone.replace(pdf_path)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     print(f"{args.output} ({len(citations)} declarations in {len(sources)} modules, formal tree {FORMAL_TREE})")

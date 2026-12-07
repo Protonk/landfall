@@ -643,7 +643,7 @@ Nothing is ever done alone, though Math can feel awfully lonely sometimes. This 
 
 ## Appendix A. Statements and their formal counterparts
 
-Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. In either copy, each Lean citation opens a local, line-numbered view at the declaration, with a link to the original Lean file. The separately distributed PDF links to the same lines at the pinned revision on GitHub. The source identifier is Git tree `e2930e31d467d9c1cc87c73900250dd7e8d86051`, the complete `formal/` directory from Landfall revision `3fda0a19c15cdc31d1858db4dff5f71d73ba75da`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
+Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. In either copy, each Lean citation opens a local, line-numbered view at the declaration, with a link to the original Lean file. The separately distributed PDF links to the same lines at the pinned revision on GitHub. The source identifier is Git tree `e2930e31d467d9c1cc87c73900250dd7e8d86051`, the complete `formal/` directory from Landfall revision `602753a25c30dca2c5bb2568d65c67e71259895d`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
