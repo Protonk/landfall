@@ -1,0 +1,45 @@
+# Using the proofs
+
+A Lean client can depend on the `landfall` package in the checkout’s `formal/` directory. Use its `lean-toolchain` in the consuming project. With a local checkout, the dependency in the client’s `lakefile.toml` is
+
+```toml
+[[require]]
+name = "landfall"
+path = "/path/to/landfall/formal"
+```
+
+For an independent project using the checkout’s populated dependency cache, run `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` in the client project, then build its targets. For a cold checkout follow the [pinned dependency setup](../README.md#reproduce-the-lean-passes).
+
+For Rocq, build the importable sources and objects in a fresh directory. With the pinned versions on PATH, the following commands run from the checkout. The client can subsequently live anywhere. [Toolchain](../rocq/toolchain)
+
+```sh
+build=$(mktemp -d)
+sh rocq/build-library.sh "$build/lib"
+cp clients/HeadAtFour.v "$build/"
+(cd "$build" && rocq c -q -Q lib '' HeadAtFour.v)
+```
+
+The examples instantiate the public statements on new inputs. Run `sh clients/check.sh` to compile and kernel-check all six. [Continuation in Lean](HeadAtFour.lean) · [Continuation in Rocq](HeadAtFour.v) · [Opaque bookmarks in Lean](OpaqueAfterH.lean) · [Opaque bookmarks in Rocq](OpaqueAfterH.v) · [Dense checks in Lean](WrongAtFiveFourths.lean) · [Dense checks in Rocq](WrongAtFiveFourths.v)
+
+## Statements and names
+
+Lean declarations below live under `Landfall`. Rocq names include the logical collection and file where needed. Import the file in the corresponding column.
+
+| Question and domain | Lean import and declaration | Rocq import and declaration |
+| --- | --- | --- |
+| Which fixed widths answer **either** late continuation and every represented index? All positive compositions of one public sum. | `Arithmetic.Continuation.FixedWidth` · `CircuitInterface.exact_cost n b`, with sum `n+1`. | `Continuation.Handoff` · `exact_cost s b`, with premise `1 <= s`. Both characterize widths at least the number of gaps. |
+| What integer does the bit query read? A digit acts by (2−t)/2ᵃ, the empty and appended-2 continuations supply t=0 and 1/2. | `Arithmetic.Continuation.ScaledAction` · `CircuitInterface.scaled_eq`, `answer_spec`. For zero padding use `unused_index` in `Arithmetic.Continuation.Frame`. | `Continuation.HeadAction` · `scaled_action`, `padded_bit`. |
+| Produce an appended-digit query for two different heads of the same sum. | `Arithmetic.Continuation.FirstGap` · `PrefixParity.firstDifferingGap` followed by `queryAtGap`. The computed query satisfies `first_differing_gap_separates`. A supplied first unequal gap uses `first_gap_separates`. | `Continuation.GapQueries` · `highest_differing_bit_query` on the cut masks, with `highest_differing_bit_separates`. It uses the highest bit of the XOR of the appended integers. `Handoff.head_separator` takes the digit lists and their legality premises. |
+| Public appended digit, late index. Further restrict the query to a publicly announced menu of prefix lengths. | `Arithmetic.Continuation.FirstGap` · `PrefixParity.fixed_handoff_iff` for every index. `Arithmetic.ContinuationMenu` · `answer_menu_iff` for a particular menu, `empty_handoff_iff` for the empty **continuation** with all indices. | The published `Handoff.exact_cost` signature takes both continuations. The appended-digit separator supplies the lower-bound argument. The public-submenu price is formalized in Lean. |
+| Execute a bookmark selection and hear a later tag, retaining the two opaque occurrence names. | `Arithmetic.Bookmarks.Receiver` · `BookmarkReceiver.bookmark`, `Handoff.hear`, `Handoff.winner`. | `Bookmark.Receiver` · `select`, `resume`, `winner`. `hear_tag` alone retains the saved log cell. |
+| Why is a definite verdict true? | `Arithmetic.Bookmarks.Enclosures` · `BookmarkReceiver.logCell_spec`. `Arithmetic.HalvingBookmarks` · `verdict_sound` for a witnessed opening, positive report offset and k further genuine reports. | `Bookmark.Soundness` · `verdict_sound` on a compatible finite prefix, `named_order` when the two names are distinct. |
+| When is a verdict guaranteed? | `Arithmetic.HalvingBookmarks` · `verdict_eventually` and `compare_bookmarks`. The horizon depends on the pair. | Finite-prefix soundness and the worked fourth-report verdict. The pointwise termination proof is in Lean. The no-uniform-deadline corollary is proved in the paper. |
+| Dense called starts force a common payment and every assigned reading. | `Arithmetic.Recognition.OrderedHops` · `DenseChecks.hops_after`, `hops_before`, `dense_checks_force_marks` for ordered arrival marks, `dense_checks_force_reading` for a committed scale. | `Dense.Forcing` · `dense_forces_reading` on a scale assigned throughout the binade. `Dense.RightLimits.recover_assigned` recovers a value at a possible jump. |
+| Which schedules recognize the log? An irrational log stride, one set of called indices, a rooted nondecreasing reading and the saved first piece. | `Arithmetic.Recognition.DenseStarts` · `DenseChecks.recognizes_iff_dense`, via `gap_admits_rival` for a specified strictly interior gap. The multiplier hypothesis permits 1; irrationality excludes it. | `Dense.Criterion` · `recognizes_iff_dense` for 1<m<2, with `missed_starts_admit_rival` for specified endpoints and `not_dense_has_gap` for classical extraction of a gap. |
+| Which observations suffice on alternate halvings of the 3/2 walk? | `Arithmetic.DenseReturns` · `DenseReturns.alternate_calls_force_reading`. Each called return must settle. | The dense-start criterion uses checked individual payments. The scheduled settlement theorem is in Lean. |
+
+The receiver’s two bookmark slots can be named by values of any type. At selection with zero elapsed reports Lean returns the second slot and Rocq waits. The common strict comparison concerns two *distinct witnessed occurrences*. Both clients select after a report. The libraries give data and theorems inside each prover. Their cross-process handoff is tested on a specific serialized pair.
+
+## Import migration
+
+The earlier Lean modules re-export the moved names. For a new client choose the imports above. In Rocq the reusable names and logical paths survive. Five regression statements moved into `Continuation.Examples` from `HeadAction` (`two_heads`, `bit_two`), `GapQueries` (`sum_two_query`, `sum_three_query`) and `Handoff` (`sum_one`). The continuation audit builds this additional file. For existing code using `distinguish` or `distinguish_correct`, both names still work. The public library build includes `Bookmark.Soundness`, `Continuation.Handoff` and `Dense.Criterion` with their dependencies. Worked traces, extraction and audits have their own check scripts.
