@@ -74,6 +74,7 @@ The checked-in PDF and referee ZIP on this review branch contain the earlier edi
 
 ## Supporting material
 
+- [Claims, clients and pencil tests](audits/claim-review/REPORT.md) records the two-prover review and the page-ordered editorial recommendations.
 - [Figures and teaching handouts](figures/README.md) accompany the worked examples.
 - [Audit handoff](AUDIT-HANDOFF.md) records the experiments, their assumptions and their verification commands.
 - [Landfall research plan](LANDFALL-LEAN-PLAN.md) traces the paper’s origins and its longer arithmetic question. [Open questions](OPEN-QUESTIONS.md) records what remains to be settled.

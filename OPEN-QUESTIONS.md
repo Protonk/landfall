@@ -52,6 +52,10 @@ The author’s working title is *There and Back Again: Arithmetic Memory and Log
 
 **Resolved.** The owner approved the fast-forward, and `main` advanced from `4c04c39` to the reviewed `d7acb3e`. The fourth-move exercise is on `native-cycle-fourth-move` for separate review. [Reviewed episode](https://github.com/Protonk/landfall/commit/d7acb3e3d659d847afd52f3a530519001f887481) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
+### What should a reader prove about laps on finer grids?
+
+Two readers reconstructed the seven-point ruler on p. 9 and found the first disagreement with Eve’s exact walk. Both paused at the claim for *any* sequence of cycles as the grid gets finer. Should §6.4 give them a theorem to apply to invariant visit distributions, or teach the compactness argument that proves the limit? The choice determines how much of Appendix B’s limiting argument belongs in the body. The computed fourth move and the even-grid error bound are available under either approach. [Page-ordered review](audits/claim-review/REPORT.md#walking-the-paper-with-a-pencil) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+
 ## What binds the clock to the chase?
 
 In the peg trial Eve makes five multiplications and Alice performs five dependent squares. Alice can post her answer before Eve closes the peg or just after. The counts agree on both plays. Using the cost of Alice’s work to predict a catch requires a rule that excludes one of those orders. [Race at the peg](SPEND-AND-TIME.md#what-a-race-would-establish)
