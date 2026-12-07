@@ -637,7 +637,7 @@ lake env leanchecker -v Arithmetic
 lake env lean ../CheckPaper.lean
 ~~~
 
-The review build uses the nine dependency checkouts pinned in the manifest. The audit reports 1,372 declarations. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 87 distinct declarations cited in the paper.
+A fresh extraction with the nine dependency checkouts verified against the manifest built 2,296 jobs. The audit reports 1,372 declarations and the kernel checker replayed all 105 project modules including the root. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 87 distinct declarations cited in the paper.
 
 In the correspondence below, paths start at `formal/`. Lean uses total real functions restricted to the indicated interval. `Set.EqOn` asserts equality of their values on that interval. A carry numbered $n$ belongs to the move *out of* $x_n$, so its arrival has index $n+1$.
 

@@ -8,7 +8,7 @@ name = "landfall"
 path = "/path/to/landfall/formal"
 ```
 
-For an independent project using the checkout’s populated dependency cache, run `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` in the client project, then build its targets. For a cold checkout follow the [pinned dependency setup](../README.md#reproduce-the-lean-passes).
+For a newly created independent project, you can share the checkout’s populated dependency cache. Create the client’s `.lake` directory and symlink its `packages` entry to the absolute `formal/.lake/packages` path in the checkout. Then run `MATHLIB_NO_CACHE_ON_UPDATE=1 lake update` in the client project, then build its targets. For a cold checkout follow the [pinned dependency setup](../README.md#reproduce-the-lean-passes).
 
 For Rocq, build the importable sources and objects in a fresh directory. With the pinned versions on PATH, the following commands run from the checkout. The client can subsequently live anywhere. [Toolchain](../rocq/toolchain)
 
@@ -23,7 +23,7 @@ The examples instantiate the public statements on new inputs. Run `sh clients/ch
 
 ## Statements and names
 
-Lean declarations below live under `Landfall`. Rocq names include the logical collection and file where needed. Import the file in the corresponding column.
+Lean declarations below live under `Landfall`. A shorter name in the same entry uses the preceding namespace. The bookmark operations use `Landfall.BookmarkReceiver` and the rooted comparison theorems use `Landfall.HalvingBookmarks`. Rocq names include the logical collection and file where needed. Import the file in the corresponding column.
 
 | Question and domain | Lean import and declaration | Rocq import and declaration |
 | --- | --- | --- |
