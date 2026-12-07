@@ -34,6 +34,7 @@ lake build
 lake env lean Audit.lean
 lake env lean ../CheckPaper.lean
 lake env leanchecker -v Arithmetic
+lake env lean "$repo/audits/claim-review/RootedCylinder.lean"
 ```
 
-The extracted build completed 2,296 jobs. The assumption audit covered 1,372 declarations, and kernel replay covered all 105 project modules. The audit and all 87 printed signatures match the claim-review revision byte for byte. The three Lean and three Rocq client files compiled and passed their respective kernel checks. The finite checks reproduced both deadlines, the rooted endpoint exclusion and the 179-start record. Appendix B’s rational gap calculation gives covering radius below $3/800$ of a turn for that record.
+The extracted build completed 2,296 jobs. The assumption audit covered 1,372 declarations, and kernel replay covered all 105 project modules. The audit and all 87 printed signatures match the claim-review revision byte for byte. The three Lean and three Rocq client files compiled and passed their respective kernel checks. The finite calculations reproduced both deadlines, the free opening at $4/3$ and the 179-start record. The separate Lean witness excludes $4/3$ at every rooted arrival. Appendix B’s rational gap calculation gives covering radius below $3/800$ of a turn for that record.
