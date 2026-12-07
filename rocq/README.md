@@ -73,3 +73,6 @@ occurrences. The OCaml run tests
 extraction, the compiler/runtime, and the driver’s text round trip and handle
 identity on this example. Their correspondence to Rocq is outside the kernel
 proof. [Assumption audit](Audit.v) · [Extraction](Extract.v) · [Driver](driver.ml)
+
+The next episode passes this record from Lean to Rocq and proves the exact
+cost of the continued-fraction handoff in §8.3. [Continuation handoff and clean check](continuation/README.md)

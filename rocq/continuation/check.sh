@@ -19,3 +19,10 @@ H (saved log) | x [4/3, 1024/729) | log [19/256, 5/64) | $first
 H (one more split) | x [4/3, 1024/729) | log [19/256, 39/512) | $first
 EXPECTED
 cat actual
+
+cp "$src"/*.v .
+for unit in HeadAction GapQueries Handoff Audit; do
+  rocq c -q -Q . Continuation "$unit.v"
+done
+rocq check -silent -Q . Continuation Continuation.Audit
+echo "Continuation kernel check passed."
