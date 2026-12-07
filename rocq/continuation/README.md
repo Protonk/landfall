@@ -49,7 +49,7 @@ sum, independently of its occurrence on Eve’s walk. [Interface and correctness
 | --- | --- | --- |
 | Each digit applies `(2−t)/2^a`. The scaled evaluator computes the exact integer for either tail. | [`scaled_action`, `padded_bit`](HeadAction.v) | [`scaled_eq`, `answer_spec`](../../formal/Arithmetic/Continuation/ScaledAction.lean#L28) · [`unused_index`](../../formal/Arithmetic/Continuation/Frame.lean) |
 | All cut patterns give positive heads, and both conversions round-trip. | [`digits_legal`, `digits_cuts`, `cuts_digits`](GapQueries.v) | [`cuts_blocks`, `blocks_cuts`, `digit_sum`](../../formal/Arithmetic/Continuation/Frame.lean#L33) |
-| A computable digit-2 query separates any distinct masks of equal length. | [`appended_injective`, `highest_differing_bit_separates`](GapQueries.v) | [`answer_true_prefix`, `first_gap_separates`](../../formal/Arithmetic/Continuation/FirstGap.lean#L118) |
+| A computable digit-2 query separates any distinct masks of equal length. | [`appended_injective`, `highest_differing_bit_separates`](GapQueries.v) | [`first_differing_gap_separates`](../../formal/Arithmetic/Continuation/FirstGap.lean#L204) |
 | The minimum fixed width is `S−1`, including zero at sum one. | [`exact_cost`](Handoff.v) · [sum one](Examples.v) | [`exact_cost`](../../formal/Arithmetic/Continuation/FixedWidth.lean) |
 
 For a tail head of sum `s`, write `F = 2^(s+1)`. Its digit-2 result `v`
