@@ -145,3 +145,12 @@ Proof.
   { unfold witness_length. apply Nat.log2_up_le_pow2; lia. }
   pose proof (scaled_separates q (q*q+r) (q*q+s) _ (legal r ltac:(lia)) ltac:(lia) enough); lia.
 Qed.
+
+Theorem flag_thresholds q r :
+  (fst (flags q r) = true <-> (2*q+1)^2 < 4*(q*q+r)) /\
+  (snd (flags q r) = true <-> 4*(q*q+r)+1 = (2*q+1)^2).
+Proof.
+  unfold flags; cbn [fst snd]; rewrite Nat.ltb_lt, Nat.eqb_eq.
+  replace ((2*q+1)^2) with (4*(q*q)+4*q+1) by (cbn [Nat.pow]; ring).
+  rewrite Nat.mul_add_distr_l; lia.
+Qed.

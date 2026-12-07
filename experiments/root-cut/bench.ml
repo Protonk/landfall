@@ -35,6 +35,18 @@ let suffix s ds =
     | d::rest -> let b, next = step width state d in b :: run (width+1) next rest
   in run 2 (s.full_q, s.full_r) ds
 
+let final_root s ds = List.fold_left (fun q b -> 2*q + bit b) s.full_q (suffix s ds)
+
+(* Probe the full bank's restoring stage after the first late digit. Its new
+   remainder has four wires and its new root has three. Only this copy can
+   drive the comparator that supplies flags to the second receiver. *)
+let refresh full d =
+  let input = stage_input 2 full.full_q full.full_r (digit d) and g = stages.(2) in
+  let gt,eq = next_flags g in
+  let saved = {saved_q = word_value input g.next_q; saved_accept = full.full_accept;
+               saved_gt = eval input gt; saved_eq = eval input eq} in
+  (saved, word_value input g.next_r)
+
 (* The early receiver simply reads the verdict sampled by early_edge. *)
 let bit_string bs = String.concat "" (List.map (fun b -> if b then "1" else "0") bs)
 let rows () =
@@ -84,6 +96,20 @@ let miter cases keep queries answer =
       List.find_map (fun d -> if answer x r d <> answer y s d then Some (a,b,d) else None) queries
     else None) cases) cases
 
+let two_digit_table cases =
+  let prefixes = List.filter_map (fun (_,s,full) -> if s.saved_q = 2 then Some full else None) cases in
+  let row d e = List.map (fun s -> final_root s [d;e]) prefixes in
+  let roots01 = row 0 1 and roots10 = row 1 0 in
+  check (roots01 = [8;9;9;10;11] && roots10 = [8;9;10;10;11]) "two-digit roots";
+  let distinct xs = List.length (List.sort_uniq compare xs) in
+  check (distinct (List.combine roots01 roots10) = 5) "two queries must separate all five prefixes";
+  List.iter (fun d -> List.iter (fun e ->
+    check (distinct (row d e) < 5) "one two-digit query separated all five") digits) digits;
+  Printf.printf "final roots for A=4..8\n";
+  List.iter (fun (ds, roots) ->
+    Printf.printf "%s   %s\n" ds (String.concat " " (List.map string_of_int roots)))
+    ["01", roots01; "10", roots10]
+
 let checks () =
   rows ();
   let cases = List.init 16 (fun a ->
@@ -101,7 +127,13 @@ let checks () =
         let target = isqrt (4*a+d) mod 2 = 1 in
         let held = clock_event false s (15-a) (3-q) in
         check (held = s) "closed register sampled the old bus";
-        check (late held d = target && early_edge a q (digit d) = target) "timing control") digits
+        check (late held d = target && early_edge a q (digit d) = target) "timing control";
+        let next,r = refresh (full_edge a q) d in
+        let q' = 2*q + bit target in
+        check (next.saved_q = q' && r = 4*a+d-q'*q' && next.saved_gt = (r>q') && next.saved_eq = (r=q'))
+          "flags at second edge";
+        List.iter (fun e -> check (late next e = (isqrt (4*(4*a+d)+e) mod 2 = 1))
+          "second receiver") digits) digits
     done
   done;
   let late_out s _ d = late s d in
@@ -133,9 +165,9 @@ let checks () =
       List.concat_map (fun d -> List.map (List.cons d) (suffixes (depth-1))) digits in
   let menu = suffixes 3 in
   List.iter (fun (a,_,r) -> List.iter (fun ds ->
-    let result = List.fold_left (fun q b -> 2*q + bit b) r.full_q (suffix r ds) in
     let radicand = List.fold_left (fun acc d -> 4*acc+d) a ds in
-    incr tests; check (result = isqrt radicand) "suffix oracle") menu) cases;
+    incr tests; check (final_root r ds = isqrt radicand) "suffix oracle") menu) cases;
+  two_digit_table cases;
   check (miter cases keep_flags [[0;0;0]] (fun _ full ds -> suffix full ds)
          = Some (4,5,[0;0;0])) "flags lose the continuation";
   for q = 0 to 3 do
@@ -145,27 +177,55 @@ let checks () =
     check (List.length (List.sort_uniq String.compare outputs) = 2*q+1) "common zeros";
     Printf.printf "q=%d, %d zeros: %s\n" q k (String.concat " " outputs)
   done;
-  Printf.printf "64 checker inputs; 64 accepted late digits and early controls; %d suffix runs passed.\n" !tests
+  Printf.printf "64 checker inputs; 64 accepted late digits and early controls; 256 two-digit runs; %d suffix runs passed.\n" !tests
 
-let capture prefix =
-  let a = int_of_string prefix in
+let parse_prefix text =
+  let a = int_of_string text in
   if a < 0 || a > 15 then invalid_arg "expected a prefix in 0..15";
-  let s = latch a in
+  a
+
+let parse_digit text =
+  let d = int_of_string text in
+  if d < 0 || d > 3 then invalid_arg "expected a base-four digit";
+  d
+
+let print_edge s =
   Printf.printf "edge q=%d accept=%d gt=%d eq=%d\n%!"
-    s.saved_q (bit s.saved_accept) (bit s.saved_gt) (bit s.saved_eq);
+    s.saved_q (bit s.saved_accept) (bit s.saved_gt) (bit s.saved_eq)
+
+let capture a =
+  let s = latch a in
+  print_edge s;
   s
 
 let answer s text =
-  let d = int_of_string text in
-  if d < 0 || d > 3 then invalid_arg "expected a base-four digit";
+  let d = parse_digit text in
   Printf.printf "d=%d bit=%d\n" d (bit (late s d))
+
+let run_two initial full =
+  print_edge initial;
+  Printf.printf "full record r=%d\n%!" full.full_r;
+  let d = parse_digit (read_line ()) in
+  let first = late initial d in
+  let q = 2*initial.saved_q + bit first in
+  Printf.printf "d=%d bit=%d q=%d\n%!" d (bit first) q;
+  let next,r = refresh full d in
+  check (next.saved_q = q) "one-bit and restoring stages disagree";
+  Printf.printf "from full record r=%d gt=%d eq=%d\n%!" r (bit next.saved_gt) (bit next.saved_eq);
+  let e = parse_digit (read_line ()) in
+  let second = late next e in
+  Printf.printf "d=%d bit=%d q=%d\n" e (bit second) (2*q + bit second)
 
 let () =
   match Array.to_list Sys.argv with
   | [_] -> checks ()
   | [_; prefix] ->
-    let saved = capture prefix in
+    let saved = capture (parse_prefix prefix) in
     answer saved (read_line ())
+  | [_; "--two-digits"; prefix] ->
+    let a = parse_prefix prefix in
+    let _,_,(q,_) = producer a in
+    run_two (rising_edge a q) (full_edge a q)
   | [_; prefix; late_digit] ->
-    let saved = capture prefix in answer saved late_digit
-  | _ -> invalid_arg "usage: root-cut [A [digit]]"
+    let saved = capture (parse_prefix prefix) in answer saved late_digit
+  | _ -> invalid_arg "usage: root-cut [A [digit]] | root-cut --two-digits A"

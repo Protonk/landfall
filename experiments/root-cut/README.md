@@ -16,7 +16,7 @@ After two base-four digits, the checker accepts when $q^2\le A<(q+1)^2$. Dido ge
 next = greater OR (equal AND (digit_high OR digit_low))
 ```
 
-The inner OR first sees the late digit. For 5 and 6 with $d=1$, it outputs 1 and `greater` is 0. The AND with **equal** decides the answer. Tie equality low and 6 fails. The smallest such pair is $A=1,2$ at $q=1,d=1$. The pair 5 and 6 is the first that also defeats rounding plus inexact. [Register and proof](Circuit.v#L115)
+The greater flag says to round $\sqrt A$ up to the nearest integer. Equality marks the one radicand at this $q$ with $4A+1=(2q+1)^2$. Digit 0 leaves it one short of the square, digit 1 reaches it, and digits 2 and 3 pass it. For 5 and 6 with $d=1$, the inner OR gives 1 and the AND with **equal** decides the answer. Tie equality low and 6 fails. The smallest such pair is $A=1,2$ at $q=1,d=1$. The pair 5 and 6 also defeats rounding plus inexact. [Register](Circuit.v#L115) · [Integer threshold identities](Root.v#L149)
 
 | Obligation at fixed public $q\ge1$ | Minimum extra bits |
 | --- | ---: |
@@ -26,6 +26,15 @@ The inner OR first sees the late digit. For 5 and 6 with $d=1$, it outputs 1 and
 | Resume for every finite suffix | $\lceil\log_2(2q+1)\rceil$ |
 
 At $q=0$ the sole remainder is zero. For a late digit Dido just ORs its pins. [Short proofs, timing controls and prior work](PROOFS.md)
+
+**What happens one edge later?** At $A=4,5$ both saved flags are zero. Digit 0 makes both receivers emit 0 and takes the public root to 4. The full-remainder copies now hold 0 and 4 at radicands 16 and 20. Their new equality wires read 0 and 1 before the second digit arrives. On digit 1 the radicands become 65 and 81, with roots 8 and 9. [Checked gate trace](StageCheck.v#L36)
+
+| Base-four suffix | $A=4$ | $A=5$ | $A=6$ | $A=7$ | $A=8$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `01` | 8 | 9 | 9 | 10 | 11 |
+| `10` | 8 | 9 | 10 | 10 | 11 |
+
+The entries are final integer roots. The five distinct columns force five messages. Sending the remainder takes **three bits**, already the all-suffix price at $q=2$. Any one two-digit suffix yields at most four answers. [Two-digit proof](PROOFS.md#two-late-digits)
 
 Build and replay from the repository root. In the trace below, enter `1` after the circuit prints the sampled wires. [Lean setup](../../README.md#reproduce-the-lean-passes) · [Rocq pins](../../rocq/toolchain)
 
@@ -39,5 +48,7 @@ edge q=2 accept=1 gt=0 eq=1
 1
 d=1 bit=1
 ```
+
+To see the next edge, run `rocq/_build/root-cut --two-digits 4` and again with `5`. Enter `0`, inspect the emitted bit and refreshed flags, then enter `1`.
 
 Investigation base `f51c7bda6b35002777c079e276b216e92e57a633`. [Landfall at checkout](https://github.com/Protonk/landfall/tree/f51c7bda6b35002777c079e276b216e92e57a633)

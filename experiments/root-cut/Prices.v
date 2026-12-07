@@ -122,3 +122,43 @@ Proof.
   - intro enough; exists (fun r => r), (fun msg ds => resume q msg ds).
     intros r hr; split; [lia|intro ds; now apply resume_correct].
 Qed.
+
+(* At q=2 the first query contains d alone. Dido can remember d when e arrives. *)
+Definition two_at_two r (query : digit * option digit) :=
+  let '(d, later) := query in
+  match later with None => next_bit (4+r) d | Some e => next_bit (advance (4+r) d) e end.
+Definition finish_two (reply : digit * option digit -> bool) d e :=
+  pack 2 [reply (d,None); reply (d,Some e)].
+Definition two_columns reply :=
+  (finish_two reply zero_digit one_digit_input, finish_two reply one_digit_input zero_digit).
+
+Theorem two_digit_price b : fits 2 b two_at_two <-> 3 <= b.
+Proof.
+  split.
+  - intros [send [read correct]].
+    assert (distinct : NoDup (map (fun r => two_columns (two_at_two r)) (seq 0 5))).
+    { change (NoDup [(8,8); (9,9); (9,10); (10,10); (11,11)]).
+      repeat constructor; simpl; intuition congruence. }
+    assert (seen : map (fun msg => two_columns (read msg)) (map send (seq 0 5)) =
+                   map (fun r => two_columns (two_at_two r)) (seq 0 5)).
+    { rewrite map_map. apply map_ext_in. intros r hr; apply in_seq in hr.
+      destruct (correct r ltac:(lia)) as [_ answer]. unfold two_columns, finish_two; now rewrite !answer. }
+    rewrite <- seen in distinct; apply NoDup_map_inv in distinct.
+    assert (inside : incl (map send (seq 0 5)) (seq 0 (2^b))).
+    { intros msg [r [<- hr]]%in_map_iff; apply in_seq in hr; apply in_seq.
+      pose proof (proj1 (correct r ltac:(lia))); lia. }
+    pose proof (NoDup_incl_length distinct inside) as room.
+    rewrite length_map, !length_seq in room. destruct b as [|[|[|b]]]; simpl in *; lia.
+  - intro enough. exists (fun r => r), two_at_two; intros r hr; split; [|reflexivity].
+    assert (room : 8 <= 2^b) by exact (Nat.pow_le_mono_r 2 3 b ltac:(lia) enough). lia.
+Qed.
+
+Theorem two_digit_collision d e : exists r, r < 4 /\
+  finish_two (two_at_two r) d e = finish_two (two_at_two (S r)) d e.
+Proof.
+  assert (collision : existsb (fun r => finish_two (two_at_two r) d e =?
+                               finish_two (two_at_two (S r)) d e) (seq 0 4) = true).
+  { destruct d as [[] []], e as [[] []]; reflexivity. }
+  apply existsb_exists in collision as [r [within same]].
+  exists r; apply in_seq in within; apply Nat.eqb_eq in same; split; [lia|exact same].
+Qed.

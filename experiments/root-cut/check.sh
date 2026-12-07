@@ -26,6 +26,21 @@ diff -u - trace <<'EXPECTED'
 edge q=2 accept=1 gt=0 eq=1
 d=1 bit=1
 EXPECTED
+for a in 4 5; do
+  printf '0\n1\n' | ./root-cut --two-digits "$a"
+done > two_traces
+diff -u - two_traces <<'EXPECTED'
+edge q=2 accept=1 gt=0 eq=0
+full record r=0
+d=0 bit=0 q=4
+from full record r=0 gt=0 eq=0
+d=1 bit=0 q=8
+edge q=2 accept=1 gt=0 eq=0
+full record r=1
+d=0 bit=0 q=4
+from full record r=4 gt=0 eq=1
+d=1 bit=1 q=9
+EXPECTED
 
 cd "$repo/formal"
 lake build Arithmetic.SquareCarry Mathlib.Data.Nat.Sqrt Mathlib.Data.Nat.Log Mathlib.Data.Fintype.Card

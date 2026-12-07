@@ -180,3 +180,6 @@ Definition root_stage width :=
   let '(diff,borrow) := subtract shifted trial_word (Const false) in
   let b := inv borrow in
   Stage b (b::q) (firstn (width+2) (map (fun xy => mux b (fst xy) (snd xy)) (combine diff shifted))).
+
+(* A full-remainder stage can drive a fresh receiver at its output edge. *)
+Definition next_flags g := compare_words (next_r g) (next_q g ++ [Const false]).

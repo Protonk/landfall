@@ -283,4 +283,41 @@ theorem and_replay : ∃ (w : Reader.Charge (Fin 3)) (finalCharge : Fin 3 → Bo
       (SquareCarry.wordCarry u v) ((Reader.word u v).getLastD false) = andTable u v :=
   SquareCarry.late_with_last_bit andTable
 
+theorem flag_thresholds (q r : ℕ) :
+    ((flags q r).1 = true ↔ (2*q+1)^2 < 4*(q*q+r)) ∧
+    ((flags q r).2 = true ↔ 4*(q*q+r)+1 = (2*q+1)^2) := by
+  simp only [flags, decide_eq_true_eq]; constructor <;> constructor <;> intro h <;> nlinarith
+
+/-- At q=2 the first query contains d alone. Dido can remember d when e arrives. -/
+def twoAtTwo (r : ℕ) (query : Digit × Option Digit) :=
+  match query.2 with
+  | none => nextBit (4+r) query.1
+  | some e => nextBit (advance (4+r) query.1) e
+def finishTwo (reply : Digit × Option Digit → Bool) (d e : Digit) :=
+  pack 2 [reply (d,none), reply (d,some e)]
+private def twoColumns (reply : Digit × Option Digit → Bool) :=
+  (finishTwo reply zeroDigit (false,true), finishTwo reply (false,true) zeroDigit)
+
+theorem two_digit_price (b : ℕ) : FitsCut 2 b twoAtTwo ↔ 3 ≤ b := by
+  constructor
+  · rintro ⟨send, read, correct⟩
+    have distinct : ∀ i j : Fin 5, twoColumns (twoAtTwo i) = twoColumns (twoAtTwo j) → i = j := by
+      decide +kernel
+    let code (i : Fin 5) : Fin (2^b) := ⟨send i, (correct i (by omega)).1⟩
+    have seen (i : Fin 5) : twoColumns (read (send i)) = twoColumns (twoAtTwo i) := by
+      simp only [twoColumns, finishTwo, (correct i (by omega)).2]
+    have inj : Function.Injective code := by
+      intro i j eq
+      have merged : send i = send j := congrArg Fin.val eq
+      apply distinct; rw [← seen i, ← seen j, merged]
+    have room : 5 ≤ 2^b := by simpa using Fintype.card_le_of_injective code inj
+    exact (Nat.clog_le_iff_le_pow (by decide : 1 < 2)).mpr room
+  · intro enough
+    have room : 8 ≤ 2^b := Nat.pow_le_pow_right (by decide : 0 < 2) enough
+    exact ⟨id, twoAtTwo, fun r hr => ⟨by dsimp; omega, fun _ => rfl⟩⟩
+
+theorem two_digit_collision (d e : Digit) : ∃ r : Fin 4,
+    finishTwo (twoAtTwo r) d e = finishTwo (twoAtTwo (r.val+1)) d e := by
+  decide +revert +kernel
+
 end Landfall.RootCut

@@ -32,3 +32,12 @@ Proof.
   unfold stage_test in table; rewrite !andb_true_iff, Bool.eqb_true_iff, !Nat.eqb_eq in table.
   cbv zeta; tauto.
 Qed.
+
+Example second_edge_equality :
+  rising_edge 4 2 = rising_edge 5 2 /\
+  read_saved (rising_edge 4 2) zero_digit = false /\
+  let eq_wire := snd (next_flags (root_stage 2)) in
+  let after_zero a := let s := full_edge a 2 in
+    eval (stage_input 2 (full_q s) (full_r s) zero_digit) eq_wire in
+  (after_zero 4, after_zero 5) = (false,true).
+Proof. repeat split. Qed.

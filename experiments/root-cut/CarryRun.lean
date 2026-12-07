@@ -6,6 +6,7 @@ open Landfall RootCut
 #print axioms reachable
 #print axioms root_step
 #print axioms one_digit
+#print axioms flag_thresholds
 #print axioms one_price
 #print axioms stop_price
 #print axioms early_price
@@ -15,6 +16,8 @@ open Landfall RootCut
 #print axioms resume_correct
 #print axioms common_zeros
 #print axioms suffix_price
+#print axioms two_digit_price
+#print axioms two_digit_collision
 #print axioms SquareCarry.all_suffixes
 #print axioms SquareCarry.early_exact
 #print axioms SquareCarry.late_iff
