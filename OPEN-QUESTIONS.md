@@ -54,7 +54,7 @@ The author’s working title is *There and Back Again: Arithmetic Memory and Log
 
 ### What should a reader prove about laps on finer grids?
 
-Two readers reconstructed the seven-point ruler on p. 9 and found the first disagreement with Eve’s exact walk. Both paused at the claim for *any* sequence of cycles as the grid gets finer. Should §6.4 give them a theorem to apply to invariant visit distributions, or teach the compactness argument that proves the limit? The choice determines how much of Appendix B’s limiting argument belongs in the body. The computed fourth move and the even-grid error bound are available under either approach. [Page-ordered review](audits/claim-review/REPORT.md#walking-the-paper-with-a-pencil) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+**Resolved.** The owner wants the reader to build the seven-point ruler and prove convergence of the lap counts with the arithmetic already on the board. Section 6.4 uses consecutive convergents, the one-step phase error and a block begun at every place on the lap. The resulting estimate holds for every cycle. Appendix B retains the invariant-measure theorem as an alternative. [Counting from every place on a lap](paper/THERE-AND-BACK-AGAIN.md#64-two-observers-disagree-correctly) · [Page-ordered review](audits/claim-review/REPORT.md#walking-the-paper-with-a-pencil) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
 ## What binds the clock to the chase?
 

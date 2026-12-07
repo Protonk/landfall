@@ -132,7 +132,7 @@ def watcher_page():
     para(g, 266, 253, [
         "Put 3/2 at notch 8 for the first trial.",
         "Then reset to 0 and put 3/2 at notch 9.",
-        "Pause at each tick to answer the watcher.",
+        "Write Yes or No before taking tick two.",
     ], 18)
     text(g, LEFT, 354, "By the first tick, has the marker reached your finger?", "question")
     text(g, LEFT, 379, "After both ticks, how many passages did you count?", "question")

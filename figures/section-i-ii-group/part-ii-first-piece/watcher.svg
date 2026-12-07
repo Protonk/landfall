@@ -50,7 +50,7 @@
   <text x="266" y="218" text-anchor="start" class="body">At tick two, finish at 2 (label 9/8) after one wrap.</text>
   <text x="266" y="253" text-anchor="start" class="body">Put 3/2 at notch 8 for the first trial.</text>
   <text x="266" y="271" text-anchor="start" class="body">Then reset to 0 and put 3/2 at notch 9.</text>
-  <text x="266" y="289" text-anchor="start" class="body">Pause at each tick to answer the watcher.</text>
+  <text x="266" y="289" text-anchor="start" class="body">Write Yes or No before taking tick two.</text>
   <text x="39" y="354" text-anchor="start" class="question">By the first tick, has the marker reached your finger?</text>
   <text x="39" y="379" text-anchor="start" class="question">After both ticks, how many passages did you count?</text>
   <text x="39" y="414" text-anchor="start" class="col">3/2 at</text>
