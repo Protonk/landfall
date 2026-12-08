@@ -111,7 +111,7 @@ def middle_mark():
 
 
 def one_lap():
-    # §6.5 and Appendix B, “The same ruler on two walks.” Omit the repeated final 16.
+    # §6.5 and Appendix A, “The same ruler on two walks.” Omit the repeated final 16.
     N = 16
     lap = [16, 24, 18, 27, 20, 30, 22]
     visits = sorted(Fraction(k, N) for k in lap)

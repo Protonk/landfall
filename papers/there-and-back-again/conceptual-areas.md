@@ -112,7 +112,7 @@ The same $7/12$ that failed as an exact stride is useful in §11.3 as a converge
 
 ## Whose clock runs through a handoff?
 
-**Challenges.** A count from the root and a count since joining can refer to the same closing halving and support different verdicts. Which opening did the receiver witness, and what survived from it? Alice commits a scale and, in Appendix C, appends blocks of calls and silences. The paper times Eve’s moves and counts witnessed reports. A rooted tick number available to the verifier can still be unknown to Dido.
+**Challenges.** A count from the root and a count since joining can refer to the same closing halving and support different verdicts. Which opening did the receiver witness, and what survived from it? Alice commits a scale and, in Appendix B, appends blocks of calls and silences. The paper times Eve’s moves and counts witnessed reports. A rooted tick number available to the verifier can still be unknown to Dido.
 
 **Learning objective.** For a proposed deadline, name the starting event, who witnessed it, and what information survives the handoff. Distinguish a test of a constant rate against a running count from Dido’s single-move comparison of a committed scale, which needs no running count.
 

@@ -8,11 +8,9 @@ Rebuilding with the same inputs and tool versions produces the same ZIP bytes.
 
 import argparse
 from copy import deepcopy
-from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
-import os
 from pathlib import Path
 import posixpath
 import re
@@ -25,6 +23,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PAPER = Path(__file__).resolve().parent
 sys.path.insert(0, str(PAPER.parent))
+from reading_copy import pandoc_nodes, pdf_figures, set_title, typeset
 from proof_declarations import IDENTIFIER, ROCQ_LIBRARIES, declaration_lines, rocq_declaration_lines
 
 
@@ -129,16 +128,6 @@ def pinned_sources():
     return files
 
 
-def pandoc_nodes(value):
-    if isinstance(value, list):
-        for child in value:
-            yield from pandoc_nodes(child)
-    elif isinstance(value, dict):
-        yield value
-        for child in value.values():
-            yield from pandoc_nodes(child)
-
-
 def citation_label(inlines):
     parts = []
     for inline in inlines:
@@ -225,25 +214,13 @@ def render_document(markdown, directory, sources, page_title):
     return document, html, citations, cited_sources, figures
 
 
-def typeset_pdf(article, revision_time, print_figures, *, online):
+def typeset_pdf(article, revision_time, print_figures, *, online, first_page=1):
     """Both print editions use one layout. Only their source-link destinations differ."""
     doc = deepcopy(article)
     heading, byline = doc["blocks"][:2]
     if heading["t"] != "Header" or byline["t"] != "Para":
         raise ValueError("Expected the title and byline before the abstract")
-    title = heading["c"][2]
-    colon = next((i for i, word in enumerate(title) if word["t"] == "Str" and word["c"].endswith(":")), None)
-    if colon is None:
-        raise ValueError("Expected the paper title and subtitle separated by a colon")
-    subtitle = title[colon + 2:]
-    doc["meta"].update({
-        "title": {"t": "MetaInlines", "c": title[:colon + 1]},
-        "subtitle": {"t": "MetaInlines", "c": [
-            {"t": "RawInline", "c": ["latex", r"\parbox{.50\linewidth}{\centering "]},
-            *subtitle, {"t": "RawInline", "c": ["latex", "}"]},
-        ]},
-        "author": {"t": "MetaInlines", "c": byline["c"]},
-    })
+    set_title(doc, heading["c"][2], byline=byline["c"])
     blocks = []
     for block in doc["blocks"][2:]:
         anchor = block["c"][1][0] if block["t"] == "Header" else ""
@@ -252,10 +229,10 @@ def typeset_pdf(article, revision_time, print_figures, *, online):
             fmt, raw = block["c"][0]["c"]
             if fmt == "html" and (match := re.fullmatch(r'<a id="([\w-]+)">', raw)):
                 anchor = match[1]
-        if anchor.startswith("appendix-b.") or anchor in {"appendix-c", "i.-the-circle", "return-the-chalk", "conclusion"}:
+        if anchor.startswith("appendix-a.") or anchor in {"appendix-b", "i.-the-circle", "return-the-chalk", "conclusion"}:
             blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
         blocks.append(block)
-        if anchor.startswith("appendix-b."):
+        if anchor.startswith("appendix-a."):
             # Leave the bottom rule of the eleven-row carry table on its data page.
             blocks.append({"t": "RawBlock", "c": ["latex", r"\renewcommand{\arraystretch}{0.92}"]})
     doc["blocks"] = blocks
@@ -281,32 +258,7 @@ def typeset_pdf(article, revision_time, print_figures, *, online):
             elif node["c"][1] == "</a>":
                 node["c"] = ["latex", ""]
 
-    data = json.dumps(doc).encode()
-    identity = sha256(data).hexdigest()[:32]
-    latex = run(
-        "pandoc", "--from=json", "--to=latex", "--standalone", "--pdf-engine=xelatex", "--fail-if-warnings",
-        "-V", "papersize=letter", "-V", "geometry=margin=0.85in", "-V", "fontsize=11pt",
-        "-V", r"header-includes=\usepackage{float}",
-        "-V", "monofont=DejaVuSansMono.ttf",
-        "-V", "monofontoptions=Scale=0.85,BoldFont=DejaVuSansMono-Bold.ttf,"
-              "ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf",
-        "-V", "colorlinks=true", "-V", "urlcolor=blue", "-V", "linkcolor=blue", "-V", "filecolor=blue",
-        "-V", f"title-meta={TITLE}", "-V", f"pdf-trailer-id=<{identity}> <{identity}>", data=data,
-    )
-    environment = {**os.environ, "SOURCE_DATE_EPOCH": revision_time, "FORCE_SOURCE_DATE": "1", "TZ": "UTC"}
-    with TemporaryDirectory() as directory:
-        for name, content in print_figures.items():
-            path = Path(directory) / name
-            path.parent.mkdir(exist_ok=True)
-            path.write_bytes(content)
-        # xdvipdfmx includes the input/output names in the font subset tags.
-        # Relative names stay stable across temporary directories and concurrent builds.
-        source = Path(directory) / f"paper-{identity}.tex"
-        source.write_bytes(latex)
-        for _ in range(2):  # The second pass resolves the manuscript's cross-references.
-            run("xelatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode",
-                source.name, cwd=directory, env=environment)
-        return source.with_suffix(".pdf").read_bytes()
+    return typeset(doc, print_figures, title=TITLE, first_page=first_page, epoch=revision_time)
 
 
 def place_contents(html):
@@ -509,11 +461,7 @@ def main():
             if archive == pdf_path or pdf_path.is_dir():
                 raise ValueError(f"Expected separate PDF and archive file paths, got {pdf_path} and {archive}")
             revision_time = run("git", "show", "-s", "--format=%ct", REVISION).decode().strip()
-            print_figures = {
-                str(Path(name).with_suffix(".pdf")): run("rsvg-convert", "--format=pdf", data=svg,
-                    env={**os.environ, "SOURCE_DATE_EPOCH": revision_time})
-                for name, svg in figures.items()
-            }
+            print_figures = pdf_figures(figures, revision_time)
             files[pdf_name] = (typeset_pdf(document, revision_time, print_figures, online=False), 0o100644)
             with TemporaryDirectory(dir=archive.parent) as staging:
                 standalone = Path(staging) / pdf_name

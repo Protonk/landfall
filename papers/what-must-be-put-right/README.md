@@ -12,13 +12,13 @@ Alice stops at $1/2$ after two squares. Dido later copies that entry into a ledg
 
 ## Build the reading copy
 
-From the repository root, with Pandoc on PATH and the Python package `typst` installed, run
+The print build uses Python 3, Pandoc, XeLaTeX and DejaVu Sans Mono. The drawings use `rsvg-convert`. From the repository root, run
 
 ```sh
 python3 papers/what-must-be-put-right/build_paper.py
 ```
 
-The builder needs only the adjacent Markdown and [interval drawing](continuation-strips.svg). It writes the PDF beside them. A build with just these three files in an empty directory reproduced the reading copy byte for byte using Pandoc 3.12.1, `typst==0.15.2` and its bundled fonts.
+The builder needs the adjacent Markdown and [interval drawing](continuation-strips.svg). It writes the PDF beside them.
 
 ## Run the reviewer client
 

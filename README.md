@@ -8,7 +8,7 @@ The prerequisites are the table of contents. Choose any of the seven papers ther
 
 Two companions can stay open at your elbow. The [dramatis personae](papers/coordination/dramatis-personae.md) tells you who holds the ruler, chooses the pegs or gives the order. The [guide to the library](papers/book/library.md) explains the two theorem provers, maps the claims of each paper to the proofs, and indexes the declarations by module.
 
-Each [paper’s home](papers/README.md) includes its manuscript, PDF and build command. The [book build](papers/README.md#bind-the-book) uses those reading copies. The [client guide](clients/README.md) gives the imports and runnable examples. The [trials plan](papers/coordination/reading-trials.md) records the questions put to readers.
+Each [paper’s home](papers/README.md) includes its manuscript, PDF and build command. The [book build](papers/README.md#bind-the-book) typesets the manuscripts with the same print rules as *There and Back Again*. The [client guide](clients/README.md) gives the imports and runnable examples. The [trials plan](papers/coordination/reading-trials.md) records the questions put to readers.
 
 The five-paper trials compared three pairs of passages with eighteen readers. Four more readers received individual manuscripts or sections in plaintext. [Three-trial report](papers/coordination/five-paper-trials/README.md) · [Luna reader experiment](papers/coordination/five-paper-trials/luna-readers.md) · [Manuscript repairs and sixteen fresh Luna readings](papers/coordination/five-paper-trials/repairs/README.md)
 

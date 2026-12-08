@@ -49,7 +49,7 @@ Next, suppose a visited mark reads too high by $\eta$. Choose a later phase less
 
 A reader can also begin the high-or-low contradiction at the stranger itself. Alice has promised a reading there, so order licenses the step to the first actual checked departure. Accept either argument. [The writer’s side](THERE-AND-BACK-AGAIN.md#the-writers-side-of-the-two-hoops-134)
 
-**Check every whole-notch drawing for Fable's record.** On the rooted stretch in Appendix B, the native order puts the covered halving $h$ between 0 and 6 and the silent mark $k$ between 14 and 24. Lift the drawing, give the counter its two reversals, and submit your table to both kernels. With the pinned tools installed, these commands run from the checkout or the extracted packet.
+**Check every whole-notch drawing for Fable's record.** On the rooted stretch in Appendix A, the native order puts the covered halving $h$ between 0 and 6 and the silent mark $k$ between 14 and 24. Lift the drawing, give the counter its two reversals, and submit your table to both kernels. With the pinned tools installed, these commands run from the checkout or the extracted packet.
 
 ```sh
 work=$(mktemp -d)

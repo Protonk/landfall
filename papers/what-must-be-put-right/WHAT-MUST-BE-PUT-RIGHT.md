@@ -87,6 +87,8 @@ Try a tolerance of $3/16$. The first row permits $[3/16,9/16]$ and the second pe
 
 [^handoff]: In the shared libraries a fixed-width message supplements the stopped integer. The selector and bit index arrive later. Each query owes one bit, so a decoder exists precisely when equal records give equal answers to every query. From the Landfall repository root, `sh clients/check.sh` replays both `RepairOrders` clients. Both kernels check the common repair criterion and the two orders with rational entries. Lean reads the integers in eighths and Rocq evaluates the rational heads. Lean also proves that the terminal pair after any prefix exhausts its stopped value. The tolerance bound is the interval calculation on this page. [Lean handoff][lean-cost] · [Rocq handoff][rocq-cost]
 
+<!-- page break -->
+
 ## Cut a strip at one third
 
 In Figure 1 of Kesseböhmer and Stratmann, a point on the ordinary unit ruler is black if some partial sum of its continued-fraction digits equals $S$. Adding the black lengths gives the Lebesgue measure of that set. The number of histories doubles with each new square. The authors prove that the black length tends to zero.[^levels]
@@ -111,6 +113,8 @@ Write the new labels on the ends of an existing native strip and it still covers
 [^levels]: Marc Kesseböhmer and Bernd O. Stratmann, “On the asymptotic behaviour of the Lebesgue measure of sum-level sets for continued fractions,” *DCDS* 32 (2012), 2437–2451. [Preprint, Fig. 1 and Thm. 1.1, p. 2][levels-fig] · [Journal article][levels-journal]
 
 [^stick]: Descartes has a blind traveller feel a tree's resistance through a stick. In the example Barad takes from Bohr, a loose grip lets the hand feel the stick itself, a firm grip the obstacle at its tip. Here the change of experiment takes place at the scissors. [Descartes, *Dioptrics*, First Discourse][descartes] · [Barad, *Meeting the Universe Halfway*, ch. 4, pp. 154–155][barad]
+
+<!-- page break -->
 
 ## Slide the strip
 

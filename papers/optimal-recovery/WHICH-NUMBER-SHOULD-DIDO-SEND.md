@@ -14,6 +14,8 @@ The twelve counts are $0,1,1,2,2,3,4,4,5,5,6,7$. The largest lower bound is $7/1
 
 Make two candidates from those same edges. First put the fractions over a common denominator and take the number halfway between them. Then go back to the reduced fractions and add their numerators and their denominators separately. Which entry balances the errors at the two edges? If a residual from 0 through 1, including both ends, is allowed, which entry survives either bit at the first split?
 
+<!-- page break -->
+
 **Suppose the recipient wants an estimate of the rate.** She scores a number $z$ by its worst absolute error on that tape. Write $\ell=7/12$ and $u=3/5$. Rates can approach $u$ from below, so
 
 $$
@@ -40,6 +42,8 @@ Send their only common point, the mediant $(7+3)/(12+5)=10/17$. Eve used $m=3/2$
 
 **Alice**, the maker of that trial's fixed ruler. Her silent middle mark enters both payments.
 
+<!-- page break -->
+
 ## Someone who must keep listening
 
 Hand $71/120$ to a recipient who wants the interval back. Subtract one from the numerator and reduce $70/120$ to $7/12$. Add one instead and reduce $72/120$ to $3/5$. She has recovered both edges from the fraction as received.
@@ -62,6 +66,8 @@ The recipient can even find the next splitting tick from the edges. Any interior
 Try $61/100$ after tick 13. It passes the new count of 7, but at tick 5 its count would have been 3. The tape says 2. Thus the edge of the surviving cell is $\min(3/5,8/13)=3/5$. At tick 17 the new bound $10/17$ lies below $3/5$ and becomes the edge. A rule evaluated at $(71/120,0)$ must return the same answer both times. Both handoff ticks are even. With the clock covered either row is possible. Take the larger of their two surviving edges, $3/5$, which rates in the first row approach arbitrarily closely. To enter the exact upper edge she must choose between $3/5$ and $10/17$.[^clock]
 
 Uncover the elapsed tick $N\ge1$. The lower edge $\ell$ reproduces the previous counts, so the recipient can start with $C_N=\lfloor N\ell\rfloor$. She adds each incoming bit, increments the tick, and intersects with the bounds for the new count. This recovers every later cell of the full-tape receiver. The proof uses a rate that generates the stream. The recipient needs only the midpoint, $N$, and the later bits. Making $N$ public is one repair. All the two rows require of any other repair is that it distinguish these occasions.[^follow]
+
+<!-- page break -->
 
 ## What did the middle move pay?
 
@@ -102,6 +108,8 @@ Copy the record from the first row onto a slip and cover the column headings. Wh
 
 Any answer computed from that record must be the same in both plays. “Did each move pay $\rho$?” requires **yes** in the first column and **no** in the second. Writing the endpoints to more digits cannot help. They were exact already.[^judge]
 
+<!-- page break -->
+
 ## Where to put the second peg
 
 At the opening, a controller arms a peg one saved piece ahead of Alice’s mark. It latches strikes during the forward sweep. At each privately witnessed arrival it credits any endpoint contact before rearming one piece ahead of the **actual held mark**. A bit starts true and clears if a move closes without a hit. Dido hears that single bit at the closing halving.[^armed]
@@ -121,13 +129,13 @@ Both payments equal $\rho$. Conversely two exact payments each land on their peg
 
 Try another dial with a saved piece of 12 spaces. The controller’s bit says both pegs were reached. A receipt for 24 spaces settles both payments. The receipt now reads 25 spaces. Can Dido certify that a particular move paid more than 12? Could both have done so? Write down payments that support your answers.
 
+<!-- page break -->
+
 ### Which ruler passes?
 
 For $1<m<2$ with irrational $\theta=\log_2 m$, fix a set $N$ of departure ticks. Among fixed rooted nondecreasing rulers, the logarithm alone pays its own saved first advance $\rho=f(m)-f(1)$ on every checked move exactly when the departures $\{x_n:n\in N\}$ are dense in $[1,2)$. A missed open interval admits a strictly increasing rival that keeps the logarithm’s first piece and passes every check. Every finite set of departures leaves such a gap. Counting a two-move total as two checks would admit our bent ruler on the very move it underpaid.[^dense]
 
 Why can even separated checks suffice? Unroll the ruler by writing $F(t)=f(2^t)$ for $0\le t<1$ and $F(t+1)=F(t)+1$. A checked move gives $F(t+\theta)=F(t)+\rho$. Approach any $t$ from above by checked departures in log coordinates, translated by whole turns. The right limits $R(t)=F(t+)$ then obey the same identity everywhere. Iterating gives $R(k\theta)=R(0)+k\rho$. Since $R(t)-t$ is bounded and one-periodic, $\rho=\theta$. Thus $R(u)=u+R(0)$ on the dense set $u=k\theta+j$ with $k$ natural and $j$ integral. Such points approach each $t$ from either side, and their right limits bound $F(t)$ by monotonicity. Hence $F(t)=t+R(0)$. The root fixes $R(0)=0$. Even where Eve never lands, Alice’s mark is $\log_2 x$.[^marks]
-
-*Acknowledgment.* An earlier form of this paper appeared as [*Landfall*](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md).
 
 [^recovery]: C. A. Micchelli and T. J. Rivlin, [“A Survey of Optimal Recovery”](https://link.springer.com/chapter/10.1007/978-1-4684-2388-4_1) (1977), pp. 1–54. S. Foucart and C. Liao, [“Optimal Recovery from Inaccurate Data in Hilbert Spaces: Regularize, but what of the Parameter?”](https://arxiv.org/abs/2111.02601) (2021), §1.
 [^tape]: Lean checks the [observed bits](https://github.com/Protonk/landfall/blob/e73dfab521cbc1d21f4dedf6e277bd9bdeff486c/formal/Arithmetic/CellMidpoint.lean#L730), the [reproducing rates](https://github.com/Protonk/landfall/blob/e73dfab521cbc1d21f4dedf6e277bd9bdeff486c/formal/Arithmetic/CellMidpoint.lean#L811), and the [closed residual test](https://github.com/Protonk/landfall/blob/e73dfab521cbc1d21f4dedf6e277bd9bdeff486c/formal/Arithmetic/CellMidpoint.lean#L301).

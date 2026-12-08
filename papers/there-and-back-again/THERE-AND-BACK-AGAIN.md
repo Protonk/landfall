@@ -295,7 +295,7 @@ A notch has width $1/N$. To compare losses as the notch gets smaller, keep the *
 | 4,096 | 701 | 410 | 0.34306487 |
 | 8,192 | 53 | 31 | 0.46563610 |
 
-Where have we seen $31/53$ before? The finer of these two grids took the shorter lap. Its scaled loss went up. [Try counting the discarded parts in Appendix B](#bias-prediction)
+Where have we seen $31/53$ before? The finer of these two grids took the shorter lap. Its scaled loss went up. [Try counting the discarded parts in Appendix A](#bias-prediction)
 
 **Try the same ruler at a departure off the lap.** How many extra visits could the exact fifth pick up? Write the lap departures in increasing order on one strip, the $p$ exact landings on another. Call the two sets $S$ and $Y$. Each landing $y$ rounds down to a different lap key $z$, because the stored landings run exactly once around the lap. Draw a stroke from $z$ up to $y$. For which cuts $t$ does $z$ count as strictly below $t$ while $y$ does not?
 
@@ -342,7 +342,7 @@ $$
 q_9+q_{10}=21974984081914379426520868298129245937548421
 \approx 2.20\times10^{43}.
 $$
-Lean gives the closed-test deadline for any convergent of an irrational slope in $(0,1)$. Appendix B has the decimal enclosure and the integer products for this tape. (*Lean* · [the first tick that rules out a convergent][d-convergent]) · [The integer certificate](#the-two-waiting-times-7)
+Lean gives the closed-test deadline for any convergent of an irrational slope in $(0,1)$. Appendix A has the decimal enclosure and the integer products for this tape. (*Lean* · [the first tick that rules out a convergent][d-convergent]) · [The integer certificate](#the-two-waiting-times-7)
 
 At the stage with $p_8/q_8$ and $p_9/q_9$, the tenth partial quotient has 39 decimal digits. It counts consecutive refinement letters that keep $p_9/q_9$ as an endpoint. Each letter replaces the other endpoint by the mediant, adding $q_9$ to its denominator. This run can carry on so long because the true rate is so close to $p_9/q_9$. In fact, writing $v=[a_{10};a_{11},\ldots]$ gives $\theta=(p_8+vp_9)/(q_8+vq_9)$ and a distance $1/[q_9(q_8+vq_9)]$ from that endpoint by the determinant identity. At tick 49,005 the lifted phase $q_9\theta$ falls short of 12,791 by about $4.55\times10^{-44}$ of a turn. The single physical bit already distinguishes the tapes at that near return. The closed turn still has room for both endpoints.
 
@@ -366,7 +366,7 @@ Simon Foucart and Chunyang Liao, following Charles Micchelli and Theodore Rivlin
 
 #### 8.3. Find the exact cost of the handoff
 
-Fix a public sum $S\ge1$. The inputs are lists of positive digits of total $S$, including lists that end in 1. Alice has to answer for the list she received. Write $S$ positions in a row, and cut between consecutive groups of sizes equal to the digits. There are $n=S-1$ gaps and every binary cut mask is possible. After Alice commits a fixed $b$-bit record, Dido can name a continuation, either empty or a single digit 2, and a bit index. The receiver has only the record, the public frame and this query. For head $h$ and selector $e=0$ or $1$ she must give the selected bit of $K=2^{S+1}H_h(e/2)$. Each composed action has intercept a multiple of $2^{-S}$ and slope $\pm2^{-S}$, by the formula for $H_a$ in §5.4. Thus $K$ is an integer. The index is counted from zero at the least significant end. Appendix B gives the encoding and the legal indices.
+Fix a public sum $S\ge1$. The inputs are lists of positive digits of total $S$, including lists that end in 1. Alice has to answer for the list she received. Write $S$ positions in a row, and cut between consecutive groups of sizes equal to the digits. There are $n=S-1$ gaps and every binary cut mask is possible. After Alice commits a fixed $b$-bit record, Dido can name a continuation, either empty or a single digit 2, and a bit index. The receiver has only the record, the public frame and this query. For head $h$ and selector $e=0$ or $1$ she must give the selected bit of $K=2^{S+1}H_h(e/2)$. Each composed action has intercept a multiple of $2^{-S}$ and slope $\pm2^{-S}$, by the formula for $H_a$ in §5.4. Thus $K$ is an integer. The index is counted from zero at the least significant end. Appendix A gives the encoding and the legal indices.
 
 **Theorem 8.3 (cost of a fixed-length message).** Serving every later query takes exactly $S-1$ bits. If digit 2 is fixed and only $t$ distinct prefix lengths are announced, it takes exactly $t$ bits. To prove the first lower bound it suffices to consider digit 2. For $1\le k\le S-1$, the $k$th fractional binary place of the value is the parity of the first $k$ gaps, since those are precisely the possible switch points through place $k$. The appended digit puts the final switch at $S+2$, two places beyond the mandatory cut at $S$. Consequently either dyadic spelling gives the same digits through $S-1$. In the scaled integer this is bit $j=S+1-k$. Suppose Alice's encoder gave two different masks the same record. Give both masks to a challenger. At their first differing gap $k$ the prefix parities are opposite. The challenger asks for digit 2 and bit $j=S+1-k$ in both runs. Dido receives the same record and the same legal query, yet she owes opposite answers. Thus $2^b\ge2^{S-1}$. For the two heads of §8.1, $S=2$ and the scaled integers after appending 2 are 3 and 5. Bit 2 distinguishes them. Sending the mask attains $S-1$ bits, even if Dido gets to choose either continuation. The same lower bound holds if digit 2 is known in advance and all prefix queries remain available. (*Lean* · [the first differing gap decides a query][d-first-gap] · [the message length lower bound][d-handoff-lower] · [one bit per gap suffices][d-keep-mask])
 
@@ -503,7 +503,7 @@ None. Every finer dyadic parent lies inside one sixteenth. By order its middle r
 
 ### 11. Choose checks that can be carried out
 
-Alice and Eve take turns writing the schedule for a walk of irrational stride, a finite string of calls and silences at a time. If Alice can append as many silences as she likes on every turn, how can Eve still force a checked departure in every open arc? (See [Appendix C](#appendix-c) for Eve’s strategy.)
+Alice and Eve take turns writing the schedule for a walk of irrational stride, a finite string of calls and silences at a time. If Alice can append as many silences as she likes on every turn, how can Eve still force a checked departure in every open arc? (See [Appendix B](#appendix-b) for Eve’s strategy.)
 
 #### 11.1. Call at a sound
 
@@ -555,9 +555,9 @@ $$
 
 Try building the two chains of §10.2 from these calls. Coverage promises a start *near* a point. Which point should you give the verifier if the start must be on the left of $t$? Use $t-\delta$. One lift of the start then lies in $[t-2\delta,t]$. Using $t+\delta$ supplies the right start as well. Take $h=2\delta$ in the chain count. The piece bounds $\theta-h\le U$ and $L\le\theta+h$ give the claimed interval for $\rho$. The spread $U-L=3\varepsilon$ gives $G_N+(N-1)(4\delta+3\varepsilon)$ for the mark at $t$. Here Alice has assigned a reading at *every* label, so the chains bracket its value there even at a jump. The verifier can choose the landmarks after the observations arrive.
 
-To certify coverage from just the openings, suppose they hit every ordinary open interval of width $w<1-\theta$ in $[0,\theta)$. There are no internal gaps or end margins longer than $w$ on this lower arc. Restricting to $[0,1-\theta)$ preserves that property, since this subinterval is longer than $w$. These are H openings. Translating their starts by $\theta$ gives the silent second starts on $[\theta,1)$, with the same gap and margin bounds. Across either join the gap is at most $2w$, so the full set of covered starts has circular covering radius at most $w$. Take 105 alternate calls beginning at $9/8$. Count each opening once and, on each H, add the second departure $3x/2$ from its opening $x$. The 105 openings and 74 silent departures give 179 distinct starts. In phase these are the net $S$ for this record. Sorting their native labels, including the gap back across home, gives a whole-circle covering radius below $0.00375$ turns. Appendix B also checks the bound $w=0.01$ on opening gaps, which works from either initial toggle. If the returns settle within tolerance, $\delta=0.01$ is available.
+To certify coverage from just the openings, suppose they hit every ordinary open interval of width $w<1-\theta$ in $[0,\theta)$. There are no internal gaps or end margins longer than $w$ on this lower arc. Restricting to $[0,1-\theta)$ preserves that property, since this subinterval is longer than $w$. These are H openings. Translating their starts by $\theta$ gives the silent second starts on $[\theta,1)$, with the same gap and margin bounds. Across either join the gap is at most $2w$, so the full set of covered starts has circular covering radius at most $w$. Take 105 alternate calls beginning at $9/8$. Count each opening once and, on each H, add the second departure $3x/2$ from its opening $x$. The 105 openings and 74 silent departures give 179 distinct starts. In phase these are the net $S$ for this record. Sorting their native labels, including the gap back across home, gives a whole-circle covering radius below $0.00375$ turns. Appendix A also checks the bound $w=0.01$ on opening gaps, which works from either initial toggle. If the returns settle within tolerance, $\delta=0.01$ is available.
 
-Suppose a finer record supplies $\delta=\varepsilon=10^{-6}$ turns. The verifier can then take $N=665$ auxiliary landmarks of the known rotation to bound $G_N$. Inserting that gap and those finer tolerances gives an error below $0.006186$ turns. Appendix B checks the landmark gap separately. A different finite record, more sparsely spread or measured less closely, earns a different enclosure. All the inequalities use the same rooted scale on both sides of a handoff.
+Suppose a finer record supplies $\delta=\varepsilon=10^{-6}$ turns. The verifier can then take $N=665$ auxiliary landmarks of the known rotation to bound $G_N$. Inserting that gap and those finer tolerances gives an error below $0.006186$ turns. Appendix A checks the landmark gap separately. A different finite record, more sparsely spread or measured less closely, earns a different enclosure. All the inequalities use the same rooted scale on both sides of a handoff.
 
 ### 12. Later news about an earlier error
 
@@ -612,7 +612,7 @@ $$
 x-bx<\frac{52}{729}<\frac{19}{256}\le\log_2(256/243).
 $$
 
-The first bookmark has the greater coordinate, so Dido names it. The ninth bisection would lower the log upper edge to $39/512$. Her verdict has already used the old lower edge. Appendix B gives the rational state and power comparisons for the handoff. (*Lean* · [the saved G–H–H record][lean-BookmarkTrace-worked_handoff] · [the fourth report decides the pair][lean-BookmarkTrace-fourth_report_with_saved_log])
+The first bookmark has the greater coordinate, so Dido names it. The ninth bisection would lower the log upper edge to $39/512$. Her verdict has already used the old lower edge. Appendix A gives the rational state and power comparisons for the handoff. (*Lean* · [the saved G–H–H record][lean-BookmarkTrace-worked_handoff] · [the fourth report decides the pair][lean-BookmarkTrace-fourth_report_with_saved_log])
 
 To verify that the public record admits both winners, start one trial at rooted arrival 11 and another at rooted arrival 42. Each is a witnessed halving. Both give G–H–H and the same exact logarithmic span. At arrival 11 the first bookmark wins, and at arrival 42 the second wins. The next tag on the first run is H. The reader can compute these coordinates. Dido names the two occurrences by their roles, the opening and the third closing. These names and her calculation agree between trials through report three. Even an exact log span would leave her waiting then. (*Lean* · [the same three reports with opposite winners][lean-BookmarkTrace-opposite_histories])
 
@@ -759,7 +759,7 @@ Day also allows a freely chosen polynomial for the correction. With $z=xy_0^2$, 
 
 **A blank hoop.** Eve's stride $\theta=\log_2m$ is irrational. Alice fixes one nondecreasing $f:[1,2)\to[0,1]$ with $f(1)=0$. The checked moves start in every open interval and each pays the retained piece $\rho=f(m)$. Someone points to a label Eve has never visited. Could Alice have put it in the wrong place? Hand over the chalk and ask for the argument with the book closed.
 
-Keep the writer's side in Appendix B covered until both verdicts are in. Ask why the affine ruler gave the machine a useful first guess. Now choose a comparison on either hoop. Write down just what Dido witnessed, cover the rest of the play, and hand over the chalk. Your partner must show how the record decides the question or draw two plays that fit it and give different answers. If there are two, let your partner ask for an observation that would tell them apart. The person who answered sets the next question and hands the chalk on.
+Keep the writer's side in Appendix A covered until both verdicts are in. Ask why the affine ruler gave the machine a useful first guess. Now choose a comparison on either hoop. Write down just what Dido witnessed, cover the rest of the play, and hand over the chalk. Your partner must show how the record decides the question or draw two plays that fit it and give different answers. If there are two, let your partner ask for an observation that would tell them apart. The person who answered sets the next question and hands the chalk on.
 
 <a id="135-fable-takes-the-chalk"></a><a id="fable-takes-the-chalk"></a>
 
@@ -783,9 +783,9 @@ I hope you know that now. I hope the voyage changes who you are. **That** is the
 
 <a id="appendix-a-statements-and-their-formal-counterparts"></a>
 
-The [guide to the library](../book/library.md#there-and-back-again-by-section) pairs the statements in each section with their proofs. The finite certificates and the schedule game below keep their original appendix letters.
+The [guide to the library](../book/library.md#there-and-back-again-by-section) pairs the statements in each section with their proofs.
 
-## Appendix B. Finite certificates and worked records
+## Appendix A. Finite certificates and worked records
 
 ### The root, the seam and the keyboard (§§2–3)
 
@@ -1151,11 +1151,9 @@ Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2
 
 Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wohl temperirte Clavier”*, part 1, Staatliches Institut für Musikforschung. Under “The Syntonic Comma,” Lindley derives the ratio $81/80$ by comparing two major thirds. [Calculation and tuning demonstration][lindley-comma]
 
-An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
+<a id="appendix-b"></a>
 
-<a id="appendix-c"></a>
-
-## Appendix C. Give Eve a counter
+## Appendix B. Give Eve a counter
 
 Write a public schedule from left to right. Alice and Eve take turns appending nonempty finite strings. A 1 calls for comparison on the corresponding move. A 0 lets it go. Suppose Alice writes three silences, then five, then two. Eve answers with one call, then two, then three. With a bar at each handoff, their schedule so far reads
 $$
@@ -1164,7 +1162,7 @@ $$
 
 On her $j$th turn Eve writes $j$ consecutive ones. Whatever Alice writes between turns, the finished schedule contains a run of calls of every length. Eve need only count her own turns.
 
-**Proposition C.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs])
+**Proposition B.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs])
 
 A position in the game is the *cylinder* of schedules extending the prefix written so far. For each $j\ge1$, the schedules containing a run of $j$ calls form an open set because a finite prefix witnesses the run. The set is dense because any prefix can be extended by $j$ ones. The intersection over $j$ is comeagre, meaning its complement is a countable union of sets whose closures have empty interior. Every schedule in the intersection recognizes, so the recognizing schedules are comeagre too. (*Lean* · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual])
 

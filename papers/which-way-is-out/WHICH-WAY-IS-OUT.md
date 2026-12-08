@@ -16,6 +16,8 @@ Take a strip with zero in the middle. Give every real number its own place, the 
 
 *Ends apart* \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  *Ends joined* \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
+<!-- page break -->
+
 ## Wire the third lamp
 
 Dido sets pegs at $-3$ and $3$. She gives you two leads. The left lamp lights when a report lies strictly left of both pegs. The right lamp lights when it lies strictly right of both. Try the report $3$ against its peg before you enter tick four.
@@ -39,6 +41,8 @@ Now let Dido move the pegs. Try $-5,5$, then put both pegs at zero. For each set
 
 Cover the six ticks you filled in. Your partner may ask about a tick a million places later. Give them a reason from Eve’s rule that your answer still holds there.
 
+<!-- page break -->
+
 ## What stays lit?
 
 Join the two leads with **OR**. Either lead can power the third lamp on this tick. Its six entries are *off, off, off, on, on, on*. The fourth and fifth entries agree even though the current comes down a different lead.
@@ -57,6 +61,8 @@ On the hoop the two outer pieces meet at the seam. A finite report lies in that 
 On the strip each tip has its own lamp. Both tips have just failed. Could some finite label $a$ pass? Put $a$ and the whole interval $(a-1,a+1)$ between the pegs by choosing an integer $R>|a|+1$. From tick $R+1$ every report misses that interval. This rules out every finite label on either board. On the strip we have tried every kind of point. **No limit** means that none passes its test. There is nowhere else to point.
 
 The strip you used, with its tips $-\infty$ and $+\infty$, is the **extended real line**. The hoop you made by joining them is the **one-point compactification** of the real line.
+
+<!-- page break -->
 
 ## Change Eve’s tape
 
@@ -80,6 +86,8 @@ Draw a little interval around zero. How could you use your old answer $R+1$ to n
 
 Let your partner choose any tolerance $\varepsilon>0$. Put the old pegs at $-R,R$ with an integer $R\ge 1/\varepsilon$. From tick $R+1$ the old report has magnitude $n>R\ge 1/\varepsilon$. Its reciprocal therefore has magnitude $1/n<\varepsilon$. You have turned the very same cutoff into a closeness witness. Both boards give zero the same little intervals, so both give the limit zero. Your pencil still crosses zero at every step.
 
+<!-- page break -->
+
 ## When does a direction settle?
 
 Give Dido any tape of real reports. This time she has a promise. For every bounded interval there is a tick after which all reports lie outside it. She can use the third lamp to express the whole promise. Every bounded interval fits between some pair of integer pegs $-R,R$, and the pegs themselves count as inside.
@@ -99,6 +107,8 @@ Now suppose the sign stays positive from tick $S$. Let your partner set any $R$.
 Does joining the tips “cost a bit”? Cover the strip column. If Eve promised one of the first two rows, a partner who sees only the hoop verdict needs one more yes-or-no answer to recover which direction settled. In the third row there was never a settled direction to send. The hoop verdict is exact in all three rows. Each tape eventually leaves every pair of pegs behind.
 
 The Lean and Rocq clients check the $R+1$ witness for every peg setting, the late reports on opposite sides, the exclusion of a finite limit under escape, and the signed-end test above for every real tape with the promise. The six columns you filled in are a finite trace. You can replay them with different pegs and inspect each lamp yourself.
+
+<!-- page break -->
 
 ## Exchange the slips
 

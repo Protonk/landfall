@@ -1,4 +1,4 @@
-"""Bind the shared book sections and the reading copies listed in the prerequisites."""
+"""Typeset the seven papers and their shared sections as one volume."""
 
 import argparse
 from html import escape, unescape
@@ -6,29 +6,22 @@ from io import BytesIO
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import ArrayObject, NameObject
-import typst
 
 
 BOOK = Path(__file__).resolve().parent
 ROOT = BOOK.parent.parent
+sys.path.insert(0, str(BOOK.parent))
+sys.path.insert(0, str(BOOK.parent / "there-and-back-again"))
+import build_referee
+from reading_copy import markdown_document, pdf_figures, render_paper, set_title, typeset
+
 ONLINE = "https://github.com/Protonk/landfall/blob/main/"
-LAYOUT = """
-#set document(title: "Landfall", date: none)
-#set page(paper: "us-letter", margin: (x: 65pt, top: 45pt, bottom: 43pt))
-#set text(font: "Libertinus Serif", size: 12pt, lang: "en")
-#set par(leading: 0.5em, spacing: 0.77em)
-#set heading(numbering: none)
-#show heading: set text(fill: rgb("#244e5a"), hyphenate: false)
-#show heading.where(level: 1): set text(size: 29pt)
-#show heading.where(level: 2): set text(size: 22pt)
-#show link: set text(fill: rgb("#205568"))
-#set enum(spacing: 0.8em)
-"""
 
 
 def online(source):
@@ -52,47 +45,52 @@ def companion(source, title):
         return f'href="{escape(absolute, quote=True)}"'
 
     html = re.sub(r'href="([^"]+)"', href, html)
-    return html.replace("</head>", """<style>
-body { max-width: 65rem; }
-p { max-width: 75ch; }
-details p { max-width: none; overflow-wrap: anywhere; }
-table { display: block; overflow-x: auto; }
-td { vertical-align: top; }
-</style></head>""", 1).encode()
+    html = build_referee.SCROLLABLE.sub(build_referee.scrollable, html)
+    return html.replace("</head>", f"{build_referee.STYLE}</head>", 1).encode()
 
 
-def render_section(source, starts):
-    # Convert ordinary checkout links to usable PDF links. The binder turns
-    # the contents entries into local PDF destinations once all pages exist.
+def render_contents(toc, starts, first_page):
     def link(match):
-        target = urlsplit(match[2])
-        if target.scheme or not target.path:
+        label, target = match.groups()
+        url = urlsplit(target)
+        if url.scheme or not url.path:
             return match[0]
-        path = (source.parent / target.path).resolve()
+        path = (toc.parent / url.path).resolve()
         if not path.is_file():
-            raise ValueError(f"Missing link in {source.name}: {match[2]}")
-        page = f" (book p. {starts[path] + 1})" if path in starts else ""
-        fragment = f"#{target.fragment}" if target.fragment else ""
-        return f"[{match[1]}{page}]({online(path)}{fragment})"
+            raise ValueError(f"Missing contents link: {target}")
+        page = f" (p.\N{NO-BREAK SPACE}{starts[path]})" if path in starts else ""
+        fragment = f"#{url.fragment}" if url.fragment else ""
+        return f"[{label}{page}]({online(path)}{fragment})"
 
-    text = re.sub(r"\[([^]\n]+)\]\(([^()\s]+)\)", link, source.read_text(encoding="utf-8"))
-    layout = LAYOUT
-    if source.name == "prerequisites.md":
-        def contents_entry(match):
-            number, heading = match.groups()
-            pagebreak = "```{=typst}\n#pagebreak()\n```\n\n" if number == "5" else ""
-            return f"{pagebreak}### {number}. {heading.rstrip('.')}\n\n"
+    def entry(match):
+        number, heading = match.groups()
+        turn = "\n\n\\clearpage\n\n" if number == "5" else ""
+        return f"{turn}### {number}. {heading.rstrip('.')}\n\n"
 
-        text = re.sub(r"^(\d+)\. \*\*(.+?)\*\* ", contents_entry, text, flags=re.M)
-        layout += """
-#set text(size: 13pt)
-#show heading.where(level: 3): set text(size: 15pt)
-#show heading.where(level: 3): set block(above: 1.15em, below: 0.45em)
-"""
-    body = subprocess.check_output(["pandoc", "--from=markdown", "--to=typst", "--wrap=none",
-                                    "--fail-if-warnings"], input=text, encoding="utf-8")
-    pdf = typst.compile((layout + body).encode(), ignore_system_fonts=True)
+    text = re.sub(r"\[([^]\n]+)\]\(([^()\s]+)\)", link, toc.read_text(encoding="utf-8"))
+    text = re.sub(r"^(\d+)\. \*\*(.+?)\*\* ", entry, text, flags=re.M)
+    pdf = typeset(markdown_document(text), {}, title="What to bring to each paper", first_page=first_page)
     return PdfReader(BytesIO(pdf))
+
+
+def append_section(writer, reader, title, *, headings=False):
+    # Different articles can give a cast list the same name. Resolve a local
+    # link in its own document before importing it into the book.
+    names = reader.named_destinations
+    for page in reader.pages:
+        for reference in page.get("/Annots", []):
+            annotation = reference.get_object()
+            holder = annotation.get("/A", {})
+            if "/Dest" in annotation:
+                holder, key = annotation, "/Dest"
+            elif holder.get("/S") == "/GoTo":
+                key = "/D"
+            else:
+                continue
+            destination = holder[key]
+            if isinstance(destination, str):
+                holder[NameObject(key)] = names[destination].dest_array
+    writer.append(reader, outline_item=title, import_outline=headings)
 
 
 def bind(output):
@@ -101,80 +99,75 @@ def bind(output):
         r"^\d+\. \*\*\[([^]]+)\]\(([^)]+\.md)\)", toc.read_text(encoding="utf-8"), re.M)]
     if len(chapters) != 7 or len({path for _, path in chapters}) != 7:
         raise ValueError("Expected seven distinct paper links in the prerequisites")
-    sections = [("Intro", BOOK / "introduction.md"), ("What to bring to each paper", toc), *chapters,
-                ("Acknowledgements", BOOK / "acknowledgements.md"), ("Postscript", BOOK / "postscript.md")]
-    chapter_paths = {path for _, path in chapters}
-    readers = {path: PdfReader(path.with_suffix(".pdf")) for path in chapter_paths}
-    for _, path in sections:
-        if path not in readers:
-            readers[path] = render_section(path, {})
+    back = [("Acknowledgements", BOOK / "acknowledgements.md"), ("Postscript", BOOK / "postscript.md")]
 
-    # A printed page reference can wrap a line in the contents.
-    for _ in range(4):
-        offset = 0
-        starts = {}
-        for _, path in sections:
-            starts[path] = offset
-            offset += len(readers[path].pages)
-        contents = render_section(toc, starts)
-        previous = len(readers[toc].pages)
-        readers[toc] = contents
-        if len(contents.pages) == previous:
+    intro = markdown_document((BOOK / "introduction.md").read_text(encoding="utf-8"))
+    cover = {**intro, "meta": {}, "blocks": []}
+    heading = intro["blocks"].pop(0)
+    if heading["t"] != "Header" or heading["c"][0] != 1:
+        raise ValueError("Expected the book title at the head of the introduction")
+    set_title(cover, heading["c"][2])
+    title_page = PdfReader(BytesIO(typeset(cover, {}, title="Landfall", title_page=True)))
+    if len(title_page.pages) != 1:
+        raise ValueError("Expected one title page")
+    introduction = PdfReader(BytesIO(typeset(intro, {}, title="Intro", first_page=2)))
+    toc_page = 2 + len(introduction.pages)
+    # Two-digit placeholders reserve the space taken by printed page references.
+    placeholders = {path: 88 for _, path in chapters + back}
+    contents = render_contents(toc, placeholders, toc_page)
+
+    first_paper = build_referee.PAPER / "THERE-AND-BACK-AGAIN.md"
+    doc, _, _, _, svgs = build_referee.render_document(
+        first_paper.read_text(encoding="utf-8"), first_paper.parent, build_referee.pinned_sources(), build_referee.TITLE)
+    epoch = build_referee.run("git", "show", "-s", "--format=%ct", build_referee.REVISION).decode().strip()
+    figures = pdf_figures(svgs, epoch)
+    chapter_paths = {path for _, path in chapters}
+    for _ in range(3):
+        page = toc_page + len(contents.pages)
+        starts, sections = {}, []
+        for title, path in chapters + back:
+            blank_before = path in chapter_paths and bool(sections)
+            page += int(blank_before)
+            starts[path] = page
+            if path == first_paper:
+                pdf = build_referee.typeset_pdf(doc, epoch, figures, online=True, first_page=page)
+            elif path in chapter_paths:
+                pdf = render_paper(path, first_page=page)
+            else:
+                pdf = typeset(markdown_document(path.read_text(encoding="utf-8")), {}, title=title, first_page=page)
+            reader = PdfReader(BytesIO(pdf))
+            sections.append((title, path, reader, blank_before))
+            page += len(reader.pages)
+        final_contents = render_contents(toc, starts, toc_page)
+        if len(final_contents.pages) == len(contents.pages):
             break
+        contents = final_contents
     else:
         raise ValueError("Page references did not settle in the printed contents")
 
     writer = PdfWriter()
     writer.add_metadata({"/Title": "Landfall"})
-    for title, path in sections:
-        reader = readers[path]
-        # Several papers use the same internal name for a local cast list.
-        # Resolve named page links in their own paper before combining them.
-        names = reader.named_destinations
-        for page in reader.pages:
-            for reference in page.get("/Annots", []):
-                annotation = reference.get_object()
-                holder = annotation.get("/A", {})
-                if "/Dest" in annotation:
-                    holder, key = annotation, "/Dest"
-                elif holder.get("/S") == "/GoTo":
-                    key = "/D"
-                else:
-                    continue
-                destination = holder[key]
-                if isinstance(destination, str):
-                    holder[NameObject(key)] = names[destination].dest_array
-        writer.append(reader, outline_item=title, import_outline=path in chapter_paths)
+    append_section(writer, title_page, "Landfall")
+    append_section(writer, introduction, "Intro")
+    append_section(writer, final_contents, "What to bring to each paper")
+    for title, path, reader, blank_before in sections:
+        if blank_before:
+            writer.add_blank_page()
+        append_section(writer, reader, title, headings=path in chapter_paths)
 
-    destinations = {online(path): writer.pages[number].indirect_reference for path, number in starts.items()}
+    destinations = {online(path): writer.pages[page - 1].indirect_reference for path, page in starts.items()}
     linked = set()
-    for i in range(starts[toc], starts[chapters[0][1]]):
-        for reference in writer.pages[i].get("/Annots", []):
+    for page in writer.pages[toc_page - 1:toc_page - 1 + len(final_contents.pages)]:
+        for reference in page.get("/Annots", []):
             annotation = reference.get_object()
             url = annotation.get("/A", {}).get("/URI")
             if url in destinations:
                 del annotation["/A"]
                 annotation[NameObject("/Dest")] = ArrayObject([destinations[url], NameObject("/Fit")])
                 linked.add(url)
-    expected = {online(path) for _, path in sections[2:]}
-    if linked != expected:
-        raise ValueError(f"Contents destinations differ: {linked ^ expected}")
+    if linked != destinations.keys():
+        raise ValueError(f"Missing contents destinations: {destinations.keys() - linked}")
 
-    # Leave the papers' own folios and full-size board drawings in place.
-    footer = """
-#set document(date: none)
-#set page(paper: "us-letter", margin: 0pt)
-#set text(font: "Libertinus Serif", size: 8.5pt, fill: rgb("#46575c"))
-#for n in range(1, PAGE_COUNT + 1) {
-  if n > 1 { pagebreak() }
-  place(bottom + right, dx: -27pt, dy: -15pt, [Landfall · #n])
-}
-""".replace("PAGE_COUNT", str(len(writer.pages)))
-    folios = PdfReader(BytesIO(typst.compile(footer.encode(), ignore_system_fonts=True)))
-    if len(folios.pages) != len(writer.pages):
-        raise ValueError("Missing book folios")
-    for page, folio in zip(writer.pages, folios.pages):
-        page.merge_page(folio)
     for title, source in (("Dramatis personae", BOOK.parent / "coordination/dramatis-personae.md"),
                           ("A guide to the Landfall library", BOOK / "library.md")):
         writer.add_attachment(source.with_suffix(".html").name, companion(source, title))

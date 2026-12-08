@@ -1,6 +1,6 @@
 ## What to bring to each paper
 
-A pencil is useful. A calculus course, a computer, and the preceding papers are not the price of admission. Some proofs ask for more mathematics than the opening experiments do; the notes below say where. Choose any paper to start.
+A pencil is useful. A calculus course is useful in a few places, which we’ll point out below. Even though we build some tiny machines, you won’t need a computer to work the examples. You will need one to build the shared library and have the Lean and Rocq kernels check its proofs. The [guide to the library](library.md) gives the instructions. Choose any paper to start.
 
 1. **[There and Back Again](../there-and-back-again/THERE-AND-BACK-AGAIN.md).** Start with a circle, ordinary fractions, and the ability to keep two counts: how many steps you took and how many times you went around. You can run Eve’s walk by multiplying by three halves and halving whenever the product reaches two. You don’t need a logarithm to take a step. For the later proofs, it helps to be comfortable with powers and with trapping a number between two others that you can bring as close together as you please. One later calculation uses a derivative; it needn’t hold up the walk.
 
@@ -19,3 +19,5 @@ A pencil is useful. A calculus course, a computer, and the preceding papers are 
 Keep the [dramatis personae](../coordination/dramatis-personae.md) to hand if you want to know who holds a slip. The [guide to the library](library.md) pairs the claims with their proofs and tells you how to run the checks. The reading PDF also carries both companions as HTML attachments you can open offline.
 
 After the papers, turn to the [acknowledgements](acknowledgements.md) and the [postscript](postscript.md).
+
+An earlier draft of the arguments in these seven papers appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).

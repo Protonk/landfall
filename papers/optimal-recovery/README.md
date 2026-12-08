@@ -12,13 +12,13 @@ Dido has twelve carry bits and may send one exact rational. The first page gives
 
 ## Build the paper
 
-From the repository root, with Pandoc and the Python package `typst` installed, run
+The print build uses Python 3, Pandoc, XeLaTeX and DejaVu Sans Mono. From the repository root, run
 
 ```sh
 python3 papers/optimal-recovery/build_paper.py
 ```
 
-The builder reads the Markdown beside it and writes the PDF there, using Typst’s bundled fonts. The reading copy was built with Pandoc 3.12.1 and `typst==0.15.2`. To reproduce the standalone build from the repository root, copy just the two inputs to an empty directory.
+The builder writes the PDF beside its manuscript. To reproduce it from the repository root, copy the two inputs to an empty directory.
 
 ```sh
 copy=$(mktemp -d)

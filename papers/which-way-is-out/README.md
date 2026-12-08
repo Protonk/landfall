@@ -31,10 +31,10 @@ sh clients/check.sh
 
 ## Build the reading copy
 
-With Pandoc on PATH and the Python package `typst` installed, run this command from the repository root.
+The print build uses Python 3, Pandoc, XeLaTeX and DejaVu Sans Mono. The drawings use `rsvg-convert`. From the repository root, run
 
 ~~~sh
 python3 papers/which-way-is-out/build_paper.py
 ~~~
 
-The builder reads the adjacent Markdown and two SVGs and writes the PDF beside them. The reading copy uses Pandoc 3.12.1, `typst==0.15.2` and its bundled fonts. [Builder](build_paper.py) · [Strip and hoop](boards.svg) · [Lamp wiring](lamps.svg)
+The builder reads the adjacent Markdown and two SVGs and writes the PDF beside them. [Builder](build_paper.py) · [Strip and hoop](boards.svg) · [Lamp wiring](lamps.svg)

@@ -33,9 +33,11 @@ Lift 18 off the table and close the gap. You still count four wraps. The shorten
 
 **Alice**, the reader of the native grid. At a native notch she counts the notches strictly below it. On the sixteenths grid she divides that count by sixteen.
 
+<!-- page break -->
+
 ## Keep the slips. Let Eve walk exactly.
 
-Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. An earlier form of this inquiry appeared as *Landfall*. Its floating-point word gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
+Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. The floating-point word in *Landfall* gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
 
 Keep Dido’s slips for both walks. Subtract the departure reading from the landing reading and add one turn for a wrap. Start both walks at 16. On the rounded walk, store the landing rounded down to a sixteenth. On the exact walk, keep the landing itself. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Put your finger on the slip tied with the stored landing. Count only the slips to its left. Now slide your finger to the exact landing. Which slip did you just pass?
 
@@ -50,6 +52,8 @@ $$
 Each stored step pays $c/p$ turns on this lap, including the turn credit at the seam. Take the rank on the right modulo $p$ and look up the unique slip at that rank. To check an exact step from the same key, read its exact landing against the slips. [Lifted rank rotation in Lean.][rank]
 
 There are two ways to collect the slips. Dido took departures $k_0,\ldots,k_{p-1}$. The library counts arrivals $k_1,\ldots,k_p$. Closing the walk replaces $k_0$ with $k_p=k_0$. Going around once lets Dido count each key once. Stop after $16\to24$ and the departure below 20 counts once while the arrival counts zero. Go around twice and the arrival counter at 20 reads four, though only two distinct slips lie below it. [Arrival and departure counts in Lean.][visits]
+
+<!-- page break -->
 
 ## What can an exact move pick up?
 
@@ -86,6 +90,8 @@ $$
 The actual product is strictly smaller. Let $\theta=\log_2(3/2)$. It is irrational, since $\theta=a/b$ with positive integers $a,b$ would give $3^b=2^{a+b}$. Thus $2^{p\theta-c}$ lies strictly between 1 and 2. We have $c=\lfloor p\theta\rfloor$. Both $c/p$ and $(c+1)/p$ are within $1/p$ of $\theta$.
 
 Each factor is also less than $1+1/N$, so the product is less than $(1+1/N)^p$. The shared Lean library proves this grid-dependent bound for every positive closed walk, even one run twice. The bound by 2 uses each landing key once. [Rounded walk and product bound.][product]
+
+<!-- page break -->
 
 ## Put a mark where Eve has never stood
 

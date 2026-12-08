@@ -18,7 +18,7 @@ Both rulers give Dido the same total over these two moves. To distinguish them s
 
 ## Cast and proofs
 
-**Alice** fixes one rooted nondecreasing ruler for the recognition test. On her keyboard she reports whole semitones while Eve walks in pure fifths. At the arithmetic handoff she sees a positive-digit head of public sum $S$ and writes a fixed-width record before Dido names a continuation and a bit. In Appendix C she can extend a schedule with arbitrarily long strings of silences. [Keyboard calculation in §6.4](THERE-AND-BACK-AGAIN.md#64-two-observers-disagree-correctly) · [Lean recognition criterion](../../formal/Arithmetic/Recognition/DenseStarts.lean#L339) · [Exact handoff width](../../formal/Arithmetic/Continuation/FixedWidth.lean#L7) · [Schedule game](THERE-AND-BACK-AGAIN.md#appendix-c)
+**Alice** fixes one rooted nondecreasing ruler for the recognition test. On her keyboard she reports whole semitones while Eve walks in pure fifths. At the arithmetic handoff she sees a positive-digit head of public sum $S$ and writes a fixed-width record before Dido names a continuation and a bit. In Appendix B she can extend a schedule with arbitrarily long strings of silences. [Keyboard calculation in §6.4](THERE-AND-BACK-AGAIN.md#64-two-observers-disagree-correctly) · [Lean recognition criterion](../../formal/Arithmetic/Recognition/DenseStarts.lean#L339) · [Exact handoff width](../../formal/Arithmetic/Continuation/FixedWidth.lean#L7) · [Schedule game](THERE-AND-BACK-AGAIN.md#appendix-b)
 
 **Eve** supplies the wrap bit at each multiplication. On the three-halves walk she can call the return about to begin by toggling at witnessed halvings. In the schedule game she answers Alice by appending a run of calls one longer on each turn. Arbitrarily long runs reach every open arc at irrational stride. [Lean turn count](../../formal/Arithmetic/CarryClock.lean#L79) · [Alternate calls with settled payments](../../formal/Arithmetic/DenseReturns.lean#L63) · [Long-run criterion](../../formal/Arithmetic/CheckSchedules.lean#L40)
 
@@ -26,7 +26,7 @@ Both rulers give Dido the same total over these two moves. To distinguish them s
 
 ## From the paper to the proofs
 
-The [shared guide to the library](../book/library.md#there-and-back-again-by-section) carries the former Appendix A, pairing the paper’s statements with their formal declarations and hypotheses. [Appendix B](THERE-AND-BACK-AGAIN.md#appendix-b-finite-certificates-and-worked-records) gives the finite calculations behind the examples. In [Appendix C](THERE-AND-BACK-AGAIN.md#appendix-c), Alice writes silences and Eve shows how to force a check in every open arc. The author's [acknowledgements](../book/acknowledgements.md) appear at the close of the book.
+The [shared guide to the library](../book/library.md#there-and-back-again-by-section) pairs the paper’s statements with their formal declarations and hypotheses. [Appendix A](THERE-AND-BACK-AGAIN.md#appendix-a-finite-certificates-and-worked-records) gives the finite calculations behind the examples. In [Appendix B](THERE-AND-BACK-AGAIN.md#appendix-b), Alice writes silences and Eve shows how to force a check in every open arc. The author's [acknowledgements](../book/acknowledgements.md) appear at the close of the book.
 
 | Question in the paper | Where to check it |
 | --- | --- |

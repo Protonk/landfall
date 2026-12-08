@@ -68,7 +68,7 @@ The author’s working title is *There and Back Again: Arithmetic Memory and Log
 
 ### How should referees receive the archived Lean supplement?
 
-**Resolved for this manuscript.** The owner chose a ZIP for direct submission. Include the rendered paper and the pinned Lean source in the packet. The [shared library guide](papers/book/library.md#there-and-back-again-by-section) now holds the former Appendix A. The packet includes that excerpt with its source revision, archive identification and working local declaration links. [Referee-copy requirement](papers/there-and-back-again/PAPER-MIGRATION-PLAN.md) · [Recognition question the supplement documents](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+**Resolved for this manuscript.** The owner chose a ZIP for direct submission. Include the rendered paper and the pinned Lean source in the packet. The [shared library guide](papers/book/library.md#there-and-back-again-by-section) now holds the statement-by-statement concordance. The packet includes that excerpt with its source revision, archive identification and working local declaration links. [Referee-copy requirement](papers/there-and-back-again/PAPER-MIGRATION-PLAN.md) · [Recognition question the supplement documents](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
 ### May the reviewed one-lap episode go onto main?
 
@@ -76,7 +76,7 @@ The author’s working title is *There and Back Again: Arithmetic Memory and Log
 
 ### What should a reader prove about laps on finer grids?
 
-**Resolved.** The owner wants the reader to build the seven-point ruler and prove convergence of the lap counts with the arithmetic already on the board. Section 6.5 uses consecutive convergents, the one-step phase error and a block begun at every place on the lap. The resulting estimate holds for every cycle. Appendix B retains the invariant-measure theorem as an alternative. [Counting from every place on a lap](papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#rounded-lap) · [Page-ordered review](papers/there-and-back-again/audits/claim-review/REPORT.md#walking-the-paper-with-a-pencil) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
+**Resolved.** The owner wants the reader to build the seven-point ruler and prove convergence of the lap counts with the arithmetic already on the board. Section 6.5 uses consecutive convergents, the one-step phase error and a block begun at every place on the lap. The resulting estimate holds for every cycle. Appendix A retains the invariant-measure theorem as an alternative. [Counting from every place on a lap](papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#rounded-lap) · [Page-ordered review](papers/there-and-back-again/audits/claim-review/REPORT.md#walking-the-paper-with-a-pencil) · [Primary question about recognition](#does-the-history-of-a-successful-chase-force-the-exponential-curve)
 
 ## What binds the clock to the chase?
 

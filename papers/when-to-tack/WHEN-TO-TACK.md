@@ -14,6 +14,8 @@ Now keep the later sheet still. Turn the earlier sheet until the *whole* pattern
 
 [^lewis]: David Lewis, *We, the Navigators* (1972). Lewis credits Sabatier (1939, pp. 94–95) for the tradition and discusses the uncertainty about technique separately. [Printed pp. 240–242](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/35973a2c-80e5-49ef-9b0a-38ee01bbdf4f/content#page=259) · [Printed p. 244](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/35973a2c-80e5-49ef-9b0a-38ee01bbdf4f/content#page=263)
 
+<!-- page break -->
+
 ## Cover any one light
 
 At your fingertip the answer was *lit, then lit*. To fill all three circles with dots, you had to turn the earlier sheet one notch clockwise. At your fingertip you now see the dot that used to be at the bow. The dot that was under your finger has moved one place on.
@@ -33,6 +35,8 @@ Each nonzero gap occurs once. If you see $2$ and $4$, their gap of two fits only
 
 Rub out one more sighting. If only $2$ remains, an earlier $0$, $1$ or $3$ could have come there. Those are turns of two, one or six notches clockwise. All three are genuine plays. The extra reach of the two-light view lay in the gap you could measure *after* you saw what was left.
 
+<!-- page break -->
+
 ## Two turns, one appearance
 
 Make a rim with eight notches. Light every other notch. Keep a fixed bow outside the rim and leave the moving part free of scratches or pointers that could betray its turn. Your partner gives you two looks, one before the move and one after. The only moves in the bag are one notch clockwise and one notch counterclockwise.
@@ -50,6 +54,8 @@ Ask your partner to write one instruction to restore the earlier appearance, the
 If the dealer allowed all eight rotations, one, three, five and seven steps would each carry even to odd. Under the one-step promise only one and seven remain. Even that promise leaves the undo order undecided. The two complete views are identical across the two plays. Any measurement computed from those views, however elaborate, receives exactly the same input twice.
 
 Put the hoops back in register by either of the successful moves. What the crew needed to recover depended on which order it heard.
+
+<!-- page break -->
 
 ## What an order requires
 
@@ -73,6 +79,8 @@ Two snapshots constrain the net rotation modulo a full turn. Extra laps, reversa
 
 [^repair]: Use the earlier criterion with the pair of views as the record and the announced order as the success test. [*What Must Be Put Right*, “Two boxes in Dido’s ledger”](https://github.com/Protonk/landfall/blob/647a7bf8db6755f592c2002b3a74c678f2687671/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#two-boxes-in-didos-ledger)
 
+<!-- page break -->
+
 ## Lay two strips against the bow
 
 Set up a new eight-notch game. This time put **notch 7 at the fixed bow mark**. Zero is the next notch clockwise. Light $0,2,4$. Where a fourth light would complete the alternating pattern, at $6$, leave a gap. Announce the order before anyone turns the field. **Hold until the first look with the gap at the bow. Then call “tack” and end the watch.** This signal belongs to our board game.
@@ -88,6 +96,8 @@ Ingrid Daubechies asks how readily you can tell when a note sounded. A full Four
 Deal all eight turns, including no turn. For each, move the gap with the field, read both strips and decide whether to call. Cover the next page until each reader has tried the clockwise and counterclockwise one-step turns.
 
 [^haar]: Ingrid Daubechies, *Wavelet Transforms and Orthogonal Wavelet Bases* (1993). [§1 on localization](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=1) · [§2.3 on Haar’s basis](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=7)
+
+<!-- page break -->
 
 ## Which reading earns the call?
 
@@ -109,6 +119,8 @@ On turns three and five the same pair of readings, $(-3,0)$, earns a hold. The c
 
 [^checks]: The companion Lean and Rocq clients, both named *HoopOrders*, check the finite registrations, the two orders on the alternating field, the eight strip pairs and the first call below. The proof for arbitrary rim size is the argument with $s_0$ and the symmetries of $X$.
 
+<!-- page break -->
+
 ## Take the watch
 
 Cover the looks below with a piece of paper. Uncover them one at a time, reading across the top row first. The dealer may turn the field by any amount between looks. The bow stays fixed. On each look put down the two strips, say the order aloud, and let your partner lift the paper again only if you said “hold”. Give the number of the first look at which you called “tack”.
@@ -118,6 +130,8 @@ Cover the looks below with a piece of paper. Uncover them one at a time, reading
 To check the watch, the dealer used total turns $0,7,3,5,1,1$ from the starting field. The first two looks each offered one of the readings you wanted. Looks three and four both gave $(-3,0)$. On look five the readings were $(-3,+1)$ together. The crew tacks then. It can leave look six covered.
 
 Now put the fourth light back at $6$ on the starting hoop. Try the two one-step turns again. Both present the entire odd set, the wave reads $-4$, and the short strip balances at zero. There is no missing place to bring to the bow. Even if the dealer privately designates the restored light, you cannot follow that particular light from the two unlabelled views. The earlier imbalance came from the gap in the field.
+
+<!-- page break -->
 
 ## When may the first hoop go?
 

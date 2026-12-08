@@ -1,6 +1,6 @@
 # Rounded-lap manuscript
 
-The title is open. The reader gets a complete lap as seven sorted slips, reconstructs the travel order, then uses the same slips to label a point between keys. An earlier form of the inquiry appeared as *Landfall*. [Manuscript](footprints.md) · [Reading copy (PDF)](footprints.pdf) · [Seven slips in Lean](../../clients/footprints/SevenSlips.lean) · [Seven slips in Rocq](../../clients/footprints/SevenSlips.v) · [Earlier *Landfall*, §0](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L34-L49)
+The title is open. The reader gets a complete lap as seven sorted slips, reconstructs the travel order, then uses the same slips to label a point between keys. [Manuscript](footprints.md) · [Reading copy (PDF)](footprints.pdf) · [Seven slips in Lean](../../clients/footprints/SevenSlips.lean) · [Seven slips in Rocq](../../clients/footprints/SevenSlips.v) · [Earlier *Landfall*, §0](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L34-L49)
 
 The branch starts at the fetched `origin/main` revision `589d0cb1f9a63b54326c377f399b4ef9d692f7e4`. [Base commit](https://github.com/Protonk/landfall/commit/589d0cb1f9a63b54326c377f399b4ef9d692f7e4) · [New library result and client](https://github.com/Protonk/landfall/commit/78e0d95719809632b9642088a63710c385e1717f)
 
@@ -14,13 +14,13 @@ The branch starts at the fetched `origin/main` revision `589d0cb1f9a63b54326c377
 
 ## Build the reading copy
 
-From the repository root, with Pandoc on PATH and the Python package `typst` installed, run
+The print build uses Python 3, Pandoc, XeLaTeX and DejaVu Sans Mono. From the repository root, run
 
 ~~~sh
 python3 papers/footprints/build_paper.py
 ~~~
 
-The builder takes the Markdown beside it and writes the PDF there. The reading copy uses Pandoc 3.12.1, `typst==0.15.2` and Typst's bundled fonts. To reproduce the standalone check, give an empty directory just the two inputs.
+The builder reads the adjacent Markdown. To reproduce the standalone reading copy, give an empty directory just the two inputs.
 
 ~~~sh
 copy=$(mktemp -d)
@@ -29,7 +29,7 @@ cp papers/footprints/footprints.md papers/footprints/build_paper.py "$copy/"
 cmp "$copy/footprints.pdf" papers/footprints/footprints.pdf
 ~~~
 
-The isolated build on this branch also ran with macOS denying reads of the original checkout and denying network access. The resulting four-page PDF matched the checked-in reading copy byte for byte.
+With Pandoc 3.12.1 and XeTeX from TeX Live 2026, the isolated build reproduces the four-page PDF byte for byte.
 
 ## What the proofs establish
 

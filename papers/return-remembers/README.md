@@ -16,7 +16,7 @@ The book’s guide gives the hypotheses and proof status for each result. The re
 
 ## Build the reading copy
 
-From the repository root, run the following with Pandoc and the Python package `typst` installed (tested with Pandoc 3.12.1 and `typst==0.15.2`).
+The print build uses Python 3, Pandoc, XeLaTeX and DejaVu Sans Mono. The drawings use `rsvg-convert`. From the repository root, run
 
 ```sh
 python3 papers/return-remembers/build_return.py

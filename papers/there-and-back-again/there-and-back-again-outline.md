@@ -160,7 +160,7 @@ Return to Alice’s keyboard. Read the convergents $3/5$, $7/12$, and $31/53$ as
 
 **7.3. Give each observer a stopping condition.** Enter $12791/49005$. The observer waiting for the first wrong predicted carry stops at 49,005. The observer waiting for the residual to leave the closed interval $[0,1]$ waits until $q_9+q_{10}\approx2.20\times10^{43}$. Explain the 39-digit next partial quotient through the long unresolved run the reader now understands. End with the information learned at the near return, not with the size of the number.
 
-Use Euclidean division on the two rational endpoints of the decimal enclosure to recover the tenth partial quotient. The determinant and integer comparisons give the two stopping times. [Appendix B](THERE-AND-BACK-AGAIN.md#the-two-waiting-times-7) · [Lean exposure theorem][carry-digits]
+Use Euclidean division on the two rational endpoints of the decimal enclosure to recover the tenth partial quotient. The determinant and integer comparisons give the two stopping times. [Appendix A](THERE-AND-BACK-AGAIN.md#the-two-waiting-times-7) · [Lean exposure theorem][carry-digits]
 
 ### 8. What can cross a handoff?
 
@@ -210,7 +210,7 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 ### 11. Choose checks that can be carried out
 
-Ask how Eve can force a checked departure in every open arc when Alice may append as many silences as she likes. Point to Appendix C for the game.
+Ask how Eve can force a checked departure in every open arc when Alice may append as many silences as she likes. Point to Appendix B for the game.
 
 **11.1. Call at a sound.** On the $3/2$ walk, Eve can call every other return by flipping one bit at each witnessed halving. Explain why the walk makes the called openings dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
 

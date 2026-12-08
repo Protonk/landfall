@@ -48,10 +48,10 @@ Lewis’s 1972 edition gives the Abemaman tradition he credits to Fr Sabatier an
 
 Daubechies supplies the distinction between recoverability and ease of reading, and presents Haar’s elementary wavelet. Bidder’s account of registering intermediate results motivates the choice of when to remove a hoop. The earlier *Paintapu’s Field* memo asks what a machine can distinguish when it gives different configurations the same reading. Here the test of a lost distinction is the order the crew must carry out. [Daubechies, §1](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=1) · [§2.3](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=7) · [Bidder’s address](https://www.devonperspectives.co.uk/georgebidder/OnMentalCalculation.pdf#page=9) · [Earlier memo](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/reckoning/PAINTAPUS-FIELD.md)
 
-From the repository root, with Pandoc on PATH and the Python package `typst` installed, run
+The print build uses Python 3, Pandoc, XeLaTeX and DejaVu Sans Mono. The drawings use `rsvg-convert`. From the repository root, run
 
 ~~~sh
 python3 papers/when-to-tack/build_paper.py
 ~~~
 
-The builder needs the adjacent Markdown and four SVGs. It writes the PDF beside them. The reading copy uses Pandoc 3.12.1, `typst==0.15.2` and its bundled fonts. [Builder](build_paper.py)
+The builder needs the adjacent Markdown and four SVGs. It writes the PDF beside them. [Builder](build_paper.py)
