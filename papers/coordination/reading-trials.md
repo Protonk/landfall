@@ -2,7 +2,11 @@
 
 A reader can meet Dido as the referee who keeps a piece of string, the listener who names two halvings, the sender who must choose a fraction, the collector who sorts Eve's departures, or the ledger keeper who receives a repair order. What can each Dido teach a reader to do that the others could use? The dramatis personae is the only shared reading document at the start. It collects the five local introductions and the evidence for each change of role. This is the cast to agree on together. Each introduction stays with the game that gives its words meaning. [Shared dramatis personae](dramatis-personae.md)
 
-## Start a fresh branch
+## Results of the first run
+
+The trial branch starts at `dcab529`. Its report compares the eighteen first responses and proposes wording for each exercise. Four additional readers read actual papers or sections. The original launch instructions follow. For a further experiment, branch from the published trial tip to retain its evidence. [Three-trial report](https://github.com/Protonk/landfall/blob/fade4bcff39cc64532df28ab687ce765f6151389/papers/coordination/five-paper-trials/README.md) · [Luna reader experiment](https://github.com/Protonk/landfall/blob/fade4bcff39cc64532df28ab687ce765f6151389/papers/coordination/five-paper-trials/luna-readers.md)
+
+## Starting point of the first run
 
 Start from the published main branch containing this plan. The cast revision records the five local casts, their generated comparison and the paired clients for the two repair orders. [Cast revision](https://github.com/Protonk/landfall/commit/7b1a1d41a8abf9a663a9bbc349f233a325da7b9f)
 
