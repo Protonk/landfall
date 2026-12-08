@@ -639,6 +639,8 @@ On the board replay start the counter at zero, counting up by the distance Alice
 
 Give your verdict before you take another replay. Keep that reading of 14. This time you may reverse the counter at just one of the two ticks and give Dido one light at the finish. When would you reverse it, and what should make the light come on?
 
+Suppose you chose G and the equality lamp stayed dark. Hand on Dido’s record and the lamp verdict. Keep the counter face covered. Can the next reader tell which move fell short? If two answers fit, draw them. What else would the counter have to remember?
+
 ### 14. Conclusion
 
 One last sum for the board. Write $9.8\times10^2+3\times10^1$. What do the $8$ and the $3$ count? Tens. Three tens make $0.3$ of a hundred. We have $9.8+0.3=10.1$ hundreds, which we write $1.01\times10^3$. Dido is counting turns, and when we count tens like that, so are we.
@@ -653,7 +655,7 @@ Nothing is ever done alone, though Math can feel awfully lonely sometimes. This 
 
 ## Appendix A. Statements and their formal counterparts
 
-Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `e5f51ea7712e34b518cc3c484c54c7737611ceae`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
+Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `c6da630798159f3e4a9e915b5b6d128db2a55ce4`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -829,7 +831,7 @@ For the two-move replay, both provers identify the deficit in §3.3 with the squ
 
 **13.5. Three moves and a covered halving**
 
-The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the final count. Both proofs take the two-switch reading as a premise for the light. Section 11.3 assumes a private arrival signal to its peg controller during a called return. A chase counter would need access to that signal and to the distance traveled.
+The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the two-switch reading. On the next replay she sees the lamp. Both proofs take the saved reading as a premise for the light. Section 11.3 assumes a private arrival signal to its peg controller during a called return. A chase counter would need access to that signal and to the distance traveled.
 
 | What can the reviewer check? | Lean | Rocq |
 | --- | --- | --- |
@@ -841,7 +843,7 @@ The counter identities hold for arbitrary real advances and a retained piece $p$
 
 Try 2 for the covered halving and 17 for the silent mark. Could they fit? Write the two numbers and your verdict, `yes` or `no`, on a line in a copy of `clients/three-move-drawings.tsv`. Run `sh clients/check.sh my-drawings.tsv` from the packet root with that file. For each row the Lean client imports `Arithmetic.ThreeMoveReplay` and the Rocq client imports `Board.ThreeMoves`. Each kernel checks the claim that such a scale exists or that it is impossible.
 
-For a paper check, keep the worked §13.4 drawing with middle mark 18 as well. In the native order in Appendix B, insert $9/8$ at 4 between the covered halving and the close, $81/64$ at 8 between the close and the opening, and $27/16$ at 18 after the silent mark. With the covered halving at $h$, the enlarged list increases precisely when $0<h<4$. Joining neighbors by straight lines gives all three whole-notch choices. Both printed drawings still fit. The two `ReplayCounter` clients check the upper bound from $9/8$ at 4. They also let you compare a notch click with a distance on the half-space drawing and try the G switch by itself.
+For a paper check, keep the worked §13.4 drawing with middle mark 18 as well. In the native order in Appendix B, insert $9/8$ at 4 between the covered halving and the close, $81/64$ at 8 between the close and the opening, and $27/16$ at 18 after the silent mark. With the covered halving at $h$, the enlarged list increases precisely when $0<h<4$. Joining neighbors by straight lines gives all three whole-notch choices in the table in Appendix B. The two `ReplayCounter` clients check the upper bound from $9/8$ at 4. They also let you compare a notch click with a distance on the half-space drawing and try the G switch by itself. For the handoff they check both dark drawings and which comparison locates the short move.
 
 ## Appendix B. Finite certificates and worked records
 
@@ -1082,22 +1084,25 @@ With a scale already assigned at every label, you may start that same comparison
 
 ### The writer's side of Fable's question (§13.5)
 
-Unroll the two wraps. The marker goes from 12 to 54, so the three payments $a,b,c$ satisfy $a+b+c=42$. The counter gives $a-b+c=14$. Subtract. Twice the middle payment is 28. What remains for the first and last together is 28.
+Unroll the two wraps from 12 to 54. The three payments satisfy $a+b+c=42$ and the counter gives $a-b+c=14$. Subtract. The middle paid 14. The first and last together paid 28.
 
-| Lifted marks | Payments | Counter at the finish | All three paid 14? |
-| --- | --- | ---: | --- |
-| $12\to26\to40\to54$ | $14,14,14$ | 14 | Yes |
-| $12\to27\to41\to54$ | $15,14,13$ | 14 | No |
+| Lifted marks | Payments | Two switches | G-only reading | Lamp |
+| --- | --- | ---: | ---: | --- |
+| $12\to25\to39\to54$ | $13,14,15$ | 14 | $-16$ | Dark |
+| $12\to26\to40\to54$ | $14,14,14$ | 14 | $-14$ | Lit |
+| $12\to27\to41\to54$ | $15,14,13$ | 14 | $-12$ | Dark |
 
-To put both drawings on Eve's walk, begin at arrival 6, the halving into $x=729/512$. G takes her to $3x/4$, the covered halving. The silent tick takes her to $9x/8$ and H closes at $27x/32$. Their native order is
+Begin the drawings at arrival 6, the halving into $x=729/512$. G takes Eve to $3x/4$, the silent tick to $9x/8$, and H closes at $27x/32$. Their native order is
 
 $$
 1<3x/4<27x/32<x<3/2<9x/8<2.
 $$
 
-Put the covered halving at $h$. The middle payment puts the silent mark at $h+14$. The seven marks $0,h,6,12,14,h+14,24$ increase precisely when $0<h<6$. Join the neighbors by straight lines. Each of the five whole notches works in the fresh drawing. The rows use $h=2$ and $h=3$. The opening index and the two covered readings belong to the person checking the drawing.
+Put the covered halving at $h$. The middle payment puts the silent mark at $h+14$. The seven marks $0,h,6,12,14,h+14,24$ increase precisely when $0<h<6$. Join the neighbors by straight lines. All five whole notches work. The table uses $h=1,2,3$. The opening index and covered marks are for the verifier.
 
-On a further replay reverse only at G. Lighting the lamp at $a-b-c=2a-42=-14$ tests whether $a=14$. The saved count gave $b=14$ and $a+c=28$, so this settles all three. Try marks 2 and 17 with just the G switch. They pay $14,15,13$ and the lamp lights. Their two-switch count would have been 12, which is how Dido rules them out. Alternatively, let the private signal make the only reversal. Lighting at $a+b-c=42-2c=14$ tests $c=14$ and settles all three with the same saved record. [Check the two drawings and both lights](#three-move-checks)
+Reverse only at G. The reading $r=a-b-c=2a-42$ lights the lamp at $-14$ exactly when $a=14$. The saved count then gives $c=14$ too. With just the G switch, marks 2 and 17 would pay $14,15,13$ and light the lamp. Their two-switch count is 12. A reversal only at the silent tick tests $c=14$ by lighting at $a+b-c=42-2c=14$.
+
+Cover the G-only readings. With the total of 42 and the two-switch count of 14, a dark lamp says exactly one outer move fell short. The two dark rows give the next reader the same record and put the shortfall on opposite moves. To name it, save one more bit on a dark finish. Was $r$ below $-14$? Below gives $a<14$. Above gives $a>14$, so $c<14$. [Check the drawings and the handoff](#three-move-checks)
 
 ### Sources for the coarse step and refinement (§13)
 
