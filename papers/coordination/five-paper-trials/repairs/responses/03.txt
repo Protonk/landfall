@@ -1,0 +1,23 @@
+1. Appending digit 4 to a stopped head with no further tail gives ordinary tail v = F₄(0) = 1/4 and question-mark tail t = H₄(0) = 1/8.
+
+For the ordinary values:
+
+- F₂(1/4) = 1/(2 + 1/4) = 4/9.
+- F₁(F₁(1/4)) = 1/(1 + 1/(1 + 1/4)) = 5/9.
+
+For the question-mark ledger values:
+
+- H₂(1/8) = 1/2 − (1/8)/4 = 15/32.
+- H₁(H₁(1/8)) = 1/2 + (1/8)/4 = 17/32.
+
+Each is 1/32 away from the stopped value 1/2. Dido can guarantee magnitude 1/32.
+
+2. The native strip lengths are 1/12 for (3) and 1/15 for (2,1). A slide of 3/40 leaves 1/12 − 3/40 = 1/120 for (3). Since 3/40 > 1/15, the other strip leaves zero. The history is (3).
+
+After turning the unmarked strip end for end, I could still identify its length and hence the history, but could not locate which physical tip represents the stopped tip from the strip and overlap record alone. Reversal preserves the record, and either end can be placed at the stop coordinate. The cut description identifies the stop’s original coordinate.
+
+The fresh question-mark strip has length 1/8, so at the same slide its overlap is 1/8 − 3/40 = 1/20.
+
+3. A separating positive native slide different from both given is 1/20. For (3), the predicted overlap is 1/12 − 1/20 = 1/30. For (2,1), it is 1/15 − 1/20 = 1/60.
+
+I did not reread. My first uncertainty was whether “locate the physical stopped tip” meant recovering its coordinate on the original ruler or identifying a particular end of the loose, reversible strip. The strip record identifies the history and the cut description supplies the original coordinate, but reversal alone does not identify a distinguished physical end.

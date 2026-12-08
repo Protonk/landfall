@@ -1,0 +1,9 @@
+1. For the edges 2/5 and 1/2, first put them over denominator 10: 2/5 = 4/10 and 1/2 = 5/10. The midpoint between those entries is 9/20. For the second construction, add the reduced numerators and denominators: (2+1)/(5+2) = 3/7.
+
+At tick 7, the cut is 3/7: 7(3/7) = 3. The left outcome has count 2 and the right outcome has count 3. The mediant 3/7 has residual 7(3/7)-2 = 1 for count 2 and residual 7(3/7)-3 = 0 for count 3. Both are allowed under the closed residual rule [0,1], so 3/7 can remain through either outcome. The midpoint 9/20 gives 63/20; its residual for count 2 is 23/20, which is outside the allowed interval.
+
+2. At the covered handoff at tick 12, the existing count is 7. A zero at tick 13 gives the upper edge 8/13. At the covered handoff at tick 16, the count is 9, so a zero at tick 17 gives upper edge 10/17. The rule sees the same midpoint and zero in both cases, so the tight common upper bound is 3/5: the tick-12 cell permits rates arbitrarily close to 3/5.
+
+The tick-16 handoff justifies promising a rate less than 59/100, since 10/17 < 59/100. The tick-12 handoff does not, because its upper edge 8/13 is greater than 59/100. Neither handoff determines the generating rate; each only restricts it to an interval, and the same observation can arise from multiple rates.
+
+3. I reread the final question about the covered handoff because it asks for a bound guaranteed across both cases, rather than the separate bound from each row. The shared rule must honor the tick-12 case, whose rates approach 3/5.

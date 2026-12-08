@@ -10,7 +10,7 @@ The Landfall papers use the shared proof libraries to ask what observations can 
 
 Each paper’s home includes its manuscript, PDF and build command. The [shared dramatis personae](papers/coordination/dramatis-personae.md) traces how Alice, Eve and Dido change jobs across the five papers. The [trials plan](papers/coordination/reading-trials.md) records the questions put to readers. Authors can follow the [recipe for another paper](papers/README.md). The [client guide](clients/README.md) gives public imports, runnable examples and a statement concordance for the [Lean](formal/Arithmetic.lean) and [Rocq](rocq/README.md) libraries.
 
-The five-paper trials compared three pairs of passages with eighteen readers. Four more readers received individual manuscripts or sections in plaintext. [Three-trial report](papers/coordination/five-paper-trials/README.md) · [Luna reader experiment](papers/coordination/five-paper-trials/luna-readers.md)
+The five-paper trials compared three pairs of passages with eighteen readers. Four more readers received individual manuscripts or sections in plaintext. [Three-trial report](papers/coordination/five-paper-trials/README.md) · [Luna reader experiment](papers/coordination/five-paper-trials/luna-readers.md) · [Manuscript repairs and sixteen fresh Luna readings](papers/coordination/five-paper-trials/repairs/README.md)
 
 ## Reproduce the Lean passes
 

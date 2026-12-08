@@ -1,0 +1,45 @@
+Dido has twelve carry bits and may send one exact rational number. Eve starts at 1 and multiplies by the same secret factor m, with 1 < m < 2, on every tick. If the product reaches or exceeds 2, Eve halves it and Dido hears 1. Otherwise Eve keeps the product and Dido hears 0. Dido writes down the bits as they come in.
+
+0 1 0 1  0 1 1 0  1 0 1 1.
+
+How much can she read from those bits? Let C_(n) be their running sum after n ticks. Eve’s position is x_(n) = m^(n)/2^(C_(n)). Since 1 ≤ x_(n) < 2, the rate θ = log₂m in turns per tick satisfies C_(n) = ⌊nθ⌋. Dido can therefore try a real rate t against her tape. At tick n she needs C_(n)/n ≤ t < (C_(n) + 1)/n.
+
+The twelve counts are 0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7. The largest lower bound is 7/12, from tick 12. The smallest upper bound is 3/5, from the count of 2 at tick 5. Every rate in [7/12, 3/5) reproduces all twelve counts, and hence all twelve bits.
+
+Which fraction would you send?
+
+Make two candidates from those same edges. First put the fractions over a common denominator and take the number halfway between them. Then go back to the reduced fractions and add their numerators and their denominators separately. Which entry balances the errors at the two edges? If a residual from 0 through 1, including both ends, is allowed, which entry survives either bit at the first split?
+
+Suppose the recipient wants an estimate of the rate. She scores a number z by its worst absolute error on that tape. Write ℓ = 7/12 and u = 3/5. Rates can approach u from below, so
+
+sup over ℓ ≤ t < u of |z − t| = max(|z − ℓ|, |z − u|) = |z − 71/120| + 1/120.
+
+Send 71/120. Moving away from the midpoint in either direction increases the worst error by exactly the distance moved. This is the classical optimal recovery question of Micchelli and Rivlin. With the observation fixed, Foucart and Liao describe the best estimate as a Chebyshev center of the possible targets.
+
+Suppose the recipient must keep the number through the next informative tick. She enters z before hearing the bit. She accepts a residual nz − C_(n) anywhere in the closed interval [0, 1]. Through tick 12 this allows [7/12, 3/5]. Throughout the cell of reproducing rates the counts at ticks 13 through 16 are 7, 8, 8, 9. At tick 17 the rates 7/12 and 10/17 give counts 9 and 10, respectively. Either next bit really can arrive. Intersect the earlier closed bounds with [9/17, 10/17] or [10/17, 11/17]. The two surviving intervals are
+
+[7/12, 10/17]   and   [10/17, 3/5].
+
+Send their only common point, the mediant (7 + 3)/(12 + 5) = 10/17. Eve used m = 3/2 to make our tape, a fact Dido never received. The actual count at tick 17 is 9. The entry survives with 17(10/17) − 9 = 1. Its floor is ⌊17(10/17)⌋ = 10, a forecast of carry 10 − 9 = 1 on a tick that gave 0. The midpoint would leave 127/120, outside the allowed range.
+
+[…]
+
+The recipient can even find the next splitting tick from the edges. Any interior cut p/q has bp − aq and cq − dp positive integers, so q = d(bp − aq) + b(cq − dp) ≥ b + d. The mediant attains equality. For our pair that tick is 12 + 5 = 17. Now cover the clock. Hand her the midpoint just after tick 12 or just after tick 16 of the same walk. In each case she decodes the same interval. Tell her the handoff tick was even and the next bit was zero. Keep the old upper edge on the page. For each handoff, write the bound from the new zero beside it and circle the smaller of the two. With the tick still covered, what is the least upper bound she can guarantee for the rate across both cases?
+
+  --------------------------------------------------------------------------------------------------------
+    Tick at handoff (covered)     Fraction    Next bit      Constraint from the new count   Updated cell
+  --------------------------- ------------ --------------- ------------------------------- ---------------
+                           12       71/120        0                7/13 ≤ t < 8/13           [7/12, 3/5)
+
+                           16       71/120        0               9/17 ≤ t < 10/17          [7/12, 10/17)
+  --------------------------------------------------------------------------------------------------------
+
+At tick 13 the new bound 8/13 lies above the old 3/5, so the old edge survives. At tick 17 the new bound 10/17 lies below 3/5 and becomes the edge. A rule evaluated at (71/120, 0) must return the same answer both times. Both handoff ticks are even. The tight common upper bound is 3/5, since rates in the first row approach it arbitrarily closely. To enter the exact upper edge she must choose between 3/5 and 10/17.
+
+Uncover the elapsed tick N ≥ 1. The lower edge ℓ reproduces the previous counts, so the recipient can start with C_(N) = ⌊Nℓ⌋. She adds each incoming bit, increments the tick, and intersects with the bounds for the new count. This recovers every later cell of the full-tape receiver. The proof uses a rate that generates the stream. The recipient needs only the midpoint, N, and the later bits. Making N public is one repair. All the two rows require of any other repair is that it distinguish these occasions.
+
+Questions
+
+1. A different carry cell has reduced edges 2/5 and 1/2. Make the two entries for its two recipients. Show each construction and say which entry can remain through either outcome at tick 7, under the paper's residual rule.
+2. Return to the twelve-bit tape. Write the exact upper edge after the zero for each covered handoff, then the tight bound across both. Which handoff would justify promising the rate is less than 59/100? Does either determine the generating rate?
+3. Record the first word, step or line you had to reread, if any.

@@ -4,6 +4,8 @@ The most revealing answer contained two correct intervals and one wrong name. A 
 
 Four fresh GPT-6 Luna readers each received one plain-text packet, its questions and a request to identify the first point of difficulty. Each worked from that packet and returned one account before feedback. Three packets contain named sections. The fourth contains the full rounded-lap manuscript body. Display equations sometimes retain TeX, and the readers could consult their passage while answering. *There and Back Again* featured in the separate matched trials. These four individual readings can locate a difficulty or exhibit a successful calculation. They give no estimate of how frequently people would do either. [Three-trial report](README.md) · [Scoring protocol](scoring.md)
 
+A follow-up tested the manuscript repairs on new examples with sixteen fresh Luna readers. It includes the clock and missing-slip errors that prompted a second edit. [Follow-up packets, first answers and findings](repairs/README.md)
+
 ### What a Return Remembers · Undo the Gauss step
 
 The section works both rulers at the special tail $1/2$, where the ordinary and question-mark input coordinates coincide. Asked about an ordinary tail of $1/3$, the reader obtained $3/7$ and $4/7$, then supplied the new conversion $Q(1/3)=1/4$ and the readings $7/16$ and $9/16$. The reported difficulty was “keeping the ordinary tail v distinct from its question-mark coordinate t = Q(v).” Keep the $1/2$ example and use $1/3$ as the next pencil question. It exposes a substitution the original numbers could conceal. [Passage and prompt](packets/juniper.txt) · [First answer](responses/L1.txt)

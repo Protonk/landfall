@@ -1,0 +1,7 @@
+1. For the edges 2/5 and 1/2, the common denominator is 10, so the midpoint entry is (4/10 + 5/10)/2 = 9/20. Adding the reduced numerators and denominators gives the mediant entry (2 + 1)/(5 + 2) = 3/7.
+
+At tick 7, the possible counts split at 3/7: rates in [2/5, 3/7) have count 2, and rates in [3/7, 1/2) have count 3. With the closed residual rule, the count-2 branch allows z in [2/7, 3/7], and the count-3 branch allows z in [3/7, 4/7]. Intersecting each with the old closed cell [2/5, 1/2] leaves [2/5, 3/7] and [3/7, 1/2], whose only common point is 3/7. Thus the mediant can remain through either outcome. The midpoint 9/20 does not: on the count-2 branch its residual is 7(9/20) - 2 = 23/20, greater than 1.
+
+2. For the handoff at tick 12, the next zero gives the new bound t < 8/13; intersecting with the old cell leaves upper edge min(3/5, 8/13) = 3/5. For the handoff at tick 16, the new bound is t < 10/17, so the updated upper edge is min(3/5, 10/17) = 10/17. Across the covered handoffs, the tight common upper bound is 3/5, since the tick-12 cell includes rates approaching 3/5 from below. The tick-16 handoff justifies promising the rate is less than 59/100, because 10/17 < 59/100. Neither handoff determines the generating rate; each leaves an interval of possible rates.
+
+3. I reread “She enters z before hearing the bit” in the question about the residual rule, to keep clear that the entry is fixed before the outcome is known.

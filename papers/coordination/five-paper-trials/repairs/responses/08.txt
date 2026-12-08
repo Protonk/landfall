@@ -1,0 +1,57 @@
+1. With 18 removed, covering 30 gives the shortened sorted row
+16, 20, 22, 24, 27, 30. Four places forward from 16 is 27, and four
+places forward from 27 is 22. So the proposed first arrows are 16 → 27
+and 27 → 22. In the intact row, Eve's lap goes 16 → 24 → 18, so even
+the first arrow disagrees (and the second proposed arrow is not Eve's
+second arrow either).
+
+For move four, the departure is 27/16, there are five slips strictly
+below it, and it wraps. The landing cuts 79/64, 80/64, and 81/64 have,
+respectively, two, two, and three slips strictly below them: 16/16 and
+18/16 are below the first two, while 20/16 is also below 81/64. Thus
+the payments (7 + below-count − 5)/7 are 4/7, 4/7, and 5/7. The strict
+count makes 80/64 equal to the slip 20/16 count as not below itself;
+moving just above that tied slip adds one vote.
+
+2. On a checked move Dido compares the change in Alice's committed
+reading from departure to landing, plus one if the move wraps, with the
+saved initial piece ρ = f(m) − f(1) = f(m). She receives the two issued
+marks and the wrap bit; exact comparison is allowed. The theorem says
+that when log₂m is irrational, the logarithm is the unique admissible
+reading passing all checks exactly when the checked starts are dense in
+[1,2), meaning they meet every open interval there. That condition
+forces the reading at every label, including √2, whether or not a start
+or landing ever equals it.
+
+3. The quantity tending to zero is the error between the grid reading
+F_S(x) and log₂x, uniformly for any label x selected after the lap is
+seen. The square-root-of-two subsequence tends to 1/2; the 3/2
+subsequence tends to log₂(3/2). The labels alternate, but the grid
+readings converge to the logarithm at whichever label is chosen, so
+the alternating subsequences have those respective limits.
+
+First choose a finite initial set of exact-walk landmarks whose phases
+have maximum gap d < ε/2. The pigeonhole argument uses M+1 phases in M
+equal bins to find a positive index difference h with hθ within
+0 < d < 1/M of an integer; repeated steps of size d (in either
+direction) then cover a turn with gaps at most d. Include the start
+among the first K landmarks. Only after K is fixed choose grids fine
+enough that every lap has p large enough for E = (K−1)/p < ε/2.
+The exact walk's phase changes by θ each step (subtracting the wrap),
+while Dido's reading error at landmark j is at most j/p, hence at
+most E over these K landmarks.
+
+For a chosen label x, a and b are the consecutive sorted landmarks
+with a ≤ x < b; for the final interval use the upper seam b = 2, whose
+reading is 1. Monotonicity sandwiches F_S(x) between the endpoint
+readings, while each endpoint reading is within E of its logarithmic
+phase. The gap between those phases is at most d, giving error at most
+d+E < ε. A label tied with a landmark is placed as that landmark's
+left endpoint (so equality uses a = x, rather than assigning it to
+the preceding interval). Thus each alternating request has error
+tending to zero, and its subsequences approach the two stated values.
+
+4. First reread: “Take away 18 and try again.” I had to check that
+the question meant to recompute the sorted-row four-place map after
+removing a key, not to keep following the original lap. That yields
+16 → 27 → 22 in the shortened row.

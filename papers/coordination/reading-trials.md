@@ -4,10 +4,9 @@ A reader can meet Dido as the referee who keeps a piece of string, the listener 
 
 ## Results of the first run
 
-Eighteen readers compared three pairs of passages. Four more read individual manuscripts or sections in plaintext. The reports preserve their first answers and the proposed revisions. [Three-trial report](five-paper-trials/README.md) · [Luna reader experiment](five-paper-trials/luna-readers.md)
+Eighteen readers compared three pairs of passages. Four more read individual manuscripts or sections in plaintext. The reports preserve their first answers and the proposed revisions. [Three-trial report](five-paper-trials/README.md) · [Luna reader experiment](five-paper-trials/luna-readers.md) · [Manuscript repairs and sixteen fresh Luna readings](five-paper-trials/repairs/README.md)
 
 ## Starting point of the first run
-
 
 Start from the published main branch containing this plan. The cast revision records the five local casts, their generated comparison and the paired clients for the two repair orders. [Cast revision](https://github.com/Protonk/landfall/commit/7b1a1d41a8abf9a663a9bbc349f233a325da7b9f)
 

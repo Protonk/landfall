@@ -1,0 +1,13 @@
+First-pass answers
+
+1. For the Chebyshev-center recipient, put 2/5 and 1/2 over denominator 10: they are 4/10 and 5/10. Their midpoint is 9/20.
+
+For the recipient who must survive the next informative tick, add the reduced numerators and denominators separately: (2 + 1)/(5 + 2) = 3/7. The split is at tick 7, since 5 + 2 = 7. The rate interval on the lower side is [2/5, 3/7), where the tick-7 count is 2; on the upper side it is [3/7, 1/2], where the count is 3. With z = 3/7, the residual 7z − C_7 is 1 on the lower side and 0 on the upper side. Both are allowed by the closed residual rule [0, 1], so 3/7 survives either outcome. The midpoint 9/20 does not: 7(9/20) = 63/20, giving residual 23/20 for count 2 and 3/20 for count 3.
+
+2. At handoff tick 12, the new zero makes the count at tick 13 equal 7, so the new constraint is 7/13 ≤ t < 8/13. Intersecting with the old cell [7/12, 3/5) leaves upper edge 3/5.
+
+At handoff tick 16, the new zero makes the count at tick 17 equal 9, so the constraint is 9/17 ≤ t < 10/17. Intersecting with [7/12, 3/5) leaves upper edge 10/17.
+
+Across both covered handoffs, rates can approach 3/5 in the tick-12 case, so 3/5 is the tight common upper bound. The tick-16 handoff is the one that justifies promising a rate below 59/100, since 10/17 < 59/100. Neither handoff identifies the generating rate; each leaves an interval of possible rates.
+
+3. My first uncertainty was whether “which entry balances the errors at the two edges?” referred to the midpoint or the mediant. I read it as asking for both entries for the two different recipients: the midpoint balances worst-case absolute error, while the mediant is the entry that survives either split outcome.

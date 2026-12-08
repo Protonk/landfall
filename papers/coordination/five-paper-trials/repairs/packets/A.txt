@@ -1,0 +1,41 @@
+4. Where must a checked move start?
+
+Alice commits once to a reading f : [1, 2) → [0, 1] in native increasing order, allowing equal readings, with f(1) = 0. Eve starts at x₀ = 1 and uses a fixed multiplier 1 < m < 2. Let c_(n) be 1 if mx_(n) ≥ 2 and 0 otherwise, and put x_(n + 1) = mx_(n)/2^(c_(n)). Dido saves the length of the first piece ρ = f(m) − f(1). On a checked multiplication she sees the departure and arrival marks and gets the true wrap credit. Success at n means
+
+f(x_(n + 1)) − f(x_(n)) + c_(n) = ρ.
+
+The wrap follows Eve’s crossing even when equal readings make it invisible on Alice’s scale. Fix any set A of checked indices and write θ = log₂m. The logarithm passes for every A. We prove the recognition theorem of §1 for irrational θ. Lean and Rocq check the equivalence. The following forcing argument uses the right limits of a committed scale, as in the Rocq proof.
+
+[…]
+
+Take a rim of 24 notches. Open at 4 with a saved piece of 14. On the first move the marker strikes the peg at 18 and continues to 19. There is a second move, finishing at lifted 32. From where would you measure a second piece? Reset at the strike and the second peg stands at 32. Both pegs have been reached, and the total is 32 − 4 = 28. Yet the moves paid 15 and 13. Hold the first arrival at 19 and measure from there. The second peg is now at 33. This time the short move falls one notch shy.
+
+Give a controller a private arrival signal after every multiplication on a called return. The marker sweeps forward on the lift and the sender holds the arrival until the controller acknowledges it. This timing follows Jens Sparsø’s account of holding data until acknowledgement. Here the held datum is the marker and endpoint contact counts. Sparsø, §2.1.1
+
+For each move the controller arms a peg one saved piece ahead of the actual departure, registers a strike strictly after departure up to and including arrival, and folds the result into a running conjunction. At a silent arrival it clears the strike latch and rearms from the held mark before releasing it. At the closing halving it sends one public bit, all reached. Dido gets the saved piece, the two endpoint readings, the G/H tag and this bit. Alice’s scale stays fixed throughout.
+
+For 0 < ρ < 1, the first lifted copy of that peg strictly after a departure z is z + ρ. Reaching it on a forward sweep gives a constituent payment at least ρ, with equality credited at the endpoint. For the admissible boundary pieces ρ = 0, 1 a strike still implies the lower bound (at 1 the first eligible copy is a full turn away). Dido counts one wrap per return. She compares closing minus opening reading plus one with ℓρ, where ℓ = 1 on G and ℓ = 2 on H. Call the return settled when the comparison is exact and the bit is true. Write the payments as p_(i). Each p_(i) − ρ is nonnegative and their sum is zero. Every constituent has therefore paid exactly ρ.
+
+[…]
+
+6. Two earlier marks and the next report
+
+Remove the controller. Dido joins the rooted 3/2 walk at a witnessed halving. She knows the rule and hears successive G/H tags from there. She keeps a name for the opening and gives a distinct name to a later halving when it occurs. The names point back into her own record. Neither a coordinate nor an elapsed tick from the root comes with them.
+
+There is another ruler on this same binade. For a positive normal binary floating-point number 2^(e)x, 1 ≤ x < 2, the fraction field on p fraction bits is the integer 2^(p)(x − 1). With exponent bias B, the unsigned word is I = 2^(p)(e + B) + 2^(p)(x − 1). It therefore reads (I − 2^(p)B)/2^(p) = e + (x − 1). The fraction field thus lays down equally spaced native marks. Interpolating them affinely gives the reading x − 1. Mike Day uses this pseudolog as the coarse logarithm for reciprocal square root. Following Day and Jerome Coonen’s account of the word, compare the rulers at Dido’s two marks by their one-binade error
+
+D(x) = log₂x − (x − 1).
+
+Concavity makes this nonnegative. Which occurrence has the larger error? Day, §3 · Coonen, pp. 2–3
+
+Listen for H followed by G. Let x be the opening of H. When G closes, Dido knows that H landed at 9x/8 ≥ 4/3, so x/2 ≥ 16/27. On H’s silent multiplication the native reading gained x/2 and the logarithmic reading gained θ. Since 3¹⁷ < 2²⁷ gives θ < 10/17 < 16/27, Day’s error fell on that silent move. Dido can sign this inequality from the two tags alone. Lean proof for every HG
+
+Give two listeners the receipt for that same H: Alice’s saved piece ρ, both endpoint readings and the tag. One listener must total the payments. The other must say whether each paid exactly ρ. For the verifier, take ticks 4 through 6, 81/64 → 243/128 → 729/512, with G closing at tick 7. Try both rulers of §1. Their receipts agree and the first listener writes 2ρ, including the closing wrap. The logarithm paid (ρ, ρ). The bend sent the silent label to 14889/8192 inside the logarithm, so it paid (ρ − d, ρ + d) for d = log₂(5184/4963) > 0. Even after G, the second listener needs more evidence. The root ticks and the silent label belong to the verifier. Lean check of the two receipts and four payments
+
+Replay that occurrence with the controller from §5. This time Eve calls the return at its opening, before either payment. At each actual arrival the controller counts endpoint contact before clearing the latch and rearming from the held mark. On the logarithmic ruler both pegs were reached. Together with the exact total, those two lower bounds force both payments to equal ρ. On the bent ruler the first peg was missed, so its bit is false. The listeners get the conjunction at H’s closing. The later G settles the question about Day’s error on either installation.
+
+Questions
+
+1. Replay H then G. At which point is H called? For someone with tags, someone with the H endpoint receipt, and someone who also gets the controller bit, what becomes decidable and when? Give two payments that the receipt alone cannot distinguish.
+2. A different two-move receipt has a saved piece of 10 and total 21. Both pegs were reached. Can the listener name which move exceeded 10? Exhibit possibilities. What would a false bit and total 20 tell her?
+3. Record the first word, step or line you had to reread, if any.
