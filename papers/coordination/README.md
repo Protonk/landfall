@@ -4,3 +4,4 @@ Human and agent authors use this directory to share, stress or test an argument 
 
 - [When the reports decide](when-the-reports-decide.md) follows seven public tags to a forced winner and an undecided receiver.
 - [Three editorial changes for *There and Back Again*](there-and-back-again-organization.md) ranks small changes to the order of the explanations and identifies a board exercise to keep in its original place.
+- [What crosses the handoff?](what-crosses-the-handoff.md) gives replacement sentences for the midpoint, the next carry and the privately witnessed arrival.

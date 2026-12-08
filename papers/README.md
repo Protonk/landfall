@@ -1,10 +1,11 @@
 # Publishing a paper against the Landfall libraries
 
-The two paper directories are working examples. From the repository root, the first command builds Adam’s reading copy and offline referee ZIP. The second builds the return paper’s reading copy. Each writes its outputs into its own directory. [There and Back Again](there-and-back-again/README.md) · [What a Return Remembers](return-remembers/README.md)
+The paper directories are working examples. From the repository root, the first command builds Adam’s reading copy and offline referee ZIP. The others build standalone reading copies. Each writes its outputs into its own directory. [There and Back Again](there-and-back-again/README.md) · [What a Return Remembers](return-remembers/README.md) · [Which Number Should Dido Send?](optimal-recovery/README.md)
 
 ```sh
 python3 papers/there-and-back-again/build_referee.py
 python3 papers/return-remembers/build_return.py
+python3 papers/optimal-recovery/build_paper.py
 ```
 
 1. Create a directory such as `papers/third-paper/`. Put the manuscript, its build script and any figures it actually uses there. For a reading copy like the second example, adapt `papers/return-remembers/build_return.py` to the new manuscript filename, then run `python3 papers/third-paper/build_return.py`. Keep the rendered PDF beside its source.
