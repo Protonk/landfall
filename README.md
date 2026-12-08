@@ -1,10 +1,11 @@
 # Landfall
 
-Three papers use the Landfall proof libraries to ask what observations on a circle can force.
+Four papers use the Landfall proof libraries to ask what observations on a circle can force. Their antecedent asks how the arithmetic of a floating-point word supplies a ruler. [Earlier *Landfall* manuscript](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)
 
 - **[There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle](papers/there-and-back-again/README.md)** starts with Dido’s perimeter and a halfway mark you can place by hand. It follows the multiplication game into arithmetic and brings the reader back to the hoop to judge someone else’s ruler.
 - **[What a Return Remembers: Continued Fractions and Logarithmic Rigidity on the Circle](papers/return-remembers/README.md)** starts with an irrational rotation you already know. Listening only at halving arrivals performs one Gauss step and raises the question of what the listener can certify.
 - **[Which Number Should Dido Send?](papers/optimal-recovery/README.md)** gives Dido twelve carry bits and one exact rational to send. A silent move on the same walk asks what two exact ruler readings can settle.
+- The [untitled paper on rounded laps](papers/footprints/README.md) gives Dido seven sorted departure slips. She recovers the journey and uses the slips to place a mark where Eve has never stood.
 
 Each paper’s home includes its manuscript, PDF and build command. Authors can follow the [recipe for another paper](papers/README.md). The [client guide](clients/README.md) gives public imports, runnable examples and a statement concordance for the [Lean](formal/Arithmetic.lean) and [Rocq](rocq/README.md) libraries.
 
