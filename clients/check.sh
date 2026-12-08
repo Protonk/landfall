@@ -29,12 +29,14 @@ done
 rocq check -silent -Q "$work/library" '' -Q "$work/client" Client "$@"
 
 cp "$src/optimal-recovery/DidosNumber.lean" "$work/client/"
-lean_units="$client_units DidosNumber"
+cp "$src/footprints/SevenSlips.lean" "$work/client/"
+lean_units="$client_units DidosNumber SevenSlips"
 cd "$repo/formal"
 lake build Arithmetic.Continuation.CompleteRecord Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver \
   Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay \
   Arithmetic.BookmarkTrace Arithmetic.CarryRateDigits Arithmetic.ContinuationMenu \
-  Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns Arithmetic.SilentPassage
+  Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns Arithmetic.SilentPassage \
+  Arithmetic.NativeRank
 for unit in $lean_units; do
   lake env lean -DwarningAsError=true -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"
 done

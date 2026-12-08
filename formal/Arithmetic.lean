@@ -81,4 +81,5 @@ import Arithmetic.DayComparison
 import Arithmetic.BookmarkReceiver
 import Arithmetic.BookmarkTrace
 import Arithmetic.NativeCycle
+import Arithmetic.NativeRank
 import Arithmetic.ThreeMoveReplay

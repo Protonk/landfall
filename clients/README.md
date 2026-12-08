@@ -4,6 +4,8 @@ The return paper’s four pairs of clients exercise the report rotation, continu
 
 The [optimal recovery client](optimal-recovery/DidosNumber.lean) tests the exact midpoint with its clock covered and the exact return record with its middle mark covered. [Paper and proof guide](../papers/optimal-recovery/README.md)
 
+On the native grid, a complete set of departure slips determines every successor. The reader counts wraps and indexes the sorted slips cyclically. The verifier checks the set of landings and Lean proves the decoded key agrees with the rounded step. [Seven-slip client](footprints/SevenSlips.lean) · [Lifted rank rotation](../formal/Arithmetic/NativeRank.lean#L27)
+
 A Lean client can depend on the `landfall` package in the checkout’s `formal/` directory. Use its `lean-toolchain` in the consuming project. With a local checkout, the dependency in the client’s `lakefile.toml` is
 
 ```toml
