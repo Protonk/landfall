@@ -141,6 +141,20 @@ At irrational stride the checked moves force $f(x)=\log_2x$ throughout the octav
 
 The theorem takes a checked payment as given. What can Dido check if she hears only “two moves, one wrap”? On the descent two unfinished divisions can both report $1/2$, yet appending the same digit takes their answers to opposite sides of $1/2$. Back on the rim, this test of what survives a handoff lets us try the controller in §11.3 twice, resetting its peg at the first strike and then at the silent arrival. In §12 Dido saves a bound that lets a later halving report decide which of two earlier readings on the binary scale had the greater error. That same scale supplies the machine’s first guess in §13.
 
+#### 3.5. Give a partner two bookmarks
+
+Have one player walk from 1 and another listen with the tape covered. Join the walk just after a halving. Tell the listener G if it takes one multiplication to get to the next halving, H if it takes two. Give her one slip marked *opening* and a second marked *third closing*. She gets no tick number. Let her hear G–H–H. If the opening was $x$, where are her slips now?
+
+All post-halving labels lie in $[1,3/2)$. A G requires $x\ge4/3$ and takes us to $3x/4$. An H takes an opening below $4/3$ to $9x/8$. Try these rules on the whole strip $[4/3,3/2)$. After G, the next two reports have to be H. The slips now mark $x$ and $243x/256$. Leave them there while the walk goes on.
+
+At which slip does the octave reading $\log_2 x$ rise further above the straight reading $x-1$? To get back from the second label to the first, the straight ruler adds $13x/256$, while the octave ruler takes a factor $256/243$. If its turn $\lambda=\log_2(256/243)$ exceeds the straight span, the opening wins. Give the listener a fourth H. Ask her to decide before uncovering either label.
+
+H tells her $243x/256<4/3$. The straight span is now less than $52/729$. Can fourteen such spans fill a turn? $14\cdot52=728$. Can fourteen copies of the factor fill an octave? Expand $(1+13/243)^{14}$. The first two terms after 1 already add to more than 1, since $14\cdot13\cdot243+91\cdot13^2=59{,}605>243^2$. So the straight span falls short of $1/14$ of a turn and the octave span exceeds it. Hand the opening slip back as the winner.
+
+Try a fourth G instead. Now $1024/729\le x<3/2$. Could the listener give the same answer? At rooted arrivals 6 and 42 she hears just these four tags. The player holding the tape gets a straight span below $3/40$ at 6 and above $7/93$ at 42. The octave span lies between those two fractions, as $(256/243)^{40}>2^3$ and $(256/243)^{93}<2^7$. The listener must answer *wait*. [The two comparisons](#tally-key)
+
+One more job for the listener. Did *both* moves of the first H pay the same piece? Its opening and closing labels lie below $3/2$. Its silent middle label is $9x/8>3/2$ on either play. Equality would require $x=4/3$, while every rooted label has a power of two for its denominator. Keep the other marks in this return fixed. Lower the middle reading a little, then join the marks in native order to make one increasing ruler. One payment shortens by exactly what the other gains. Which arrival would you ask to see? In §11.3 Dido gets to put a peg there. In §12 she will have only the reports to spend on her two slips.
+
 ## III. The descent
 
 > "The semisecret arts of navigation were usually handed down from father to son, but in default of a male offspring, a daughter was often trained. Such a one was Paintapu, the woman navigator of a war fleet that was returning from Tawara to Abemama sometimes around 1780. The incidents of the expedition partly hinge upon Paintapu's navigational methods, which were unfamiliar and strange to her uninitiated companions. She lay in the bottom of the canoe for hours gazing up at the heavens, giving orders when to tack, for the wind was contrary. The chief of the expedition, becoming convinced that she was conducting sorcery to frustrate their landfall, had her unceremoniously thrown overboard. The last canoe in the flotilla picked up the furious lady, who, not unnaturally, sulked for some days. In the end Paintapu relented and guided this one canoe to Abemama; none of the others were ever heard of again."
@@ -281,7 +295,17 @@ A notch has width $1/N$. To compare losses as the notch gets smaller, keep the *
 
 Where have we seen $31/53$ before? The finer of these two grids took the shorter lap. Its scaled loss went up. [Try counting the discarded parts in Appendix B](#bias-prediction)
 
-**Try a finer grid (paper proof).** Place $x$ at the fraction of a lap spent strictly below $x$. One step permutes the visits on that lap. Why should *any* choice of laps give the logarithmic ruler as $N$ increases?
+**Try the same ruler at a departure off the lap.** How many extra visits could the exact fifth pick up? Write the lap departures in increasing order on one strip, the $p$ exact landings on another. Call the two sets $S$ and $Y$. Each landing $y$ rounds down to a different lap key $z$, because the stored landings run exactly once around the lap. Draw a stroke from $z$ up to $y$. For which cuts $t$ does $z$ count as strictly below $t$ while $y$ does not?
+
+The stroke covers $(z,y]$. Each stroke stays in its own grid cell. Thus at every cut the strict count $C_S(t)$ exceeds $C_Y(t)$ by zero or one. Here $C$ counts marks, in whole ranks. On the strip of departures, cut at $4/3$ and move the upper piece to the front. Those $c$ departures wrap. Within each piece an exact fifth $T$ preserves order. Slide a finger to any departure $x$ and count below its exact landing. The two counts obey
+$$
+C_Y(Tx)=C_S(x)+c-p\,\mathrm{wrap}(x).
+$$
+If $x$ wraps, only the wrapped departures below $x$ count. Otherwise all the wrapped departures count as well as those below $x$. Replacing $C_Y$ by $C_S$ at the landing gives **$c$ or $c+1$ ranks for every exact fifth**, with the wrap credited. For a stored move on the lap, rounding the whole landing list keeps its order and gives the stored landing exactly its old rank. Every such move pays $c$. Move four on our seven-key ruler shows where the extra rank can enter.
+
+**Will a finer grid give the octave ruler? (Paper proof.)** First pin down $c$. In the product above, a landing stored at $k/N$ costs a factor less than $(k+1)/k$. The landing keys are distinct. Even using *every* key gives a telescoping product from $(N+1)/N$ through $2N/(2N-1)$ equal to 2. The actual product $2^{p\theta-c}$ is at least 1 and cannot equal 1 because $\theta$ is irrational. Hence $c=\lfloor p\theta\rfloor$. In turns, either possible payment on the rank ruler is within $1/p$ of $\theta$.
+
+Follow Eve for $K-1$ exact moves from 1. Mark the first $K$ arrivals including the root. Their readings miss their true phases by at most $(K-1)/p$, by adding the payments and crediting the same wraps. Sort the landmarks. Trap a stranger's label between its two neighbors, including the upper seam at one turn. If the largest circular gap is $G_K$, the stranger's reading is within $G_K+(K-1)/p$ of its phase. How many landmarks do we need for a small gap?
 
 <a id="polygon-count"></a>
 
@@ -291,9 +315,7 @@ Now pair each mark with a dot at circular distance at most $\delta$ from it. Mov
 
 Here is how to find such a polygon for an irrational step $a$. Successive convergents from §6.3 straddle $a$ and have determinant one. With denominators $q<q'$ the earlier fraction satisfies $|a-p/q|<1/(qq')<1/q^2$. These denominators grow without bound. In a block of $q$ exact rotation marks, the dot at offset $i$ misses its partner by at most $i|a-p/q|<1/q$. We will use this exact comparison again in §12.6.
 
-For the rounded walk take $a=\theta$. Start the polygon at the stored phase. An exact rotation preserves circular distance and rounding costs less than $\eta_N$ on each move. After $i$ moves the miss is at most $i(|\theta-p/q|+\eta_N)$. For this $q$ choose $N$ large enough that $q\eta_N<1/q$. All $q$ dots are within $2/q$ of their partners, so the fraction of rounded hits differs from $L$ by at most $5/q$. (*Lean* · [the one-step phase error][nc-phase_error])
-
-Now start one such block **at every place on the lap**. Circle one visit. How many blocks count it, with repetitions if a block runs more than once around the lap? For each of the $q$ offsets there is exactly one starting place that puts the circled visit at that offset. Each visit contributes $q$ times. Add the block counts and divide by the total number of positions counted. This gives the lap fraction itself. It too lies within $5/q$ of $L$. Take $q$ as large as you please first, then make the grid fine enough for that $q$. The arc for visits strictly below $x$ is $[0,\log_2 x)$ in phase. At $x=1$ it is empty and at $x=2$ it is the whole turn. Whichever lap you chose, its reading tends to $\log_2 x$.
+Take $a=\theta$ and $K=q$. Each polygon mark has an exact landmark less than $1/q$ away. A gap longer than $3/q$ would still have room for a polygon mark after trimming $1/q$ from each end, and its partner would be in the gap. Thus $G_q\le3/q$. Choose $q$ for the gap you want. Then refine the grid. The mean loss bound $0<\theta-c/p<\eta_N$ forces $p$ past every fixed bound, since only finitely many fractions with bounded denominators lie in $[0,1]$. Eventually $(q-1)/p$ is as small as you please. This proves convergence of the whole rank ruler to $\log_2 x$ for any choice of laps. In §10 we will have to bracket a stranger when only *some* departures have been checked. (*Lean* · [the one-step phase error][nc-phase_error])
 
 ### 7. One near return, two waiting times
 
@@ -405,13 +427,22 @@ Fix the multiplier $1<m<2$ and the set $I$ of move indices that Dido will check.
 
 **Lemma 10.2 (from checked pieces to the whole reading).** Allow Alice to issue marks $q_n\in[0,1]$ just at arrivals. Assume $q_0=0$, assume $x_i\le x_j$ implies $q_i\le q_j$, and suppose that densely started moves all pay one constant $\rho$. Then $\rho=\theta$ and every mark is $q_n=\log_2 x_n$. For a fixed nondecreasing scale these equalities determine its value at every label.
 
-*First, find the piece.* Put $t_n=n\theta$, $C_n=\lfloor t_n\rfloor$, and $Q_n=C_n+q_n$. Since $\log_2 x_n=t_n-C_n$, we have $|Q_n-t_n|\le1$. Draw all the points $(t_n+j,Q_n+j)$ for integers $j$. Their heights preserve the order of their horizontal coordinates. Within a turn this follows from the order of the native labels. Across the seam the largest allowed height on one turn is the smallest allowed height on the next. On a checked move the height increases by $\rho$ while the coordinate increases by $\theta$.
+*Build two chains.* Put $t_n=n\theta$, $C_n=\lfloor t_n\rfloor$ and $Q_n=C_n+q_n$. Mark $(t_n+j,Q_n+j)$ for each integer $j$. Height preserves order within a turn because the labels do, and across the seam because $0\le q_n\le1$. At every issued point the height differs from its coordinate by at most one. The root gives an anchor $(j,j)$ on each turn.
 
-Start at $(t_a,Q_a)$ and choose a positive integer $k$ and a gap allowance $b>0$. The translates of checked starts are dense on the line. Step right to one less than $b/k$ away and follow its move. From the arrival step right again to a checked start less than $b/k$ away. After $k$ moves the final coordinate $u$ satisfies $t_a+k\theta\le u<t_a+k\theta+b$, and its height is at least $Q_a+k\rho$. Each step to the right preserved or increased the height. Making the steps to the left instead gives $t_a+k\theta-b<v\le t_a+k\theta$ with final height at most $Q_a+k\rho$. These are comparisons of marks from the same play. Reordering them in a proof asks nothing further of Dido.
+In §6.5 we could start a move anywhere, but its payment could vary by one rank. Allow both kinds of slack. Each checked move advances by $\theta$ and pays between $L$ and $U$. Suppose every coordinate $t$ has a checked start in $[t-h,t]$ and another in $[t,t+h]$. Start at an anchor. Pick a checked start on the left, follow its move, and repeat $k$ times. How far along the line must you be? How high could you be? A step left costs at most $h$ in position and never increases height. The chain ends at or beyond $j+k(\theta-h)$ with height at most $j+kU$. Choosing starts on the right puts the end at or before $j+k(\theta+h)$ with height at least $j+kL$.
 
-Take $a=0$, $b=1$. The height at $u$ is at most $u+1$ and the height at $v$ is at least $v-1$. Thus $|k\rho-k\theta|\le2$ for all $k$. Divide by $k$ and let $k$ increase. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate])
+Every height is within one of its position. Thus $\theta-h-1/k\le U$ and $L\le\theta+h+1/k$ for every $k$. A long enough chain contradicts any proposed excess, so $\theta-h\le U$ and $L\le\theta+h$. For dense starts paying $L=U=\rho$, we may take *any* $h>0$. This forces $\rho=\theta$. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate])
 
-*Next, locate a visited mark.* Suppose $Q_a=t_a+\eta$ with $\eta>0$. The forward irrational rotation enters every open arc (Proposition 2.3), so choose $k>0$ and an integer $J$ with $0<J-(t_a+k\theta)<\eta/2$. Use the rightward construction with $b<J-(t_a+k\theta)$. Its endpoint lies below $J$ and has height at least $Q_a+k\theta>J$. The root translated to $J$ has height $J$, contradicting order. If $Q_a=t_a-\eta$, choose $0<t_a+k\theta-J<\eta/2$ and use leftward steps with $b<t_a+k\theta-J$. This endpoint lies above $J$ and its height is below $J$. Thus $Q_a=t_a$ at every arrival. (*Lean* · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks])
+*Trap a mark between the chains.* Use the first $K$ orbit landmarks including the root, as in §6.5, and call their largest circular gap $G_K$. Your target is an issued mark at $t$. Allow $A=(K-1)h$ for the sideways steps. Find a landmark $z=j+n\theta$ between $t+A$ and $t+A+G_K$, with $0\le n<K$. Every closed interval of that length contains one of the translated landmarks. From $j$, take $n$ leftward choices. The end is at or beyond $z-nh\ge t$, so its height bounds the target $Q$ from above. For the other side choose $z$ between $t-A-G_K$ and $t-A$ and take the rightward choices. This time the end lies at or below $t$. The two counts give
+$$
+Q-t\le A+G_K+(K-1)\max(0,U-\theta),\qquad
+t-Q\le A+G_K+(K-1)\max(0,\theta-L).
+$$
+The piece bounds just proved put both maxima at most $h+U-L$. Hence
+$$
+|Q-t|\le G_K+(K-1)(2h+U-L).
+$$
+With a checked move everywhere, $h=0$ and a payment spread of $1/p$ give the rank-ruler bound again. For the lemma, $U=L$. First choose $K$ to make $G_K$ small. The polygon in §6.5 gives $G_q\le3/q$ for arbitrarily large $q$. Then choose $h$ for those $K$ landmarks. Every issued height must equal its position. All the chains used only marks from this play and integer translates of them. (*Lean* · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks])
 
 *Finally, place the stranger’s label.* Take any $1<x<2$ and write $s=\log_2x$. For arbitrarily small $b>0$ there are visited phases on each side of $s$ at distances less than $b$. Their issued readings equal those phases. Order now confines $f(x)$ to $[s-b,s+b]$. At $x=1$ the root already gives the answer. This last step uses the commitment to a reading at the stranger’s label. Order supplies the squeeze even at a possible jump. (*Lean* · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
@@ -455,7 +486,9 @@ The first midpoint is $3/2$, also the first fifth. The end readings average 23, 
 
 Allow exactly two spaces. Even one payment below its upper bound would leave the sum short. Alice must pay 25 first, 27 on every later move, and read zero at the twelfth arrival. Eve did not land at 1. She landed at $531441/524288$. Alice put two different native labels at the same mark. Her ruler was allowed to do that.
 
-Can you place the rest of the labels in order? The [writer’s drawing](#the-writers-46-space-hoop) fits all twelve arrivals among the native sixteenths. Its largest midpoint errors at the four successive depths are $2,\frac12,1,\frac12$ spaces. **The readings at neighboring sixteenths are at most four spaces apart. How many deeper midpoints must you check?**
+Could Alice use the visit ruler from a single rounded lap for this job? To pay $25/46$ in whole ranks out of $p$ takes a multiple of 46 ranks around the hoop. The two forced payments differ by $2/46$ of a turn. The exact fifths on a lap ruler differ by at most one rank, $1/p\le1/46$ (§6.5).
+
+Can you place the rest of the labels in order? The [writer’s construction](#the-writers-46-space-hoop) fits all twelve arrivals among the native sixteenths. Its largest midpoint errors at the four successive depths are $2,\frac12,1,\frac12$ spaces. **The readings at neighboring sixteenths are at most four spaces apart. How many deeper midpoints must you check?**
 
 None. Every finer dyadic parent lies inside one sixteenth. By order its middle reading lies between its endpoint readings, hence within half their span of their average. Half of four is two. **Two spaces, or $1/23$ turn, is the exact price for twelve fifths and every subdivision depth.** Keeping all those subdivisions, when, if ever, do additional fifths raise the price?
 
@@ -517,24 +550,7 @@ $$
 
 *Proof.* Write $L=\rho-\varepsilon$, $U=\rho+2\varepsilon$. Both moves in an H are at least $L$. Subtracting either lower bound from the total upper bound $2\rho+\varepsilon$ leaves $U$ for the other. The single G move is at most $\rho+\varepsilon$. Thus every covered stride lies in $[L,U]$.
 
-Set $F(t)=\lfloor t\rfloor+f(2^{t-\lfloor t\rfloor})$. The range and order of $f$ make $F$ nondecreasing across all turns, with $F(j)=j$ at integers, $F(t+1)=F(t)+1$ and $|F(t)-t|\le1$. At every integer translate $s$ of a phase in $S$ we know $L\le F(s+\theta)-F(s)\le U$. Set $h=2\delta$. Apply coverage to $t-\delta$ and $t+\delta$ to obtain such tested lifts $s_-$ in $[t-h,t]$ and $s_+$ in $[t,t+h]$. Order gives
-$$
-F(t+\theta-h)\le F(s_-+\theta)\le F(t)+U,\qquad
-F(t+\theta+h)\ge F(s_++\theta)\ge F(t)+L.
-$$
-Starting from zero, iterate the left inequality $k$ times. It gives $k(\theta-h)-1\le F(k(\theta-h))\le kU$. From the other inequality $kL\le F(k(\theta+h))\le k(\theta+h)+1$. Division by $k$ gives $\theta-h\le U$ and $L\le\theta+h$ in the limit. These are the stated bounds on the piece. They also imply $U-\theta\le h+3\varepsilon$ and $\theta-L\le h+3\varepsilon$.
-
-Now put $A=(N-1)h$. Every closed interval of length $G_N$ on the line contains some $z=j+n\theta$ with $j$ integral and $0\le n<N$. Choose such a $z$ in $[t+A,t+A+G_N]$. Since $z-nh\ge t$, iteration from $F(j)=j$ gives
-$$
-F(t)\le F(j+n(\theta-h))\le j+nU
-\le t+A+G_N+(N-1)(h+3\varepsilon).
-$$
-Choosing $z$ in $[t-A-G_N,t-A]$ gives $z+nh\le t$ and, by the other iteration,
-$$
-F(t)\ge F(j+n(\theta+h))\ge j+nL
-\ge t-A-G_N-(N-1)(h+3\varepsilon).
-$$
-Substitute $h=2\delta$ and $t=\log_2x$. The inequalities concern the value assigned at $t$ itself, including any jump. $N$ counts landmarks of the known rotation and can be chosen after the observations arrive.
+Try building the two chains of §10.2 from these calls. Coverage promises a start *near* a point. Which point should you give the verifier if the start must be on the left of $t$? Use $t-\delta$. One lift of the start then lies in $[t-2\delta,t]$. Using $t+\delta$ supplies the right start as well. Take $h=2\delta$ in the chain count. The piece bounds $\theta-h\le U$ and $L\le\theta+h$ give the claimed interval for $\rho$. The spread $U-L=3\varepsilon$ gives $G_N+(N-1)(4\delta+3\varepsilon)$ for the mark at $t$. Here Alice has assigned a reading at *every* label, so the chains bracket its value there even at a jump. The verifier can choose the landmarks after the observations arrive.
 
 To certify coverage from just the openings, suppose they hit every ordinary open interval of width $w<1-\theta$ in $[0,\theta)$. There are no internal gaps or end margins longer than $w$ on this lower arc. Restricting to $[0,1-\theta)$ preserves that property, since this subinterval is longer than $w$. These are H openings. Translating their starts by $\theta$ gives the silent second starts on $[\theta,1)$, with the same gap and margin bounds. Across either join the gap is at most $2w$, so the full set of covered starts has circular covering radius at most $w$. Take 105 alternate calls beginning at $9/8$. Count each opening once and, on each H, add the second departure $3x/2$ from its opening $x$. The 105 openings and 74 silent departures give 179 distinct starts. In phase these are the net $S$ for this record. Sorting their native labels, including the gap back across home, gives a whole-circle covering radius below $0.00375$ turns. Appendix B also checks the bound $w=0.01$ on opening gaps, which works from either initial toggle. If the returns settle within tolerance, $\delta=0.01$ is available.
 
@@ -542,7 +558,7 @@ Suppose a finer record supplies $\delta=\varepsilon=10^{-6}$ turns. The verifier
 
 ### 12. Later news about an earlier error
 
-Dido hands over two bookmarks. The first names the halving where she joined Eve's walk. The second names the closing of G–H–H. With them she passes a lower bound of $19/256$ on the logarithmic distance between the two. Either bookmark could still have the larger Day error. The next receiver hears H. Both bookmarks are behind her. What did she just learn about them?
+Pick up the two slips from §3.5. This time Dido hands them to a new listener. The first names the halving where she joined Eve's walk. The second names the closing of G–H–H. With them she passes a lower bound of $19/256$ on the logarithmic distance between the two. Either bookmark could still have the larger Day error. The next receiver hears H. Both bookmarks are behind her. What did she just learn about them?
 
 #### 12.1. Compare the advances
 
@@ -557,6 +573,8 @@ The first term measures the advance on the log-circle from the smaller coordinat
 **Claim 12.1 (Consecutive halvings).** For the two ends of one witnessed return on the $3/2$ walk, G gives the greater Day error at the opening and H at the closing.
 
 All post-halving positions lie in $[1,3/2)$. On G the opening $x$ is at least $4/3$ and the closing is $3x/4$. On H the opening is below $4/3$ and the closing is $9x/8$. Indeed, one multiplication takes a G opening to the halving threshold or beyond, and on H the second multiplication reaches it since $(3/2)^2>2$. Write $\theta=\log_2(3/2)$. The error change from opening to closing is $\theta-1+x/4$ on G and $2\theta-1-x/8$ on H. The integer comparisons $3^8<2^{13}$ and $3^{12}>2^{19}$ give $\theta<5/8$ and $\theta>7/12$. Hence the first change is less than $5/8-1+3/8=0$ and the second exceeds $2(7/12)-1-(4/3)/8=0$. Dido can answer at closure from the tag. (*Lean* · [which end of a return has the larger error][lean-DayComparison-return_comparison])
+
+<a id="saved-bookmark"></a>
 
 #### 12.2. Save the question with the calculation
 
@@ -617,7 +635,11 @@ $$
 
 Its unique zero is $x_*=(256/13)\log_2(256/243)$. The worked rooted openings on opposite sides of the comparison put $x_*$ strictly inside $[4/3,3/2)$. The ratio $256/243$ is rational and lies strictly between 1 and 2. Its stride is therefore irrational, and so is its nonzero rational multiple $x_*$. [Proposition 2.2](#rational-multiplier)
 
-After a prefix $w$, the current coordinate is $a_w x$ for a rational product $a_w$ of the return factors. The next tag is decided at the rational cut $4/(3a_w)$. For a fixed $N$ there are finitely many words of length less than $3+N$ and hence finitely many such cuts. Choose an open interval about $x_*$ within $(4/3,3/2)$ avoiding all of them. For any two openings in this interval, induction through the first $3+N$ comparisons gives the same tags. Now use density. With the proposed deadline $N$ fixed and its cuts avoided, choose one actual rooted halving opening on each side of $x_*$ in this interval. They give identical bookmark choices, tag records, and even $\lambda$, while the sign of $D(x)-D(243x/256)$ differs. A verdict from that record would name the same bookmark on the two runs. A longer proposed deadline gives more cuts to avoid and allows a new pair of witnesses. On each fixed play, Claim 12.4 eventually decides its two bookmarks. Two fixed plays with opposite winners can therefore share only a finite prefix. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor] · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
+Make a second strip for a player who starts at the tie. After a common prefix $w$, both labels have been multiplied by the same positive rational $a_w$. The next tag compares the original label with $4/(3a_w)$. On which side is the tie? Write the cut as $r/s$. To compare $x_*$ with it, compare $256^{256s}$ with $243^{256s}2^{13r}$, two integers. There is no equality. Write the tie's next tag beside the one Dido heard.
+
+Suppose Dido hears H where the tie gives G. Her opening lies below the cut and the tie above it. She can give the opening slip back as the winner. If she hears G against H, the third closing wins. While the words agree, keep the part of the opening interval on the indicated side of each cut. Sometimes the whole interval survives. Its edges are rational and the tie lies strictly inside. Density gives a rooted halving opening on each side of the tie in that very interval. Thus the first different tag is the earliest verdict the reports allow. For each actual pair Claim 12.4 eventually gives a definite verdict, so that tag must come. Try proposing a deadline. Trace the tie just that far and take the two actual openings still on opposite sides. The verdicts differ and all the tags up to the deadline agree. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor] · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
+
+Would the 46-space board have told the listener more? Lay six slips over the multiplication positions from the opening through the third closing. At rooted ticks 30 and 42 one optimal ruler can show the very same six readings, $24,4,32,13,40,21$. Yet the opening wins at 30 and the closing at 42. You can insert the slips among the writer's marks in native order to check both trials on that one board. [The two insertions](#the-writers-46-space-hoop)
 
 At the near return in §7, one observer waited for a carry mismatch and the other for a count residual to leave a closed turn. Here Dido waits for two spans of a fixed pair to separate. The ratio is already known at selection. It is the unknown original opening, and hence the native span of that pair, that new tags can locate.
 
@@ -633,9 +655,9 @@ Run Eve’s exact walk from 1. Give one row to each actual halving opening that 
 
 **Make the strip.** Mark the eligible interval from $4/3$ up to $3/2$, with the right end open. Use a logarithmic scale, placing $x$ at $u=\log_2(x)/\theta$ with $\theta=\log_2(3/2)$. Mark the tie $x_*=(256/13)\log_2(256/243)$ on it. The opening wins to its left and the third closing wins to its right. Shade the whole strip after G–H–H. The fourth report cuts at $1024/729$ (§12.3). Which piece still allows both winners? After each new report keep shaded just the interval whose word still leaves that choice open.
 
-![Shaded openings still admit both winners. The vertical line marks the tie. Labels along the top are native coordinates on the logarithmically spaced strip.](figures/bookmark-strip.png)
+Put a dot on your strip for each of the first seven eligible openings. Number them as they occur. To locate them, the player keeping the tape can start at 1 and stop at halving arrivals $6,11,18,23,30,35,42$, counting from the first multiplication. Reading left to right you meet dots 2, 4, 6 before $1024/729$, then dots 1, 3, 5 before $262144/177147$, then the tie, then dot 7. Reports four through six leave the part from $1024/729$ to the upper end shaded. At report seven the lower edge moves to $262144/177147$. It stays there through report twelve. To make the cuts yourself, start at the seam $v=1$ and undo one report at a time. Below $9/8$ only G could have landed at $v$, so go to $4v/3$. Otherwise undo H by going to $8v/9$. Each new point cuts the strip there. [Check the edges](#tally-key)
 
-**Make the tally.** Stop at ten columns. Put a stroke in column $j$ exactly when the row needs at least $j$ additional reports. The dots on the strip are the first seven eligible openings, numbered as they occur. To fill column one, look at the shading *before* report four. Cover the table and follow each dot down the strip. Count the strokes across the rows, then down the columns. [Reconstruct these rows](#tally-key)
+**Make the tally.** Stop at ten columns. Put a stroke in column $j$ exactly when the row needs at least $j$ additional reports. To fill column one, look at the shading *before* report four. Cover the table and follow each dot down your strip. Count the strokes across the rows, then down the columns.
 
 | Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | ---: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -648,6 +670,8 @@ Run Eve’s exact walk from 1. Give one row to each actual halving opening that 
 | 7 | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ |
 
 Across the rows, $4+1+4+1+4+1+10=25$. Down the columns, $7+4+4+4+1+1+1+1+1+1=25$. That is $25/7$ strokes per row, with the seventh row at the edge of the paper. At width $W$ each row contributes $\min(T,W)$. Divide either count by the number of rows. The mean is the sum, through column $W$, of the fractions of rows carrying a stroke.
+
+What if we timed the receiver from §12.2 on those same openings? On rows 1, 3 and 5 the seventh report already puts the whole opening interval below the tie. Its scheduled bisections use three more reports on each of those rows. At width ten that receiver would mark 34 strokes. Our sheet stops a row when the tags settle its winner. [The two clocks](#tally-key)
 
 **Where to put the next cut.** On H the next opening is $9x/8$. Its $u$ increases by $\log_2(9/8)/\theta=2-1/\theta$. Call this step $\alpha$. On G the factor is $3/4$, and $u$ increases by $\alpha-1$. Thus from halving to halving the strip makes one rotation by $\alpha$ modulo one. G is the wrap of this rotation, when $u\ge1-\alpha$. One step here is one report. Eve’s original clock counts multiplications and the calling rule of §11.2 takes every second halving.
 
@@ -664,9 +688,17 @@ $$
 $$
 The walk gives column $n+1$ its weight, the ratio of these two lengths in **normalized logarithmic phase**. At any fixed width we can add the column fractions, just as we did at width ten.
 
+**Find the comma on your sheet.** Keep the cut made by seven reports. Its distance $e=7\alpha-2=(12\theta-7)/\theta$ below the seam is the twelve-fifths comma from §2.3, measured in units of the opening strip. The shaded interval is $[1-e,1)$. How many more columns could you fill with exactly the same strokes before a new cut enters?
+
+Use the two approximations $7/12<\theta<24/41$ from §6.4. On the report clock they give $7\alpha-2=e>0$ and $24\alpha-7<0$. A cut entering the shade needs $0<j\alpha-i<e$ for some integer $i$. How many copies of $(7,2)$ and $(24,7)$ make $(j,i)$? Take $a=7j-24i$ and $b=7i-2j$. Multiply back to check, using $49-48=1$. Their combined error is $ae+b(24\alpha-7)$. Could either coefficient be zero or negative? If the first is positive and the second nonpositive, the error is at least $e$. If the first is nonpositive and the second nonnegative, the error is at most zero. Two nonpositive coefficients cannot give $j>0$. Both must be positive, so $j\ge7+24=31$.
+
+Run the backward rule to 31. Its cut $2^{83}/3^{52}$ falls between dot 7 and the seam, above the tie. Through reports 7 to 30 the same rows therefore fill columns 5 through 28, a rectangle 24 columns wide. It contributes $24e/|J|$ to the limiting strokes per row. At report 31 an opening beyond the new cut can first certify a win for the third closing. That takes at least 28 additional reports. [Check the two edges](#tally-key)
+
 **Can the columns run out of strokes fast enough?** Put the cuts $-j\alpha$ beside their polygon marks $-jp/q$. For two cuts whose indices differ by $1\le d\le q/2$, their polygon marks are distinct and at least $1/q$ apart around the circle. Subtract the two displacements. Their *relative* error uses only $d$ copies of the step error, at most $d|\alpha-p/q|<1/(2q)$. Thus through depth $m\le q/2$ every gap between cuts, including the one containing the tie, has length at least $1/(2q)$.
 
-Use the depths from $\lceil q/4\rceil$ through $\lfloor q/2\rfloor$. For $q\ge16$ they give at least $q/8$ columns, contributing at least $(q/8)/(2q|J|)=1/(16|J|)$ in all. Skip denominators until one exceeds $2q$. Its columns are new. The denominators grow without bound, so take enough disjoint groups to beat the proposed average. Draw a *finite* sheet through their last column. Its limiting average already exceeds the proposal. Each full row is at least as long as its entry on the sheet, and it ends by Claim 12.4. [Column numbers and integer endpoints](#tally-key)
+Draw one group of columns for depths $\lceil q/4\rceil$ through $\lfloor q/2\rfloor$. For $q\ge16$ there are at least $q/8$ of them. Skip to a denominator above $2q$ for fresh columns. Try 24 and 179. On the first 9,126 halving openings their groups give $3{,}308+10{,}294$ strokes on 2,651 rows. How can we guarantee a gain on later rows too? Take $g$ disjoint groups and stop at the last column. Now take a further convergent denominator $Q\ge12\max q$. In *every* block of $Q$ halving openings the polygon comparison puts at least $Q/(2q)-3\ge Q/(4q)$ strokes in each column of the group for $q$. All those openings earn rows. The group contributes at least $Q/32$ strokes per block.
+
+Count $M$ successive halving openings. Keep the strokes in the $\lfloor M/Q\rfloor$ full blocks alone, but allow all the eligible rows, at most $M$, in the divisor. The strokes per row are at least $gQ\lfloor M/Q\rfloor/(32M)$ once there is a row. Choose $g/32$ above the proposed average. Enough full blocks then put even this lower count above it. The width was fixed before a single row was counted. Each full row is at least as long as its entry on the sheet, and ends by Claim 12.4. [Column numbers and integer endpoints](#tally-key)
 
 **Theorem 12.6 (paper proof). Every row ends. Yet for any proposed average, a sufficiently wide tally sheet already exceeds it in the long run.**
 
@@ -832,7 +864,7 @@ At arrival 53 the turn count is 31 and $7/12$ fails the closed test. The earlies
 
 The integer successor stays on the native grid, agrees with flooring the exact normalized step, and returns $N$ when $3k=4N$. Among the first $N+1$ positions two are equal. Lean checks the seven transitions and the two strict visit counts at $N=16$. (*Lean* · [the step stays on the grid][nc-step_mem] · [rounding the exact step down][nc-step_eq_project] · [landing on the seam][nc-step_at_seam] · [a grid position repeats][nc-repeats] · [the seven moves on the sixteenths grid][nc-sixteenths_lap] · [the two visit counts][nc-sixteenths_counts])
 
-The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The passage from these bounds to visit fractions on arbitrary laps is a paper proof in §6.5. It counts a block of polygon marks from every place on the lap. Appendix B gives a second proof using Galatolo and Sorrentino’s Theorem 2. (*Lean* · [the rounding ratio bound][nc-rounding_ratio] · [the phase error bound][nc-phase_error]) · [Theorem 2][gs-stability]
+The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The passage from these bounds to visit fractions on arbitrary laps is a paper proof in §6.5. At any cut, rounding the landings of a lap changes the strict count by at most one. Bracketing a label between exact landmarks gives the bound on the whole rank ruler. Both steps are paper arguments. Appendix B gives a second proof using Galatolo and Sorrentino’s Theorem 2. (*Lean* · [the rounding ratio bound][nc-rounding_ratio] · [the phase error bound][nc-phase_error]) · [Theorem 2][gs-stability]
 
 Lean counts arrivals $1,\ldots,p$. On a closed lap, exchanging the closing arrival for the opening one gives the board count. On even grids the strict $3/2$ test detects exactly the halved moves. The product bound needs only a positive period and return to the start on a positive grid. On even grids Lean gives the resulting logarithmic error bound for the computed reading at $3/2$. (*Lean* · [detecting a halving on an even grid][nc-below_three_halves_iff] · [reading three halves from the count][nc-reading_three_halves] · [the product bound over a lap][nc-cycle_product] · [the error at three halves][nc-three_halves_error])
 
@@ -870,6 +902,8 @@ The machine has a finite state type, a fixed transition `next`, and a fixed init
 
 The first two declarations use a bounded sequence $q_n$ rooted at zero and ordered by the native orbit positions. A common payment on densely started moves fixes the rate, then all the $q_n$. Restricting a fixed nondecreasing $f$ to the arrivals recovers its values on the whole half-open binade. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
 
+In the separate paired checks `experiments/paper-compression/OrderedArrows.lean` and `OrderedArrows.v`, both kernels construct the two finite chains. Given bracketing landmarks and payment bounds, they check the resulting height estimate. Choosing the landmarks, deriving the payment error and supplying the starts for each use in §§6, 10 and 11 are paper steps.
+
 **10.3. The bent middle mark and the general rival**  ·  `Arithmetic/ConsecutiveCopies.lean` · `Arithmetic/Recognition/DenseStarts.lean`
 
 `X 2`, `X 3` and `X 4` are the three arrivals. `firstPiece rival` is $\log_2(3/2)$. The exact error $\log_2(72/67)$ follows by subtracting the two middle readings. `gap_admits_rival` gives a strictly increasing rival with the same first piece for any interior gap $1<a<b<2$. A missed interval meeting the seam contains such a gap. (*Lean* · [the three arrivals][lean-ConsecutiveCopies-three_arrivals] · [two errors with the right total][lean-ConsecutiveCopies-halving_endpoint_counterexample] · [a rival scale in an unchecked interval][lean-DenseChecks-gap_admits_rival])
@@ -880,7 +914,7 @@ The first declaration uses checked move indices $2k$. `DependentControl.multipli
 
 **10.5. Twelve fifths and the midpoint checks**
 
-The lower bound is a paper count of twelve payments and seven wraps. The exact rational marks in Appendix B attain it on a single nondecreasing scale. Order inside each sixteenth supplies the all-depth bound. [The 46-space drawing](#the-writers-46-space-hoop)
+The lower bound is a paper count of twelve payments and seven wraps. The exact rational marks in Appendix B attain it on a single nondecreasing scale. Order inside each sixteenth supplies the all-depth bound. [The 46-space construction](#the-writers-46-space-hoop)
 
 **11.1. Schedules**  ·  `Arithmetic/CheckSchedules.lean`
 
@@ -906,9 +940,11 @@ Paper $D$ is `correction`. Lean’s `L` is `Real.logb 2`. When move $n$ halves, 
 
 The opening is the arrival of a move with `Halves first`. The second bookmark is at report $j>0$ and the verdict uses $k$ further reports. The opening record fields `a`, `lo` and `hi` are $a,\ell,h$. The ratio is `orderedRatio b`, its log cell has undergone $8+k$ bisections, and both upper edges are open. The verdict names the first or second *occurrence in selection order*. (*Lean* · [bounds on the opening position][lean-HalvingBookmarks-opening_spec] · [bounds on the logarithmic span][lean-BookmarkReceiver-logCell_spec] · [the record of the two bookmarks][lean-HalvingBookmarks-pair_record] · [correctness of a definite verdict][lean-HalvingBookmarks-verdict_sound])
 
-**12.3. G–H–H and the fourth report**  ·  `Arithmetic/BookmarkTrace.lean` · `Arithmetic/HalvingBookmarks.lean`
+**3.5 and 12.3. G–H–H and the fourth report**  ·  `Arithmetic/BookmarkTrace.lean` · `Arithmetic/HalvingBookmarks.lean`
 
 `saved` holds two occurrence names and the report-three calculation. The ordinary H update refines both enclosures. The saved-bound theorem updates only the opening and compares the native upper edge $52/729$ to the retained $19/256$. `Halves 10` and `Halves 41` enter rooted arrivals 11 and 42. (*Lean* · [the saved G–H–H record][lean-BookmarkTrace-worked_handoff] · [the fourth report decides the pair][lean-BookmarkTrace-fourth_report_with_saved_log] · [the same three reports with opposite winners][lean-BookmarkTrace-opposite_histories] · [which move counts as a halving][lean-HalvingBookmarks-Halves])
+
+The two `Short` clients in `experiments/paper-compression/` apply the $1/14$ comparison to the fourth H in §3.5, with real and rational openings respectively. The restored receiver in §12.3 spends the lower bound it already saved.
 
 **12.4. Eventual decision on each pair**  ·  `Arithmetic/HalvingVisits.lean` · `Arithmetic/HalvingBookmarks.lean`
 
@@ -920,7 +956,7 @@ In the paper proof in §12.5, Proposition 2.2 places the tie at an irrational op
 
 **12.6. Mean wait over the G–H–H openings**
 
-The paper proof counts the extra reports needed for agreement among all rooted openings compatible with the public word. The circle rotation, conditional visit fractions and lower bounds for groups of columns give divergence of the average. The checked eventual verdict in §12.4 supplies pointwise termination. [Strip and tally indices](#tally-key)
+The tie strip in §12.5 gives the earliest deciding report for this fixed pair. The paper proof counts the extra reports needed for agreement among all rooted openings compatible with the public word. The circle rotation, conditional visit fractions and disjoint groups of columns give an arbitrarily large mean on finite-width sheets. The 24 equal columns are a paper calculation for this particular tie. The checked eventual verdict in §12.4 supplies pointwise termination. [Strip and tally indices](#tally-key)
 
 **13.1. The two spacing rules and their largest separation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/Recognition/DenseStarts.lean` · `Arithmetic/DayComparison.lean`
 
@@ -1139,7 +1175,7 @@ On separate slips write the twelve fifth arrivals $x_n$. To make each label exac
 | 5 | $243/128$ | 41 | 11 | $177147/131072$ | 19 |
 | 6 | $729/512$ | 22 | 12 | $531441/524288$ | 0 |
 
-![The twelve arrivals on a hoop with 46 spaces, beside the fixed ruler obtained by joining all the native marks. The twelfth arrival and the root have the same reading.](figures/comma-ruler.png)
+On squared paper put native labels on the horizontal axis from 1 to 2 and readings on the vertical axis from 0 to 46. On the hoop number each visit at its reading, starting at the seam. Where will you have to write two visit numbers at one mark?
 
 Sort the slips by **native label**. The shared labels $x_1=s_8$, $x_2=s_2$, $x_3=s_{11}$ read 25, 6, 33 on both lists. Insert the other nine into the gaps shown below. For instance $x_{12}$ goes immediately after $s_0$.
 
@@ -1148,6 +1184,8 @@ Sort the slips by **native label**. The shared labels $x_1=s_8$, $x_2=s_2$, $x_3
 | Insert arrival $n$ | 12 | 7 | 9 | 4 | 11 | 6 | 8 | 10 | 5 |
 
 Join neighboring points $(x,\text{reading})$ by straight segments. The readings never decrease. Notice the little horizontal segment at zero. Follow the slips in *walking* order to check the payments. The first is 25, the second is $6-25+46=27$, and the remaining ten are all 27. To check the midpoint errors use just the sixteenth readings. The first split gives $|25-23|=2$. The next two give $|13-25/2|=|36-71/2|=1/2$. The four errors at the next depth are $1/2,1,1/2,1$. The eight at the last depth are $0,1/2,1/2,1/2,0,1/2,0,0$. The largest change from one sixteenth to the next is four spaces. In the checkout’s `paper/` directory or the extracted packet, `python3 ruler_checks.py board` prints the rational labels, the sorted drawing and the four maxima. [The all-depth count](#spend-comma)
+
+For the two trials in §12.5, make six more native labels by starting at $x_{30}=3^{30}/2^{47}$ and taking five normalized fifths. Pin the six readings $24,4,32,13,40,21$ there. Repeat from $x_{42}=3^{42}/2^{66}$. In each pair the tick-30 label comes first. The first three pairs fit between original readings 23 and 25, 3 and 6, and 31 and 33. The fourth pair straddles the old mark at 13 and can lie flat there. The fifth does the same at 40. The last fits between 20 and 22. Join the enlarged list. It preserves every prescribed mark and the four-space bound across each sixteenth. For the verdicts compare $13x_{30}/256<3/40$ and $7/93<13x_{42}/256$ with the power bounds below. [The two clocks and the tie](#tally-key)
 
 ### The middle peg and finite phase coverage (§§10–11)
 
@@ -1243,11 +1281,13 @@ The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ an
 
 ### The ten-column sheet (§12.6)
 
-To reproduce the shaded strips without rounding a cut, start at $v_0=1$. Take one halving report *backwards* from the seam for each new cut. A closing $v<9/8$ came from a G opening at $4v/3$. A closing $v\ge9/8$ came from H at $8v/9$. Thus $v_j$ is the native label at phase $\{-j\alpha\}$. Through $j=12$ the successive record highs are $1,4/3,1024/729,262144/177147$ at $j=0,1,4,7$. All are below $37/25<x_*$, where the last inequality follows from $2^{481}243^{6400}<256^{6400}$. The right edge of the shaded strip stays at $3/2$ through these reports. For example, its left edge after seven is the fraction $262144/177147$ just to the left of the tie in the drawing.
+To reproduce the shaded strips without rounding a cut, start at $v_0=1$. Take one halving report *backwards* from the seam for each new cut. A closing $v<9/8$ came from a G opening at $4v/3$. A closing $v\ge9/8$ came from H at $8v/9$. Thus $v_j$ is the native label at phase $\{-j\alpha\}$. Through $j=12$ the successive record highs are $1,4/3,1024/729,262144/177147$ at $j=0,1,4,7$. All are below $37/25<x_*$, where the last inequality follows from $2^{481}243^{6400}<256^{6400}$. The right edge of the shaded strip stays at $3/2$ through these reports. Continuing to 31 gives $v_{31}=2^{83}/3^{52}<3/2$, since $2^{84}<3^{53}$. It exceeds $x_{42}=3^{42}/2^{66}$ since $3^{94}<2^{149}$. To verify both fourth-G hands in §3.5, insert $x_6=729/512$. Both labels exceed $1024/729$ and their straight spans satisfy $13x_6/256<3/40<\lambda<7/93<13x_{42}/256$. The middle comparisons are $2^3\,243^{40}<256^{40}$ and $256^{93}<2^7\,243^{93}$.
 
 The first seven eligible root ticks are $6,11,18,23,30,35,42$. These tick numbers let the writer check the sheet. Dido hears the word beginning at the witnessed halving. For column $j$ compare each native opening to the shaded strip after $3+(j-1)$ reports. The ten columns use depths 3 through 12. From the checkout’s `paper/` directory or the extracted packet, `python3 ruler_checks.py tally` reproduces the strokes using rational comparisons.
 
-In the proof a depth $m=3+n$ corresponds to column $j=n+1=m-2$. The integer depths from $\lceil q/4\rceil$ through $\lfloor q/2\rfloor$ number at least $q/4-1\ge q/8$ for $q\ge16$. All are at least 3. If the next chosen denominator is $Q>2q$, then $Q/4>q/2$. Its first column is beyond the last one already counted. Each bound in §12.6 sums only finitely many column limits. [Return to the tally](#bookmark-tally)
+To compare clocks, run the receiver's opening update and one further log bisection per additional report after its initial eight. Through width ten the seven rows then contain $7,1,7,1,7,1,10$ strokes. On the first row the opening upper edge after report seven is $262144/177147$, giving a straight span below $13\cdot1024/177147$. This suffices against the true tie. The scheduled log lower edge is still $153/2048$, too small for that comparison. [The original receiver](#saved-bookmark)
+
+In the proof a depth $m=3+n$ corresponds to column $j=n+1=m-2$. The integer depths from $\lceil q/4\rceil$ through $\lfloor q/2\rfloor$ number at least $q/4-1\ge q/8$ for $q\ge16$. All are at least 3. If the next chosen denominator is $Q>2q$, then $Q/4>q/2$. Its first column is beyond the last one already counted. Only strokes in these chosen groups are needed for the block lower bound. From the checkout or packet root, `python3 -B experiments/paper-compression/checks.py` replays the two clocks, the cuts through 31 and the block counts, as well as the extra board slips and lap ranks. [Return to the tally](#bookmark-tally)
 
 ### The writer's side of the two hoops (§13.4)
 

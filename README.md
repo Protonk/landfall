@@ -51,7 +51,7 @@ lake env lean Audit.lean
 lake env leanchecker -v Arithmetic
 ```
 
-The [referee ZIP](paper/there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, both pinned proof libraries, the reviewer clients, the paper’s drawings and arithmetic checker, and the declaration checks `CheckPaper.lean` and `CheckPaper.v`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to local, line-numbered declarations. Appendix A gives the commands for both kernels. The separately distributed PDF has the same pages and links to the pinned source on GitHub.
+The [referee ZIP](paper/there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, both pinned proof libraries, the reviewer clients, the arithmetic checker and the separate finite-chain and fourth-report checks, and the declaration checks `CheckPaper.lean` and `CheckPaper.v`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to local, line-numbered declarations. Appendix A gives the commands for both kernels. The separately distributed PDF has the same pages and links to the pinned source on GitHub.
 
 Run `python3 paper/build_referee.py` to build the pair from the manuscript. Use Python 3.9 or later, Git, Pandoc, XeLaTeX with its standard table and math packages, and DejaVu Sans Mono. For a temporary build, `--output /tmp/landfall-review.zip` writes the ZIP and the standalone PDF in that directory. Adding `--html-only` builds the HTML and proof packet with Git and Pandoc.
 

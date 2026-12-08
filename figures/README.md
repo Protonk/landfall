@@ -2,9 +2,9 @@
 
 For the Parts I–II teaching packet, see [What to print](section-i-ii-group/README.md#what-to-print). The [shared table sheet](shared-handout-material/at-the-table.pdf) stays with the readers through §§1–3.
 
-The paper embeds the [opening strip](../paper/THERE-AND-BACK-AGAIN.md#bookmark-tally) and the [46-space hoop](../paper/THERE-AND-BACK-AGAIN.md#the-writers-46-space-hoop). Regenerate those two print-resolution drawings with `python3 figures/draw_paper_rulers.py` and `rsvg-convert` installed.
+For the seven-key rank count, the two chains, the 46-space hoop and the bookmark tally, print the [reader’s sheets](rulers-and-bookmarks/reader-proof.pdf) and keep the [writer’s key](rulers-and-bookmarks/writers-key.pdf) for the second pass. Each page can be used on its own. [Tasks and reproduction](rulers-and-bookmarks/README.md)
 
-## Manuscript figures
+## Drawings for the worked examples
 
 Use the manuscript as the source for every numerical detail. The inputs in [draw.py](draw.py) are transcribed by hand from the passages linked under each figure. When an example changes, edit its inputs and caption together. To regenerate all three SVGs, run `python3 figures/draw.py` from the repository root with Python 3.9 or later.
 

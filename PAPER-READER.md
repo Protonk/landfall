@@ -8,6 +8,8 @@ If you have been lost in a tree and found your way back, you know horizontal mov
 
 **Where to begin.** A reader who brings those experiences can be made ready. Work through the fraction multiplications, comparisons of powers of two, and clockwise counts on the hoop as they arise. Introduce the logarithm when the reader has a reason to measure a turn. By the last page the reader should be able to do two things without prompts. Hand someone else Dido’s evidence, let them try a verdict, and show exactly where that evidence runs out. Then give the argument that takes a local rule to a whole scale. Use the two board tasks below and keep the writer’s side covered. [Working outline](paper/there-and-back-again-outline.md)
 
+At the end of §3, give a partner the opening and third-closing slips. Have them judge a fourth H and then a fourth G with the coordinates covered. On later sittings the four [ruler and bookmark sheets](figures/rulers-and-bookmarks/README.md) supply room for the rank count, the two chains, the comma board, and the finite tally. Each exercise can also be worked on blank paper from the manuscript.
+
 ## Give a first reader this record
 
 Eve starts at 1. Each tick she multiplies by $3/2$ and halves the product if it reaches or exceeds 2. Alice places the numbers in increasing order around a hoop with 24 equally spaced notches, numbered 0 through 23. She puts 1 at notch 0 and $3/2$ at notch 14. Dido keeps that first piece of 14 spaces.
@@ -26,7 +28,7 @@ Someone points to a label Eve has never visited. “Alice could have put this on
 
 Once the partner has handed on the chalk, give them Fable’s three-move question. Ask for a verdict before offering the extra replay. At the handoff, leave the equality lamp visible and cover the G-only counter face. [§13.5. What must we keep for the next question?](paper/THERE-AND-BACK-AGAIN.md#135-what-must-we-keep-for-the-next-question)
 
-For a reader who receives an entire PDF at once, give them just the exercise page. With Poppler installed, run `pdfseparate -f 28 -l 28 paper/THERE-AND-BACK-AGAIN.pdf chalk-%d.pdf` and share `chalk-28.pdf`. The writer’s calculations and the proof links are in the full edition.
+For a reader who receives an entire PDF at once, give them just the exercise page. With Poppler installed, run `pdfseparate -f 30 -l 30 paper/THERE-AND-BACK-AGAIN.pdf chalk-%d.pdf` and share `chalk-30.pdf`. The writer’s calculations and the proof links are in the full edition.
 
 ## Keep this side for the writer
 

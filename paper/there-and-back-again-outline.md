@@ -86,6 +86,8 @@ with equality precisely for equal advances. Separate the circle’s static equal
 
 **3.4. Announce the recognition theorem.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Point directly to the order-and-density proof in §10. Use the descent to ask how a controller can certify the silent move in §11.3, what Dido can hand over to compare two past errors in §12, and how the binary scale supplies the first guess in §13.
 
+**3.5. Give a partner two bookmarks.** Play two hands with the root tick covered. One more H lets the listener give back the opening slip. One more G makes her wait. Ask what she would need to see to tell whether both moves of the first H paid the same piece.
+
 *Formal anchors:* [`CarryClock.stride`, `energy`, and `energy_eq_iff`][carry-clock]; the exact recognition statement in [`DenseChecks`][dense-checks]. The circular-path interpretation receives its own paper derivation.
 
 ## III. The descent
@@ -148,6 +150,8 @@ Return to Alice’s keyboard. Read the convergents $3/5$, $7/12$, and $31/53$ as
 
 *Formal anchors:* [`CarryCells`][carry-cells], [`CarryRateDigits`][carry-digits], and [`FreshWindows`][fresh-windows].
 
+**6.5. A ruler from one rounded lap.** Keep the seven-key lap, the exact replay and the two half-notch losses. Compare the consecutive grids at 12 and 13 bits. Cut the lap at the wrap and count the ranks between stored and exact landings. Bracket each unknown label between exact landmarks. The regular-polygon comparison bounds their largest gap and later counts the openings in a tally column. The low-bit prediction is conditional.
+
 ### 7. One near return, two waiting times
 
 **7.1. Suppose the odd numbers were gone.** Let the reader find the first atoms among the positive even numbers. Exhibit $36=2\cdot18=6\cdot6$, then index the atoms directly as $4j+2$. Losing unique factorization has not cost random access to this sequence.
@@ -194,13 +198,15 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 **10.1. State the recognition theorem.** Fix a multiplier with irrational $\theta=\log_2m$ and a set of checked move indices. Among fixed nondecreasing readings $f:[1,2)\to[0,1]$ with $f(1)=0$, the logarithm is the only reading whose checked advances all equal its first piece **if and only if the checked starting positions are dense in $[1,2)$**.
 
-**10.2. Prove sufficiency in three stages.** Lift Alice’s marks by the accumulated halvings. Use order to pass to checked starts just above or below a desired position and chain the equal payments. First, bounded discrepancy over arbitrarily many hops fixes the piece at $\theta$. Second, near returns to the root exclude a displaced arrival mark. Third, monotonicity squeezes every unvisited point between visited ones. Identify each stage’s hypotheses where it is used; continuity of Alice’s scale is not assumed.
+**10.2. Prove sufficiency in three stages.** Lift Alice’s marks by the accumulated halvings. Use order to pass to checked starts just above or below a desired position and chain the equal payments. First, bounded discrepancy over arbitrarily many hops fixes the piece at $\theta$. Second, bracket the target between two chains from translated orbit landmarks. The slack in payments and the gaps to checked starts give the finite bound used in §11.4. Third, monotonicity squeezes every unvisited point between visited ones. Identify each stage’s hypotheses where it is used; continuity of Alice’s scale is not assumed.
 
 **10.3. Build the rival, not just the warning.** Begin with a scale equal to the logarithm through $m$ and bent above it. Every halving lands below $m$, so every total between post-halving endpoints agrees. In the abstract’s two moves, $9/8$ and $81/64$ both lie below $3/2$. Lowering the reading at $27/16>3/2$ shortens the first advance by exactly what the second gains. For the full converse, write $f=\log_2+e$. Show how the translated tents cancel in the move error $e(y)-e(x)$ for every start $x$ outside the missed interval. A single bump in that interval could still change a move ending there.
 
 **10.4. Read the quantifiers back into the game.** Every other move can recognize; long totals alone cannot. One committed wrong scale eventually fails, while a finite horizon allows different rivals. Put the dependent control $m_*+\log_2m_*=2$ beside the theorem as a compact test of what it actually uses: its stride is irrational and recognition applies despite the explicit relation.
 
 *Formal anchors:* [`DenseChecks.dense_checks_force_rate`, `dense_checks_force_marks`, `dense_checks_force_reading`, `gap_admits_rival`, and `recognizes_iff_dense`][dense-checks]; [`DependentControl`][dependent-control]. The full forcing and rival arguments remain in the paper, not only in a declaration index.
+
+**10.5. Spend the comma.** Return to the last note in §2.3. Count the twelve payments and seven wraps. Fit the twelve arrivals among the native sixteenths on the writer’s 46-space ruler and ask which finer midpoints still need checking.
 
 ### 11. Choose checks that can be carried out
 
@@ -238,7 +244,9 @@ The first bookmark wins using the logarithmic lower bound already saved. For the
 
 **12.4. Explain why an answer eventually arrives.** Future return visits narrow the original-position interval, and power comparisons narrow the logarithmic interval. The two distinct positions have a rational difference. Their larger-to-smaller ratio is rational and strictly between 1 and 2, so its binary logarithm is irrational by Proposition 2.2. The advances cannot tie. Prove eventual decision.
 
-**12.5. How long can two records agree?** With the second bookmark fixed at the G–H–H closing, use Proposition 2.2 for $256/243$ to place the tie away from every rational cut. Find two rooted openings that give the same prescribed number of reports and opposite verdicts. Revisit the two observers in §7 and specify what Dido is waiting to separate here.
+**12.5. How long can two records agree?** With the second bookmark fixed at the G–H–H closing, use Proposition 2.2 for $256/243$ to place the tie away from every rational cut. Run a reference strip from the tie. Its first different tag determines the earliest verdict. For any proposed deadline the tie still sits between two rooted openings that agree that far and have opposite winners. Revisit the two observers in §7 and specify what Dido is waiting to separate here.
+
+**12.6. Give each opening one vote.** Count the seven rows across and the ten columns down. Widen the sheet to find the 24-column rectangle. Use the polygon count for the halving-report clock, then choose disjoint groups of columns and count their strokes in finite blocks. The mean on a sufficiently wide sheet eventually exceeds any proposed average.
 
 *Formal anchors:* [`DayComparison`][day-comparison], [`BookmarkReceiver`][bookmark-receiver], [`HalvingBookmarks`][halving-bookmarks], and [`BookmarkTrace`][bookmark-trace]. The [current worked comparison][day-account] supplies the no-uniform-deadline argument to be incorporated into the paper.
 

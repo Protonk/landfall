@@ -6,7 +6,9 @@ from itertools import islice
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "paper"))
+# The referee packet puts the paper's command-line checker at its root.
+root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root / "paper" if (root / "paper/ruler_checks.py").is_file() else root))
 from ruler_checks import FIFTHS, SIXTEENTHS, eligible_openings, exact_fifths
 
 
