@@ -11,18 +11,21 @@ trap 'rm -rf "$work"' EXIT
 sh "$repo/rocq/build-library.sh" "$work/library"
 mkdir "$work/client"
 python3 "$src/board_queries.py" "${1:-$src/three-move-drawings.tsv}" "$work/client"
-for unit in HeadAtFour OpaqueAfterH WrongAtFiveFourths; do
+paired_clients="HeadAtFour OpaqueAfterH WrongAtFiveFourths ReplayCounter"
+for unit in $paired_clients; do
   cp "$src/$unit.lean" "$src/$unit.v" "$work/client/"
 done
-for unit in HeadAtFour OpaqueAfterH WrongAtFiveFourths BoardQueries; do
+client_units="$paired_clients BoardQueries"
+set --
+for unit in $client_units; do
   rocq c -q -Q "$work/library" '' -Q "$work/client" Client "$work/client/$unit.v"
+  set -- "$@" "Client.$unit"
 done
-rocq check -silent -Q "$work/library" '' -Q "$work/client" Client \
-  Client.HeadAtFour Client.OpaqueAfterH Client.WrongAtFiveFourths Client.BoardQueries
+rocq check -silent -Q "$work/library" '' -Q "$work/client" Client "$@"
 
 cd "$repo/formal"
 lake build Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay
-for unit in HeadAtFour OpaqueAfterH WrongAtFiveFourths BoardQueries; do
+for unit in $client_units; do
   lake env lean -DwarningAsError=true -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"
 done
-lake env sh -ec 'export LEAN_PATH="$1:$LEAN_PATH"; leanchecker -v HeadAtFour OpaqueAfterH WrongAtFiveFourths BoardQueries' sh "$work"
+lake env sh -ec 'export LEAN_PATH="$1:$LEAN_PATH"; shift; leanchecker -v "$@"' sh "$work" $client_units

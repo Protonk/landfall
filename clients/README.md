@@ -25,6 +25,8 @@ Run `sh clients/check.sh` to compile and kernel-check the clients in both prover
 
 Could notch 2 at the covered halving and notch 17 at the silent tick fit the two counters? Copy the [drawing table](three-move-drawings.tsv), enter the two notches and your verdict `yes` or `no`, and run `sh clients/check.sh /path/to/your.tsv`. To inspect the exact inputs to the kernels, run `python3 clients/board_queries.py /path/to/your.tsv /path/to/an/existing/directory` and open the two `BoardQueries` files there. Each row asks whether a single strictly increasing scale exists on the rooted stretch beginning at arrival 6. Each prover checks the proposed verdict against its own proof. The generator translates the three columns and accepts integer or rational coordinates. The sheet includes both strict endpoints, an incorrect separation and one trial between notches.
 
+The same command runs the two `ReplayCounter` clients. Keep the earlier mark at $9/8$ and see which bound it adds. On the half-space drawing, compare the two signed readings with the whole notches crossed on each move. Then remove the two-switch reading and see which unequal payments can light the G-only lamp. [Lean client](ReplayCounter.lean) · [Rocq client](ReplayCounter.v)
+
 ## Statements and names
 
 Lean declarations below live under `Landfall`. A shorter name in the same entry uses the preceding namespace. The bookmark operations use `Landfall.BookmarkReceiver` and the rooted comparison theorems use `Landfall.HalvingBookmarks`. Rocq names include the logical collection and file where needed. Import the file in the corresponding column.
