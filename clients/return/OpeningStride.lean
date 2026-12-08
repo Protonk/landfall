@@ -53,6 +53,23 @@ theorem five_tick_cell :
 open HalvingBookmarks MovePassage
 local notation "m" => (3 / 2 : ℝ)
 local notation "θ" => (Real.logb 2 m)
+
+theorem return_angle : 2 - 1 / θ = 1 - Int.fract (1 / θ) := by
+  obtain ⟨lo, hi⟩ := five_tick_cell
+  have pos : 0 < θ := by linarith
+  have digit : ⌊1 / θ⌋ = 1 := by
+    apply Int.floor_eq_iff.mpr
+    constructor
+    · rw [Int.cast_one]
+      apply (le_div_iff₀ pos).mpr
+      linarith
+    · push_cast
+      apply (div_lt_iff₀ pos).mpr
+      linarith
+  rw [Int.fract, digit]
+  push_cast
+  ring
+
 noncomputable def reportPhase (first i : ℕ) :=
   Real.logb 2 (orbit m (moveAt first i + 1)) / θ
 
@@ -61,40 +78,27 @@ theorem next_opening {first : ℕ} (h : Halves first) (i : ℕ) :
       Int.fract (reportPhase first i + (1 - Int.fract (1/θ))) := by
   let n := moveAt first i
   let k := moveAt first (i+1)
-  have gap := (public_report h i).1
-  have move : k = n + (report n).moves := rfl
-  change HalvingGap n (report n) at gap
-  have effects : carry m (orbit m k) = 1 ∧ turns m (k+1) = turns m (n+1) + 1 := by
-    cases tag : report n with
-    | G =>
-      rw [tag] at move gap
-      rw [move]
-      exact ⟨gap.2, by rw [Tag.moves, turns_succ m (n+1), gap.2]⟩
-    | H =>
-      rw [tag] at move gap
-      rw [move]
-      exact ⟨gap.2.2, by
-        change turns m ((n+1+1)+1) = _
-        rw [turns_succ, gap.2.2, turns_succ m (n+1), gap.2.1, Nat.add_zero]⟩
-  have bin : m ∈ Set.Ico 1 2 := by constructor <;> norm_num
+  have count : turns m (k+1) = turns m (n+1) + 1 := by
+    rw [show k = moveAt first (i+1) from rfl, show n = moveAt first i from rfl,
+      turns_at_report h, turns_at_report h, Nat.add_assoc]
   have hm : m ∈ Set.Ioo 1 2 := by constructor <;> norm_num
   have pos : 0 < θ := Real.logb_pos (by norm_num) hm.1
-  have wraps : ¬ m * orbit m k < 2 := by
-    intro silent
-    have one := effects.1
-    simp [carry, silent] at one
-  have upper : orbit m (k+1) < m := by
-    rw [orbit_succ, step, if_neg wraps]
-    linarith [(orbit_mem bin k).2]
+  have native := endpoint_band h (i+1)
+  change (1 : ℚ) ≤ rootAt (k+1) ∧ rootAt (k+1) < 3/2 at native
+  have bin : orbit m (k+1) ∈ Set.Ico 1 m := by
+    rw [← rootAt_cast]; constructor
+    · exact_mod_cast native.1
+    · rw [show m = ((3/2 : ℚ) : ℝ) by norm_num]
+      exact_mod_cast native.2
   have band : 0 ≤ reportPhase first (i+1) ∧ reportPhase first (i+1) < 1 := by
     change 0 ≤ Real.logb 2 (orbit m (k+1))/θ ∧ _ < 1
-    exact ⟨div_nonneg (log_mem (orbit_mem bin _)).1 pos.le,
+    exact ⟨div_nonneg (Real.logb_nonneg (by norm_num) bin.1) pos.le,
       (div_lt_one pos).mpr (Real.logb_lt_logb (by norm_num)
-        (zero_lt_one.trans_le (orbit_mem bin _).1) upper)⟩
+        (zero_lt_one.trans_le bin.1) bin.2)⟩
   have lift : reportPhase first i + (1 - Int.fract (1/θ)) =
       reportPhase first (i+1) + ((n : ℤ) - k + ⌊1/θ⌋ + 1 : ℤ) := by
     change Real.logb 2 (orbit m (n+1))/θ + _ = Real.logb 2 (orbit m (k+1))/θ + _
-    rw [opening_phase hm, opening_phase hm, effects.2, induced_lift]
+    rw [opening_phase hm, opening_phase hm, count, induced_lift]
     push_cast
     ring
   rw [lift, Int.fract_add_intCast, Int.fract_eq_self.mpr band]
