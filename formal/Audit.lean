@@ -2918,6 +2918,9 @@ open Landfall.LastBit
 #check NativeCycle.three_halves_error
 #check NativeCycle.sixteenths_lap
 #check NativeCycle.sixteenths_counts
+#check NativeCycle.rank_rotation
+#check NativeCycle.image_lapKeys
+#check NativeCycle.visitsBelow_eq_lapKeys
 
 #print axioms NativeCycle.step
 #print axioms NativeCycle.halving
@@ -2939,6 +2942,9 @@ open Landfall.LastBit
 #print axioms NativeCycle.three_halves_error
 #print axioms NativeCycle.sixteenths_lap
 #print axioms NativeCycle.sixteenths_counts
+#print axioms NativeCycle.rank_rotation
+#print axioms NativeCycle.image_lapKeys
+#print axioms NativeCycle.visitsBelow_eq_lapKeys
 
 #check Landfall.CircuitInterface.exact_cost
 #print axioms Landfall.CircuitInterface.exact_cost
