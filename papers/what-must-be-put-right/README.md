@@ -2,6 +2,14 @@
 
 Alice stops at $1/2$ after two squares. Dido later copies that entry into a ledger that calls for the continued value and the size of its change. The two repair orders come with the same slip and the same notice. [Manuscript](WHAT-MUST-BE-PUT-RIGHT.md) · [Reading copy (PDF)](WHAT-MUST-BE-PUT-RIGHT.pdf)
 
+## Cast and proofs
+
+**Alice** sees the completed divisions. The final divider can change the direction of continuation while preserving the stop. She could tell Dido the direction by retaining division parity. [Terminal pair in Lean](../../clients/what-must-be-put-right/RepairOrders.lean#L49) · [Parity reader](../../formal/Arithmetic/Continuation/CompleteRecord.lean#L88)
+
+**Eve** is offstage in this experiment. The clerk applies the same public continuation to the actual history. The reuse notice is truthful on both histories. The history column is available to the verifier. [Ledger and notice](WHAT-MUST-BE-PUT-RIGHT.md#two-boxes-in-didos-ledger) · [Rocq evaluator](../../clients/what-must-be-put-right/RepairOrders.v#L23)
+
+**Dido** may write in the box named by the order. From the same stopped slip she can correct the magnitude to $1/8$. The two possible continued values require different entries. Both kernels check the criterion for a fixed record and order. [Lean writer](../../clients/what-must-be-put-right/RepairOrders.lean#L13) · [Two orders in Rocq](../../clients/what-must-be-put-right/RepairOrders.v#L32)
+
 ## Build the reading copy
 
 From the repository root, with Pandoc on PATH and the Python package `typst` installed, run

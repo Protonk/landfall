@@ -1,4 +1,4 @@
-"""Collect the four local casts and their proof notes, grouped by character."""
+"""Collect the local casts and their proof notes, grouped by character."""
 
 import argparse
 import os
@@ -14,6 +14,7 @@ PAPERS = (
     ("What a Return Remembers", "return-remembers/WHAT-A-RETURN-REMEMBERS.md"),
     ("Which Number Should Dido Send?", "optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md"),
     ("Rounded-lap paper (untitled)", "footprints/footprints.md"),
+    ("What Must Be Put Right", "what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md"),
 )
 PEOPLE = ("Alice", "Eve", "Dido")
 
@@ -62,7 +63,7 @@ def render():
     lines = [
         "# Shared dramatis personae",
         "",
-        "A working cast for agreement across four papers. Each quotation comes from the "
+        "A working cast for agreement across five papers. Each quotation comes from the "
         "local introduction. The passage beneath it follows that person into the particular "
         "game and gives the evidence for what they may see, keep or decide. The earlier "
         "*Landfall* is their antecedent. [Earlier manuscript](https://github.com/Protonk/"

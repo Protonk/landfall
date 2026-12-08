@@ -26,6 +26,14 @@ At sum two both are $1/2$. From there the formulas keep every stopped value stri
 
 Try $7/8$ at sum four. It goes back to $1/4$, then $1/2$. The first two gaps are cut, uncut. The two lists are $(1,3)$ and $(1,2,1)$. In general the $2^{S-1}$ histories give $2^{S-2}$ stopped values, with exactly this last choice at each one. Starting at $1/2$, the two formulas double the denominator and keep the numerator odd. The count therefore fills every odd multiple of $2^{1-S}$ in $(0,1)$.
 
+### Dramatis personae
+
+**Alice** performs the divisions and hands over the stopped value. She knows where she put the dividers.
+
+**Dido** keeps the ledger. She gets the slip, a notice and an order naming the box she may correct.
+
+**Eve** is offstage. A clerk appends the announced digit to Alice's actual history and tells Dido when the old entry was reused.
+
 ## Two boxes in Dido's ledger
 
 Dido keeps the ledger after Alice hands over the slip. A clerk appends the digit $2$ to whichever history Alice performed. Dido's new line calls for the continued value and the magnitude of its change from the stop. She copies $1/2$ into the value box and enters zero in the change box. The clerk gives her a truthful notice, *The old entry was reused.*

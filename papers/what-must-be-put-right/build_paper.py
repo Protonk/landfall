@@ -11,8 +11,8 @@ import typst
 SOURCE = Path(__file__).resolve().with_name("WHAT-MUST-BE-PUT-RIGHT.md")
 LAYOUT = """
 #set page(paper: "us-letter", margin: (x: 70pt, top: 50pt, bottom: 49pt), numbering: "1")
-#set text(font: "Libertinus Serif", size: 13pt, lang: "en")
-#set par(justify: true, leading: 0.62em, spacing: 0.9em)
+#set text(font: "Libertinus Serif", size: 12.4pt, lang: "en")
+#set par(justify: true, leading: 0.55em, spacing: 0.74em)
 #set heading(numbering: none)
 #show heading: set par(justify: false)
 #show heading: set text(hyphenate: false, fill: rgb("#203b40"))

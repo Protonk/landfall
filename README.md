@@ -8,7 +8,7 @@ The Landfall papers use the shared proof libraries to ask what observations can 
 - The [untitled paper on rounded laps](papers/footprints/README.md) gives Dido seven sorted departure slips. She recovers the journey and uses the slips to place a mark where Eve has never stood.
 - **[What Must Be Put Right](papers/what-must-be-put-right/README.md)** starts with two correct entries of $1/2$. When Dido copies the old value forward, which entry she can repair depends on the order in her hand.
 
-Each paper’s home includes its manuscript, PDF and build command. The [shared dramatis personae](papers/coordination/dramatis-personae.md) traces how Alice, Eve and Dido change jobs across the first four papers. The [trials plan](papers/coordination/four-papers-compression-plan.md) gives the next branch its starting point. Authors can follow the [recipe for another paper](papers/README.md). The [client guide](clients/README.md) gives public imports, runnable examples and a statement concordance for the [Lean](formal/Arithmetic.lean) and [Rocq](rocq/README.md) libraries.
+Each paper’s home includes its manuscript, PDF and build command. The [shared dramatis personae](papers/coordination/dramatis-personae.md) traces how Alice, Eve and Dido change jobs across the five papers. The [trials plan](papers/coordination/four-papers-compression-plan.md) gives the next branch its starting point. Authors can follow the [recipe for another paper](papers/README.md). The [client guide](clients/README.md) gives public imports, runnable examples and a statement concordance for the [Lean](formal/Arithmetic.lean) and [Rocq](rocq/README.md) libraries.
 
 ## Reproduce the Lean passes
 

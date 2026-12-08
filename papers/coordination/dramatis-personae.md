@@ -1,6 +1,6 @@
 # Shared dramatis personae
 
-A working cast for agreement across four papers. Each quotation comes from the local introduction. The passage beneath it follows that person into the particular game and gives the evidence for what they may see, keep or decide. The earlier *Landfall* is their antecedent. [Earlier manuscript](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)
+A working cast for agreement across five papers. Each quotation comes from the local introduction. The passage beneath it follows that person into the particular game and gives the evidence for what they may see, keep or decide. The earlier *Landfall* is their antecedent. [Earlier manuscript](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)
 
 ## Alice
 
@@ -28,6 +28,12 @@ A working cast for agreement across four papers. Each quotation comes from the l
 
 **Alice** reads the fixed native grid. At $5/4$ there are four of its sixteen notches strictly below the label. Her reading is $1/4$. Hand the same label to Dido and only two of the seven departures count. [Worked comparison](../footprints/footprints.md#keep-the-slips-let-eve-walk-exactly) · [Lean two readings](../../clients/footprints/SevenSlips.lean#L57) · [Rocq two readings](../../clients/footprints/SevenSlips.v#L32) · [Local cast](../footprints/footprints.md#dramatis-personae)
 
+### What Must Be Put Right
+
+> **Alice** performs the divisions and hands over the stopped value. She knows where she put the dividers.
+
+**Alice** sees the completed divisions. The final divider can change the direction of continuation while preserving the stop. She could tell Dido the direction by retaining division parity. [Terminal pair in Lean](../../clients/what-must-be-put-right/RepairOrders.lean#L49) · [Parity reader](../../formal/Arithmetic/Continuation/CompleteRecord.lean#L88) · [Local cast](../what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#dramatis-personae)
+
 ## Eve
 
 ### There and Back Again
@@ -54,6 +60,12 @@ A working cast for agreement across four papers. Each quotation comes from the l
 
 **Eve** starts the fourth move at $27/16$ on both walks. The shared rational move wraps to $81/64$, whose stored sixteenths key is 20. The Rocq client checks these landings and the two credited payments with the same departure and slips. [Shared Rocq move](../../rocq/Rooted.v#L8) · [Rocq fourth move](../../clients/footprints/SevenSlips.v#L42) · [Local cast](../footprints/footprints.md#dramatis-personae)
 
+### What Must Be Put Right
+
+> **Eve** is offstage. A clerk appends the announced digit to Alice's actual history and tells Dido when the old entry was reused.
+
+**Eve** is offstage in this experiment. The clerk applies the same public continuation to the actual history. The reuse notice is truthful on both histories. The history column is available to the verifier. [Ledger and notice](../what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#two-boxes-in-didos-ledger) · [Rocq evaluator](../../clients/what-must-be-put-right/RepairOrders.v#L23) · [Local cast](../what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#dramatis-personae)
+
 ## Dido
 
 ### There and Back Again
@@ -79,3 +91,9 @@ A working cast for agreement across four papers. Each quotation comes from the l
 > **Dido**, the collector of departure slips. With the complete row and a named start she can retrace the journey. She reads a label by counting the slips strictly below it and dividing by the number of slips.
 
 **Dido** receives distinct departure slips from a complete lap. The verifier establishes completeness. Given a starting slip she finds each successor by rank and wrap count. At $5/4$ she counts two of seven, giving $2/7$. Replaying the fourth move exactly on this ruler changes its payment from $4/7$ to $5/7$. Lean proves the lifted rotation for any complete lap. Rocq checks the seven-key example and the missing-slip control. Uniform convergence over finer grids is proved in the manuscript. [Lean rank theorem](../../formal/Arithmetic/NativeRank.lean#L27) · [Rocq finite decoder](../../clients/footprints/SevenSlips.v#L22) · [Limit argument](../footprints/footprints.md#put-a-mark-where-eve-has-never-stood) · [Local cast](../footprints/footprints.md#dramatis-personae)
+
+### What Must Be Put Right
+
+> **Dido** keeps the ledger. She gets the slip, a notice and an order naming the box she may correct.
+
+**Dido** may write in the box named by the order. From the same stopped slip she can correct the magnitude to $1/8$. The two possible continued values require different entries. Both kernels check the criterion for a fixed record and order. [Lean writer](../../clients/what-must-be-put-right/RepairOrders.lean#L13) · [Two orders in Rocq](../../clients/what-must-be-put-right/RepairOrders.v#L32) · [Local cast](../what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#dramatis-personae)
