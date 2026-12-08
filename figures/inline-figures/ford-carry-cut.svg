@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="720" height="333" viewBox="0 0 720 333" role="img">
+  <title id="title">The first circle that fits the carry bracket</title>
+  <desc id="desc">Ford circles at one half and two thirds touch. The largest interior circle touching both is based at three fifths. The bracket is unchanged on tick four.</desc>
+  <rect x="0" y="0" width="720" height="333" fill="#ffffff" />
+  <circle cx="142" cy="148" r="120" fill="#ffffff" stroke="#1d3036" stroke-width="2" />
+  <circle cx="302" cy="214.6667" r="53.3333" fill="#ffffff" stroke="#1d3036" stroke-width="2" />
+  <circle cx="185.6364" cy="264.0331" r="3.9669" fill="#ffffff" stroke="#65757a" stroke-width="1" />
+  <circle cx="195.3333" cy="262.0741" r="5.9259" fill="#ffffff" stroke="#65757a" stroke-width="1" />
+  <circle cx="210.5714" cy="258.2041" r="9.7959" fill="#ffffff" stroke="#65757a" stroke-width="1" />
+  <circle cx="222" cy="264.6667" r="3.3333" fill="#ffffff" stroke="#65757a" stroke-width="1" />
+  <circle cx="238" cy="248.8" r="19.2" fill="#d5e8e0" stroke="#006957" stroke-width="2" />
+  <circle cx="262" cy="260.5" r="7.5" fill="#ffffff" stroke="#65757a" stroke-width="1" />
+  <circle cx="272.9091" cy="264.0331" r="3.9669" fill="#ffffff" stroke="#65757a" stroke-width="1" />
+  <text x="142" y="153" text-anchor="middle" fill="#65757a" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">q = 2</text>
+  <text x="238" y="253.8" text-anchor="middle" fill="#006957" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">5</text>
+  <text x="302" y="219.6667" text-anchor="middle" fill="#65757a" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">q = 3</text>
+  <line x1="18" y1="268" x2="363" y2="268" stroke="#1d3036" stroke-width="1.5" />
+  <line x1="142" y1="268" x2="142" y2="275" stroke="#1d3036" stroke-width="1.5" />
+  <text x="142" y="297" text-anchor="middle" fill="#1d3036" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="normal">1/2</text>
+  <line x1="238" y1="268" x2="238" y2="275" stroke="#006957" stroke-width="1.5" />
+  <text x="238" y="297" text-anchor="middle" fill="#006957" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="bold">3/5</text>
+  <line x1="302" y1="268" x2="302" y2="275" stroke="#1d3036" stroke-width="1.5" />
+  <text x="302" y="297" text-anchor="middle" fill="#1d3036" font-size="18" font-family="Helvetica, Arial, sans-serif" font-weight="normal">2/3</text>
+  <text x="189" y="323" text-anchor="middle" fill="#65757a" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">Candidate rate</text>
+  <text x="398" y="54" text-anchor="start" fill="#1d3036" font-size="19" font-family="Helvetica, Arial, sans-serif" font-weight="bold">What the carry receiver keeps</text>
+  <text x="399" y="109" text-anchor="start" fill="#1d3036" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">Tick 3</text>
+  <line x1="495" y1="103" x2="676" y2="103" stroke="#bac5c3" stroke-width="1" />
+  <line x1="495" y1="103" x2="676" y2="103" stroke="#006957" stroke-width="4" />
+  <circle cx="495" cy="103" r="4.5" fill="#006957" stroke="none" stroke-width="1" />
+  <circle cx="676" cy="103" r="4.5" fill="#ffffff" stroke="#006957" stroke-width="2" />
+  <text x="399" y="166" text-anchor="start" fill="#1d3036" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">Tick 4</text>
+  <line x1="495" y1="160" x2="676" y2="160" stroke="#bac5c3" stroke-width="1" />
+  <line x1="495" y1="160" x2="676" y2="160" stroke="#006957" stroke-width="4" />
+  <circle cx="495" cy="160" r="4.5" fill="#006957" stroke="none" stroke-width="1" />
+  <circle cx="676" cy="160" r="4.5" fill="#ffffff" stroke="#006957" stroke-width="2" />
+  <text x="399" y="223" text-anchor="start" fill="#1d3036" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">Tick 5</text>
+  <line x1="495" y1="217" x2="676" y2="217" stroke="#bac5c3" stroke-width="1" />
+  <line x1="495" y1="217" x2="603.6" y2="217" stroke="#006957" stroke-width="4" />
+  <circle cx="495" cy="217" r="4.5" fill="#006957" stroke="none" stroke-width="1" />
+  <circle cx="603.6" cy="217" r="4.5" fill="#ffffff" stroke="#006957" stroke-width="2" />
+  <text x="495" y="253" text-anchor="middle" fill="#1d3036" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">1/2</text>
+  <text x="603.6" y="253" text-anchor="middle" fill="#1d3036" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">3/5</text>
+  <text x="676" y="253" text-anchor="middle" fill="#1d3036" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">2/3</text>
+  <text x="398" y="291" text-anchor="start" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">A halving at 4 leaves the bracket intact.</text>
+  <text x="398" y="314" text-anchor="start" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">The zero at 5 excludes the new cut.</text>
+</svg>

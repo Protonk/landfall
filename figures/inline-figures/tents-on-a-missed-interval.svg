@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="720" height="299" viewBox="0 0 720 299" role="img">
+  <title id="title">Twelve tents on the ruler, two in the payment</title>
+  <desc id="desc">The original and shifted sums agree at eleven peaks. Subtraction gives a positive and a negative tent inside the shaded missed interval. Every other departure pays the stride.</desc>
+  <rect x="0" y="0" width="720" height="299" fill="#ffffff" />
+  <rect x="272.2" y="41" width="52.6" height="202" fill="#f6e5d6" />
+  <text x="298.5" y="25" text-anchor="middle" fill="#a04523" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">missed starts</text>
+  <text x="14" y="88" text-anchor="start" fill="#1d3036" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Ruler error</text>
+  <line x1="167" y1="83" x2="693" y2="83" stroke="#bac5c3" stroke-width="1.5" />
+  <polyline points="585.0319,83 590.1736,55 595.3152,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="366.7222,83 371.8639,55 377.0055,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="674.4125,83 679.5541,55 684.6958,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="456.1028,83 461.2444,55 466.3861,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="237.793,83 242.9347,55 248.0763,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="545.4833,83 550.625,55 555.7666,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="327.1736,83 332.3152,55 337.4569,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="634.8639,83 640.0055,55 645.1472,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="416.5541,83 421.6958,55 426.8374,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="198.2444,83 203.3861,55 208.5277,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="505.9347,83 511.0763,55 516.218,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="287.625,83 292.7666,55 297.9083,83" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <text x="14" y="153" text-anchor="start" fill="#1d3036" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold">One stride later</text>
+  <line x1="167" y1="148" x2="693" y2="148" stroke="#bac5c3" stroke-width="1.5" />
+  <polyline points="277.3417,148 282.4833,120 287.625,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="585.0319,148 590.1736,120 595.3152,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="366.7222,148 371.8639,120 377.0055,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="674.4125,148 679.5541,120 684.6958,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="456.1028,148 461.2444,120 466.3861,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="237.793,148 242.9347,120 248.0763,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="545.4833,148 550.625,120 555.7666,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="327.1736,148 332.3152,120 337.4569,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="634.8639,148 640.0055,120 645.1472,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="416.5541,148 421.6958,120 426.8374,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="198.2444,148 203.3861,120 208.5277,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="505.9347,148 511.0763,120 516.218,148" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <text x="14" y="215" text-anchor="start" fill="#1d3036" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="bold">Payment error</text>
+  <line x1="167" y1="210" x2="693" y2="210" stroke="#bac5c3" stroke-width="1.5" />
+  <polyline points="277.3417,210 282.4833,182 287.625,210" fill="#d5e8e0" stroke="#006957" stroke-width="1.6" stroke-linejoin="round" />
+  <polyline points="287.625,210 292.7666,238 297.9083,210" fill="#f6e5d6" stroke="#a04523" stroke-width="1.6" stroke-linejoin="round" />
+  <line x1="167" y1="245" x2="167" y2="250" stroke="#65757a" stroke-width="1.5" />
+  <text x="167" y="268" text-anchor="middle" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">0</text>
+  <line x1="298.5" y1="245" x2="298.5" y2="250" stroke="#65757a" stroke-width="1.5" />
+  <text x="298.5" y="268" text-anchor="middle" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">1/4</text>
+  <line x1="430" y1="245" x2="430" y2="250" stroke="#65757a" stroke-width="1.5" />
+  <text x="430" y="268" text-anchor="middle" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">1/2</text>
+  <line x1="561.5" y1="245" x2="561.5" y2="250" stroke="#65757a" stroke-width="1.5" />
+  <text x="561.5" y="268" text-anchor="middle" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">3/4</text>
+  <line x1="693" y1="245" x2="693" y2="250" stroke="#65757a" stroke-width="1.5" />
+  <text x="693" y="268" text-anchor="middle" fill="#1d3036" font-size="15" font-family="Helvetica, Arial, sans-serif" font-weight="normal">1</text>
+  <text x="430" y="293" text-anchor="middle" fill="#65757a" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="normal">Departure phase, in turns</text>
+</svg>
