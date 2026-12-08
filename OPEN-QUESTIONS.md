@@ -6,6 +6,10 @@ Eve can multiply without halving, and a gate can stay silent. If Alice alone kee
 
 Forgetting is safe if the surviving record answers every legal later request. On the $11/9$ and $22/17$ walks, the heads $(3)$ and $(2,1)$ give Dido the same reading and wait six multiplications for digit 2. Asked for bit 2 of the new reading, she owes 0 and 1 respectively. Their closure ticks, 4 and 5 from Eve’s start, distinguish them. [Exact handoff comparison](audits/HANDOFF-CLOCK-COMPARISON.md#six-observations-of-time)
 
+### Who hears a division close on the strip?
+
+If the cutter is to hand a live instrument to Dido, does it supply its final division count, or can she hear each closure at a known square? The first square closes a division in $(1,1)$ and continues the same division in $(2)$. With the stopped value already held, even the final parity settles every §8.3 bit query. Without that value, $(2,2)$ and $(1,3)$ agree on both final counts and differ on bit 4. The answer would set the price for the physical strip exercise. Section 8.3 already specifies the frame-only handoff. [Review and checked receivers](audits/dido-clock/README.md) · [What Alice can forget](#what-can-alice-forget-about-a-computation-and-still-answer-for-it-later)
+
 ### After Alice refines, may Eve demand a second copy of the original piece?
 
 On `01`, doubling the issued piece reads `100`. Doubling its corrected replacement reads `101`. Which piece Eve can name determines what Dido must keep. [The two measured sums](experiments/benford-extract/REFINEMENT.md#which-later-observations-are-certified)

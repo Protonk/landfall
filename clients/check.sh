@@ -11,11 +11,12 @@ trap 'rm -rf "$work"' EXIT
 sh "$repo/rocq/build-library.sh" "$work/library"
 mkdir "$work/client"
 python3 "$src/board_queries.py" "${1:-$src/three-move-drawings.tsv}" "$work/client"
-paired_clients="HeadAtFour OpaqueAfterH WrongAtFiveFourths ReplayCounter"
+paired_clients="HeadAtFour CompleteRecord OpaqueAfterH WrongAtFiveFourths ReplayCounter"
 for unit in $paired_clients; do
   cp "$src/$unit.lean" "$src/$unit.v" "$work/client/"
 done
 client_units="$paired_clients BoardQueries"
+cd "$work/client"
 set --
 for unit in $client_units; do
   rocq c -q -Q "$work/library" '' -Q "$work/client" Client "$work/client/$unit.v"

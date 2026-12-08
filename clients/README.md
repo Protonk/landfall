@@ -27,6 +27,33 @@ Could notch 2 at the covered halving and notch 17 at the silent tick fit the two
 
 The same command runs the two `ReplayCounter` clients. Keep the earlier mark at $9/8$ and see which bound it adds. On the half-space drawing, compare the two signed readings with the whole notches crossed on each move. Then remove the two-switch reading and see which unequal payments can light the G-only lamp. Put that reading back for the handoff. The two legal plays in `dark_lamp_opposite_shortfalls` both leave the lamp dark. The comparison in `short_move_of_G_reading` shows what the counter can save to name the short move. [Lean client](ReplayCounter.lean) · [Rocq client](ReplayCounter.v)
 
+### What does Dido already hold?
+
+Run `sh clients/check.sh` from the review checkout. Both kernels check the following client statements. The complete record in the first row is the pair of the prior observation and Alice’s message. The board row concerns one verdict before the lamp replay. [Worked records and clock comparison](../audits/dido-clock/README.md)
+
+| What the client checks | Lean import and declaration | Rocq import and declaration |
+| --- | --- | --- |
+| For a fixed-width encoder, a total decoder exists exactly when legal heads with the same record agree on each common query. Both proofs supply a finite lookup. | `import CompleteRecord` · [`CompleteRecord.decoder_iff_same_answers`](CompleteRecord.lean#L16), using `Arithmetic.Continuation.Frame` | `From Client Require Import CompleteRecord.` · [`CompleteRecord.decoder_iff_same_answers`](CompleteRecord.v#L28), using `Continuation.HeadAction`, `GapQueries` and `Handoff` |
+| Additional cost when the stopped value is supplied. | The earlier standalone [`Landfall.Probe.upgrade_iff`](../audits/circuit-probes-6e5ee59/Probe.lean#L25) imports `Arithmetic.ContinuationMenu` and takes the old bit word. The empty selector reads that word directly. | `Client.CompleteRecord` · [`stopped_cost`](CompleteRecord.v#L93) takes the integer and both selectors. [`read_stopped_correct`](CompleteRecord.v#L70) also serves a receiver given division parity. |
+| With four squares and two completed divisions, appending 2 and asking for bit 4 gives opposite answers. | `import HeadAtFour` · [`HeadAtFour.heads_and_query`](HeadAtFour.lean#L13) | `From Client Require Import HeadAtFour.` · [`HeadAtFour.heads_and_query`](HeadAtFour.v#L8) |
+| A sound verdict on the displayed board record must be wait. | `import ReplayCounter` · [`ReplayCounter.board_must_wait`](ReplayCounter.lean#L45), using `Arithmetic.ThreeMoveReplay` | `From Client Require Import ReplayCounter.` · [`ReplayCounter.board_must_wait`](ReplayCounter.v#L55), using `Board.ThreeMoves` |
+
+Within the temporary build prepared by `sh clients/check.sh`, these are the replay commands for the three clients above. For Lean the script enters `formal` and adds the client object directory to Lake’s `LEAN_PATH`. For Rocq it maps the library and the clients to their logical paths. [Lean replay](check.sh#L27) · [Rocq replay](check.sh#L21)
+
+```sh
+leanchecker -v CompleteRecord HeadAtFour ReplayCounter
+rocq check -silent -Q "$work/library" '' -Q "$work/client" Client \
+  Client.CompleteRecord Client.HeadAtFour Client.ReplayCounter
+```
+
+To repeat the earlier Lean audit and the three receiver trials, run the following commands from the checkout.
+
+```sh
+(cd formal && lake build Arithmetic.ContinuationMenu Arithmetic.CircuitInterface)
+(cd formal && lake env lean -DwarningAsError=true ../audits/circuit-probes-6e5ee59/Probe.lean)
+python3 -B audits/dido-clock/receivers.py
+```
+
 ## Statements and names
 
 Lean declarations below live under `Landfall`. A shorter name in the same entry uses the preceding namespace. The bookmark operations use `Landfall.BookmarkReceiver` and the rooted comparison theorems use `Landfall.HalvingBookmarks`. Rocq names include the logical collection and file where needed. Import the file in the corresponding column.
