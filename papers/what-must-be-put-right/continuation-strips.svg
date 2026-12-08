@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="159"
+     viewBox="0 0 560 159" role="img" aria-labelledby="title desc">
+  <title id="title">Continuation strips at the native stop one third</title>
+  <desc id="desc">The stops are aligned and the drawn unit is the same in both rows.
+    On the native ruler head (3) runs left from 1/3 to 1/4, and (2,1) runs right to 2/5.
+    On the question-mark ruler they run left and right from 1/4 to 1/8 and 3/8.</desc>
+  <g font-family="Libertinus Serif, Georgia, serif" fill="#192d31">
+    <text x="337" y="15" font-size="14" text-anchor="middle" font-style="italic">stop</text>
+    <path d="M337 19V148" stroke="#738589" stroke-dasharray="3 3"/>
+    <!-- The common unit is 1296 drawing units. Align the stopped ends. -->
+    <g stroke-width="1.4">
+      <path d="M229 30h108v24H229z" fill="#d9e9e5" stroke="#2b6057"/>
+      <path d="M337 30h86.4v24H337z" fill="#f2e2cc" stroke="#855526"/>
+      <path d="M175 100h162v24H175z" fill="#d9e9e5" stroke="#2b6057"/>
+      <path d="M337 100h162v24H337z" fill="#f2e2cc" stroke="#855526"/>
+    </g>
+    <g font-size="17">
+      <text x="11" y="48">Native</text>
+      <text x="11" y="118">Question-mark</text>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="283" y="47">(3)</text>
+      <text x="380.2" y="47">(2,1)</text>
+      <text x="256" y="117">(3)</text>
+      <text x="418" y="117">(2,1)</text>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="229" y="75">1/4</text>
+      <text x="337" y="75" stroke="white" stroke-width="5" paint-order="stroke">1/3</text>
+      <text x="423.4" y="75">2/5</text>
+      <text x="175" y="145">1/8</text>
+      <text x="337" y="145" stroke="white" stroke-width="5" paint-order="stroke">1/4</text>
+      <text x="499" y="145">3/8</text>
+    </g>
+  </g>
+</svg>
