@@ -32,4 +32,4 @@ Joining at rooted arrival 11 or 42 gives the same three tags, handoff calculatio
 
 **Paper theorem in §12.6.** Give each actual G–H–H opening one vote and count additional reports from the third closing until the compatible rooted openings agree. Every row ends. Fill the first seven rows at width ten before widening the sheet. The twelve-fifths comma gives 24 identical columns. Finite-width tally sheets have arbitrarily large limiting averages. [Strip and double count](paper/THERE-AND-BACK-AGAIN.md#bookmark-tally)
 
-Keep the worked records, construction instructions and counts at their places in the manuscript. The printable drawings belong to the [handouts](figures/rulers-and-bookmarks/README.md).
+Keep the worked records, construction instructions and counts at their places in the manuscript. The [Ford circles and shifted tents](figures/inline-figures/README.md) accompany the arguments in §§6.2 and 10.3. The sheets for readers to mark belong to the [handouts](figures/rulers-and-bookmarks/README.md).

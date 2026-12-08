@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the paper PDF and referee ZIP with python3 paper/build_referee.py.
 
-Requires Git, Pandoc, XeLaTeX and DejaVu Sans Mono. Use --html-only for Git
+Requires Git, Pandoc, rsvg-convert, XeLaTeX and DejaVu Sans Mono. Use --html-only for Git
 and Pandoc alone. The Git object database must include the pinned revision.
 Rebuilding with the same inputs and tool versions produces the same ZIP bytes.
 """
@@ -24,6 +24,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parent
+FIGURE_DIR = ROOT / "figures" / "inline-figures"
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
 REVISION = "c6da630798159f3e4a9e915b5b6d128db2a55ce4"
 SOURCE_TREES = {
@@ -65,6 +66,9 @@ STYLE = """
   .scrollable table { margin: .5em 0; }
   .scrollable [display="block"] { min-width: max-content; }
   th, td { min-width: 4ch; padding: .3em .6em; vertical-align: top; }
+  figure { margin: 1.5em 0; break-inside: avoid; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { margin-top: .5em; }
   .contents { margin: 1rem 0 1.5rem; }
   .contents summary { cursor: pointer; font-weight: 600; }
   #TOC ul { margin-block: .3em; }
@@ -211,8 +215,17 @@ def render_paper(manuscript, sources):
     citations = {}
     cited_sources = {}
     module_declarations = {}
+    figures = {}
     errors = []
     for node in pandoc_nodes(document):
+        if node.get("t") == "Image":
+            target = node["c"][2]
+            path = (manuscript.parent / target[0]).resolve()
+            if path.parent != FIGURE_DIR or path.suffix != ".svg":
+                raise ValueError(f"Expected an SVG from {FIGURE_DIR}, found {target[0]}")
+            target[0] = f"figures/{path.name}"
+            figures[target[0]] = path.read_bytes()
+            continue
         if node.get("t") != "Link":
             continue
         _, label, target = node["c"]
@@ -258,10 +271,10 @@ def render_paper(manuscript, sources):
     html = html.replace("</head>", f"{STYLE}</head>", 1)
     html = html.replace("<body>", "<body>\n<main>", 1).replace("</body>", "</main>\n</body>", 1)
 
-    return document, html, citations, cited_sources
+    return document, html, citations, cited_sources, figures
 
 
-def typeset_pdf(article, revision_time, *, online):
+def typeset_pdf(article, revision_time, print_figures, *, online):
     """Both print editions use one layout. Only their source-link destinations differ."""
     doc = deepcopy(article)
     heading, byline = doc["blocks"][:2]
@@ -305,7 +318,10 @@ def typeset_pdf(article, revision_time, *, online):
             blocks.append({"t": "RawBlock", "c": ["latex", r"\renewcommand{\arraystretch}{0.92}"]})
     doc["blocks"] = blocks
     for node in pandoc_nodes(doc["blocks"]):
-        if node.get("t") == "Link" and online:
+        if node.get("t") == "Image":
+            target = node["c"][2]
+            target[0] = str(Path(target[0]).with_suffix(".pdf"))
+        elif node.get("t") == "Link" and online:
             target = node["c"][2]
             match = re.fullmatch(r"(lean/.+\.lean|rocq/.+\.v)\.html(#L[0-9]+)", target[0])
             if match:
@@ -326,6 +342,7 @@ def typeset_pdf(article, revision_time, *, online):
     latex = run(
         "pandoc", "--from=json", "--to=latex", "--standalone", "--pdf-engine=xelatex", "--fail-if-warnings",
         "-V", "papersize=letter", "-V", "geometry=margin=0.85in", "-V", "fontsize=11pt",
+        "-V", r"header-includes=\usepackage{float}",
         "-V", "monofont=DejaVuSansMono.ttf",
         "-V", "monofontoptions=Scale=0.85,BoldFont=DejaVuSansMono-Bold.ttf,"
               "ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf",
@@ -334,6 +351,10 @@ def typeset_pdf(article, revision_time, *, online):
     )
     environment = {**os.environ, "SOURCE_DATE_EPOCH": revision_time, "FORCE_SOURCE_DATE": "1", "TZ": "UTC"}
     with TemporaryDirectory() as directory:
+        for name, content in print_figures.items():
+            path = Path(directory) / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(content)
         # xdvipdfmx includes the input/output names in the font subset tags.
         # Relative names stay stable across temporary directories and concurrent builds.
         source = Path(directory) / f"paper-{identity}.tex"
@@ -510,7 +531,8 @@ def main():
         for name in ("OrderedArrows.lean", "OrderedArrows.v", "Short.lean", "Short.v", "checks.py"):
             path = study / name
             files[path.as_posix()] = ((ROOT / path).read_bytes(), 0o100644)
-        document, article, citations, sources = render_paper(args.manuscript.resolve(), files)
+        document, article, citations, sources, figures = render_paper(args.manuscript.resolve(), files)
+        files.update({name: (content, 0o100644) for name, content in figures.items()})
         pages = {"index.html": article}
         pages.update({source_view_path(path): source_view(path, source) for path, source in sources.items()})
         files.update({path: (html.encode("utf-8"), 0o100644) for path, html in pages.items()})
@@ -533,10 +555,15 @@ def main():
             if archive == pdf_path or pdf_path.is_dir():
                 raise ValueError(f"Expected separate PDF and archive file paths, got {pdf_path} and {archive}")
             revision_time = run("git", "show", "-s", "--format=%ct", REVISION).decode().strip()
-            files[pdf_name] = (typeset_pdf(document, revision_time, online=False), 0o100644)
+            print_figures = {
+                str(Path(name).with_suffix(".pdf")): run("rsvg-convert", "--format=pdf", data=svg,
+                    env={**os.environ, "SOURCE_DATE_EPOCH": revision_time})
+                for name, svg in figures.items()
+            }
+            files[pdf_name] = (typeset_pdf(document, revision_time, print_figures, online=False), 0o100644)
             with TemporaryDirectory(dir=archive.parent) as staging:
                 standalone = Path(staging) / pdf_name
-                standalone.write_bytes(typeset_pdf(document, revision_time, online=True))
+                standalone.write_bytes(typeset_pdf(document, revision_time, print_figures, online=True))
                 write_zip(archive, files)
                 standalone.replace(pdf_path)
     except (OSError, ValueError) as error:

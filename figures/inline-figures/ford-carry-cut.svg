@@ -9,7 +9,7 @@
   <circle cx="195.3333" cy="262.0741" r="5.9259" fill="#ffffff" stroke="#65757a" stroke-width="1" />
   <circle cx="210.5714" cy="258.2041" r="9.7959" fill="#ffffff" stroke="#65757a" stroke-width="1" />
   <circle cx="222" cy="264.6667" r="3.3333" fill="#ffffff" stroke="#65757a" stroke-width="1" />
-  <circle cx="238" cy="248.8" r="19.2" fill="#d5e8e0" stroke="#006957" stroke-width="2" />
+  <circle cx="238" cy="248.8" r="19.2" fill="#bad5ca" stroke="#006957" stroke-width="2" />
   <circle cx="262" cy="260.5" r="7.5" fill="#ffffff" stroke="#65757a" stroke-width="1" />
   <circle cx="272.9091" cy="264.0331" r="3.9669" fill="#ffffff" stroke="#65757a" stroke-width="1" />
   <text x="142" y="153" text-anchor="middle" fill="#65757a" font-size="17" font-family="Helvetica, Arial, sans-serif" font-weight="normal">q = 2</text>

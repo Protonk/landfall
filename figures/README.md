@@ -4,6 +4,8 @@ For the Parts I–II teaching packet, see [What to print](section-i-ii-group/REA
 
 For the seven-key rank count, the two chains, the 46-space hoop and the bookmark tally, print the [reader’s sheets](rulers-and-bookmarks/reader-proof.pdf) and keep the [writer’s key](rulers-and-bookmarks/writers-key.pdf) for the second pass. Each page can be used on its own. [Tasks and reproduction](rulers-and-bookmarks/README.md)
 
+The [inline figures](inline-figures/README.md) show the Ford circles in §6.2 and the cancellation of the shifted tents in §10.3. Their generator checks the fractions and tent positions used in the drawings.
+
 ## Drawings for the worked examples
 
 Use the manuscript as the source for every numerical detail. The inputs in [draw.py](draw.py) are transcribed by hand from the passages linked under each figure. When an example changes, edit its inputs and caption together. To regenerate all three SVGs, run `python3 figures/draw.py` from the repository root with Python 3.9 or later.

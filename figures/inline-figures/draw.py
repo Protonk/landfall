@@ -1,4 +1,4 @@
-"""Generate five manuscript figure proposals with Python 3.9+ (standard library)."""
+"""Generate the manuscript figures and three additional studies with Python 3.9+."""
 
 import argparse
 from collections import Counter
@@ -146,7 +146,7 @@ def ford_cut():
     for z in [lo,hi] + inner:
         rad = scale*radius(z)
         color = TEAL if z == mid else INK if z in (lo,hi) else GRAY
-        fig.dot(project(z), 268-rad, rad, LIGHT if z == mid else WHITE, color, 2 if z in (lo,mid,hi) else 1)
+        fig.dot(project(z), 268-rad, rad, "#bad5ca" if z == mid else WHITE, color, 2 if z in (lo,mid,hi) else 1)
     for z in (lo,mid,hi):
         rad = scale*radius(z)
         fig.label(project(z), 273-rad, f"q = {z.denominator}" if z != mid else "5",
@@ -271,10 +271,12 @@ def tent_witness():
     def px(s):
         return 167+526*s
     fig.rect(px(a),41,px(b)-px(a),202,PEACH)
+    for edge in (a,b):
+        fig.line(px(edge),41,px(edge),243,GRAY,1,stroke_dasharray="4 3")
     fig.label((px(a)+px(b))/2,25,"missed starts",16,RUST,"middle")
     for y,terms,label in [(83,original,"Ruler error"),(148,shifted,"One stride later"),(210,difference,"Payment error")]:
         fig.label(14,y+5,label,17,bold=True)
-        fig.line(px(0),y,px(1),y,GRID,1.5)
+        fig.line(px(0),y,px(1),y,GRAY,1.2)
         for j,coef in terms.items():
             if not coef:
                 continue
