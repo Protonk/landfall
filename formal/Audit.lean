@@ -2821,7 +2821,9 @@ open Landfall.LastBit
 #check HalvingBookmarks.report_of_gap
 #check HalvingBookmarks.moveAt
 #check HalvingBookmarks.endpoint
+#check HalvingBookmarks.endpoint_band
 #check HalvingBookmarks.public_report
+#check HalvingBookmarks.turns_at_report
 #check HalvingBookmarks.later_bookmark
 #check HalvingBookmarks.openingAt
 #check HalvingBookmarks.opening_spec
@@ -2870,7 +2872,9 @@ open Landfall.LastBit
 #print axioms HalvingBookmarks.report_of_gap
 #print axioms HalvingBookmarks.moveAt
 #print axioms HalvingBookmarks.endpoint
+#print axioms HalvingBookmarks.endpoint_band
 #print axioms HalvingBookmarks.public_report
+#print axioms HalvingBookmarks.turns_at_report
 #print axioms HalvingBookmarks.later_bookmark
 #print axioms HalvingBookmarks.openingAt
 #print axioms HalvingBookmarks.opening_spec

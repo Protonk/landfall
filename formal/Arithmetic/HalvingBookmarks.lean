@@ -104,12 +104,18 @@ private theorem witnessed {first : ℕ} (h : Halves first) (i : ℕ) : Halves (m
   | zero => exact h
   | succ i ih => exact (step_report ih).1
 
+/-- Native mark immediately after the i-th report, counting the opening as zero. -/
+theorem endpoint_band {first : ℕ} (h : Halves first) (i : ℕ) :
+    endpoint first i ∈ Set.Ico 1 M :=
+  endpoint_mem (witnessed h i)
+
 theorem public_report {first : ℕ} (h : Halves first) (i : ℕ) :
     HalvingGap (moveAt first i) (report (moveAt first i)) ∧
     endpoint first (i + 1) = factor (report (moveAt first i)) * endpoint first i :=
   (step_report (witnessed h i)).2
 
-private theorem count_at {first : ℕ} (h : Halves first) (i : ℕ) :
+/-- Each complete report adds one whole turn to the count at the opening. -/
+theorem turns_at_report {first : ℕ} (h : Halves first) (i : ℕ) :
     turns m (moveAt first i + 1) = turns m (first + 1) + i := by
   induction i with
   | zero => simp [moveAt]
@@ -146,7 +152,7 @@ theorem later_bookmark {first later : ℕ} (h : Halves first) (h' : Halves later
   have inc := count_strict lt h'
   let j := turns m (later + 1) - turns m (first + 1)
   refine ⟨j, Nat.sub_pos_of_lt inc, count_unique (witnessed h j) h' ?_⟩
-  rw [count_at h]
+  rw [turns_at_report h]
   exact Nat.add_sub_of_le inc.le
 
 private theorem stride_irr : Irrational (L m) := by
@@ -164,7 +170,7 @@ private theorem visit {first : ℕ} (h : Halves first) {u v : ℚ}
     by_contra no
     simp [carry_eq, no] at half
   have eq : moveAt first j = n :=
-    count_unique (witnessed h j) hn (by rw [count_at h]; simpa only [one_mul] using count.symm)
+    count_unique (witnessed h j) hn (by rw [turns_at_report h]; simpa only [one_mul] using count.symm)
   rw [← rootAt_cast, ← eq] at inside
   exact ⟨j, by exact_mod_cast inside.1, by exact_mod_cast inside.2⟩
 
@@ -180,7 +186,7 @@ theorem opening_spec {first : ℕ} (h : Halves first) (i : ℕ) :
     0 < s.a ∧ s.a * x = endpoint first i ∧ s.lo ≤ x ∧ x < s.hi ∧
       1 / s.a ≤ s.lo ∧ s.hi ≤ M / s.a := by
   let x := endpoint first 0
-  have firstMem := endpoint_mem h
+  have firstMem := endpoint_band h 0
   induction i with
   | zero =>
     simpa [openingAt, start, endpoint, moveAt] using firstMem
@@ -194,8 +200,7 @@ theorem opening_spec {first : ℕ} (h : Halves first) (i : ℕ) :
       rw [(public_report h i).2, ← coord]
       dsimp [a, tag, x]
       ring
-    have mem := endpoint_mem (witnessed h (i + 1))
-    change 1 ≤ endpoint first (i + 1) ∧ endpoint first (i + 1) < M at mem
+    have mem := endpoint_band h (i + 1)
     rw [← next, mul_comm a x] at mem
     exact ⟨apos, next, max_le lo ((div_le_iff₀ apos).mpr mem.1),
       lt_min hi ((lt_div_iff₀ apos).mpr mem.2), le_max_right _ _, min_le_right _ _⟩
@@ -203,8 +208,8 @@ theorem opening_spec {first : ℕ} (h : Halves first) (i : ℕ) :
 private theorem half_lt_scale {first : ℕ} (h : Halves first) (i : ℕ) :
     1 / 2 < (openingAt first i).a := by
   obtain ⟨pos, coord, _⟩ := opening_spec h i
-  have hx : endpoint first 0 < 2 := (endpoint_mem h).2.trans (by norm_num)
-  have hy : 1 ≤ endpoint first i := (endpoint_mem (witnessed h i)).1
+  have hx : endpoint first 0 < 2 := (endpoint_band h 0).2.trans (by norm_num)
+  have hy : 1 ≤ endpoint first i := (endpoint_band h i).1
   nlinarith [mul_lt_mul_of_pos_left hx pos]
 
 /-- Post-halving visits near each edge constrain opposite sides of the same
