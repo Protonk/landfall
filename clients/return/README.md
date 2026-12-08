@@ -8,3 +8,5 @@ From the repository root, run `sh clients/check.sh` with the pinned Lean and Roc
 | A head, its continuation and the handoff | [ContinuationInspection.lean](ContinuationInspection.lean) | [ContinuationInspection.v](ContinuationInspection.v) |
 | Settlement of individual payments | [CalledMoves.lean](CalledMoves.lean) | [CalledMoves.v](CalledMoves.v) |
 | What a common report word determines | [TagAgreement.lean](TagAgreement.lean) | [TagAgreement.v](TagAgreement.v) |
+
+[When the reports decide](../../papers/coordination/when-the-reports-decide.md) works out the seven-report witness with both bookmark coordinates covered.
