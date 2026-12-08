@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="109" viewBox="0 0 570 109">
+  <title>Two lamp leads and a blank space for the reader's wiring rule</title>
+  <desc>The left and right lamps feed two inputs of the empty box. One output runs from the box to the third lamp.</desc>
+  <g stroke="#244b50" stroke-width="2" fill="none">
+    <circle cx="108" cy="28" r="8"/>
+    <circle cx="108" cy="81" r="8"/>
+    <path d="M116 28 H165 V37 H221 M116 81 H165 V72 H221 M334 54.5 H425"/>
+    <rect x="221" y="18" width="113" height="73" rx="3"/>
+    <circle cx="437" cy="54.5" r="12"/>
+  </g>
+  <g font-family="Libertinus Serif, serif" font-size="18" fill="#172c30">
+    <text x="86" y="34" text-anchor="end">Left lamp</text>
+    <text x="86" y="87" text-anchor="end">Right lamp</text>
+    <text x="459" y="61">Third lamp</text>
+  </g>
+</svg>

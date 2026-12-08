@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="150" viewBox="0 0 610 150">
+  <title>The same four reports on the strip and on the hoop</title>
+  <desc>On the strip the finite marks, from left to right, are minus four, minus two, zero, one and three. On the hoop zero is at the bottom. Following the positive labels up the right side takes you to the seam, then back down the left side past minus four and minus two.</desc>
+  <g fill="none" stroke="#244b50" stroke-width="3">
+    <path d="M20 73 H299 M20 65 V81 M299 65 V81"/>
+    <circle cx="466" cy="75" r="49"/>
+  </g>
+  <g fill="#244b50">
+    <circle cx="49" cy="73" r="4"/>
+    <circle cx="95" cy="73" r="4"/>
+    <circle cx="200" cy="73" r="4"/>
+    <circle cx="262" cy="73" r="4"/>
+    <circle cx="431.4" cy="40.4" r="4"/>
+    <circle cx="418.7" cy="87.7" r="4"/>
+    <circle cx="500.6" cy="109.6" r="4"/>
+    <circle cx="508.4" cy="50.5" r="4"/>
+  </g>
+  <g fill="none" stroke="#244b50" stroke-width="2">
+    <path d="M159.5 67 V79 M466 119 V129"/>
+  </g>
+  <circle cx="466" cy="26" r="4.5" fill="white" stroke="#244b50" stroke-width="2.5"/>
+  <g font-family="Libertinus Serif, serif" font-size="19" fill="#172c30" text-anchor="middle">
+    <text x="49" y="57">−4</text>
+    <text x="95" y="57">−2</text>
+    <text x="159.5" y="103">0</text>
+    <text x="200" y="57">1</text>
+    <text x="262" y="57">3</text>
+    <text x="411" y="39">−4</text>
+    <text x="398" y="96">−2</text>
+    <text x="466" y="147">0</text>
+    <text x="518" y="121">1</text>
+    <text x="526" y="52">3</text>
+    <text x="466" y="15" font-size="16">seam</text>
+  </g>
+</svg>
