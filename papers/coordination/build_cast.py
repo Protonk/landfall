@@ -49,6 +49,20 @@ piece times the number of moves, every move paid that piece.
 Alice and Dido count marks strictly below a label and divide by the number of
 marks in their row. Alice uses all the native notches at a native notch. Dido
 uses the departure slips from a complete lap at any real label in $[1,2)$.
+
+## At the pegs
+
+Eve has the counter and the sign. Dido chooses where to put the two pegs.
+The reader wires the lamps and gets to name the first tick from which the
+outside lamp stays lit. In the last trial each partner has only a finite slip
+and gets to choose how the tape continues.
+
+## On watch
+
+Paintapu gave the order to tack in the tradition related by David Lewis.
+In the hoop game a dealer turns the field. A navigator sees two looks,
+registers them against the bow and sends the crew the order they asked for.
+Either partner can take the first hoop away.
 """
 
 
@@ -87,6 +101,16 @@ def render():
         check_entries(HERE / guide, "Cast and proofs")
         lines.append(f"- [{title}]({local.as_posix()}#dramatis-personae) · "
                      f"[Cast and proofs]({guide.as_posix()}#cast-and-proofs)")
+    for title, filename in (
+        ("Which Way Is Out?", "which-way-is-out/WHICH-WAY-IS-OUT.md"),
+        ("When to Tack: Waves and Wavelets in Paintapu’s field", "when-to-tack/WHEN-TO-TACK.md"),
+    ):
+        local = Path("..") / filename
+        guide = local.with_name("README.md")
+        if not (HERE / local).is_file() or "## What the kernels check" not in (HERE / guide).read_text():
+            raise ValueError(f"Missing opening or proof notes for {title}")
+        lines.append(f"- [{title}]({local.as_posix()}) · "
+                     f"[What the kernels check]({guide.as_posix()}#what-the-kernels-check)")
     lines.extend(["", "[Earlier *Landfall* manuscript](https://github.com/Protonk/SlideRule/blob/"
                   "f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)", ""])
     return "\n".join(lines)

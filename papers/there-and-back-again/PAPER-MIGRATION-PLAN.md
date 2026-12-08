@@ -2,6 +2,8 @@
 
 A referee with the paper and its Lean supplement should be able to go from a numbered claim directly to the declaration that proves it.
 
+The [book’s library guide](../book/library.md#there-and-back-again-by-section) now publishes the correspondence described below as Appendix A. The referee packet takes its local copy from that section.
+
 **While drafting.** Trace each claim through the live and frozen notes, including those in sibling projects. Bring their definitions, rules of play and proof steps into the manuscript. Cite outside results at the original theorem, page or equation. If Lean proves only part of a claim, label and prove the remaining step on paper or supply the missing Lean lemma.
 
 **Build Appendix A as claims are numbered.** At each formalized result, print its fully qualified name and link to the declaration in the archived Lean source. In Appendix A give the statement number, module path and correspondence between paper and Lean notation and hypotheses. Start with these declarations from revision `36b13e7`.

@@ -1,5 +1,7 @@
 # Using the proofs
 
+The [book’s guide to the library](../papers/book/library.md) introduces the two provers and indexes the shared modules and seven papers’ reviewer clients.
+
 In *When to Tack*, register two whole fields, cover a light, or deal a sequence of looks against two signed strips. Both kernels check the finite registrations and the first tack. The symmetric trial imports the repair paper’s common-action criterion for two different orders on the same view. [Hoop exercise](../papers/when-to-tack/README.md#deal-the-hoops) · [Lean](when-to-tack/HoopOrders.lean) · [Rocq](when-to-tack/HoopOrders.v) · [Statements and hypotheses](../papers/when-to-tack/README.md#what-the-kernels-check)
 
 In *Which Way Is Out?*, move two pegs and watch a finite window of Eve’s tape. For the opening tape both kernels check the exact first tick $R+1$. For an escaping real tape, `signed_end_iff` says which single lamp can stay lit at every peg setting. [Run the lamps](../papers/which-way-is-out/README.md#run-the-lamps) · [Lean](which-way-is-out/PegLamps.lean) · [Rocq](which-way-is-out/PegLamps.v) · [Statements and hypotheses](../papers/which-way-is-out/README.md#what-the-kernels-check)

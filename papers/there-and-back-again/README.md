@@ -26,7 +26,7 @@ Both rulers give Dido the same total over these two moves. To distinguish them s
 
 ## From the paper to the proofs
 
-[Appendix A](THERE-AND-BACK-AGAIN.md#appendix-a-statements-and-their-formal-counterparts) pairs the paper’s statements with their formal declarations and spells out the hypotheses. [Appendix B](THERE-AND-BACK-AGAIN.md#appendix-b-finite-certificates-and-worked-records) gives the finite calculations behind the examples. In [Appendix C](THERE-AND-BACK-AGAIN.md#appendix-c), Alice writes silences and Eve shows how to force a check in every open arc.
+The [shared guide to the library](../book/library.md#there-and-back-again-by-section) carries the former Appendix A, pairing the paper’s statements with their formal declarations and hypotheses. [Appendix B](THERE-AND-BACK-AGAIN.md#appendix-b-finite-certificates-and-worked-records) gives the finite calculations behind the examples. In [Appendix C](THERE-AND-BACK-AGAIN.md#appendix-c), Alice writes silences and Eve shows how to force a check in every open arc. The author's [acknowledgements](../book/acknowledgements.md) appear at the close of the book.
 
 | Question in the paper | Where to check it |
 | --- | --- |
@@ -39,7 +39,7 @@ For imports, version pins and small programs using either prover, see the [clien
 
 ## Build the reading copy and referee packet
 
-The [referee ZIP](there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, both pinned proof libraries, the reviewer clients, the arithmetic checker and the separate finite-chain and fourth-report checks, and the declaration checks `CheckPaper.lean` and `CheckPaper.v`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to local, line-numbered declarations. Appendix A gives the commands for both kernels. The separately distributed PDF has the same pages and links to the pinned source on GitHub.
+The [referee ZIP](there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, both pinned proof libraries, the reviewer clients, the arithmetic checker and the separate finite-chain and fourth-report checks, and the declaration checks `CheckPaper.lean` and `CheckPaper.v`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to local, line-numbered declarations. Open `library.html` for this paper’s excerpt from the shared guide, including the commands for both kernels. The separately distributed PDF has the same pages and links to the pinned proof sources on GitHub.
 
 From the repository root, run `python3 papers/there-and-back-again/build_referee.py` to build the pair from the manuscript. Use Python 3.9 or later, Git, Pandoc, librsvg’s `rsvg-convert`, XeLaTeX with its standard table and math packages, and DejaVu Sans Mono. For a temporary build, `--output /tmp/landfall-review.zip` writes the ZIP and the standalone PDF in that directory. Adding `--html-only` builds the HTML and proof packet with Git and Pandoc.
 

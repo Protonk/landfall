@@ -4,7 +4,7 @@
 
 Listen to an exact three-halves walk only when it halves. The first return performs a Gauss step. What do those same reports tell Dido about the ruler on which the walk was marked? [Read the paper (PDF)](WHAT-A-RETURN-REMEMBERS.pdf) · [Markdown manuscript](WHAT-A-RETURN-REMEMBERS.md)
 
-The reuse note gives the hypotheses, imports and proof status for each result. The runnable clients include a seven-report word that settles a bookmark comparison while the receiver is still waiting. [Reuse note](REUSE.md) · [Lean and Rocq clients](../../clients/return/README.md)
+The book’s guide gives the hypotheses and proof status for each result. The reuse note records which statements the shared libraries had to expose. The runnable clients include a seven-report word that settles a bookmark comparison while the receiver is still waiting. [Claim table in the library guide](../book/library.md#the-return-clock) · [Reuse note](REUSE.md) · [Lean and Rocq clients](../../clients/return/README.md)
 
 ## Cast and proofs
 

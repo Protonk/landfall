@@ -33,13 +33,7 @@ The isolated build on this branch also ran with macOS denying reads of the origi
 
 ## What the proofs establish
 
-| Evidence | Inputs and conclusion |
-| --- | --- |
-| New Lean theorem | Supply a finite set of native keys, a proof that its image under the rounded step is that set, and a member. The rank of its successor plus the seam credit equals its rank plus the number of wraps. Finite image equality gives injectivity. Comparing the two branches then gives the displacement. The statement also applies to a union of cycles. [Lifted rotation](../../formal/Arithmetic/NativeRank.lean#L27) |
-| New counting bridge | Closure makes the set of arrivals the set of departures. The older counter counts arrivals with multiplicity. To equate it to the count of distinct slips below a rational cut, supply closure and distinct departures at times zero through $p-1$. [Image of a closed walk](../../formal/Arithmetic/NativeRank.lean#L45) · [Arrival count on a lap](../../formal/Arithmetic/NativeRank.lean#L74) |
-| Existing Lean work | Integer division implements the projection. The grid bounds each rounding ratio. On a positive closed walk, cancellation gives the bound for $(3/2)^p/2^c$, including when the walk repeats a shorter lap. The library also evaluates the original seven moves and two cut counts. [Rounded step](../../formal/Arithmetic/NativeCycle.lean#L39) · [Ratio bound](../../formal/Arithmetic/NativeCycle.lean#L54) · [Product bound](../../formal/Arithmetic/NativeCycle.lean#L140) · [Seven moves](../../formal/Arithmetic/NativeCycle.lean#L202) |
-| Rocq client | On the sixteenths grid, count wraps by comparison with 22 and recover the seven successors. Compare them to the shared exact move rounded down. The same client checks the missing slip, both readings at $5/4$ and both payments on move four. [Finite checks](../../clients/footprints/SevenSlips.v#L18) |
-| Paper proof | Pair the exact and rounded landings to bound the payment at every exact departure. Distinct landing cells give the strict product bound by 2. The grid-dependent bound forces periods past every fixed bound. Bracketing between finitely many exact landmarks gives uniform convergence on the entire interval, for every choice of complete laps. [Exact moves](footprints.md#what-can-an-exact-move-pick-up) · [Uniform limit](footprints.md#put-a-mark-where-eve-has-never-stood) |
+The shared library guide gives the claim-by-claim correspondence. [Complete laps, the seven slips and the limit argument](../book/library.md#seven-departure-slips)
 
 In the client, the verifier checks that the unordered seven-key set is complete. The reader has the sorted row and the named start. She counts wrapping departures, adds that count to the current rank modulo seven, and looks up the next key. Lean proves this procedure agrees with the rounded step at every slip. [Decoder and route](../../clients/footprints/SevenSlips.lean#L23)
 

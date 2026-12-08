@@ -31,11 +31,7 @@ cmp "$copy/WHICH-NUMBER-SHOULD-DIDO-SEND.pdf" papers/optimal-recovery/WHICH-NUMB
 
 The [typed client](../../clients/optimal-recovery/DidosNumber.lean) uses the public Lean library at [the fetched base](https://github.com/Protonk/landfall/commit/e73dfab521cbc1d21f4dedf6e277bd9bdeff486c). The generating rate in the correctness proofs witnesses that the stream is valid.
 
-| What the recipient gets | What she can do | Public declaration |
-| --- | --- | --- |
-| Carries through a positive tick on a valid stream | Score an estimate against every real rate reproducing the counts. The midpoint alone attains the half-width. | [midpoint_forced](../../formal/Arithmetic/CarryCellMidpoint.lean#L55) |
-| The current midpoint as an exact reduced fraction | Recover both endpoints as four integers. | [decodeCell_midpoint_read](../../formal/Arithmetic/CarryCellMidpoint.lean#L23) |
-| The exact midpoint, the positive elapsed tick and subsequent carries on a valid stream | Recover the same half-open set of rates as a receiver who kept listening from tick one. | [follow_midpoint](../../formal/Arithmetic/CarryCellMidpoint.lean#L102) |
+The shared library guide gives the claim-by-claim correspondence. [Estimation, decoding and resumption](../book/library.md#sending-a-number)
 
 On the three-halves walk, the [clockless collision](../../clients/optimal-recovery/DidosNumber.lean#L57) compares two genuine prefixes even after the receiver gets the next bit. The [endpoint judge](../../clients/optimal-recovery/DidosNumber.lean#L83) faces the same obstruction on two installed rulers. The [arrival controller](../../clients/optimal-recovery/DidosNumber.lean#L97) supplies one public bit with private witnesses for its contacts. [Coordination note](../coordination/what-crosses-the-handoff.md)
 

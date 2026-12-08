@@ -17,12 +17,20 @@ from pathlib import Path
 import posixpath
 import re
 import subprocess
+import sys
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 PAPER = Path(__file__).resolve().parent
+sys.path.insert(0, str(PAPER.parent))
+from proof_declarations import IDENTIFIER, ROCQ_LIBRARIES, declaration_lines, rocq_declaration_lines
+
+
+BOOK = PAPER.parent / "book"
+GUIDE = "../book/library.md"
+ARTICLE = "../there-and-back-again/THERE-AND-BACK-AGAIN.md"
 FIGURE_DIR = PAPER / "figures" / "inline-figures"
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
 REVISION = "35e83791f2799f7092569e9ae53971596528f3d2"
@@ -32,24 +40,11 @@ SOURCE_TREES = {
     "rocq": "0ab039165df76fe48db6beb5fd2bee13ec9802e5",
     "clients": "522ab8a0f3c9154118b49d107075840a91614052",
 }
-ROCQ_LIBRARIES = {"rocq": "Bookmark", "rocq/continuation": "Continuation",
-                  "rocq/dense": "Dense", "rocq/board": "Board"}
-IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*"
 PROOF_NAME = re.compile(rf"(?:Landfall|{'|'.join(ROCQ_LIBRARIES.values())})\.{IDENTIFIER}")
 PROOF_CITATION = re.compile(
     re.escape(PINNED_BLOB) + r"(formal/(?:\w+/)*\w+\.lean|rocq/(?:\w+/)*\w+\.v)#L([1-9][0-9]*)"
 )
 PROJECT_REPOSITORIES = {"landfall", "sliderule", "benford", "wedoincircles", "bidder"}
-DECLARATION = re.compile(
-    r"^(?:@\[[^\]]*\]\s*)*(?:noncomputable |protected |unsafe |partial |local |scoped )*"
-    rf"(?:abbrev|axiom|class|def|inductive|lemma|opaque|structure|theorem)\s+({IDENTIFIER})(?=[\s:({{\[]|$)"
-)
-SCOPE = re.compile(rf"^(?:noncomputable )?(namespace|section|end)(?:\s+({IDENTIFIER}))?\s*$")
-LEAN_TOKEN = re.compile(r'/-|--[^\n]*|"(?:[^"\\\n]|\\.)*"')
-BLOCK_COMMENT_TOKEN = re.compile(r"/-|-/")
-ROCQ_TOKEN = re.compile(r'\(\*|\*\)|"(?:[^"]|"")*"')
-ROCQ_BLOCK_TOKEN = re.compile(r'\(\*|\*\)')
-ROCQ_DECLARATION = re.compile(r"^[ \t]*(?:Theorem|Lemma|Definition|Record|Example|Corollary)\s+(\w+)\b")
 SCROLLABLE = re.compile(r'<table\b[^>]*>.*?</table>|<math display="block"[^>]*>.*?</math>', re.S)
 PANDOC_TOC = re.compile(r'<nav\b(?=[^>]*\bid="TOC")[^>]*>.*?</nav>\s*', re.S)
 
@@ -134,60 +129,6 @@ def pinned_sources():
     return files
 
 
-def code_lines(source, tokens, block_tokens, opening, closing):
-    """Remove nested comments, preserving declaration line numbers."""
-    depth = 0
-    for line in source.split("\n"):
-        cursor = 0
-        visible = []
-        while cursor < len(line):
-            token = (block_tokens if depth else tokens).search(line, cursor)
-            if not depth:
-                visible.append(line[cursor:token.start()] if token else line[cursor:])
-            if not token or token[0].startswith("--"):
-                break
-            cursor = token.end()
-            if token[0] == opening:
-                depth += 1
-                visible.append(" ")
-            elif token[0] == closing:
-                depth -= 1
-            else:
-                visible.append(token[0])
-        yield "".join(visible)
-
-
-def declaration_lines(source):
-    scopes = []
-    declarations = {}
-    for line_number, line in enumerate(code_lines(source, LEAN_TOKEN, BLOCK_COMMENT_TOKEN, "/-", "-/"), 1):
-        scope = SCOPE.fullmatch(line)
-        if scope:
-            command, name = scope.groups()
-            if command == "end":
-                if not scopes:
-                    raise ValueError(f"Could not identify the Lean scope at line {line_number}")
-                scopes.pop()
-            else:
-                scopes.append(name if command == "namespace" else None)
-        declaration = DECLARATION.match(line)
-        if declaration:
-            name = declaration[1]
-            if name.startswith("_root_."):
-                qualified = name.removeprefix("_root_.")
-            else:
-                qualified = ".".join(part for part in [*scopes, name] if part)
-            declarations[qualified] = line_number
-    return declarations
-
-
-def rocq_declaration_lines(path, source):
-    prefix = f"{ROCQ_LIBRARIES[posixpath.dirname(path)]}.{Path(path).stem}"
-    lines = code_lines(source, ROCQ_TOKEN, ROCQ_BLOCK_TOKEN, "(*", "*)")
-    return {f"{prefix}.{match[1]}": n for n, line in enumerate(lines, 1)
-            if (match := ROCQ_DECLARATION.match(line))}
-
-
 def pandoc_nodes(value):
     if isinstance(value, list):
         for child in value:
@@ -212,8 +153,9 @@ def citation_label(inlines):
     return "".join(parts)
 
 
-def render_paper(manuscript, sources):
-    document = json.loads(run("pandoc", "--from=markdown", "--to=json", "--fail-if-warnings", str(manuscript)))
+def render_document(markdown, directory, sources, page_title):
+    document = json.loads(run("pandoc", "--from=markdown", "--to=json", "--fail-if-warnings",
+                              data=markdown.encode()))
     citations = {}
     cited_sources = {}
     module_declarations = {}
@@ -222,7 +164,7 @@ def render_paper(manuscript, sources):
     for node in pandoc_nodes(document):
         if node.get("t") == "Image":
             target = node["c"][2]
-            path = (manuscript.parent / target[0]).resolve()
+            path = (directory / target[0]).resolve()
             if path.parent != FIGURE_DIR or path.suffix != ".svg":
                 raise ValueError(f"Expected an SVG from {FIGURE_DIR}, found {target[0]}")
             target[0] = f"figures/{path.name}"
@@ -232,6 +174,11 @@ def render_paper(manuscript, sources):
             continue
         _, label, target = node["c"]
         url = target[0]
+        path, separator, fragment = url.partition("#")
+        if path in {GUIDE, ARTICLE}:
+            page = "library.html" if path == GUIDE else "index.html"
+            target[0] = page + separator + fragment
+            continue
         match = PROOF_CITATION.fullmatch(url)
         title = target[1]
         name = title if PROOF_NAME.fullmatch(title) else citation_label(label)
@@ -249,7 +196,9 @@ def render_paper(manuscript, sources):
         if path not in cited_sources:
             cited_sources[path] = sources[path][0].decode("utf-8")
             module_declarations[path] = (declaration_lines(cited_sources[path]) if path.endswith(".lean")
-                                         else rocq_declaration_lines(path, cited_sources[path]))
+                                         else rocq_declaration_lines(
+                                             f"{ROCQ_LIBRARIES[posixpath.dirname(path)]}.{Path(path).stem}",
+                                             cited_sources[path]))
         actual = module_declarations[path].get(name)
         if actual != int(line):
             correction = f"is on line {actual}" if actual else "is absent from this module"
@@ -265,7 +214,7 @@ def render_paper(manuscript, sources):
     html = run(
         "pandoc", "--from=json", "--to=html5", "--standalone", "--math-method=mathml",
         "--toc", "--toc-depth=3",
-        "--fail-if-warnings", "--metadata", f"pagetitle={TITLE}", "--metadata", "lang=en",
+        "--fail-if-warnings", "--metadata", f"pagetitle={page_title}", "--metadata", "lang=en",
         data=json.dumps(document).encode(),
     ).decode("utf-8")
     html = place_contents(html)
@@ -296,7 +245,6 @@ def typeset_pdf(article, revision_time, print_figures, *, online):
         "author": {"t": "MetaInlines", "c": byline["c"]},
     })
     blocks = []
-    appendix = ""
     for block in doc["blocks"][2:]:
         anchor = block["c"][1][0] if block["t"] == "Header" else ""
         if block["t"] == "Para" and len(block["c"]) == 2 and block["c"][0]["t"] == "RawInline":
@@ -304,17 +252,9 @@ def typeset_pdf(article, revision_time, print_figures, *, online):
             fmt, raw = block["c"][0]["c"]
             if fmt == "html" and (match := re.fullmatch(r'<a id="([\w-]+)">', raw)):
                 anchor = match[1]
-        is_appendix_heading = anchor.startswith(("appendix-a.", "appendix-b.")) or anchor == "appendix-c"
-        if is_appendix_heading:
-            appendix = anchor.split(".")[0]
-        if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk", "conclusion", "three-move-checks"}:
+        if anchor.startswith("appendix-b.") or anchor in {"appendix-c", "i.-the-circle", "return-the-chalk", "conclusion"}:
             blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
-        if appendix == "appendix-a" and block["t"] == "Para" and block["c"][0]["t"] == "Strong":
-            # Keep each entry's declaration paths with the first lines of its statement.
-            blocks.extend([{"t": "RawBlock", "c": ["latex", r"\begin{samepage}"]}, block,
-                           {"t": "RawBlock", "c": ["latex", r"\end{samepage}\nopagebreak[4]"]}])
-        else:
-            blocks.append(block)
+        blocks.append(block)
         if anchor.startswith("appendix-b."):
             # Leave the bottom rule of the eleven-row carry table on its data page.
             blocks.append({"t": "RawBlock", "c": ["latex", r"\renewcommand{\arraystretch}{0.92}"]})
@@ -329,8 +269,10 @@ def typeset_pdf(article, revision_time, print_figures, *, online):
             if match:
                 raw_path = match[1].replace("lean/", "formal/", 1) if match[1].startswith("lean/") else match[1]
                 target[0] = f"{PINNED_BLOB}{raw_path}{match[2]}"
+            elif target[0].startswith("library.html#"):
+                target[0] = target[0].replace("library.html", "https://github.com/Protonk/landfall/blob/main/papers/book/library.md", 1)
         elif node.get("t") == "Code" and re.fullmatch(r"[\w./-]+\.lean", node["c"][1]):
-            # Long lists of module paths in Appendix A can break at a directory separator.
+            # Allow module paths to break at directory separators.
             node.update(t="RawInline", c=["latex", r"\texttt{\nolinkurl{" + node["c"][1] + "}}"])
         elif node.get("t") == "RawInline" and node["c"][0] == "html":
             anchor = re.fullmatch(r'<a id="([\w-]+)">', node["c"][1])
@@ -533,9 +475,19 @@ def main():
         for name in ("OrderedArrows.lean", "OrderedArrows.v", "Short.lean", "Short.v", "checks.py"):
             path = study / name
             files[path.as_posix()] = ((PAPER / path).read_bytes(), 0o100644)
-        document, article, citations, sources, figures = render_paper(args.manuscript.resolve(), files)
+        manuscript = args.manuscript.resolve()
+        document, article, citations, sources, figures = render_document(
+            manuscript.read_text(encoding="utf-8"), manuscript.parent, files, TITLE)
+        guide = (BOOK / "library.md").read_text(encoding="utf-8")
+        excerpt = re.search(r"^<!-- referee excerpt -->\n(.*?)^<!-- end referee excerpt -->$", guide, re.M | re.S)
+        if not excerpt:
+            raise ValueError("Missing referee excerpt in the shared library guide")
+        _, concordance, references, modules, _ = render_document(
+            excerpt[1], BOOK, files, "Landfall library guide — There and Back Again")
+        citations.update(references)
+        sources.update(modules)
         files.update({name: (content, 0o100644) for name, content in figures.items()})
-        pages = {"index.html": article}
+        pages = {"index.html": article, "library.html": concordance}
         pages.update({source_view_path(path): source_view(path, source) for path, source in sources.items()})
         files.update({path: (html.encode("utf-8"), 0o100644) for path, html in pages.items()})
         lean = sorted(name for name, path in citations.items() if path.startswith("lean/"))
