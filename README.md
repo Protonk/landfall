@@ -1,37 +1,29 @@
 # Landfall
 
-The seven Landfall papers use the shared proof libraries to ask what observations can force on a circle and what their recipients can recover at a handoff. Their antecedent asks how the arithmetic of a floating-point word supplies a ruler. [Earlier *Landfall* manuscript](https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)
+Draw a circle with 24 marks numbered 0 to 23. I start at 4, take two forward steps, pass 0 once, and stop at 8. You know I walked 28 spaces. Can you tell whether my steps were equal? Before I walk again, you can ask me to leave one more mark. When should I leave it?
 
-**[Read the book (PDF)](papers/book/LANDFALL.pdf)** · [Introduction](papers/book/introduction.md) · [What to bring to each paper](papers/book/prerequisites.md)
+*Landfall* is a book of seven papers about what someone else can work out from the marks you leave. You can try the examples with a pencil and a partner.
 
-The prerequisites are the table of contents. Choose any of the seven papers there. After the papers come the [acknowledgements](papers/book/acknowledgements.md) and the [postscript](papers/book/postscript.md).
+**[Read the book (PDF)](papers/book/LANDFALL.pdf)** · [Read the introduction](papers/book/introduction.md) · [Choose a paper](papers/book/prerequisites.md)
 
-Two companions can stay open at your elbow. The [dramatis personae](papers/coordination/dramatis-personae.md) tells you who holds the ruler, chooses the pegs or gives the order. The [guide to the library](papers/book/library.md) explains the two theorem provers, maps the claims of each paper to the proofs, and indexes the declarations by module.
+## Which ruler fits the walk?
 
-Each [paper’s home](papers/README.md) includes its manuscript, PDF and build command. The [book build](papers/README.md#bind-the-book) typesets the manuscripts with the same print rules as *There and Back Again*. The [client guide](clients/README.md) gives the imports and runnable examples. The [trials plan](papers/coordination/reading-trials.md) records the questions put to readers.
+Eve starts at 1. On each step she multiplies by three halves and halves the product if it reaches or exceeds 2. Alice makes a ruler for the walk. She puts zero at 1 and chooses readings between zero and one turn that never decrease as the numbers increase toward 2. Dido saves the advance Alice’s ruler gives the first step. For each step she has chosen to check, she compares its advance with the one she saved, counting a full turn whenever Eve halves. [Dramatis personae](papers/coordination/dramatis-personae.md)
 
-The five-paper trials compared three pairs of passages with eighteen readers. Four more readers received individual manuscripts or sections in plaintext. [Three-trial report](papers/coordination/five-paper-trials/README.md) · [Luna reader experiment](papers/coordination/five-paper-trials/luna-readers.md) · [Manuscript repairs and sixteen fresh Luna readings](papers/coordination/five-paper-trials/repairs/README.md)
+On a logarithmic ruler each of Eve’s steps advances the same irrational fraction of a turn. If every open arc of the circle contains the start of a checked step, the logarithmic ruler is the only one that passes. If the checks miss a whole arc, Alice can bend the ruler and still pass every one. The project began with the question of what ruler the arithmetic of a floating-point word already supplies. [The proof in *There and Back Again*](papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#recognition-theorem) · [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf)
 
-## Reproduce the Lean passes
+In *When to Tack*, your partner gives you two views of a ring of lights. Cover one light in the second view. Which turns still fit what you can see? You can trace the hoops or try the same turns in Python. [Deal the hoops](papers/when-to-tack/README.md#deal-the-hoops)
 
-The Lean project lives in `formal/`, with its toolchain and dependencies pinned. From the repository root, with Git and Elan installed, run the following commands. The build compiles the library, the audit prints declaration types and axioms, and the kernel checker replays the proofs. [Library imports](formal/Arithmetic.lean) · [Declaration audit](formal/Audit.lean)
+## Check a proof
 
-```sh
-cd formal
-ulimit -n 16384
-export LEAN_NUM_THREADS=3
-lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base \
-  Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational \
-  Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic \
-  Mathlib.MeasureTheory.Measure.Dirac \
-  Mathlib.MeasureTheory.Constructions.BorelSpace.Real \
-  Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime \
-  Mathlib.Topology.Algebra.Group.SubmonoidClosure \
-  Mathlib.Topology.Instances.AddCircle.DenseSubgroup \
-  Mathlib.Algebra.Order.Floor.Semifield Mathlib.Analysis.Normed.Group.AddCircle
-lake build
-lake env lean Audit.lean
-lake env leanchecker -v Arithmetic
-```
+Dido bookmarks two of Eve’s halving arrivals. She wants to name the one where an evenly spaced ruler differs more from the logarithmic ruler. Two theorem provers, Lean and Rocq, check that whenever her reports give her a winner, she names the right bookmark. Lean also checks that if she keeps listening, she eventually gets a winner for any two distinct halving arrivals on this walk. The library guide pairs each promise with its proof. [Guide to the library](papers/book/library.md)
 
-Run `sh clients/check.sh` from the repository root to compile and kernel-check the clients in both provers. For the experimental results and their hypotheses, see the [audit handoff](AUDIT-HANDOFF.md), [research plan](LANDFALL-LEAN-PLAN.md) and [open questions](OPEN-QUESTIONS.md).
+### Reproduce the Lean passes
+
+The guide gives the commands to build the library, inspect the assumptions, and replay the proofs. The reviewer clients let you run the checks for individual boards in Lean and Rocq. [Build and check the libraries](papers/book/library.md#build-and-check-the-libraries) · [Reviewer clients](clients/README.md)
+
+## Project record
+
+The research plan traces the question back to Dido’s circle and Day’s approximation to the logarithm. The audit records what each observer received and which conclusions those observations support. [Research plan](LANDFALL-LEAN-PLAN.md) · [Audit handoff](AUDIT-HANDOFF.md) · [Open questions](OPEN-QUESTIONS.md) · [Publishing and build guide](papers/README.md)
+
+In the editorial trials, eighteen model readers each received an anonymized packet drawn from the first five papers. Four readers reported counting a slip as strictly below itself. That prompted an instruction to point to the tied slip before counting. [Trial methods and results](papers/coordination/five-paper-trials/README.md) · [Revisions and follow-up readings](papers/coordination/five-paper-trials/repairs/README.md)

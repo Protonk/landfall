@@ -14,7 +14,7 @@ Landfall has two developments. In Lean, the `Arithmetic` library uses mathlib fo
 - **A cell of possible answers.** Each rooted carry count narrows the interval of rates that fit. Its rational endpoints let you pose the next question, score a proposed estimate, or decode a cell that someone else passed on as a single fraction. On a rounded walk the library also supplies a different ruler, made by counting departure slips strictly below a mark. [Lean midpoint decoder][Landfall.CarryCellMidpoint.decodeCell_midpoint_read] · [Lean rank rotation][Landfall.NativeCycle.rank_rotation]
 - **An unfinished calculation.** A list of divisions acts on whatever tail is supplied later. Fix the sum of the digits, let Alice write a message, then let Dido choose a continuation and a bit to read. There is a decoder exactly when all legal heads giving the same complete record agree on every legal question. This is something you can import when you change what Dido already holds. [Lean][Landfall.CompleteRecord.decoder_iff_same_answers] · [Rocq][Continuation.CompleteRecord.decoder_iff_same_answers]
 
-A *client* imports just the pieces needed for its board. You can try a client without learning either language. From the checkout root, `sh clients/check.sh` compiles the clients and replays them with Lean’s `leanchecker` and `rocq check`. The Lean audit prints statement types and their axioms. In Rocq, `Check` displays the type and `Print Assumptions` shows what the proof assumes. The toolchains for this edition are Lean 4.33.1 and Rocq core 9.3.0 with Stdlib 9.2.0 and OCaml 5.5.2. [Build the Lean library](../../README.md#reproduce-the-lean-passes) · [Rocq pin](../../rocq/toolchain) · [Client commands and import names](../../clients/README.md)
+A *client* imports just the pieces needed for its board. You can try a client without learning either language. From the checkout root, `sh clients/check.sh` compiles the clients and replays them with Lean’s `leanchecker` and `rocq check`. The Lean audit prints statement types and their axioms. In Rocq, `Check` displays the type and `Print Assumptions` shows what the proof assumes. The toolchains for this edition are Lean 4.33.1 and Rocq core 9.3.0 with Stdlib 9.2.0 and OCaml 5.5.2. [Build and check the libraries](#build-and-check-the-libraries) · [Rocq pin](../../rocq/toolchain) · [Client commands and import names](../../clients/README.md)
 
 ## The seven papers
 
@@ -31,6 +31,37 @@ A *client* imports just the pieces needed for its board. You can try a client wi
 **[Which Way Is Out?](../which-way-is-out/WHICH-WAY-IS-OUT.md).** On the alternating counter both provers show that the first tick beyond the two pegs is one more than their radius, and every later tick is outside. For a real-valued tape already known to escape every bounded interval, the reports approach a chosen signed end exactly when their sign eventually stays on that side. The reciprocal and the continuations of an arbitrary finite slip are worked on paper. [Lean cutoff][PegLamps.opening_witness] · [Rocq cutoff][Client.PegLamps.opening_witness] · [Lean signed-end criterion][PegLamps.signed_end_iff] · [Rocq criterion][Client.PegLamps.signed_end_iff] · [Claim table](#the-peg-lamps)
 
 **[When to Tack](../when-to-tack/WHEN-TO-TACK.md).** Both clients try every permitted turn of each marked rim. On seven notches every surviving pair identifies the turn. The eight-notch alternating field admits opposite turns with the same views. For the field with a missing light the two strips together call for a tack exactly when its place reaches the bow. The paper proves the symmetry rule for rims of arbitrary size. The account of Paintapu comes from Lewis. [Visible pair][HoopOrders.any_visible_pair] · [Two orders][Client.HoopOrders.symmetric_orders] · [Lean strip test][HoopOrders.tack_exact] · [Rocq strip test][Client.HoopOrders.tack_exact] · [Removing the first view][HoopOrders.removed_reference] · [Claim table](#the-tack-order)
+
+## Build and check the libraries
+
+Start at the root of the Landfall checkout with Git and Elan installed. The toolchain and Lake manifest in `formal/` pin Lean and its dependencies. The cache command fetches compiled mathlib modules for the build. [Lean toolchain](../../formal/lean-toolchain) · [Library imports](../../formal/Arithmetic.lean) · [Declaration audit](../../formal/Audit.lean)
+
+~~~sh
+cd formal
+ulimit -n 16384
+export LEAN_NUM_THREADS=3
+lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Base \
+  Mathlib.Tactic.Positivity Mathlib.NumberTheory.Real.Irrational \
+  Mathlib.Order.PiLex Mathlib.SetTheory.Ordinal.Arithmetic \
+  Mathlib.MeasureTheory.Measure.Dirac \
+  Mathlib.MeasureTheory.Constructions.BorelSpace.Real \
+  Mathlib.Topology.Instances.AddCircle.Real Mathlib.Data.PNat.Prime \
+  Mathlib.Topology.Algebra.Group.SubmonoidClosure \
+  Mathlib.Topology.Instances.AddCircle.DenseSubgroup \
+  Mathlib.Algebra.Order.Floor.Semifield Mathlib.Analysis.Normed.Group.AddCircle
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v Arithmetic
+cd ..
+~~~
+
+The build compiles the Lean library. The audit prints declaration types and their axioms. The kernel checker replays the proofs. The last command returns you to the checkout root.
+
+To check the paper clients, have Python 3 and the pinned Rocq toolchain on your path. The script builds the Rocq libraries, compiles the clients, and replays their proofs with both kernels. [Rocq toolchain](../../rocq/toolchain) · [Client commands and imports](../../clients/README.md)
+
+~~~sh
+sh clients/check.sh
+~~~
 
 <!-- referee excerpt -->
 ## There and Back Again by section
