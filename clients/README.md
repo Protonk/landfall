@@ -1,5 +1,7 @@
 # Using the proofs
 
+The repair paper gives two orders on the same stopped record. Both clients rule out a common exact value and check Dido's entry of $1/8$ for the magnitude. [Lean](what-must-be-put-right/RepairOrders.lean) · [Rocq](what-must-be-put-right/RepairOrders.v) · [Paper and proof guide](../papers/what-must-be-put-right/README.md)
+
 The return paper’s four pairs of clients exercise the report rotation, continuation queries, per-move settlement and bookmark verdicts. [Return-paper clients](return/README.md)
 
 The [optimal recovery client](optimal-recovery/DidosNumber.lean) tests the exact midpoint with its clock covered and the exact return record with its middle mark covered. [Paper and proof guide](../papers/optimal-recovery/README.md)

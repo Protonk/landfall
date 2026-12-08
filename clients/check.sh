@@ -20,7 +20,8 @@ for unit in $return_clients; do
   cp "$src/return/$unit.lean" "$src/return/$unit.v" "$work/client/"
 done
 cp "$src/footprints/SevenSlips.lean" "$src/footprints/SevenSlips.v" "$work/client/"
-client_units="$paired_clients BoardQueries $return_clients SevenSlips"
+cp "$src/what-must-be-put-right/RepairOrders.lean" "$src/what-must-be-put-right/RepairOrders.v" "$work/client/"
+client_units="$paired_clients BoardQueries $return_clients SevenSlips RepairOrders"
 cd "$work/client"
 set --
 for unit in $client_units; do
