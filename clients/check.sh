@@ -11,7 +11,7 @@ trap 'rm -rf "$work"' EXIT
 sh "$repo/rocq/build-library.sh" "$work/library"
 mkdir "$work/client"
 python3 "$src/board_queries.py" "${1:-$src/three-move-drawings.tsv}" "$work/client"
-paired_clients="HeadAtFour OpaqueAfterH WrongAtFiveFourths ReplayCounter"
+paired_clients="HeadAtFour CompleteRecord OpaqueAfterH WrongAtFiveFourths ReplayCounter"
 for unit in $paired_clients; do
   cp "$src/$unit.lean" "$src/$unit.v" "$work/client/"
 done
@@ -29,9 +29,9 @@ done
 rocq check -silent -Q "$work/library" '' -Q "$work/client" Client "$@"
 
 cd "$repo/formal"
-lake build Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver \
+lake build Arithmetic.Continuation.CompleteRecord Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver \
   Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay \
-  Arithmetic.HalvingBookmarks Arithmetic.CarryRateDigits Arithmetic.ContinuationMenu \
+  Arithmetic.BookmarkTrace Arithmetic.CarryRateDigits Arithmetic.ContinuationMenu \
   Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns
 for unit in $client_units; do
   lake env lean -DwarningAsError=true -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"

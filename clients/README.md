@@ -29,6 +29,20 @@ Could notch 2 at the covered halving and notch 17 at the silent tick fit the two
 
 The same command runs the two `ReplayCounter` clients. Keep the earlier mark at $9/8$ and see which bound it adds. On the half-space drawing, compare the two signed readings with the whole notches crossed on each move. Then remove the two-switch reading and see which unequal payments can light the G-only lamp. Put that reading back for the handoff. The two legal plays in `dark_lamp_opposite_shortfalls` both leave the lamp dark. The comparison in `short_move_of_G_reading` shows what the counter can save to name the short move. [Lean client](ReplayCounter.lean) · [Rocq client](ReplayCounter.v)
 
+### What does Dido already hold?
+
+Fix a public digit sum $S\ge1$. Heads ending in 1 are legal. Alice sends a fixed-width message. After she gives up the head, Dido chooses stop or append 2 and a bit index. For a given encoder, a total decoder exists exactly when every two heads giving Dido the same pair (prior observation, message) agree on every legal query. Both kernels construct a finite lookup and check its answers at $S=3$. [Lean criterion](../formal/Arithmetic/Continuation/CompleteRecord.lean#L21) · [Rocq criterion](../rocq/continuation/CompleteRecord.v#L28) · [Lean client](CompleteRecord.lean) · [Rocq client](CompleteRecord.v)
+
+| Input Dido already has | Least additional width | Lean | Rocq |
+| --- | --- | --- | --- |
+| Public frame | $S-1$ | [`CircuitInterface.exact_cost`](../formal/Arithmetic/Continuation/FixedWidth.lean#L7) | [`Handoff.exact_cost`](../rocq/continuation/Handoff.v#L109) |
+| Frame and the scaled stopped integer of this head | $\min(S-1,1)$ | [`CompleteRecord.stopped_cost`](../formal/Arithmetic/Continuation/CompleteRecord.lean#L113) | [`CompleteRecord.stopped_cost`](../rocq/continuation/CompleteRecord.v#L93) |
+| Frame, stopped integer and division parity | 0 | [`CompleteRecord.read_stopped_correct`](../formal/Arithmetic/Continuation/CompleteRecord.lean#L88) | [`CompleteRecord.read_stopped_correct`](../rocq/continuation/CompleteRecord.v#L70) |
+
+Import `Arithmetic.Continuation.CompleteRecord` in Lean (namespace `Landfall.CompleteRecord`) and `From Continuation Require Import CompleteRecord.` in Rocq. Both cost statements give an iff for every proposed width and handle both selectors. Lean also proves that agreement on the stopped integer is equivalent to agreement at every representable bit index. The earlier Lean upgrade proof took the stopped bit word as input and served appended queries. [Integer and bit-word equivalence](../formal/Arithmetic/Continuation/CompleteRecord.lean#L42) · [Earlier Lean proof](../audits/circuit-probes-6e5ee59/Probe.lean#L25)
+
+On the 24-notch board both truth values fit the public record before the lamp replay, so every sound verdict must wait. The opening and third closing of GHH likewise admit opposite winners. GHHGHHH forces the opening while the implemented receiver still waits. Run `sh clients/check.sh` to replay the clients. From a repository checkout, `python3 -B audits/dido-clock/receivers.py` also compares all three handoffs on the same 7,128 queries through $S=8$. [Lean board](ReplayCounter.lean#L45) · [Rocq board](ReplayCounter.v#L55) · [GHH](return/TagAgreement.lean#L78) · [GHHGHHH](return/TagAgreement.lean#L45) · [Clock comparison](../audits/dido-clock/README.md)
+
 ## Statements and names
 
 Lean declarations below live under `Landfall`. A shorter name in the same entry uses the preceding namespace. The bookmark operations use `Landfall.BookmarkReceiver` and the rooted comparison theorems use `Landfall.HalvingBookmarks`. Rocq names include the logical collection and file where needed. Import the file in the corresponding column.
@@ -51,4 +65,4 @@ The receiver’s two bookmark slots can be named by values of any type. At selec
 
 ## Import migration
 
-The earlier Lean modules re-export the moved names. For a new client choose the imports above. In Rocq the reusable names and logical paths survive. Five regression statements moved into `Continuation.Examples` from `HeadAction` (`two_heads`, `bit_two`), `GapQueries` (`sum_two_query`, `sum_three_query`) and `Handoff` (`sum_one`). The continuation audit builds this additional file. For existing code using `distinguish` or `distinguish_correct`, both names still work. The public library build includes `Bookmark.Soundness`, `Continuation.Handoff`, `Dense.Criterion` and `Board.ThreeMoves` with their dependencies. The bookmark, continuation and dense-recognition experiments also have their own check scripts.
+The earlier Lean modules re-export the moved names. For a new client choose the imports above. In Rocq the reusable names and logical paths survive. Five regression statements moved into `Continuation.Examples` from `HeadAction` (`two_heads`, `bit_two`), `GapQueries` (`sum_two_query`, `sum_three_query`) and `Handoff` (`sum_one`). The continuation audit builds this additional file. For existing code using `distinguish` or `distinguish_correct`, both names still work. The public library build includes `Bookmark.Soundness`, `Continuation.Handoff`, `Continuation.CompleteRecord`, `Dense.Criterion` and `Board.ThreeMoves` with their dependencies. The bookmark, continuation and dense-recognition experiments also have their own check scripts.

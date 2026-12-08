@@ -1,4 +1,4 @@
-import Arithmetic.HalvingBookmarks
+import Arithmetic.BookmarkTrace
 
 namespace TagAgreement
 open Landfall Landfall.HalvingBookmarks Landfall.BookmarkReceiver Landfall.MovePassage Landfall.CarryClock
@@ -72,5 +72,19 @@ theorem seven_tags_force_first :
     (by norm_num) (by norm_num)).mp (by decide +kernel)
   have gap := ((Rat.cast_lt (K := ℝ)).mpr short).trans_le cut
   linarith
+
+/-- Give both bookmarks their usual roles: the opening and third closing.
+Every verdict sound for all rooted openings of GHH must withhold a name. -/
+theorem three_tags_force_wait (out : Verdict)
+    (sound : ∀ n, Halves n → BookmarkTrace.publicPrefix n 3 = [.G, .H, .H] →
+      match out with
+      | .first => correction (endpoint n 3) < correction (endpoint n 0)
+      | .second => correction (endpoint n 0) < correction (endpoint n 3)
+      | .undecided => True) : out = .undecided := by
+  obtain ⟨halvesA, halvesB, _, wordB, _, _, firstWins, secondWins⟩ := BookmarkTrace.opposite_histories
+  cases out with
+  | first => exact (lt_asymm secondWins (sound 41 halvesB wordB)).elim
+  | second => exact (lt_asymm firstWins (sound 10 halvesA (by decide +kernel))).elim
+  | undecided => rfl
 
 end TagAgreement

@@ -2942,6 +2942,15 @@ open Landfall.LastBit
 
 #check Landfall.CircuitInterface.exact_cost
 #print axioms Landfall.CircuitInterface.exact_cost
+
+#check Landfall.CompleteRecord.decoder_iff_same_answers
+#print axioms Landfall.CompleteRecord.decoder_iff_same_answers
+#check Landfall.CompleteRecord.stopped_eq_iff_word_eq
+#print axioms Landfall.CompleteRecord.stopped_eq_iff_word_eq
+#check Landfall.CompleteRecord.read_stopped_correct
+#print axioms Landfall.CompleteRecord.read_stopped_correct
+#check Landfall.CompleteRecord.stopped_cost
+#print axioms Landfall.CompleteRecord.stopped_cost
 #check Landfall.PrefixParity.first_differing_gap_separates
 #print axioms Landfall.PrefixParity.first_differing_gap_separates
 

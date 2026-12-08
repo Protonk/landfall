@@ -1,5 +1,5 @@
 From Stdlib Require Import List QArith.
-From Continuation Require Import HeadAction GapQueries Handoff Examples.
+From Continuation Require Import HeadAction GapQueries Handoff CompleteRecord Examples.
 Import ListNotations.
 Local Open Scope nat_scope.
 
@@ -42,3 +42,10 @@ Print Assumptions sum_three_query.
 
 Check highest_differing_bit_separates.
 Print Assumptions highest_differing_bit_separates.
+
+Check decoder_iff_same_answers.
+Print Assumptions decoder_iff_same_answers.
+Check read_stopped_correct.
+Print Assumptions read_stopped_correct.
+Check stopped_cost.
+Print Assumptions stopped_cost.

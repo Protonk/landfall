@@ -21,7 +21,7 @@ EXPECTED
 cat actual
 
 cp "$src"/*.v .
-for unit in HeadAction GapQueries Handoff Examples Audit; do
+for unit in HeadAction GapQueries Handoff CompleteRecord Examples Audit; do
   rocq c -q -Q . Continuation "$unit.v"
 done
 rocq check -silent -Q . Continuation Continuation.Audit

@@ -41,4 +41,22 @@ theorem short_move_of_G_reading (s : Payments) (p : ℝ)
   unfold Payments.reverseAfterFirst
   constructor <;> constructor <;> intro h <;> linarith
 
+/-- Dido's verdict on the one public record specified by Fits, before the lamp replay. -/
+theorem board_must_wait (verdict : Option Bool)
+    (sound : ∀ f, Fits f → match verdict with
+      | none => True
+      | some true => (payments f).allPay 14
+      | some false => ¬ (payments f).allPay 14) : verdict = none := by
+  obtain ⟨⟨f, hf, equal⟩, ⟨g, hg, unequal⟩⟩ := same_record_opposite_verdicts
+  have yes := sound f hf
+  have no := sound g hg
+  rw [equal] at yes
+  rw [unequal] at no
+  cases verdict with
+  | none => rfl
+  | some b =>
+    cases b with
+    | false => norm_num [Payments.allPay] at yes
+    | true => norm_num [Payments.allPay] at no
+
 end ReplayCounter

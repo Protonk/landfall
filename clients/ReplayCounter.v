@@ -50,3 +50,18 @@ Proof.
   intros sum count. destruct (proj1 (alternating_record_iff s p) (conj sum count)) as [mid outer].
   unfold reverse_after_first. split; split; intros; lra.
 Qed.
+
+(* One verdict on the public record specified by fits, before the lamp replay. *)
+Theorem board_must_wait (verdict : option bool) :
+  (forall f, fits f ->
+    match verdict with
+    | None => True
+    | Some true => all_pay (board_payments f) 14
+    | Some false => ~ all_pay (board_payments f) 14
+    end) -> verdict = None.
+Proof.
+  intro sound. destruct same_record_opposite_verdicts as [[f [F equal]] [g [G unequal]]].
+  pose proof (sound f F) as yes. pose proof (sound g G) as no.
+  destruct verdict as [[|]|]; [rewrite unequal in no | rewrite equal in yes | reflexivity];
+    cbv [all_pay first middle last] in *; intuition lra.
+Qed.
