@@ -12,6 +12,8 @@ The twelve counts are $0,1,1,2,2,3,4,4,5,5,6,7$. The largest lower bound is $7/1
 
 *Which fraction would you send?*
 
+Make two candidates from those same edges. First put the fractions over a common denominator and take the number halfway between them. Then go back to the reduced fractions and add their numerators and their denominators separately. Which entry balances the errors at the two edges? If a residual from 0 through 1, including both ends, is allowed, which entry survives either bit at the first split?
+
 **Suppose the recipient wants an estimate of the rate.** She scores a number $z$ by its worst absolute error on that tape. Write $\ell=7/12$ and $u=3/5$. Rates can approach $u$ from below, so
 
 $$
@@ -50,14 +52,14 @@ $$
 
 Now $U-1=2ad$ and $U+1=2bc$. Dividing by $V$ gives $a/b$ and $c/d$. The error guarantee came from the position halfway between the edges, an argument valid for any interval. Recovering the edges uses the determinant of these particular neighbors. For $k\ge2$, a zero followed by $k-1$ ones gives $C_n=n-1$ through tick $k$, hence the midpoint $(2k-1)/(2k)$ of $[(k-1)/k,1)$. One exact fraction can require arbitrarily many bits.[^midpoint]
 
-The recipient can even find the next splitting tick from the edges. Any interior cut $p/q$ has $bp-aq$ and $cq-dp$ positive integers, so $q=d(bp-aq)+b(cq-dp)\ge b+d$. The mediant attains equality. For our pair that tick is $12+5=17$. Now cover the clock. Hand her the midpoint just after tick 12 or just after tick 16 of the same walk. In each case she decodes the same interval. Give her the next bit as well.
+The recipient can even find the next splitting tick from the edges. Any interior cut $p/q$ has $bp-aq$ and $cq-dp$ positive integers, so $q=d(bp-aq)+b(cq-dp)\ge b+d$. The mediant attains equality. For our pair that tick is $12+5=17$. Now cover the clock. Hand her the midpoint just after tick 12 or just after tick 16 of the same walk. In each case she decodes the same interval. Tell her the handoff tick was even and the next bit was zero. Keep the old upper edge on the page. For each handoff, write the bound from the new zero beside it and circle the smaller of the two. With the tick still covered, what is the least upper bound she can guarantee for the rate across both cases?
 
 | Tick at handoff (covered) | Fraction | Next bit | Constraint from the new count | Updated cell |
 | ---: | ---: | :---: | :---: | :---: |
 | 12 | $71/120$ | 0 | $7/13\le t<8/13$ | $[7/12,3/5)$ |
 | 16 | $71/120$ | 0 | $9/17\le t<10/17$ | $[7/12,10/17)$ |
 
-The zero at tick 13 leaves the whole old interval inside its bounds. The zero at tick 17 cuts through it. A rule evaluated at $(71/120,0)$ must return the same answer both times. The two required upper edges differ. Even a receiver who has already heard the next input cannot perform both updates from this pair.[^clock]
+Try $61/100$ after tick 13. It passes the new count of 7, but at tick 5 its count would have been 3. The tape says 2. Thus the edge of the surviving cell is $\min(3/5,8/13)=3/5$. At tick 17 the new bound $10/17$ lies below $3/5$ and becomes the edge. A rule evaluated at $(71/120,0)$ must return the same answer both times. Both handoff ticks are even. With the clock covered either row is possible. Take the larger of their two surviving edges, $3/5$, which rates in the first row approach arbitrarily closely. To enter the exact upper edge she must choose between $3/5$ and $10/17$.[^clock]
 
 Uncover the elapsed tick $N\ge1$. The lower edge $\ell$ reproduces the previous counts, so the recipient can start with $C_N=\lfloor N\ell\rfloor$. She adds each incoming bit, increments the tick, and intersects with the bounds for the new count. This recovers every later cell of the full-tape receiver. The proof uses a rate that generates the stream. The recipient needs only the midpoint, $N$, and the later bits. Making $N$ public is one repair. All the two rows require of any other repair is that it distinguish these occasions.[^follow]
 
@@ -116,6 +118,8 @@ s_1-\rho\ge0,\qquad s_2-\rho\ge0,\qquad
 $$
 
 Both payments equal $\rho$. Conversely two exact payments each land on their peg. The controller can discard the middle mark once it has placed the second peg. What reaches Dido is the answer to “did every move reach its peg?” With a false bit, even the enriched records of the lower and upper bends agree. Either move could have been the short one.[^settle]
+
+Try another dial with a saved piece of 12 spaces. The controller’s bit says both pegs were reached. A receipt for 24 spaces settles both payments. The receipt now reads 25 spaces. Can Dido certify that a particular move paid more than 12? Could both have done so? Write down payments that support your answers.
 
 ### Which ruler passes?
 

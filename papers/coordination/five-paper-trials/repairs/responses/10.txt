@@ -1,0 +1,9 @@
+1. For the edges 2/5 and 1/2, the common-denominator midpoint is halfway between 4/10 and 5/10, namely 9/20. This is the estimate for the recipient scored by worst absolute error on the original cell. Returning to the reduced edges, the mediant is (2+1)/(5+2) = 3/7. This is the entry for the recipient who must be ready for either next bit.
+
+At tick 7, count 2 gives the closed residual-compatible bounds [2/7, 3/7], and count 3 gives [3/7, 4/7]. Intersecting each with [2/5, 1/2] leaves [2/5, 3/7] and [3/7, 1/2], respectively. Thus 3/7 survives either outcome under the inclusive residual rule: its residual is 1 when the count is 2 and 0 when the count is 3. The midpoint 9/20 does not survive the count-2 outcome, since 7(9/20)−2 = 23/20 > 1.
+
+2. At covered handoff tick 12, the zero at tick 13 gives upper edge 8/13, and the updated cell is [7/12, 3/5). At covered handoff tick 16, the zero at tick 17 gives upper edge 10/17, and the updated cell is [7/12, 10/17). The tight common upper bound across both possibilities is 3/5, because the tick-12 cell still contains rates arbitrarily close to 3/5.
+
+The tick-16 handoff justifies promising the rate is less than 59/100, since 10/17 < 59/100. The tick-12 handoff does not. Neither handoff determines the generating rate; each leaves a cell of possible rates.
+
+3. First reread: “Which entry balances the errors at the two edges?” I paused to distinguish the midpoint, which balances worst-case estimation error, from the mediant, which is the shared boundary surviving either next-bit outcome under the residual rule.

@@ -9,9 +9,9 @@ import typst
 SOURCE = Path(__file__).resolve().with_name("footprints.md")
 LAYOUT = """
 #set document(date: none)
-#set page(paper: "us-letter", margin: (x: 82pt, top: 53pt, bottom: 55pt), numbering: "1")
-#set text(font: "Libertinus Serif", size: 13pt, lang: "en")
-#set par(justify: true, leading: 0.64em, spacing: 0.86em)
+#set page(paper: "us-letter", margin: (x: 74pt, top: 49pt, bottom: 51pt), numbering: "1")
+#set text(font: "Libertinus Serif", size: 12.8pt, lang: "en")
+#set par(justify: true, leading: 0.60em, spacing: 0.82em)
 #set heading(numbering: none)
 #show heading.where(level: 2): it => {
   pagebreak(weak: true)

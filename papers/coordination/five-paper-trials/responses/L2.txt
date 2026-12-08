@@ -1,0 +1,5 @@
+Before the update she can recover the interval [7/12, 3/5): 71/120 is the mediant midpoint whose immediate lower and upper neighbors are 7/12 and 3/5, using the neighboring-fractions determinant condition. That alone does not tell her where the next zero falls relative to the interval. At tick 12 the zero at tick 13 leaves the interval [7/12, 3/5) unchanged, with constraint 7/13 ≤ t < 8/13. At tick 16 the zero at tick 17 cuts it to [7/12, 10/17), with constraint 9/17 ≤ t < 10/17. Since the same received pair (71/120, 0) requires different updated upper endpoints, she cannot commit to one exact updated interval without knowing which occasion it is.
+
+Knowing only that the handoff tick was even does not help for these two occasions: both 12 and 16 are even, and they produce the two different updates above.
+
+I reread the sentence “For k ≥ 2, a zero followed by k − 1 ones gives C_(n) = n − 1 through tick k” first, to trace that this is one walk and that the two handoff ticks refer to the same value 71/120.

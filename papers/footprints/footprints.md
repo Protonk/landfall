@@ -23,7 +23,7 @@ $$
 \longrightarrow20\longrightarrow30\longrightarrow22\longrightarrow16.
 $$
 
-Take away 18 and try again. You still count four wraps. The shortened row points from 16 to 27, although Eve's first landing was 24. Put 18 back. You can again recover every arrow. If nobody told you where Eve began, you could start at any of the seven slips and tell the same journey around the circle.
+Lift 18 off the table and close the gap. You still count four wraps. The shortened row points from 16 to 27, although Eve's first landing was 24. Put 18 back. Now lift out 22 and push its neighbors together. The row reads 16, 18, 20, 24, 27, 30. Circle its three wrapped departures. From 16 count three places to 24. Where do three more places take you? Compare with Eve's second landing. Restore all seven slips. If nobody told you where Eve began, you could start at any of the seven slips and tell the same journey around the circle.
 
 ### Dramatis personae
 
@@ -37,7 +37,7 @@ Take away 18 and try again. You still count four wraps. The shortened row points
 
 Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. An earlier form of this inquiry appeared as *Landfall*. Its floating-point word gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
 
-Measure a move by subtracting its departure reading from its landing reading and adding one turn if Eve halved. Start both walks at 16. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Before counting again, put your finger on the one slip that will change the payment.
+Keep Dido’s slips for both walks. Subtract the departure reading from the landing reading and add one turn for a wrap. Start both walks at 16. On the rounded walk, store the landing rounded down to a sixteenth. On the exact walk, keep the landing itself. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Put your finger on the slip tied with the stored landing. Count only the slips to its left. Now slide your finger to the exact landing. Which slip did you just pass?
 
 It is $20/16=80/64$. It does not count below itself. It counts below $81/64$. The two payments are $(7+2-5)/7=4/7$ and $(7+3-5)/7=5/7$. [Move four in Rocq.][rocq-fourth]
 
@@ -47,7 +47,7 @@ $$
 C_S(z)+p\,b(x)=C_S(x)+c.
 $$
 
-Thus each stored move pays exactly $c$ ranks, or $c/p$ turns. The identity retains the turn at the seam. Take the rank on the right modulo $p$ and look up the unique slip at that rank. [Lifted rank rotation in Lean.][rank]
+Each stored step pays $c/p$ turns on this lap, including the turn credit at the seam. Take the rank on the right modulo $p$ and look up the unique slip at that rank. To check an exact step from the same key, read its exact landing against the slips. [Lifted rank rotation in Lean.][rank]
 
 There are two ways to collect the slips. Dido took departures $k_0,\ldots,k_{p-1}$. The library counts arrivals $k_1,\ldots,k_p$. Closing the walk replaces $k_0$ with $k_p=k_0$. Going around once lets Dido count each key once. Stop after $16\to24$ and the departure below 20 counts once while the arrival counts zero. Go around twice and the arrival counter at 20 reads four, though only two distinct slips lie below it. [Arrival and departure counts in Lean.][visits]
 
@@ -101,13 +101,13 @@ Set $F_S(x)=C_S(x)/p$ and include the endpoint readings $F_S(1)=0$ and $F_S(2)=1
 
 We can make the largest gap between landmark phases as small as we like *before* choosing the grid. Divide a turn into $M$ equal intervals. Two of the first $M+1$ phases, the fractional parts of $j\theta$, share an interval. For their positive index difference $h$, the step $h\theta$ is an integer plus or minus some $0<d<1/M$. Look at the phases at indices $0,h,2h,\ldots,\lfloor1/d\rfloor h$. In either direction they go around in spacings of $d$, with a final gap of at most $d$. All belong to a finite initial stretch of $K$ landmarks.
 
-Sort those $K$ landmarks and add the upper seam, whose reading is exactly 1. Bracket any label $x$ between neighbors $a\le x\le b$ on this list. With $E=(K-1)/p$, monotonicity gives
+Sort those $K$ landmarks and add the upper seam, whose reading is exactly 1. Hand Dido any real label $x$ in $[1,2)$. Take the consecutive landmarks $a,b$ with $a\le x<b$, using $b=2$ in the last interval. A label tied with a landmark is its own left endpoint. At each landmark the reading error is at most $E=(K-1)/p$. Monotonicity gives
 
 $$
 \log_2 a-E\le F_S(a)\le F_S(x)\le F_S(b)\le\log_2 b+E.
 $$
 
-The phase gap $\log_2 b-\log_2 a$ is at most $d$, so $|F_S(x)-\log_2 x|\le d+E$. Given $\varepsilon>0$, choose the landmarks for $d<\varepsilon/2$, then choose $N_0$ so every lap on every grid $N\ge N_0$ has $E<\varepsilon/2$. The same choices work for every label and every choice of complete lap. Dido makes her ruler by comparing and counting. The proof identifies its uniform limit.
+The phase gap $\log_2 b-\log_2 a$ is at most $d$, so $|F_S(x)-\log_2 x|\le d+E$. Given $\varepsilon>0$, choose the landmarks for $d<\varepsilon/2$, then choose $N_0$ so every lap on every grid $N\ge N_0$ has $E<\varepsilon/2$. Now a challenger may inspect the grid and the completed lap before choosing $x$, even between its keys. Every choice still satisfies the same bound. If the challenger changes the label with the grid, the error tends to zero against the logarithm of that grid’s chosen label. Dido makes her ruler by comparing and counting. The proof identifies its uniform limit.
 
 Take back the original seven slips. Where would you put $\sqrt2$? Dido squares the neighboring numerators and finds $22^2<2\cdot16^2<24^2$. Four slips lie below the mark, so she writes $4/7$. Every key of every finite grid is rational. Eve will never stand at $\sqrt2$ on any of these laps. Yet whichever laps Dido brings home on finer grids, their readings there approach $1/2$.
 

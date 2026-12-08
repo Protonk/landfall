@@ -1,0 +1,47 @@
+Dido has twelve carry bits and may send one exact rational number. Eve starts at 1 and multiplies by the same secret factor m, with 1 < m < 2, on every tick. If the product reaches or exceeds 2, Eve halves it and Dido hears 1. Otherwise Eve keeps the product and Dido hears 0. Dido writes down the bits as they come in.
+
+0 1 0 1  0 1 1 0  1 0 1 1.
+
+How much can she read from those bits? Let C_(n) be their running sum after n ticks. Eve’s position is x_(n) = m^(n)/2^(C_(n)). Since 1 ≤ x_(n) < 2, the rate θ = log₂m in turns per tick satisfies C_(n) = ⌊nθ⌋. Dido can therefore try a real rate t against her tape. At tick n she needs C_(n)/n ≤ t < (C_(n) + 1)/n.
+
+The twelve counts are 0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7. The largest lower bound is 7/12, from tick 12. The smallest upper bound is 3/5, from the count of 2 at tick 5. Every rate in [7/12, 3/5) reproduces all twelve counts, and hence all twelve bits.
+
+[…]
+
+The recipient can even find the next splitting tick from the edges. Any interior cut p/q has bp − aq and cq − dp positive integers, so q = d(bp − aq) + b(cq − dp) ≥ b + d. The mediant attains equality. For our pair that tick is 12 + 5 = 17. Now cover the clock. Hand her the midpoint just after tick 12 or just after tick 16 of the same walk. In each case she decodes the same interval. Tell her the handoff tick was even and the next bit was zero. Keep the old upper edge on the page. For each handoff, write the bound from the new zero beside it and circle the smaller of the two. With the tick still covered, what is the least upper bound she can guarantee for the rate across both cases?
+
+  --------------------------------------------------------------------------------------------------------
+    Tick at handoff (covered)     Fraction    Next bit      Constraint from the new count   Updated cell
+  --------------------------- ------------ --------------- ------------------------------- ---------------
+                           12       71/120        0                7/13 ≤ t < 8/13           [7/12, 3/5)
+
+                           16       71/120        0               9/17 ≤ t < 10/17          [7/12, 10/17)
+  --------------------------------------------------------------------------------------------------------
+
+Try 61/100 after tick 13. It passes the new count of 7, but at tick 5 its count would have been 3. The tape says 2. Thus the edge of the surviving cell is min(3/5,8/13)=3/5. At tick 17 the new bound 10/17 lies below 3/5 and becomes the edge. A rule evaluated at (71/120, 0) must return the same answer both times. Both handoff ticks are even. With the clock covered either row is possible. Take the larger of their two surviving edges, 3/5, which rates in the first row approach arbitrarily closely. To enter the exact upper edge she must choose between 3/5 and 10/17.
+
+A second paper
+
+Eve left one slip at each departure. Dido picked them up after one complete lap and sorted them. Here they are. Each number is in sixteenths.
+
+16    18    20    22    24    27    30
+
+Eve’s rule was to multiply by 3/2, halve if the product reached or passed 2, then round down to the nearest sixteenth. The stored landing became her next departure. Put your finger on 16. Can you visit the slips in Eve’s order without multiplying each one by 3/2?
+
+A complete lap gives you every departure once, up to the first return to the starting slip. If you record a walk yourself, discard any lead-in before the cycle and cover the repeated key at the end.
+
+Make one cut in the row. A departure wraps when it is at least 4/3, and 20/16 < 4/3 < 22/16. The three slips on the left go forward without wrapping. The four on the right wrap. Where will the four go in the sorted row of landings?
+
+Their exact landings lie below 3/2. The other three land at or above 3/2. Each block keeps its order, since multiplication by a positive number preserves order and rounding down preserves weak order. Rounding can send two keys of the full grid to the same place. Here every slip has a predecessor on the lap. Seven departures must account for seven different landings, so there is no tie. The four wrapped landings fill the first four places. The landing from 16, first in the other block, fills the fifth.
+
+Match the two ordered blocks to their landing places. Every slip advances four places in the row, circling back when it runs out of slips. Starting at 16 gives
+
+16 → 24 → 18 → 27 → 20 → 30 → 22 → 16.
+
+Take away 18 and try again. You still count four wraps. The shortened row points from 16 to 27, although Eve’s first landing was 24. Put 18 back and remove 22 instead. Cross out that slip in the wrapped block too. Count the remaining wrapped departures, then use that count as the step size in the shortened row. Does the first arrow agree this time? Try the second. Restore all seven slips. If nobody told you where Eve began, you could start at any of the seven slips and tell the same journey around the circle.
+
+Questions
+
+1. Keep the tick covered. For each possible handoff, give the upper bound from the new zero alone, then the exact upper edge of the interval compatible with the whole tape. What is the tight common upper bound? In which handoff, if either, could a rate of 119/200 still reproduce the tape?
+2. Use the shortened row to propose two arrows from 16 with 30 covered. Restore all seven slips, cover 20 alone and try again. Explain your choice of step size in each case and compare with the intact lap.
+3. Record the first word, step or line you had to reread, if any.

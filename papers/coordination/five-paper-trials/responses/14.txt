@@ -1,0 +1,9 @@
+1. It fell. The change was θ − x/2, where θ = log₂(3/2). The G says that the starting value of the very next multiplication was at least 4/3. That value is H's closing 9x/8, so x/2 ≥ 16/27 > 10/17 > θ. Dido can make this comparison when she hears G, using the reports and no tick count.
+
+2. The total box is 2ρ. The verdict box cannot be filled with a guaranteed yes or no. Both plays take Eve through 9/8, 27/16, 81/64 and give Dido the same endpoints, report, and saved piece. On the logarithmic ruler the payments are (ρ, ρ), so yes. With the middle reading lowered by d, M − A is ρ − d and B − M + 1 is ρ + d, so no. The decrease in one payment is exactly the increase in the other.
+
+3. The controller witnesses where the sweep actually ends, even on the silent arrival, and checks whether it reached the peg set ρ ahead of the actual start of that move. It places the next peg using that actual arrival. A true bit gives a separate ≥ ρ for each move. Since the receipt gives total 2ρ, each payment is exactly ρ, and Dido can sign yes. With 12 and 25 the pairs (12, 13) and (13, 12) both fit, so the bit does not locate the excess.
+
+4. The departure has five slips strictly below it. The exact landing is 20.25/16 and has three below it, giving 1 + 3/7 − 5/7 = 5/7. The stored landing at 20/16 has two strictly below it, giving 1 + 2/7 − 5/7 = 4/7. The 20/16 slip counts only for the exact landing. In addition to knowing there was a wrap, Dido needed the landing's position relative to the departure slips, in particular whether the landing was strictly above 20/16 or right on it.
+
+I went back to “She reads the fraction strictly below each position” when counting the stored landing. My first count included the slip at 20/16 itself.

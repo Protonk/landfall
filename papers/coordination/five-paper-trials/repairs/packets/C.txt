@@ -1,0 +1,73 @@
+2. Undo the Gauss step
+
+Given the first quotient a and the remaining tail v, the original stride was F_(a)(v) = 1/(a + v). A head h = (a₁, …, a_(k)) is thus a function F_(h) = F_(a₁) ∘ ⋯ ∘ F_(a_(k)). At v = 0 the heads (2) and (1, 1) both give 1/2. Putting back the same tail 1/2 gives two answers.
+
+F₂(1/2) = 1/(2 + 1/2) = 2/5, and F₁(F₁(1/2)) = 1/(1 + 1/(1 + 1/2)) = 3/5.
+
+In Hermann Minkowski’s question-mark coordinate Q, the two functions are straight lines. To see their slopes, pair the Stern–Brocot subdivision of [0/1, 1/1] by mediants with the subdivision of [0, 1] by midpoints, matching the children in increasing order. After n splits along any path, neighboring denominators b, d have b + d ≥ n + 2 since each split replaces one by their sum. Their determinant stays one. Hence the cell width 1/(bd) ≤ 1/(n + 1) tends to zero, as does its partner’s width 2^(−n). The nested intervals specify Q everywhere, with both paths at a shared endpoint giving the same value.
+
+On numerator-denominator pairs, M(v) = v/(1 + v) and F₁(v) send (p, q) respectively to (p, p + q) and (q, p + q). Both preserve addition of pairs. Hence they carry every subsequent mediant split into the left and right subtrees respectively. The right subtree is read backwards, since F₁ interchanges the order of the endpoints. Their dyadic actions are t/2 and 1 − t/2. From F_(a) = M^(a − 1) ∘ F₁ we get, with t = Q(v),
+
+Hₐ(t) = (2 − t)/2ᵃ, H₂(t) = 1/2 − t/4, and H₁(H₁(t)) = 1/2 + t/4.
+
+In particular Q(1/2) = 1/2 and the new readings are 3/8 and 5/8. Lean checks the conjugacy with the tail free throughout [0, 1]. Given the branch value y = H_(a)(t), inversion recovers t = 2 − 2^(a)y, the accelerated binary map described alongside the Gauss map by Bettin, Drappeau and Spiegelhofer. Minkowski, plate, fig. 7 · Panti, §1 · Bettin, Drappeau and Spiegelhofer, §2.2
+
+Try a tail of v = 1/3 with a pencil. Split the left Stern–Brocot cell [0/1, 1/2] at its mediant and its partner [0, 1/2] at its midpoint. What goes into each pair of head functions? The mediant gives v = 1/3 for the ordinary divisions, so the two heads give 3/7 and 4/7. The midpoint gives t = Q(1/3) = 1/4 for the straight lines, so the same two answers read 7/16 and 9/16 on the question-mark scale.
+
+Two boxes in Dido’s ledger
+
+Dido keeps the ledger after Alice hands over the slip. A clerk appends the digit 2 to whichever history Alice performed. Dido’s new line calls for the continued value and the magnitude of its change from the stop. She copies 1/2 into the value box and enters zero in the change box. The clerk gives her a truthful notice, The old entry was reused.
+
+Use question-mark units in both boxes. Pencil in v = 1/2 for Alice’s stopped entry. Beside it put t = H₂(0) = 1/2 for the tail supplied by the clerk’s new digit. Substitute t in both heads before choosing what to cross out. The actions are H₂(t) = 1/2 − t/4 and H₁(H₁(t)) = 1/2 + t/4.
+
+  ---------------------------------------------------------------------------------
+  Alice’s history        Old value   Continued value   Signed change      Magnitude
+  ----------------- -------------- ----------------- --------------- --------------
+  (2)                          1/2               3/8            −1/8            1/8
+
+  (1, 1)                       1/2               5/8            +1/8            1/8
+  ---------------------------------------------------------------------------------
+
+Fold the history column out of sight while choosing a ledger entry. Unfold it to check the entry on each possible run. Dido has the public sum and appended digit, the stopped slip, her new line (1/2, 0) and the notice. An entry is a mistake when it fails the instruction in force on the history that actually occurred. Alice’s stopped entry met its instruction. Both of Dido’s entries on the new line fail on either history.
+
+Run two trials with the same history, copying, notice and ledger. In each trial Dido receives one order fixed before she can write. She may put a number in the named box.
+
+Correct the value. Writing 3/8 succeeds in the first row and 5/8 in the second. No number she writes can equal both.
+
+Correct the magnitude of the change. Cross out zero and write 1/8. This repairs the second box in either row. The 1/2 in the new value box is still wrong.
+
+[…]
+
+Take the left black component at S = 3. It hides a join at 1/3. On this native ruler one digit acts by B_(a)(u) = 1/(a + u), where 0 ≤ u ≤ 1 is the unread native tail. Lay out both possible continuations before changing rulers.
+
+B₃(u) = 1/(3 + u), and B₂(B₁(u)) = (1 + u)/(3 + 2u).
+
+At u = 0 both give 1/3. At u = 1 they give 1/4 and 2/5, so the lengths are 1/12 and 1/15. We draw closed strips since individual endpoints have zero length. The other two heads, (1, 1, 1) and (1, 2), meet at 2/3 between 3/5 and 3/4. Four histories give total native length 2(1/12 + 1/15) = 3/10.
+
+[…]
+
+On the question-mark ruler Q the tail reads t = Q(u) and Q(B_(a)(u)) = H_(a)(t) on [0, 1]. Zero and one keep their labels. The stop reads 1/4, with H₃(t) = 1/4 − t/8 and H₂(H₁(t)) = 1/4 + t/8. Each fresh strip has length 1/8. Lean branch identity
+
+[…]
+
+Slide the strip
+
+Make a copy of an unmarked strip. Lay it over the original, slide it a known distance s, and measure how much still overlaps. For an interval I of length L, sliding either way through |s| ≤ L uncovers |s| of paper. The entire record is
+
+g_(I)(s) = length (I ∩ (I + s)) = max (0, L − |s|).
+
+It gives L at slide zero. Every interval of that length gives the same record, wherever it was cut and whichever end Alice touched first.
+
+[…]
+
+Give Dido the unmarked native strip from the run. She knows its two possible cuts. From the stop at 1/3, (3) runs to 1/4 and (2, 1) runs to 2/5. Align a copy exactly over her strip and slide it by 1/10. Both possible lengths are shorter than the slide. A zero overlap leaves both histories possible.
+
+Return the copy to full alignment. Choose a positive slide that will distinguish the cuts. Before sliding, pencil in the overlap you expect for each history. One choice is 1/15. A remaining overlap of 1/60 identifies (3), whose strip has length 1/12. If the tips just meet, the history was (2, 1), whose strip has length 1/15. Turning the unmarked strip end for end preserves both its length and every overlap. The measurement identifies the head among the two announced cuts. The cut description gives the stop’s original coordinate. On the loose piece either tip can occupy its place after a reversal. From the slip alone she can draw both strips and predict both outcomes.
+
+On either fresh question-mark strip a slide of 1/15 from full alignment gives 1/8 − 1/15 = 7/120. Dido can draw this entire overlap graph from the slip alone. On this ruler the length L = 2^(−S) and public tail t give the magnitude Lt. To write the continued value at positive t she also needs the direction of travel.
+
+Questions
+
+1. Change the appended digit to 4 for the stopped heads (2) and (1,1). Starting with no remaining tail beyond that digit, give its ordinary and question-mark tail values, both ordinary continued values, and both question-mark ledger values. Which magnitude could Dido guarantee in the question-mark ledger?
+2. From full alignment a slide of 3/40 on the actual native strip leaves 1/120 overlap. Which history fits? Could you locate the physical stopped tip after someone turned the unmarked strip over end for end? What overlap would the fresh question-mark strip give at this same slide?
+3. Give a separating positive native slide of your own, different from 1/15 and 3/40, with its two predicted overlaps. Record the first point at which you had to reread, if any.

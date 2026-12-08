@@ -1,0 +1,9 @@
+1. With history (2), I get 3/8 on the first ruler and 2/5 on the original-stride ruler. With (1,1), I get 5/8 and 3/5. Both stop entries of 1/2 check out. After the append, the copied 1/2 is the first wrong entry and the zero in the change box is wrong too. If Dido is ordered to fix the value, the reuse notice gives her no way to choose the right value for either ruler. If she is ordered to fix the magnitude, she can enter 1/8 on the first ruler or 1/10 on the original-stride ruler, whichever ruler she is using.
+
+2. On what I take to be the question-mark ruler (the first ruler, with the H actions), she can enter 5/8 for the value or 1/8 for the change, depending on the order. The note rules out (2), where 1/2 was too high. That history is ruled out on the original-stride ruler too.
+
+3. Both 12 and 16 are even. At 12 the updated upper edge is 3/5. At 16 it is 10/17. She can guarantee t < 3/5 in both cases, but she cannot guarantee a unique updated upper edge.
+
+4. The wraps are 24, 27 and 30, so I move three places at a time in the shortened row. I get 16 → 24 → 16. The first arrow agrees with the intact lap and the second disagrees (24 → 18 there). I would need a promise that the slips are the complete departures of one lap, so that the landings are the same set and can be matched in order within the two blocks.
+
+I reread “In each trial Dido receives one order fixed before she can write.” I went looking for the text of the two orders and inferred from the boxes and the first question that one asks for the value and the other for the magnitude. I also reread “The actions are H₂(t) = 1/2 − t/4 and H₁(H₁(t)) = 1/2 + t/4” to check which ruler question 2 was referring to. The name “question-mark ruler” only appears in the question.

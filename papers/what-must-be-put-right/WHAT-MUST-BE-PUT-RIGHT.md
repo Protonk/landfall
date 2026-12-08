@@ -38,14 +38,14 @@ Try $7/8$ at sum four. It goes back to $1/4$, then $1/2$. The first two gaps are
 
 Dido keeps the ledger after Alice hands over the slip. A clerk appends the digit $2$ to whichever history Alice performed. Dido's new line calls for the continued value and the magnitude of its change from the stop. She copies $1/2$ into the value box and enters zero in the change box. The clerk gives her a truthful notice, *The old entry was reused.*
 
-The new digit supplies the tail $H_2(0)=1/2$. Try it in both heads before choosing what to cross out. The actions are $H_2(t)=1/2-t/4$ and $H_1(H_1(t))=1/2+t/4$.
+Use question-mark units in both boxes. Pencil in $v=1/2$ for Alice’s stopped entry. Beside it put $t=H_2(0)=1/2$ for the tail supplied by the clerk’s new digit. Substitute $t$ in both heads before choosing what to cross out. The actions are $H_2(t)=1/2-t/4$ and $H_1(H_1(t))=1/2+t/4$.
 
 | Alice's history | Old value | Continued value | Signed change | Magnitude |
 |:---|---:|---:|---:|---:|
 | $(2)$ | $1/2$ | $3/8$ | $-1/8$ | $1/8$ |
 | $(1,1)$ | $1/2$ | $5/8$ | $+1/8$ | $1/8$ |
 
-The left column is for the reader. Dido has the public sum and appended digit, the stopped slip, her new line $(1/2,0)$ and the notice. An entry is a mistake when it fails the instruction in force on the history that actually occurred. Alice's stopped entry met its instruction. Both of Dido's entries on the new line fail on either history.
+Fold the history column out of sight while choosing a ledger entry. Unfold it to check the entry on each possible run. Dido has the public sum and appended digit, the stopped slip, her new line $(1/2,0)$ and the notice. An entry is a mistake when it fails the instruction in force on the history that actually occurred. Alice's stopped entry met its instruction. Both of Dido's entries on the new line fail on either history.
 
 Run two trials with the same history, copying, notice and ledger. In each trial Dido receives one order fixed before she can write. She may put a number in the named box.
 
@@ -127,9 +127,11 @@ Averkov and Bianchi study the planar *covariogram*, the area of overlap at every
 
 Their §4 answers this question for a strictly convex body $K$ with $C^1$ boundary. Theorem 4.2 says that $K$ has a centre $c$ with $K=2c-K$ exactly when the determinant of the Hessian of its covariogram is $-1$ at every nonzero point inside its support. For the strip we can see its centre directly. Reflect the interval about its midpoint and the paper falls on itself. A dot at the stopped end would move to the other end.[^overlap]
 
-Give Dido the actual native strip from the previous page and tell her it came from one of those two heads at $1/3$. Slide a copy by $1/15$. The $(3)$ strip leaves $1/12-1/15=1/60$ of overlap. With $(2,1)$ the tips just meet and the overlap has length zero. Even after rubbing out every mark, Dido can discover the history from this measurement. With only the stopped slip she can predict both outcomes. She has no strip from the run to decide between them.
+Give Dido the unmarked native strip from the run. She knows its two possible cuts. From the stop at $1/3$, $(3)$ runs to $1/4$ and $(2,1)$ runs to $2/5$. Align a copy exactly over her strip and slide it by $1/10$. Both possible lengths are shorter than the slide. A zero overlap leaves both histories possible.
 
-Make the same slide on either fresh question-mark strip. Both give $1/8-1/15=7/120$. Dido can draw this entire overlap graph from the slip alone. On this ruler the length $L=2^{-S}$ and public tail $t$ give the magnitude $Lt$. To write the continued value at positive $t$ she also needs the direction of travel.
+Return the copy to full alignment. Choose a positive slide that will distinguish the cuts. Before sliding, pencil in the overlap you expect for each history. One choice is $1/15$. A remaining overlap of $1/60$ identifies $(3)$, whose strip has length $1/12$. If the tips just meet, the history was $(2,1)$, whose strip has length $1/15$. Turning the unmarked strip end for end preserves both its length and every overlap. The measurement identifies the head among the two announced cuts. The cut description gives the stop’s original coordinate. On the loose piece either tip can occupy its place after a reversal. From the slip alone she can draw both strips and predict both outcomes.
+
+On either fresh question-mark strip a slide of $1/15$ from full alignment gives $1/8-1/15=7/120$. Dido can draw this entire overlap graph from the slip alone. On this ruler the length $L=2^{-S}$ and public tail $t$ give the magnitude $Lt$. To write the continued value at positive $t$ she also needs the direction of travel.
 
 Hand Dido her original ledger with the order to correct the magnitude. In the second box she crosses out zero and writes **$1/8$**. She can check that entry against either row.
 

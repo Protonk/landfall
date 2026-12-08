@@ -1,0 +1,9 @@
+1. It fell. The change is θ − x/2, where θ = log₂(3/2). The G after H means the closing position of H was at least 4/3. Since H closed at 9x/8, x/2 is at least 16/27, and θ < 10/17 < 16/27. Dido can decide as soon as she hears G, without knowing the tick numbers.
+
+2. The total is 2ρ. There is no guaranteed yes/no verdict. On the logarithmic ruler the payments are (ρ, ρ), so the answer would be yes. On the adjusted ruler lowering the middle reading by d makes the payments M − A = ρ − d and B − M + 1 = ρ + d, where M is the adjusted reading. For a small enough positive d the ruler is still increasing, so the same report, calibration and two endpoint readings give a no.
+
+3. The controller sees where each sweep actually ends, including the silent one. It can check whether the sweep reached the peg placed one saved piece ahead of its actual start, then place a fresh peg from that actual end. The true bit gives at least ρ on each move. Since the receipt gives exactly 2ρ in total, each move must have paid exactly ρ. With a saved piece of 12 and a total of 25, the pairs (12, 13) and (13, 12) both fit, so the recipient cannot tell which move exceeded 12.
+
+4. Five slips are strictly below 27/16. Three are strictly below 81/64, and two are strictly below 20/16. With the wrap, the exact payment is 1 + 3/7 − 5/7 = 5/7 and the stored payment is 1 + 2/7 − 5/7 = 4/7. The 20/16 slip is counted for the exact landing and excluded for the stored landing. I needed to know where the landings fell relative to the slips, in particular that the stored landing was exactly at 20/16 and the exact landing was above it.
+
+I went back to “She reads the fraction strictly below each position and credits one turn for a wrap.” I initially counted the 20/16 slip at the stored landing, then saw that “strictly below” excludes a tie.

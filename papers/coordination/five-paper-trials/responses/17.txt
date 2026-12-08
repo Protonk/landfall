@@ -1,0 +1,9 @@
+1. At a slide of 1/15 the native overlap is 1/60 for (3) and zero for (2,1). The fresh question-mark overlap is 7/120 for (3) and 7/120 for (2,1). Comparing the actual native overlap with the two predictions identifies the history. The fresh overlap cannot distinguish them. With the stopped slip alone Dido can calculate the two possible native outcomes, but she cannot tell which occurred.
+
+2. Both histories remain possible. The first slide is longer than either native strip. She can slide by 1/15 and get 1/60 for (3) or zero for (2,1). No second slide will distinguish the fresh strips because their lengths are equal and the overlap depends only on length and the absolute slide distance.
+
+3. The seven-slip ruler reads 4/7. In the exact-check setup, if log₂ m is irrational and one fixed admissible reading passes the checks from a dense set of starts, that reading is log₂ x everywhere, so it reads exactly 1/2 at √2. A hundred distinct starts cannot be dense and do not suffice to force the whole ruler.
+
+4. Yes. Choose the landmarks using ε so the phase gaps have upper bound d < ε/2. Next take the grid threshold large enough that the lap error E is less than ε/2 on every complete lap of every grid at or above the threshold. Once the grid and lap have been chosen, the challenger may pick any label. Monotonicity puts the reading between those of the enclosing landmarks, so its distance from the log reading is at most d + E < ε. The threshold works before the challenger picks a label and even if that label changes on each grid.
+
+I reread “Finally, place the stranger’s label.” It took the next two sentences for me to see that this meant assigning a reading to an arbitrary x by bracketing it with visited phases. I also reread “The phase gap log₂ b − log₂ a is at most d, so |F_S(x) − log₂ x| ≤ d + E.” I had to reconstruct what a and b represented in that excerpt.

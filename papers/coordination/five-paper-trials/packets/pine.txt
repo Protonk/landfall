@@ -1,0 +1,17 @@
+Which object is in Dido’s hand?
+
+Alice’s history ended in (3) or (2,1). Both stop at 1/3 on the ordinary ruler. Run each head to the far end of its possible tails. One ends at 1/4, the other at 2/5. The two resulting paper strips have lengths 1/12 and 1/15. Hand Dido the actual strip from the run with its labels rubbed out. She lays a copy over it and slides the copy through 1/15. Take the distance slid away from the length, stopping at zero. Which history does a positive overlap certify? Now put the strip back and hand her just the stopped number. She can draw both strips at home. Can either drawing tell her which was on the table?
+
+Change the experiment at the scissors. On the question-mark ruler the stopped end reads 1/4. One continuation moves left by t/8, the other right by t/8 as the public tail reading t goes from zero to one. Cut fresh strips on this ruler. Their lengths agree. Turn the strip end for end before measuring. Every overlap measurement is preserved.
+
+Now hand Dido one ruler that Alice must keep throughout an exact walk of irrational logarithmic stride. Its readings increase weakly in label order and begin at zero at 1. A checked move reveals both marks and the true wrap. Suppose each checked move pays the first piece. If their departures meet every open interval, the recognition theorem forces the logarithmic marks on the orbit. At a label Eve missed, approach from the left and right. Order traps its one assigned reading between logarithmic readings arbitrarily close together. A missed open interval of departures allows a strictly increasing rival that passes every available check.
+
+Finally take away Alice’s ruler. Dido now builds a new ruler from each complete rounded lap, counting the fraction of departures strictly below a label. The seven slips are 16, 18, 20, 22, 24, 27, 30 in sixteenths. Square 22 and 24 to place √2. How far is this reading from half a turn? Fix an error allowance before selecting any grid or target. Choose finitely many exact-orbit landmarks with gaps below half that allowance in log phase. Every sufficiently fine grid gives every complete lap enough distinct departures to make its reading accurate at all these landmarks within the other half. Bracket the target between two landmarks. The same bound covers any target that might be handed over next.
+
+1. For the slide of 1/15 give the two native overlap lengths, labeled by history, and the two fresh question-mark overlap lengths. Which measurements can identify the history if Dido has the object from the run? What could she conclude from just the stopped slip?
+
+2. A new clerk insists on a first slide of 1/10 and reports zero overlap on the actual native strip. Which histories remain possible? Give a second slide and its predicted overlaps that would decide between them. Could a choice of second slide ever decide between the fresh question-mark strips?
+
+3. Dido is asked for the mark at √2. What does the seven-slip ruler read? Under which assumptions can one fixed ruler already be forced to read exactly 1/2? Would 100 distinct checked departures on that ruler suffice to force the entire ruler?
+
+4. After the mesh and complete lap have been chosen at each refinement, a challenger may choose a different label on that grid. For any given ε > 0, can Dido eventually guarantee error below ε against all such choices? Explain the order of choices and what monotonicity does. Report any sentence that you had to reread.

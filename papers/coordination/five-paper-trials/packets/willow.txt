@@ -1,0 +1,63 @@
+Two boxes in Dido’s ledger
+
+Dido keeps the ledger after Alice hands over the slip. A clerk appends the digit 2 to whichever history Alice performed. Dido’s new line calls for the continued value and the magnitude of its change from the stop. She copies 1/2 into the value box and enters zero in the change box. The clerk gives her a truthful notice, The old entry was reused.
+
+Dramatis personae
+
+Alice performs the divisions and hands over the stopped value. She knows where she put the dividers.
+
+Dido keeps the ledger. She gets the slip, a notice and an order naming the box she may correct.
+
+Eve is offstage. A clerk appends the announced digit to Alice’s actual history and tells Dido when the old entry was reused.
+
+The new digit supplies the tail H₂(0) = 1/2. Try it in both heads before choosing what to cross out. The actions are H₂(t) = 1/2 − t/4 and H₁(H₁(t)) = 1/2 + t/4.
+
+  ---------------------------------------------------------------------------------
+  Alice’s history        Old value   Continued value   Signed change      Magnitude
+  ----------------- -------------- ----------------- --------------- --------------
+  (2)                          1/2               3/8            −1/8            1/8
+
+  (1, 1)                       1/2               5/8            +1/8            1/8
+  ---------------------------------------------------------------------------------
+
+The left column is for the reader. Dido has the public sum and appended digit, the stopped slip, her new line (1/2, 0) and the notice. An entry is a mistake when it fails the instruction in force on the history that actually occurred. Alice’s stopped entry met its instruction. Both of Dido’s entries on the new line fail on either history.
+
+Run two trials with the same history, copying, notice and ledger. In each trial Dido receives one order fixed before she can write. She may put a number in the named box.
+
+Correct the value. Writing 3/8 succeeds in the first row and 5/8 in the second. No number she writes can equal both.
+
+Correct the magnitude of the change. Cross out zero and write 1/8. This repairs the second box in either row. The 1/2 in the new value box is still wrong.
+
+Suppose instead the slip showed a guess of 3/8 for the continued value. A reader who watched (1, 1) would see a mistake. Given just the guess, Dido must also allow (2), on which it is correct. A trustworthy notice that this guess is wrong would exclude (2). The actual notice about reusing 1/2 is true on both histories.
+
+The common repair criterion. Fix the order q and an attainable record r. Let C(r) be the set of histories consistent with what the actor received, including any notice. Let A(r, q) be the actions the actor can carry out now. For each history h, let G_(q)(h) be the actions that would discharge this order there. The actor can choose a repair from the record exactly when
+
+A(r, q) ∩ ⋂_(h ∈ C(r))G_(q)(h) ≠ ⌀.
+
+Indeed, a rule reading r under q takes one action there. To guarantee success it must belong to each set displayed. Conversely, choose a member of the intersection and perform it on receipt of r under q. The two value entries show why finding an action after selecting each history gives a weaker conclusion. For the magnitude order, 1/8 witnesses the intersection.
+
+What can Dido write without the sign?
+
+Return to any public S ≥ 2 and attainable v. Announce a tail 0 ≤ t ≤ 1 to Dido. The slope of each H_(a) is −2^(−a), so composition gives H_(h)(t) = v + (−1)^(m)2^(−S)t. Splitting the final digit adds one division. Thus for every such slip the two possible readings are
+
+v − d,  v + d,   d = 2^(−S)t.
+
+If the order specifies a single number F(y) from the continued value y, Dido can write it exactly when F(v − d) = F(v + d), assuming she can evaluate and write the common number. To work for every announced tail, F must agree at points reflected about v throughout [v − 2^(−S), v + 2^(−S)]. To work on all slips it must pass this test at each attainable stop. Distance from v and squared distance give d and d². The value itself and the signed change each require the choice of side whenever t > 0. At t = 0, carrying forward v and writing zero change would be correct.
+
+Alice could toggle a bit at each division and leave an instruction to subtract d for odd or add d for even. She must still have the parity when she makes that instruction. A clerk with the actual list could replay it on t. Told simply to replay from the stopped slip, Dido can reconstruct and run both lists. In the shared handoff, one additional bit suffices for every later bit query at stop or append 2, and some pair forces that cost at each S ≥ 2. The last-gap argument locates the ambiguity at every value.[1]
+
+Now give the order write any real number within ε of the continued value, with ε ≥ 0 and equality allowed. The two closed intervals of acceptable entries have centres v − d and v + d and radius ε. A common entry x must satisfy both inner bounds,
+
+v + d − ε  ≤ x≤ v − d + ε.
+
+These bounds suffice, and they leave room exactly when ε ≥ d. At equality v alone works. Below d Dido must learn which side occurred. On the opening slip, at tolerance 1/8, she may erase and re-enter 1/2.
+
+Try a tolerance of 3/16. The first row permits [3/16, 9/16] and the second permits [7/16, 13/16]. From their overlap Dido chooses 7/16 to replace the stale entry. It misses 3/8 by 1/16 and 5/8 by 3/16. Here the two rows accept different sets of answers. One entry satisfies both.
+
+[1] In the shared libraries a fixed-width message supplements the stopped integer. The selector and bit index arrive later. Each query owes one bit, so a decoder exists precisely when equal records give equal answers to every query. From the Landfall repository root, sh clients/check.sh replays both RepairOrders clients. Both kernels check the common repair criterion and the two orders with rational entries. Lean reads the integers in eighths and Rocq evaluates the rational heads. Lean also proves that the terminal pair after any prefix exhausts its stopped value. The tolerance bound is the interval calculation on this page. [Lean handoff][lean-cost] · [Rocq handoff][rocq-cost]
+
+Reader questions
+
+Who made the first mistake, and which entry can Dido repair under each of the two orders? Suppose the order instead allows absolute error 1/16, including equality. Can she write one value? Repeat for 1/8. If a trustworthy new notice says her guess of 3/8 was wrong, what can she now write exactly?
+
+What did you have to reread? Give the first point of difficulty, or say if there was none.

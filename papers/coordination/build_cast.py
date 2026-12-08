@@ -1,10 +1,9 @@
-"""Collect the local casts and their proof notes, grouped by character."""
+"""Publish the shared cast and check the local introductions and proof notes."""
 
 import argparse
-import os
 from pathlib import Path
 import re
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 
 
 HERE = Path(__file__).resolve().parent
@@ -16,68 +15,80 @@ PAPERS = (
     ("Rounded-lap paper (untitled)", "footprints/footprints.md"),
     ("What Must Be Put Right", "what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md"),
 )
-PEOPLE = ("Alice", "Eve", "Dido")
+PEOPLE = {"Alice", "Eve", "Dido"}
+
+SHARED_CAST = """# Shared dramatis personae
+
+## Alice
+
+Alice fixes one ruler for a payment trial. For a late bit query she writes her
+message while she can see the dividers in the head. Dido chooses the continuation
+and bit index after the head is taken away.
+
+## Eve
+
+Eve multiplies from the landing she kept and halves when the product reaches or
+exceeds two. On a rounded lap she rounds down before moving again. She selects
+a called return at its opening and reports its length at its close. In the
+ledger a clerk appends the announced digit to Alice’s actual head.
+
+## Dido
+
+Dido’s string fixes the perimeter of the enclosure. With a carry tape she can
+send a fraction. As a recipient she uses the record and the prior information
+the game lets her keep. In the ledger she writes in the box named by her order.
+
+For a payment total, subtract the opening mark from the closing mark and add the
+wraps. On a called return the controller counts contact through each arrival,
+then rearms one saved piece ahead of the actual held mark. Only the all-reached
+bit goes from controller to judge. If it is true and the total equals the saved
+piece times the number of moves, every move paid that piece.
+
+## Counting a row
+
+Alice and Dido count marks strictly below a label and divide by the number of
+marks in their row. Alice uses all the native notches at a native notch. Dido
+uses the departure slips from a complete lap at any real label in $[1,2)$.
+"""
 
 
-def entries(source, heading):
+def check_entries(source, heading):
     text = source.read_text(encoding="utf-8")
     section = re.search(rf"^#+ {re.escape(heading)}$", text, re.MULTILINE)
     if not section:
         raise ValueError(f"Missing {heading!r} in {source}")
     body = re.split(r"^#+ ", text[section.end():], maxsplit=1, flags=re.MULTILINE)[0]
-    result = {}
+    found = set()
     for paragraph in re.split(r"\n\s*\n", body.strip()):
         name = re.match(r"^\*\*(Alice|Eve|Dido)\*\*", paragraph)
-        if name:
-            person = name.group(1)
-            if person in result:
-                raise ValueError(f"Two entries for {person} in {source} under {heading}")
-            result[person] = paragraph
-    if set(result) != set(PEOPLE):
-        raise ValueError(f"Incomplete cast in {source} under {heading}: {list(result)}")
-    return result
-
-
-def links_from_map(paragraph, source):
-    def rebase(match):
-        uri = urlsplit(match.group(1))
-        if uri.scheme or uri.netloc:
-            return match.group()
-        target = source.parent / uri.path if uri.path else source
-        if not target.is_file():
-            raise ValueError(f"Broken link in {source}: {uri.geturl()}")
-        path = os.path.relpath(target, HERE)
-        return "](" + urlunsplit(("", "", path, uri.query, uri.fragment)) + ")"
-
-    return re.sub(r"\]\(([^)\s]+)\)", rebase, paragraph)
+        if not name:
+            continue
+        person = name.group(1)
+        if person in found:
+            raise ValueError(f"Two entries for {person} in {source} under {heading}")
+        found.add(person)
+        for link in re.findall(r"\]\(([^)\s]+)\)", paragraph):
+            uri = urlsplit(link)
+            if uri.scheme or uri.netloc:
+                continue
+            target = source.parent / uri.path if uri.path else source
+            if not target.is_file():
+                raise ValueError(f"Broken link in {source}: {link}")
+    if found != PEOPLE:
+        raise ValueError(f"Incomplete cast in {source} under {heading}: {sorted(found)}")
 
 
 def render():
-    papers = []
+    lines = [SHARED_CAST, "## Local casts and proofs", ""]
     for title, filename in PAPERS:
-        source = HERE.parent / filename
-        guide = source.with_name("README.md")
-        papers.append((title, source, entries(source, "Dramatis personae"),
-                       guide, entries(guide, "Cast and proofs")))
-
-    lines = [
-        "# Shared dramatis personae",
-        "",
-        "A working cast for agreement across five papers. Each quotation comes from the "
-        "local introduction. The passage beneath it follows that person into the particular "
-        "game and gives the evidence for what they may see, keep or decide. The earlier "
-        "*Landfall* is their antecedent. [Earlier manuscript](https://github.com/Protonk/"
-        "SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)",
-        "",
-    ]
-    for person in PEOPLE:
-        lines.extend([f"## {person}", ""])
-        for title, source, cast, guide, evidence in papers:
-            local = os.path.relpath(source, HERE)
-            quote = links_from_map(cast[person], source).replace("\n", "\n> ")
-            proof = links_from_map(evidence[person], guide)
-            lines.extend([f"### {title}", "", f"> {quote}", "",
-                          f"{proof} · [Local cast]({local}#dramatis-personae)", ""])
+        local = Path("..") / filename
+        guide = local.with_name("README.md")
+        check_entries(HERE / local, "Dramatis personae")
+        check_entries(HERE / guide, "Cast and proofs")
+        lines.append(f"- [{title}]({local.as_posix()}#dramatis-personae) · "
+                     f"[Cast and proofs]({guide.as_posix()}#cast-and-proofs)")
+    lines.extend(["", "[Earlier *Landfall* manuscript](https://github.com/Protonk/SlideRule/blob/"
+                  "f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md)", ""])
     return "\n".join(lines)
 
 

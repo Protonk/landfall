@@ -1,0 +1,5 @@
+Alice made no mistake: her stopped entry met its instruction. Dido made the first mistakes on the new line: both the continued value 1/2 and change 0 are wrong on either history. Under “Correct the value,” no one number repairs the value for both possible histories: it must be 3/8 for (2) and 5/8 for (1, 1). Under “Correct the magnitude of the change,” she can write 1/8, which repairs that box in either history; the value box remains wrong.
+
+At absolute error 1/16, she cannot write one value, because the two acceptable intervals do not overlap. At 1/8, the intervals meet at 1/2, so she can write 1/2. If the trustworthy notice says the guess 3/8 was wrong, history (2) is excluded; the history must be (1, 1), so she can write 5/8 exactly.
+
+The first point of difficulty was seeing that the truthful “old entry was reused” notice is true on both histories, so it does not tell Dido which continued value occurred.

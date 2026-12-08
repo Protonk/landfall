@@ -1,0 +1,12 @@
+1. Appending 4 with no tail beyond it gives the ordinary tail value v = 1/4 and question-mark tail value t = H₄(0) = 1/8. Applying the two stopped heads to the ordinary tail:
+
+   (2): 1/(2 + 1/4) = 4/9.
+   (1,1): 1/(1 + 1/(1 + 1/4)) = 5/9.
+
+On the question-mark ruler, H₂(1/8) = 1/2 − 1/32 = 15/32, and H₁(H₁(1/8)) = 1/2 + 1/32 = 17/32. The magnitude of the change from the stopped value 1/2 is 1/32 in either row, so Dido can guarantee that magnitude.
+
+2. The two native strip lengths are 1/12 for (3) and 1/15 for (2,1). A slide of 3/40 leaves max(0, 1/12 − 3/40) = 1/120 for (3). Since 1/15 < 3/40, it leaves zero for (2,1). The observation therefore identifies (3). It does not locate the physical stopped tip after an end-for-end reversal: the unmarked strip retains its length and overlap record, and either tip can occupy the stop’s place. A fresh question-mark strip has length 1/8, so the same slide leaves 1/8 − 3/40 = 1/20 overlap.
+
+3. One different separating slide is 1/20. For (3), the predicted overlap is 1/12 − 1/20 = 1/30. For (2,1), it is 1/15 − 1/20 = 1/60.
+
+First uncertainty/reread: I paused at “ordinary and question-mark tail values” in question 1, because “tail” could mean the value of the appended digit alone or a later tail supplied after the digit. I took “starting with no remaining tail beyond that digit” to mean the digit’s action on zero: B₄(0) = 1/4 and H₄(0) = 1/8.

@@ -1,0 +1,21 @@
+Two boxes, two rulers
+
+Fold a slip over Alice's division count. On the outside write “two squares, stopped at 1/2.” Under the fold she could have written one division, (2), or two, (1,1). Her stopped entry is correct either way. A clerk appends 2 to the actual list. Dido copies 1/2 into the new value box and zero into the box for the magnitude of the change. She hears “the old entry was reused.”
+
+Make two rows on scratch paper, one for each possible history. The clerk's appended 2 supplies a tail of 1/2 on both rulers. In the ordinary coordinate, apply Fₐ(u) = 1/(a+u) from right to left. In the question-mark coordinate the two rows use 1/2 − t/4 and 1/2 + t/4 respectively. Label each column with its ruler before doing the arithmetic.
+
+Return the folded slip to Dido. Her ledger uses the question-mark ruler. She receives one order before she writes. For “correct the value,” try writing one number that would survive either row. Do the same for “correct the magnitude.” Now imagine that Alice had marked whether her number of divisions was odd. Which calculation could Dido complete?
+
+Try the same pencil test on two other slips.
+
+• A recipient holds the carry-cell midpoint 71/120. Subtracting or adding one to the numerator recovers the old edges 7/12 and 3/5. The next bit is zero. At tick 12 this zero imposes 7/13 ≤ t < 8/13. At tick 16 it imposes 9/17 ≤ t < 10/17. In each row intersect the old cell [7/12,3/5) with the new constraint.
+
+• Dido has the sorted departures from a complete lap, in sixteenths: 16, 18, 20, 22, 24, 27, 30. A key of 22 or more wraps. For a complete row the successor is as many slots ahead, cyclically, as there are wraps. Use the intact row to check each arrow you claim from a damaged copy.
+
+1. Give the two continued values on each ruler after the clerk appends 2. Name the first wrong entries. With only the reuse notice, what can Dido enter for each of the two repair orders?
+
+2. Suppose the clerk adds a trustworthy note about Dido's continued-value entry: “1/2 is too low.” What can she enter now on the question-mark ruler? Which histories did the new note rule out?
+
+3. The midpoint recipient is told the handoff tick was even. With 71/120 and the next zero, which updated upper edge can she guarantee? Use both possible ticks.
+
+4. Remove 22 from the seven departure slips. Count wraps again and apply the same slot rule from 16 twice on the shortened row. Compare both arrows with the intact lap. What promise would justify using that rule?

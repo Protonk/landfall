@@ -1,0 +1,9 @@
+1. For (2), I get 2/5 on the ordinary ruler and 3/8 on the question-mark ruler. For (1,1), I get 3/5 and 5/8. The old 1/2 was correct when Alice stopped. The first wrong entries are the copied 1/2 and the zero change after the append. The reuse notice gives Dido no single exact value that works in both rows, but she can write 1/8 for the magnitude. An oddness mark would let her choose the correct value too: odd is (2), even is (1,1).
+
+2. She can write 5/8. “1/2 is too low” rules out (2), which would give 3/8.
+
+3. At tick 12 I get [7/12, 3/5). At tick 16 I get [7/12, 10/17). Both ticks are even, so she cannot guarantee which number is the exact updated edge. She can guarantee t < 3/5, but not t < 10/17.
+
+4. The shortened row has three wraps (24, 27, 30). I get 16 → 24 → 16. The intact row has four wraps and gives 16 → 24 → 18. The first arrow agrees and the second does not. A promise that the slips contain the whole lap, with every departure present, would justify the rule.
+
+I reread “In the question-mark coordinate the two rows use 1/2 − t/4 and 1/2 + t/4 respectively” to make sure t was the appended tail and to match the two signs to the histories. I also reread “which updated upper edge can she guarantee?” because I wasn't sure whether it meant the exact edge or a bound that holds in both rows.
