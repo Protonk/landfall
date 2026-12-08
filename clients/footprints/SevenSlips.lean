@@ -53,4 +53,12 @@ example : visitsBelow 16 16 1 5 4 = 0 ∧ strictRank (lapKeys 16 16 1) 20 = 1 :=
 -- Two laps repeat each visit, but sorting the distinct keys still gives seven slips.
 example : visitsBelow 16 16 14 5 4 = 4 ∧ strictRank (lapKeys 16 16 14) 20 = 2 := by decide
 
+/-- Alice reads the full grid and Dido reads the complete lap at the same native key. -/
+theorem two_readings_at_five_fourths :
+    (strictRank ((range 16).image (16 + ·)) 20 : ℚ) / 16 = 1 / 4 ∧
+    (strictRank slips 20 : ℚ) / 7 = 2 / 7 := by
+  rw [show strictRank ((range 16).image (16 + ·)) 20 = 4 by decide,
+    show strictRank slips 20 = 2 by decide]
+  norm_num
+
 end Footprints

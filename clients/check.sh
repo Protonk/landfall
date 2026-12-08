@@ -19,7 +19,8 @@ return_clients="OpeningStride ContinuationInspection CalledMoves TagAgreement"
 for unit in $return_clients; do
   cp "$src/return/$unit.lean" "$src/return/$unit.v" "$work/client/"
 done
-client_units="$paired_clients BoardQueries $return_clients"
+cp "$src/footprints/SevenSlips.lean" "$src/footprints/SevenSlips.v" "$work/client/"
+client_units="$paired_clients BoardQueries $return_clients SevenSlips"
 cd "$work/client"
 set --
 for unit in $client_units; do
@@ -29,8 +30,7 @@ done
 rocq check -silent -Q "$work/library" '' -Q "$work/client" Client "$@"
 
 cp "$src/optimal-recovery/DidosNumber.lean" "$work/client/"
-cp "$src/footprints/SevenSlips.lean" "$work/client/"
-lean_units="$client_units DidosNumber SevenSlips"
+lean_units="$client_units DidosNumber"
 cd "$repo/formal"
 lake build Arithmetic.Continuation.CompleteRecord Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver \
   Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay \
