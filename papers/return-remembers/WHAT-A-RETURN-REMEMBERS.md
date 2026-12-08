@@ -17,6 +17,14 @@ Alice marks the labels in increasing order on a rim of one turn. Lower one of he
 
 **Recognition theorem.** Fix $1<m<2$ with irrational $\log_2 m$. Alice fixes a nondecreasing $f:[1,2)\to[0,1]$ with $f(1)=0$. Dido saves its first payment $f(m)$. On a checked move she gets both marks and one turn of credit if Eve halved. The logarithm is the unique such ruler paying its saved piece on every checked move if and only if the departures of those moves are dense in $[1,2)$. The endpoint comparison above added two payments before testing either. (§4, Lean and Rocq.)
 
+### Dramatis personae
+
+**Eve**, the walker heard at halvings. A G or an H tells how many multiplications she took to return. When she calls alternate returns, she flips her toggle at the opening.
+
+**Alice**, the maker of the marked rim. She keeps one scale throughout a play. In the continued-fraction game she sees the whole head and writes a record before giving up the digits.
+
+**Dido**, a listener who can name two halvings and keep listening to compare their errors. At the handoff she chooses a continuation and a bit to ask for after Alice has written. On a called return she gets the endpoint marks and one bit saying whether every move reached its peg.
+
 ## 2. Undo the Gauss step
 
 Given the first quotient $a$ and the remaining tail $v$, the original stride was $F_a(v)=1/(a+v)$. A head $h=(a_1,\ldots,a_k)$ is thus a function $F_h=F_{a_1}\circ\cdots\circ F_{a_k}$. At $v=0$ the heads $(2)$ and $(1,1)$ both give $1/2$. Putting back the same tail $1/2$ gives two answers.

@@ -7,7 +7,7 @@ Four papers use the Landfall proof libraries to ask what observations on a circl
 - **[Which Number Should Dido Send?](papers/optimal-recovery/README.md)** gives Dido twelve carry bits and one exact rational to send. A silent move on the same walk asks what two exact ruler readings can settle.
 - The [untitled paper on rounded laps](papers/footprints/README.md) gives Dido seven sorted departure slips. She recovers the journey and uses the slips to place a mark where Eve has never stood.
 
-Each paper’s home includes its manuscript, PDF and build command. Authors can follow the [recipe for another paper](papers/README.md). The [client guide](clients/README.md) gives public imports, runnable examples and a statement concordance for the [Lean](formal/Arithmetic.lean) and [Rocq](rocq/README.md) libraries.
+Each paper’s home includes its manuscript, PDF and build command. The [shared dramatis personae](papers/coordination/dramatis-personae.md) traces how Alice, Eve and Dido change jobs across the four papers. The [trials plan](papers/coordination/four-papers-compression-plan.md) gives the next branch its starting point. Authors can follow the [recipe for another paper](papers/README.md). The [client guide](clients/README.md) gives public imports, runnable examples and a statement concordance for the [Lean](formal/Arithmetic.lean) and [Rocq](rocq/README.md) libraries.
 
 ## Reproduce the Lean passes
 

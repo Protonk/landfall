@@ -30,6 +30,14 @@ $$
 
 Send their only common point, the mediant $(7+3)/(12+5)=10/17$. Eve used $m=3/2$ to make our tape, a fact Dido never received. The actual count at tick 17 is 9. The entry survives with $17(10/17)-9=1$. Its floor is $\lfloor17(10/17)\rfloor=10$, a forecast of carry $10-9=1$ on a tick that gave 0. The midpoint would leave $127/120$, outside the allowed range.[^tape]
 
+### Dramatis personae
+
+**Dido**, the sender of the fraction. She hears twelve carries. Later she signs for a total and can use a controller's bit to judge its two payments.
+
+**Eve**, the walker. Her multiplier is secret on the carry tape and public in the two-move trial.
+
+**Alice**, the maker of that trial's fixed ruler. Her silent middle mark enters both payments.
+
 ## Someone who must keep listening
 
 Hand $71/120$ to a recipient who wants the interval back. Subtract one from the numerator and reduce $70/120$ to $7/12$. Add one instead and reduce $72/120$ to $3/5$. She has recovered both edges from the fraction as received.

@@ -25,13 +25,21 @@ $$
 
 Take away 18 and try again. You still count four wraps. The shortened row points from 16 to 27, although Eve's first landing was 24. Put 18 back. You can again recover every arrow. If nobody told you where Eve began, you could start at any of the seven slips and tell the same journey around the circle.
 
+### Dramatis personae
+
+**Eve**, the walker. She steps from the stored landing on the rounded lap. On the exact walk she keeps even a landing between notches and applies the same halving rule.
+
+**Dido**, the collector of departure slips. With the complete row and a named start she can retrace the journey. She reads a label by counting the slips strictly below it and dividing by the number of slips.
+
+**Alice**, the reader of the native grid. At a native notch she counts the notches strictly below it. On the sixteenths grid she divides that count by sixteen.
+
 ## Keep the slips. Let Eve walk exactly.
 
-Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. On the native grid, four of the sixteen notches lie below it, giving the affine reading $1/4$. On the lap only 16 and 18 lie below 20, so the same notch reads $2/7$. An earlier form of this inquiry appeared as *Landfall*. Its floating-point word gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
+Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. An earlier form of this inquiry appeared as *Landfall*. Its floating-point word gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
 
 Measure a move by subtracting its departure reading from its landing reading and adding one turn if Eve halved. Start both walks at 16. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Before counting again, put your finger on the one slip that will change the payment.
 
-It is $20/16=80/64$. It does not count below itself. It counts below $81/64$. The two payments are $(7+2-5)/7=4/7$ and $(7+3-5)/7=5/7$.
+It is $20/16=80/64$. It does not count below itself. It counts below $81/64$. The two payments are $(7+2-5)/7=4/7$ and $(7+3-5)/7=5/7$. [Move four in Rocq.][rocq-fourth]
 
 **Every stored move on a lap.** Take a grid of mesh $1/N$ for any positive integer $N$. Let $S$ consist of the $p$ distinct departures on a complete lap, expressed as positions $k/N$. Write $C_S(t)$ for the number strictly below $t$, and let $c$ count the departures at or above $4/3$. The same two-block argument puts the last $c$ departures first in landing order. The rounding of the entire list preserves this order, since each stored landing occurs once. With $b(x)=1$ at or above $4/3$ and $0$ below it, the stored successor $z$ of $x\in S$ therefore satisfies
 
@@ -104,6 +112,7 @@ The phase gap $\log_2 b-\log_2 a$ is at most $d$, so $|F_S(x)-\log_2 x|\le d+E$.
 Take back the original seven slips. Where would you put $\sqrt2$? Dido squares the neighboring numerators and finds $22^2<2\cdot16^2<24^2$. Four slips lie below the mark, so she writes $4/7$. Every key of every finite grid is rational. Eve will never stand at $\sqrt2$ on any of these laps. Yet whichever laps Dido brings home on finer grids, their readings there approach $1/2$.
 
 [landfall]: https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L34-L49
+[rocq-fourth]: https://github.com/Protonk/landfall/blob/bf137dfdfa893a2bb093775e1d89e4f452e9c163/clients/footprints/SevenSlips.v#L42-L48
 [rank]: https://github.com/Protonk/landfall/blob/78e0d95719809632b9642088a63710c385e1717f/formal/Arithmetic/NativeRank.lean#L27-L39
 [visits]: https://github.com/Protonk/landfall/blob/78e0d95719809632b9642088a63710c385e1717f/formal/Arithmetic/NativeRank.lean#L71-L79
 [product]: https://github.com/Protonk/landfall/blob/589d0cb1f9a63b54326c377f399b4ef9d692f7e4/formal/Arithmetic/NativeCycle.lean#L140

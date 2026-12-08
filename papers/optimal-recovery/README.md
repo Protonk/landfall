@@ -2,6 +2,14 @@
 
 Dido has twelve carry bits and may send one exact rational. The first page gives you the tape and time to choose a number. [Reading copy (PDF)](WHICH-NUMBER-SHOULD-DIDO-SEND.pdf) · [Manuscript](WHICH-NUMBER-SHOULD-DIDO-SEND.md)
 
+## Cast and proofs
+
+**Alice** installs one rooted nondecreasing ruler for the payment trial. The logarithm and a strictly increasing bend issue the same calibration, H and endpoint readings. The bend moves the silent middle mark, making one payment short by exactly the other's excess. [Lean two-ruler record](../../formal/Arithmetic/SilentPassage.lean#L96) · [Endpoint judge](../../clients/optimal-recovery/DidosNumber.lean#L83)
+
+**Eve** supplies twelve carries from one fixed multiplier. In the estimate proof a generating rate witnesses that the tape is possible. Dido's input is the tape. When the paper discloses $m=3/2$ for the payment trial, Eve's move into the silent arrival still produces no public ruler reading. [Lean tape and bounds](../../formal/Arithmetic/CellMidpoint.lean#L811) · [Known-multiplier return](../../formal/Arithmetic/ConsecutiveCopies.lean#L167)
+
+**Dido** sends $71/120$ for least worst-case rate error, or $10/17$ to survive either next informative carry under the closed residual test. The midpoint's recipient recovers the edges. With the clock covered, the same next zero can require different updates. Later Dido signs for each of two moves when the total is exact and the controller's bit is true. The controller privately held each actual arrival. [Lean estimate](../../clients/optimal-recovery/DidosNumber.lean#L9) · [Survival test](../../formal/Arithmetic/CellMidpoint.lean#L301) · [Clock collision](../../clients/optimal-recovery/DidosNumber.lean#L57) · [Two checked moves](../../clients/optimal-recovery/DidosNumber.lean#L97)
+
 ## Build the paper
 
 From the repository root, with Pandoc and the Python package `typst` installed, run
