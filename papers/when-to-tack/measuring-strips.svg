@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="152" viewBox="0 0 600 152">
+  <title>The field and the two aligned measuring strips</title>
+  <desc>Notch seven is at the bow. The field lights zero, two, four. The wave gives alternating signs from zero. The Haar strip adds four and five, subtracts six and seven.</desc>
+  <defs>
+    <path id="notch" d="M0,-52v8" stroke="#174753" stroke-width="1.7"/>
+    <g id="frame">
+      <circle r="48" fill="none" stroke="#174753" stroke-width="1.7"/>
+      <path d="M-5,-67 h10 l-5,9 Z" fill="#9b482c"/>
+      <circle r="1.4" fill="#627a7e"/>
+      <use xlink:href="#notch" transform="rotate(0.000)"/>
+      <use xlink:href="#notch" transform="rotate(45.000)"/>
+      <use xlink:href="#notch" transform="rotate(90.000)"/>
+      <use xlink:href="#notch" transform="rotate(135.000)"/>
+      <use xlink:href="#notch" transform="rotate(180.000)"/>
+      <use xlink:href="#notch" transform="rotate(225.000)"/>
+      <use xlink:href="#notch" transform="rotate(270.000)"/>
+      <use xlink:href="#notch" transform="rotate(315.000)"/>
+    </g>
+    <circle id="lit" r="5.4" fill="#174753"/>
+    <circle id="ring" r="7.1" stroke="#9b482c" stroke-width="2.4" fill="none"/>
+    <path id="plus" d="M-4.5,0h9 M0,-4.5v9" stroke="#174753" stroke-width="2"/>
+    <path id="minus" d="M-4.5,0h9" stroke="#9b482c" stroke-width="2"/>
+  </defs>
+  <g transform="translate(100 69)">
+    <use xlink:href="#frame"/>
+    <use xlink:href="#lit" x="33.94" y="-33.94"/>
+    <use xlink:href="#lit" x="33.94" y="33.94"/>
+    <use xlink:href="#lit" x="-33.94" y="33.94"/>
+    <text y="72" text-anchor="middle" fill="#174753" font-family="Libertinus Serif,serif" font-size="17">Starting field</text>
+  </g>
+  <g transform="translate(300 69)">
+    <use xlink:href="#frame"/>
+    <use xlink:href="#plus" x="24.04" y="-24.04"/>
+    <use xlink:href="#minus" x="34.00" y="0.00"/>
+    <use xlink:href="#plus" x="24.04" y="24.04"/>
+    <use xlink:href="#minus" x="-0.00" y="34.00"/>
+    <use xlink:href="#plus" x="-24.04" y="24.04"/>
+    <use xlink:href="#minus" x="-34.00" y="-0.00"/>
+    <use xlink:href="#plus" x="-24.04" y="-24.04"/>
+    <use xlink:href="#minus" x="0.00" y="-34.00"/>
+    <text y="72" text-anchor="middle" fill="#174753" font-family="Libertinus Serif,serif" font-size="17">Wave</text>
+  </g>
+  <g transform="translate(500 69)">
+    <use xlink:href="#frame"/>
+    <use xlink:href="#plus" x="-24.04" y="24.04"/>
+    <use xlink:href="#plus" x="-34.00" y="-0.00"/>
+    <use xlink:href="#minus" x="-24.04" y="-24.04"/>
+    <use xlink:href="#minus" x="0.00" y="-34.00"/>
+    <text y="72" text-anchor="middle" fill="#174753" font-family="Libertinus Serif,serif" font-size="17">Haar detail</text>
+  </g>
+</svg>

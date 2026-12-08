@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="152" viewBox="0 0 600 152">
+  <title>Two views shared by the clockwise and counterclockwise trials</title>
+  <desc>The before field lights alternate notches starting with the bow. The after field lights all the other notches.</desc>
+  <defs>
+    <g id="frame" stroke="#174753" fill="none" stroke-width="1.7">
+      <circle r="48"/>
+      <path id="pair" d="M0,-52v8 M0,44v8"/>
+      <use xlink:href="#pair" transform="rotate(45)"/>
+      <use xlink:href="#pair" transform="rotate(90)"/>
+      <use xlink:href="#pair" transform="rotate(135)"/>
+      <path d="M-5,-67h10l-5,9Z" fill="#9b482c" stroke="none"/>
+      <circle r="1.4" fill="#627a7e" stroke="none"/>
+    </g>
+    <g id="four">
+      <circle cy="-48" r="5.4"/><circle cx="48" r="5.4"/>
+      <circle cy="48" r="5.4"/><circle cx="-48" r="5.4"/>
+    </g>
+  </defs>
+  <g transform="translate(176 69)">
+    <use xlink:href="#frame"/>
+    <use xlink:href="#four" fill="#174753"/>
+    <text y="72" text-anchor="middle" fill="#174753" font-family="Libertinus Serif,serif" font-size="17">Earlier</text>
+  </g>
+  <g transform="translate(424 69)">
+    <use xlink:href="#frame"/>
+    <use xlink:href="#four" transform="rotate(45)" fill="none" stroke="#9b482c" stroke-width="2.4"/>
+    <text y="72" text-anchor="middle" fill="#174753" font-family="Libertinus Serif,serif" font-size="17">Later</text>
+  </g>
+</svg>

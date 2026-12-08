@@ -22,7 +22,8 @@ done
 cp "$src/footprints/SevenSlips.lean" "$src/footprints/SevenSlips.v" "$work/client/"
 cp "$src/what-must-be-put-right/RepairOrders.lean" "$src/what-must-be-put-right/RepairOrders.v" "$work/client/"
 cp "$src/which-way-is-out/PegLamps.lean" "$src/which-way-is-out/PegLamps.v" "$work/client/"
-client_units="$paired_clients BoardQueries $return_clients SevenSlips RepairOrders PegLamps"
+cp "$src/when-to-tack/HoopOrders.lean" "$src/when-to-tack/HoopOrders.v" "$work/client/"
+client_units="$paired_clients BoardQueries $return_clients SevenSlips RepairOrders PegLamps HoopOrders"
 cd "$work/client"
 set --
 for unit in $client_units; do
@@ -40,6 +41,7 @@ lake build Arithmetic.Continuation.CompleteRecord Arithmetic.Continuation.FixedW
   Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns Arithmetic.SilentPassage \
   Arithmetic.NativeRank
 for unit in $lean_units; do
-  lake env lean -DwarningAsError=true -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"
+  LEAN_PATH="$work${LEAN_PATH:+:$LEAN_PATH}" lake env lean -DwarningAsError=true \
+    -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"
 done
 lake env sh -ec 'export LEAN_PATH="$1:$LEAN_PATH"; shift; leanchecker -v "$@"' sh "$work" $lean_units
