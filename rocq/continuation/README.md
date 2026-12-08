@@ -35,7 +35,7 @@ The heads `[2]` and `[1,1]` act by `1/2 − t/4` and `1/2 + t/4`.
 Stopping gives both the scaled integer 4. Appending digit 2 sets the tail to
 `1/2` and gives 3 and 5. Asking for bit 2, with bit 0 least significant,
 returns false and true. Both spellings of the original head are legal.
-[Paper, §8.3](../../paper/THERE-AND-BACK-AGAIN.md#83-find-the-exact-cost-of-the-handoff) · [Arithmetic checks](Examples.v)
+[Paper, §8.3](../../papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#83-find-the-exact-cost-of-the-handoff) · [Arithmetic checks](Examples.v)
 
 **Protocol.** The public sum is `S ≥ 1`. Alice receives any list of positive
 digits summing to `S` and commits exactly `b` bits. Dido then sends the

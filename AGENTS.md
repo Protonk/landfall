@@ -2,7 +2,7 @@
 
 The ambition is to carry Dido’s equality condition onto the log-circle, starting from Day’s coarse approximation and refinement. Could the permitted computations force the one curve on which Alice, continually entering wrong figures, can still catch Eve? The eventual arithmetic question is whether a hypothetical algebraic relation would require a machine to identify two histories whose continuations must differ.
 
-For work on the paper, start with the [accepted examples and their placement](PAPER-EXAMPLES.md).
+For work on *There and Back Again*, start with the [accepted examples and their placement](papers/there-and-back-again/PAPER-EXAMPLES.md).
 
 Read the opening of [the plan](LANDFALL-LEAN-PLAN.md) for the question and the source manuscripts. For the completed experiments, start with [the audit handoff](AUDIT-HANDOFF.md). It identifies the exact declarations and what each observer receives. The old build order is historical. Use the [README](README.md#reproduce-the-lean-passes) to reproduce the checked results.
 

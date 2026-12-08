@@ -1,5 +1,7 @@
 # Using the proofs
 
+The return paper’s four pairs of clients exercise the report rotation, continuation queries, per-move settlement and bookmark verdicts. [Return-paper clients](return/README.md)
+
 A Lean client can depend on the `landfall` package in the checkout’s `formal/` directory. Use its `lean-toolchain` in the consuming project. With a local checkout, the dependency in the client’s `lakefile.toml` is
 
 ```toml

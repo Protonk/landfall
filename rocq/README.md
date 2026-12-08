@@ -5,7 +5,7 @@ Join Eve’s rooted 3/2 walk at a witnessed halving and name it. Hear G–H–H
 and select that closing by a second occurrence name. This record fits both
 move 10 (arrival 11), where the opening wins, and move 41 (arrival 42), where
 the closing wins. Even the exact log span is the same on both plays. Their
-next reports are H and G respectively. [Paper, §12](../paper/THERE-AND-BACK-AGAIN.md#12-later-news-about-an-earlier-error) · [Worked comparison](../DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair)
+next reports are H and G respectively. [Paper, §12](../papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#12-later-news-about-an-earlier-error) · [Worked comparison](../DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair)
 
 ## What crosses the handoff
 
@@ -53,11 +53,11 @@ H (one more split) | x [4/3, 1024/729) | log [19/256, 39/512) | opening
 
 | Claim | Rocq | Lean |
 | --- | --- | --- |
-| Genuine reports enclose the original opening | [`next_report`, `report_step`, `opening_enclosure`](Rooted.v) | [`public_report`, `opening_spec`](../formal/Arithmetic/HalvingBookmarks.lean#L177) |
+| Genuine reports enclose the original opening | [`next_report`, `report_step`, `opening_enclosure`](Rooted.v) | [`public_report`, `opening_spec`](../formal/Arithmetic/HalvingBookmarks.lean#L183) |
 | Each log cell contains the true log span | [`power_cut_spec`, `grid_enclosure`](LogBounds.v) | [`above_iff`, `logCell_spec`](../formal/Arithmetic/Bookmarks/Enclosures.lean#L7) |
-| Every definite handle wins strictly on every compatible play | [`record_enclosure`, `verdict_sound`, `named_order`](Soundness.v#L87) | [`pair_record`, `verdict_sound`](../formal/Arithmetic/HalvingBookmarks.lean#L312) |
+| Every definite handle wins strictly on every compatible play | [`record_enclosure`, `verdict_sound`, `named_order`](Soundness.v#L87) | [`pair_record`, `verdict_sound`](../formal/Arithmetic/HalvingBookmarks.lean#L317) |
 | Ambiguous handoff, opposite winners, fourth report with either log cell | [`worked_handoff`, `opposite_histories`, `fourth_report`, `fourth_with_saved_log`](Trace.v) | [`worked_handoff`, `opposite_histories`, `fourth_report_with_saved_log`](../formal/Arithmetic/BookmarkTrace.lean#L20) |
-| Eventual decision for every distinct witnessed pair | Finite-prefix soundness here | [`verdict_eventually`, `compare_bookmarks`](../formal/Arithmetic/HalvingBookmarks.lean#L352) |
+| Eventual decision for every distinct witnessed pair | Finite-prefix soundness here | [`verdict_eventually`, `compare_bookmarks`](../formal/Arithmetic/HalvingBookmarks.lean#L357) |
 
 Rocq waits when `b = 1`, so each definite branch has a strictly positive
 native-span coefficient. Lean remains the paper’s principal formalization.

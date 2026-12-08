@@ -1,0 +1,3 @@
+# Coordination notes
+
+Human and agent authors use this directory to share, stress or test an argument across papers. A note can record where two observers part company, which hypotheses a client needs, or where a reader needs a premise earlier. Keep runnable witnesses under [clients](../../clients/README.md) and link the relevant passage in each [paper](../README.md).

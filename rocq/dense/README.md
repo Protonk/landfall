@@ -1,6 +1,6 @@
 # Which checks recognize the logarithm?
 
-For $1<m<2$ with irrational $\theta=\log_2 m$, the logarithm is the unique admissible reading that passes every call **if and only if the called starts meet every open interval in $[1,2)$**. This holds for each fixed set of move indices. [Paper, §10](../../paper/THERE-AND-BACK-AGAIN.md#10-why-only-the-logarithm-remains) · [Rocq criterion](Criterion.v#L33)
+For $1<m<2$ with irrational $\theta=\log_2 m$, the logarithm is the unique admissible reading that passes every call **if and only if the called starts meet every open interval in $[1,2)$**. This holds for each fixed set of move indices. [Paper, §10](../../papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#10-why-only-the-logarithm-remains) · [Rocq criterion](Criterion.v#L33)
 
 Dido saves $\rho=f(m)-f(1)$. Each call supplies the departure mark, the arrival mark and the halving bit. She compares arrival minus departure, plus one for a halving, with $\rho$. The game grants exact equality of issued pieces. Alice must use one rooted nondecreasing reading with values in $[0,1]$, and the bit must describe that move. Only the verifier uses the native positions, move indices, logarithm and density hypothesis. [Dido’s test and the walk](Game.v)
 
