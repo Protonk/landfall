@@ -631,7 +631,9 @@ Day also allows a freely chosen polynomial for the correction. With $z=xy_0^2$, 
 
 Keep the writer's side in Appendix B covered until both verdicts are in. Ask why the affine ruler gave the machine a useful first guess. Now choose a comparison on either hoop. Write down just what Dido witnessed, cover the rest of the play, and hand over the chalk. Your partner must show how the record decides the question or draw two plays that fit it and give different answers. If there are two, let your partner ask for an observation that would tell them apart. The person who answered sets the next question and hands the chalk on.
 
-#### 13.5. Fable takes the chalk
+<a id="135-fable-takes-the-chalk"></a><a id="fable-takes-the-chalk"></a>
+
+#### 13.5. What must we keep for the next question?
 
 Same 24 notches, same piece of 14. Start a fresh drawing with 1 at 0 and $3/2$ at 14. Alice chooses the rest of her increasing scale and keeps it for this play and its replays. At a halving Dido sees notch 12. She hears G at the next halving. The mark at G is covered, as is the silent mark one tick later. At the close she hears H and sees notch 6. Three moves, two wraps.
 

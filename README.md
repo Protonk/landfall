@@ -25,7 +25,7 @@ Both rulers give Dido the same total over these two moves. To distinguish them s
 | [§8.3. How many bits must Alice hand over so the receiver can answer Dido’s later query?](paper/THERE-AND-BACK-AGAIN.md#83-find-the-exact-cost-of-the-handoff) | [Exact fixed-width handoff cost](formal/Arithmetic/Continuation/FixedWidth.lean#L7) |
 | [§§10–11. Which moves must Dido check, and how can Eve select them?](paper/THERE-AND-BACK-AGAIN.md#10-why-only-the-logarithm-remains) | [Dense starts characterize recognition](formal/Arithmetic/Recognition/DenseStarts.lean#L339) · [Checking returns called at alternate halvings](formal/Arithmetic/DenseReturns.lean#L63) |
 | [§12. Can a later report decide which of two earlier marks had the larger error on Day’s scale?](paper/THERE-AND-BACK-AGAIN.md#12-later-news-about-an-earlier-error) | [The fourth report decides the worked example](formal/Arithmetic/BookmarkTrace.lean#L66) · [Eventual comparison for any two bookmarks](formal/Arithmetic/HalvingBookmarks.lean#L395) |
-| [§13.5. Does Fable’s counter settle three moves?](paper/THERE-AND-BACK-AGAIN.md#135-fable-takes-the-chalk) | [Lean](formal/Arithmetic/ThreeMoveReplay.lean) · [Rocq](rocq/board/ThreeMoves.v) · [Try a pair of hidden marks in both](clients/README.md#try-your-own-drawing-for-135) |
+| [§13.5. What must we keep for the next question?](paper/THERE-AND-BACK-AGAIN.md#135-what-must-we-keep-for-the-next-question) | [Lean](formal/Arithmetic/ThreeMoveReplay.lean) · [Rocq](rocq/board/ThreeMoves.v) · [Try a pair of hidden marks in both](clients/README.md#try-your-own-drawing-for-135) |
 
 For imports, version pins and small programs using either prover, see the [client guide and statement concordance](clients/README.md).
 

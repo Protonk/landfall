@@ -24,7 +24,7 @@ Someone points to a label Eve has never visited. “Alice could have put this on
 
 ## Let the next reader set the question
 
-Once the partner has handed on the chalk, give them Fable’s three-move question. Ask for a verdict before offering the extra replay. At the handoff, leave the equality lamp visible and cover the G-only counter face. [Fable’s three-move question](paper/THERE-AND-BACK-AGAIN.md#135-fable-takes-the-chalk)
+Once the partner has handed on the chalk, give them Fable’s three-move question. Ask for a verdict before offering the extra replay. At the handoff, leave the equality lamp visible and cover the G-only counter face. [§13.5. What must we keep for the next question?](paper/THERE-AND-BACK-AGAIN.md#135-what-must-we-keep-for-the-next-question)
 
 For a reader who receives an entire PDF at once, give them just the exercise page. With Poppler installed, run `pdfseparate -f 25 -l 25 paper/THERE-AND-BACK-AGAIN.pdf chalk-%d.pdf` and share `chalk-25.pdf`. The writer’s calculations and the proof links are in the full edition.
 
