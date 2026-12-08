@@ -627,9 +627,15 @@ Day also allows a freely chosen polynomial for the correction. With $z=xy_0^2$, 
 
 **Keep the middle mark covered.** After your partner’s verdict, you may replay the two moves to test for equal payments. Start a second counter at zero, counting up one for every space Alice travels. On this replay the middle tick switches the counter to counting down one per space. Alice keeps moving forward. Dido reads the counter only at the end. Try middle notches 17, 18 and 19. Which two trials have the same sum of squares from §3.3? Can the counter tell them apart?
 
-**A blank hoop.** Eve's stride $\theta=\log_2m$ is irrational. Alice fixes one nondecreasing $f:[1,2)\to[0,1]$ with $f(1)=0$. The checked moves start in every open interval and each pays the retained piece $\rho=f(m)$. Someone points to a label Eve has never visited. Could Alice have put it in the wrong place? Hand over the chalk and ask for the argument with the book closed. It must give the rate, fix the visited marks, and then reach the stranger's label.
+**A blank hoop.** Eve's stride $\theta=\log_2m$ is irrational. Alice fixes one nondecreasing $f:[1,2)\to[0,1]$ with $f(1)=0$. The checked moves start in every open interval and each pays the retained piece $\rho=f(m)$. Someone points to a label Eve has never visited. Could Alice have put it in the wrong place? Hand over the chalk and ask for the argument with the book closed.
 
 Keep the writer's side in Appendix B covered until both verdicts are in. Ask why the affine ruler gave the machine a useful first guess. Now choose a comparison on either hoop. Write down just what Dido witnessed, cover the rest of the play, and hand over the chalk. Your partner must show how the record decides the question or draw two plays that fit it and give different answers. If there are two, let your partner ask for an observation that would tell them apart. The person who answered sets the next question and hands the chalk on.
+
+#### 13.5. Fable takes the chalk
+
+Same 24 notches, same piece of 14. At a halving Dido sees notch 12. She hears G and then H. The mark at the halving between them is covered, as is the silent mark on the next tick. At the close she sees notch 6. Three moves, two wraps. On the replay start the counter at zero, counting up. At each of the two intervening ticks switch its direction while Alice keeps moving forward. Dido reads it only at the end. It shows 14. Did all three moves pay 14?
+
+Give your verdict before you take another replay. This time you may reverse the counter at just one of the two ticks and give Dido one light at the finish. When would you reverse it, and what should make the light come on?
 
 ### 14. Conclusion
 
@@ -645,7 +651,7 @@ Nothing is ever done alone, though Math can feel awfully lonely sometimes. This 
 
 ## Appendix A. Statements and their formal counterparts
 
-Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. In either copy, each Lean citation opens a local, line-numbered view at the declaration, with a link to the original Lean file. The separately distributed PDF links to the same lines at the pinned revision on GitHub. The source identifier is Git tree `e2930e31d467d9c1cc87c73900250dd7e8d86051`, the complete `formal/` directory from Landfall revision `602753a25c30dca2c5bb2568d65c67e71259895d`. The supplement includes the Lean `leanprover/lean4:v4.33.1` pin, `lakefile.toml` and `lake-manifest.json`.
+Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `598ef8e8bbe6c1cfa20601cc89dc11000e660d51`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -667,7 +673,17 @@ lake env leanchecker -v Arithmetic
 lake env lean ../CheckPaper.lean
 ~~~
 
-A fresh extraction with the nine dependency checkouts verified against the manifest built 2,296 jobs. The audit reports 1,372 declarations and the kernel checker replayed all 105 project modules including the root. `CheckPaper.lean` imports `Arithmetic` and prints the types of all 87 distinct declarations cited in the paper.
+A fresh extraction built 2,297 jobs using the nine pinned dependency checkouts. The Lean audit reports 1,381 declarations and the kernel checker replays 106 project modules including the root. `CheckPaper.lean` prints the types of the 96 Lean declarations cited here.
+
+From the extracted packet root, build the Rocq libraries in a fresh directory. `CheckPaper.v` prints the types and assumptions of all 11 cited Rocq declarations. The last command submits the same table of proposed hidden marks to both kernels.
+
+~~~sh
+build=$(mktemp -d)
+sh rocq/build-library.sh "$build/lib"
+rocq c -q -Q "$build/lib" '' CheckPaper.v
+rocq check -silent -Q "$build/lib" '' CheckPaper
+sh clients/check.sh clients/three-move-drawings.tsv
+~~~
 
 In the correspondence below, paths start at `formal/`. Lean uses total real functions restricted to the indicated interval. `Set.EqOn` asserts equality of their values on that interval. A carry numbered $n$ belongs to the move *out of* $x_n$, so its arrival has index $n+1$.
 
@@ -804,6 +820,24 @@ Paper $c$ is `peak`. The bracket inequalities assume $0<u<v$. The maximum lies i
 **13.4. The two board tasks**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/Recognition/OrderedHops.lean`
 
 The 24-notch example uses an interior piece and counts contact at closure. Its arithmetic is a paper calculation. The blank-hoop argument uses the same rooted order, range and density hypotheses as the rate, mark and reading declarations. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff] · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
+
+For the two-move replay, both provers identify the deficit in §3.3 with the square of the signed count. On the blank hoop Lean orders marks issued at arrivals. Rocq starts with a scale assigned throughout the binade and recovers its values from right limits. Appendix B also gives a direct paper argument for the assigned reading at the stranger's label. [Two-move identity in Lean][chalk-lean-two_move_deficit] · [in Rocq][chalk-rocq-two_move_deficit] · [Rocq forcing][chalk-rocq-dense_forces_reading] · [recovering assigned values][chalk-rocq-recover_assigned]
+
+<a id="three-move-checks"></a>
+
+**13.5. Three moves and a covered halving**
+
+The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the final count.
+
+| What can the reviewer check? | Lean | Rocq |
+| --- | --- | --- |
+| Which moves wrap and why is the total 42? | [Rooted moves][chalk-lean-rooted_GH] · [total][chalk-lean-total_of_fits] | [Rooted moves][chalk-rocq-rooted_GH] · [total][chalk-rocq-total_of_fits] |
+| What do the ordinary and alternating counts fix? | [Middle and outer payments][chalk-lean-alternating_record_iff] | [Middle and outer payments][chalk-rocq-alternating_record_iff] |
+| Which two hidden marks fit? Can one scale realize each pair? | [Exact pairs][chalk-lean-possible_hidden_marks_iff] · [construction][chalk-lean-rooted_realization] | [Exact pairs][chalk-rocq-possible_hidden_marks_iff] · [construction][chalk-rocq-rooted_realization] |
+| Can the public record give opposite verdicts? | [Two drawings][chalk-lean-same_record_opposite_verdicts] | [Two drawings][chalk-rocq-same_record_opposite_verdicts] |
+| Which single reversal settles the replay? | [First tick][chalk-lean-first_reversal_iff] · [second tick][chalk-lean-second_reversal_iff] | [First tick][chalk-rocq-first_reversal_iff] · [second tick][chalk-rocq-second_reversal_iff] |
+
+Try 2 for the covered halving and 17 for the silent mark. Could they fit? Write the two numbers and your verdict, `yes` or `no`, on a line in a copy of `clients/three-move-drawings.tsv`. Run `sh clients/check.sh my-drawings.tsv` from the packet root with that file. For each row the Lean client imports `Arithmetic.ThreeMoveReplay` and the Rocq client imports `Board.ThreeMoves`. Each kernel checks the claim that such a scale exists or that it is impossible.
 
 ## Appendix B. Finite certificates and worked records
 
@@ -1034,9 +1068,32 @@ The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ an
 
 The first peg at 18 is reached in both trials. If a private controller can hold the marker at the silent closure and rearm 14 spaces ahead, the next peg is at 8 in the first trial and 9 in the second. The first trial reaches its peg at the closing endpoint. The second stops one space short. The controller's single “all reached” bit resolves the question. This is a paper calculation with the checked contact rule. The student may also use the native label and $3^{12}>2^{19}$ to see that $14/24$ is below the exact logarithmic stride. Dido's board record supplies the piece and reports. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff])
 
+On the two-move replay with middle notch $k$, the signed count is $(k-4)-(32-k)=2k-36$. For $k=17,18,19$ it reads $-2,0,+2$. The ordinary count is 28 each time and the sums of squares are $394,392,394$. For two payments $a,b$ the deficit from §3.3 is $2(a^2+b^2)-(a+b)^2=(a-b)^2$. The final sign tells which payment was larger.
+
 **The blank hoop.** Lift the marks by whole turns to get the nondecreasing function $F(t)=\lfloor t\rfloor+f(2^{\{t\}})$ on the line. Then $F(j)=j$ at integers and $|F(t)-t|\le1$. At each lift of a checked start, $F(s+\theta)-F(s)=\rho$. For $k$ hops, choose checked starts just above the current point, with each gap smaller than $\varepsilon/k$. Order gives a final mark at least $F(t)+k\rho$ at a true phase between $t+k\theta$ and $t+k\theta+\varepsilon$. Checked starts just below give the corresponding lower chain, with final mark at most $F(t)+k\rho$ and true phase between $t+k\theta-\varepsilon$ and $t+k\theta$. At the root $t=0$, taking $\varepsilon<1$ gives $|k\rho-k\theta|\le2$ for every $k$, so $\rho=\theta$.
 
 If a visited phase $t$ reads high by $\eta>0$, choose a later phase $t+k\theta$ less than $\eta$ below an integer $j$ by irrational recurrence. Choose an upper chain with total gaps small enough to finish below $j$. Its final mark is at least $t+k\theta+\eta>j$, against order and $F(j)=j$. A low mark gives the reverse contradiction just above an integer using a lower chain. The visited labels are dense. Squeeze the unvisited label from both sides between visited ones with known logarithmic readings. (*Lean* · [the forced stride][lean-DenseChecks-dense_checks_force_rate] · [the marks at visited positions][lean-DenseChecks-dense_checks_force_marks] · [the scale on the whole interval][lean-DenseChecks-dense_checks_force_reading])
+
+With a scale already assigned at every label, you may start that same comparison at the stranger's phase $s$. Suppose $F(s)=s+\eta$ with $\eta>0$. Choose $s+k\theta$ less than $\eta$ below an integer $j$. Step right to actual checked starts with total gaps smaller than $j-(s+k\theta)$. You finish below $j$ with a reading at least $F(s)+k\theta>j=F(j)$. For a low reading step left and finish above $j$. Order licenses the first step from the stranger. Every move used to earn a piece begins at a checked start.
+
+### The writer's side of Fable's question (§13.5)
+
+Unroll the two wraps. The marker goes from 12 to 54, so the three payments $a,b,c$ satisfy $a+b+c=42$. The counter gives $a-b+c=14$. Subtract. Twice the middle payment is 28. What remains for the first and last together is 28.
+
+| Lifted marks | Payments | Counter at the finish | All three paid 14? |
+| --- | --- | ---: | --- |
+| $12\to26\to40\to54$ | $14,14,14$ | 14 | Yes |
+| $12\to27\to41\to54$ | $15,14,13$ | 14 | No |
+
+To put both drawings on Eve's walk, begin at arrival 6, the halving into $x=729/512$. G takes her to $3x/4$, the covered halving. The silent tick takes her to $9x/8$ and H closes at $27x/32$. Their native order is
+
+$$
+1<3x/4<27x/32<x<3/2<9x/8<2.
+$$
+
+If the covered halving is at notch $h$, the middle payment puts the silent mark at $h+14$. In the order just written the seven marks are $0,h,6,12,14,h+14,24$. They increase precisely when $0<h<6$. Join the neighbors by straight lines. This gives one fixed scale for each of the five whole-notch choices, and the two rows use $h=2$ and $h=3$. The opening index and the two covered readings belong to the person checking the drawing.
+
+On a further replay reverse only at the first tick. The finish reads $a-b-c=2a-42$. Light the lamp at $-14$. Then $a=14$, and the first record already gave $b=14$ and $a+c=28$. Conversely, three payments of 14 light the lamp. Reversing only at the second tick also works. It gives $a+b-c=42-2c$, so light that lamp at $+14$. [Check the two drawings and both lights](#three-move-checks)
 
 ### Sources for the coarse step and refinement (§13)
 
@@ -1169,3 +1226,24 @@ An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.c
 
 [d-exact-width]: ../formal/Arithmetic/Continuation/FixedWidth.lean#L7 "Landfall.CircuitInterface.exact_cost"
 [d-appended-width]: ../formal/Arithmetic/Continuation/FirstGap.lean#L218 "Landfall.PrefixParity.fixed_handoff_iff"
+
+[chalk-lean-two_move_deficit]: ../formal/Arithmetic/ThreeMoveReplay.lean#L9 "Landfall.ThreeMoveReplay.two_move_deficit"
+[chalk-lean-alternating_record_iff]: ../formal/Arithmetic/ThreeMoveReplay.lean#L22 "Landfall.ThreeMoveReplay.alternating_record_iff"
+[chalk-lean-first_reversal_iff]: ../formal/Arithmetic/ThreeMoveReplay.lean#L27 "Landfall.ThreeMoveReplay.first_reversal_iff"
+[chalk-lean-second_reversal_iff]: ../formal/Arithmetic/ThreeMoveReplay.lean#L37 "Landfall.ThreeMoveReplay.second_reversal_iff"
+[chalk-lean-rooted_GH]: ../formal/Arithmetic/ThreeMoveReplay.lean#L50 "Landfall.ThreeMoveReplay.rooted_GH"
+[chalk-lean-total_of_fits]: ../formal/Arithmetic/ThreeMoveReplay.lean#L72 "Landfall.ThreeMoveReplay.total_of_fits"
+[chalk-lean-rooted_realization]: ../formal/Arithmetic/ThreeMoveReplay.lean#L119 "Landfall.ThreeMoveReplay.rooted_realization"
+[chalk-lean-possible_hidden_marks_iff]: ../formal/Arithmetic/ThreeMoveReplay.lean#L135 "Landfall.ThreeMoveReplay.possible_hidden_marks_iff"
+[chalk-lean-same_record_opposite_verdicts]: ../formal/Arithmetic/ThreeMoveReplay.lean#L155 "Landfall.ThreeMoveReplay.same_record_opposite_verdicts"
+[chalk-rocq-two_move_deficit]: ../rocq/board/ThreeMoves.v#L7 "Board.ThreeMoves.two_move_deficit"
+[chalk-rocq-alternating_record_iff]: ../rocq/board/ThreeMoves.v#L17 "Board.ThreeMoves.alternating_record_iff"
+[chalk-rocq-first_reversal_iff]: ../rocq/board/ThreeMoves.v#L21 "Board.ThreeMoves.first_reversal_iff"
+[chalk-rocq-second_reversal_iff]: ../rocq/board/ThreeMoves.v#L28 "Board.ThreeMoves.second_reversal_iff"
+[chalk-rocq-rooted_GH]: ../rocq/board/ThreeMoves.v#L41 "Board.ThreeMoves.rooted_GH"
+[chalk-rocq-total_of_fits]: ../rocq/board/ThreeMoves.v#L76 "Board.ThreeMoves.total_of_fits"
+[chalk-rocq-rooted_realization]: ../rocq/board/ThreeMoves.v#L119 "Board.ThreeMoves.rooted_realization"
+[chalk-rocq-possible_hidden_marks_iff]: ../rocq/board/ThreeMoves.v#L138 "Board.ThreeMoves.possible_hidden_marks_iff"
+[chalk-rocq-same_record_opposite_verdicts]: ../rocq/board/ThreeMoves.v#L156 "Board.ThreeMoves.same_record_opposite_verdicts"
+[chalk-rocq-dense_forces_reading]: ../rocq/dense/Forcing.v#L56 "Dense.Forcing.dense_forces_reading"
+[chalk-rocq-recover_assigned]: ../rocq/dense/RightLimits.v#L70 "Dense.RightLimits.recover_assigned"

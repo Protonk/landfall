@@ -22,6 +22,12 @@ Eve’s stride $\theta=\log_2 m$ is irrational. Alice fixes one nondecreasing sc
 
 Someone points to a label Eve has never visited. “Alice could have put this one in the wrong place. Who would know?” Give the reader the chalk and let them answer from those rules. Ask for an argument they could give the next reader with the book closed.
 
+## Let the next reader set the question
+
+Once the partner has handed on the chalk, give them [Fable’s three-move question](paper/THERE-AND-BACK-AGAIN.md#135-fable-takes-the-chalk). Ask for a verdict before offering the extra replay.
+
+For a reader who receives an entire PDF at once, give them just the exercise page. With Poppler installed, run `pdfseparate -f 25 -l 25 paper/THERE-AND-BACK-AGAIN.pdf chalk-%d.pdf` and share `chalk-25.pdf`. The writer’s calculations and the proof links are in the full edition.
+
 ## Keep this side for the writer
 
 Dido can certify a total of $24+8-4=28$ spaces. To construct both trials, use the return $9/8\to27/16\to81/64$. Put $9/8$ at notch 4 and $81/64$ at notch 8. Either middle notch below fits between the mark for $3/2$ and the seam at 2. Interpolating between the labels in native order gives a fixed increasing scale in each trial.
@@ -35,6 +41,22 @@ Both paths hit a peg at notch 18 on the first move. In the trial with a private 
 
 **Listen for the limit of the verdict.** Dido can certify the two payments in the first row once she has the controller’s bit. The student at the board also knows the native label $3/2$ and can rule out $14/24=7/12$ as its logarithm by comparing $3^{12}$ with $2^{19}$. That power comparison belongs to the student. In the move game Dido must judge with the piece, the supplied marks, and the reported events.
 
-**Listen for three steps at the blank hoop.** First, lift the marks by their whole turns. Use order to follow $k$ checked hops from the root with starts just above, or just below, each needed departure. Density lets the reader keep the total gaps under one turn. A lifted endpoint differs from its true phase by at most one more. Thus $|k\rho-k\theta|\le2$ for every $k$, forcing $\rho=\theta$.
+**One way to settle the blank hoop.** First, lift the marks by their whole turns. Use order to follow $k$ checked hops from the root with starts just above, or just below, each needed departure. Density lets the reader keep the total gaps under one turn. A lifted endpoint differs from its true phase by at most one more. Thus $|k\rho-k\theta|\le2$ for every $k$, forcing $\rho=\theta$.
 
 Next, suppose a visited mark reads too high by $\eta$. Choose a later phase less than $\eta$ below a whole turn. Carry the excess along the upper chain, choosing gaps small enough to finish below that turn. Its reading would exceed the rooted mark there. A low mark gives the reverse contradiction just above a whole turn. Finally, trap the stranger’s label between visited labels whose known logarithms approach its logarithm from both sides. Alice granted order, which is enough to squeeze her reading too. A reader who can make these three moves has taught why dense starts suffice. The construction for a missed interval is worked in §10.3. [Ordered-hop proof](DENSE-CHECKS.md#why-dense-starts-force-the-reading) · [Lean recognition criterion](formal/Arithmetic/Recognition/DenseStarts.lean#L339)
+
+A reader can also begin the high-or-low contradiction at the stranger itself. Alice has promised a reading there, so order licenses the step to the first actual checked departure. Accept either argument. [The writer’s side](paper/THERE-AND-BACK-AGAIN.md#the-writers-side-of-the-two-hoops-134)
+
+**Check every whole-notch drawing for Fable's record.** On the rooted stretch in Appendix B, the native order puts the covered halving $h$ between 0 and 6 and the silent mark $k$ between 14 and 24. Lift the drawing, give the counter its two reversals, and submit your table to both kernels. With the pinned tools installed, these commands run from the checkout or the extracted packet.
+
+```sh
+work=$(mktemp -d)
+python3 - <<'PY' > "$work/drawings.tsv"
+for h in range(24):
+    for k in range(24):
+        a, b, c = (24 + h) - 12, k - h, 54 - (24 + k)
+        fits = 0 < h < 6 and 14 < k < 24 and a - b + c == 14
+        print(h, k, "yes" if fits else "no", sep="\t")
+PY
+sh clients/check.sh "$work/drawings.tsv"
+```

@@ -25,11 +25,17 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parent
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
-REVISION = "602753a25c30dca2c5bb2568d65c67e71259895d"
-FORMAL_TREE = "e2930e31d467d9c1cc87c73900250dd7e8d86051"
+REVISION = "598ef8e8bbe6c1cfa20601cc89dc11000e660d51"
+SOURCE_TREES = {
+    "formal": "988ccf325a8cbba90956d3fdd7bc99f3a8cf20da",
+    "rocq": "bc4123988b9e4a2239f6711bcaf9fb7cc11434cd",
+    "clients": "201c13ae32fec1623e91afa119388640391138be",
+}
+ROCQ_LIBRARIES = {"rocq": "Bookmark", "rocq/continuation": "Continuation",
+                  "rocq/dense": "Dense", "rocq/board": "Board"}
 IDENTIFIER = r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*"
-LEAN_NAME = re.compile(rf"Landfall\.{IDENTIFIER}")
-LEAN_CITATION = re.compile(r"\.\./(formal/(?:[\w]+/)*[\w]+\.lean)#L([1-9][0-9]*)")
+PROOF_NAME = re.compile(rf"(?:Landfall|{'|'.join(ROCQ_LIBRARIES.values())})\.{IDENTIFIER}")
+PROOF_CITATION = re.compile(r"\.\./(formal/(?:\w+/)*\w+\.lean|rocq/(?:\w+/)*\w+\.v)#L([1-9][0-9]*)")
 PROJECT_REPOSITORIES = {"landfall", "sliderule", "benford", "wedoincircles", "bidder"}
 DECLARATION = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:noncomputable |protected |unsafe |partial |local |scoped )*"
@@ -38,6 +44,9 @@ DECLARATION = re.compile(
 SCOPE = re.compile(rf"^(?:noncomputable )?(namespace|section|end)(?:\s+({IDENTIFIER}))?\s*$")
 LEAN_TOKEN = re.compile(r'/-|--[^\n]*|"(?:[^"\\\n]|\\.)*"')
 BLOCK_COMMENT_TOKEN = re.compile(r"/-|-/")
+ROCQ_TOKEN = re.compile(r'\(\*|\*\)|"(?:[^"]|"")*"')
+ROCQ_BLOCK_TOKEN = re.compile(r'\(\*|\*\)')
+ROCQ_DECLARATION = re.compile(r"^(?:Theorem|Lemma|Definition|Record|Example|Corollary)\s+(\w+)\b")
 SCROLLABLE = re.compile(r'<table\b[^>]*>.*?</table>|<math display="block"[^>]*>.*?</math>', re.S)
 PANDOC_TOC = re.compile(r'<nav\b(?=[^>]*\bid="TOC")[^>]*>.*?</nav>\s*', re.S)
 
@@ -104,37 +113,38 @@ def run(*command, data=None, env=None, cwd=ROOT):
 
 def pinned_sources():
     git = ("git", "--no-replace-objects")
-    tree = run(*git, "rev-parse", f"{REVISION}:formal").decode().strip()
-    if tree != FORMAL_TREE:
-        raise ValueError(f"Expected formal tree {FORMAL_TREE}, found {tree}")
-    entries = run(*git, "ls-tree", "-rz", tree).decode().rstrip("\0").split("\0")
+    for root, expected in SOURCE_TREES.items():
+        tree = run(*git, "rev-parse", f"{REVISION}:{root}").decode().strip()
+        if tree != expected:
+            raise ValueError(f"Expected {root} tree {expected}, found {tree}")
+    entries = run(*git, "ls-tree", "-rz", REVISION, "--", *SOURCE_TREES).decode().rstrip("\0").split("\0")
     files = {}
     for entry in entries:
         description, path = entry.split("\t", 1)
         mode, kind, oid = description.split()
         if kind != "blob" or mode not in {"100644", "100755"}:
-            raise ValueError(f"Unsupported entry in pinned formal tree: {entry}")
-        files[f"formal/{path}"] = (run(*git, "cat-file", "blob", oid), int(mode, 8))
+            raise ValueError(f"Unsupported entry in pinned sources: {entry}")
+        files[path] = (run(*git, "cat-file", "blob", oid), int(mode, 8))
     return files
 
 
-def lean_statements(source):
-    """Yield source lines with Lean comments removed and line numbers preserved."""
+def code_lines(source, tokens, block_tokens, opening, closing):
+    """Remove nested comments, preserving declaration line numbers."""
     depth = 0
     for line in source.split("\n"):
         cursor = 0
         visible = []
         while cursor < len(line):
-            token = (BLOCK_COMMENT_TOKEN if depth else LEAN_TOKEN).search(line, cursor)
+            token = (block_tokens if depth else tokens).search(line, cursor)
             if not depth:
                 visible.append(line[cursor:token.start()] if token else line[cursor:])
             if not token or token[0].startswith("--"):
                 break
             cursor = token.end()
-            if token[0] == "/-":
+            if token[0] == opening:
                 depth += 1
                 visible.append(" ")
-            elif token[0] == "-/":
+            elif token[0] == closing:
                 depth -= 1
             else:
                 visible.append(token[0])
@@ -144,7 +154,7 @@ def lean_statements(source):
 def declaration_lines(source):
     scopes = []
     declarations = {}
-    for line_number, line in enumerate(lean_statements(source), 1):
+    for line_number, line in enumerate(code_lines(source, LEAN_TOKEN, BLOCK_COMMENT_TOKEN, "/-", "-/"), 1):
         scope = SCOPE.fullmatch(line)
         if scope:
             command, name = scope.groups()
@@ -163,6 +173,13 @@ def declaration_lines(source):
                 qualified = ".".join(part for part in [*scopes, name] if part)
             declarations[qualified] = line_number
     return declarations
+
+
+def rocq_declaration_lines(path, source):
+    prefix = f"{ROCQ_LIBRARIES[posixpath.dirname(path)]}.{Path(path).stem}"
+    lines = code_lines(source, ROCQ_TOKEN, ROCQ_BLOCK_TOKEN, "(*", "*)")
+    return {f"{prefix}.{match[1]}": n for n, line in enumerate(lines, 1)
+            if (match := ROCQ_DECLARATION.match(line))}
 
 
 def pandoc_nodes(value):
@@ -200,23 +217,24 @@ def render_paper(manuscript, sources):
             continue
         _, label, target = node["c"]
         url = target[0]
-        match = LEAN_CITATION.fullmatch(url)
+        match = PROOF_CITATION.fullmatch(url)
         title = target[1]
-        name = title if LEAN_NAME.fullmatch(title) else citation_label(label)
+        name = title if PROOF_NAME.fullmatch(title) else citation_label(label)
         if not match:
-            if LEAN_NAME.fullmatch(name):
-                errors.append(f"{name} must link to its declaration in the pinned formal tree, found {url}")
+            if PROOF_NAME.fullmatch(name):
+                errors.append(f"{name} must link to its pinned declaration, found {url}")
             continue
         path, line = match.groups()
-        if not LEAN_NAME.fullmatch(name):
-            errors.append(f"{url} requires a fully qualified Lean declaration name in its title or link text")
+        if not PROOF_NAME.fullmatch(name):
+            errors.append(f"{url} requires a fully qualified declaration name in its title or link text")
             continue
         if path not in sources:
-            errors.append(f"{url} is absent from pinned formal tree {FORMAL_TREE}")
+            errors.append(f"{url} is absent from the source revision {REVISION}")
             continue
         if path not in cited_sources:
             cited_sources[path] = sources[path][0].decode("utf-8")
-            module_declarations[path] = declaration_lines(cited_sources[path])
+            module_declarations[path] = (declaration_lines(cited_sources[path]) if path.endswith(".lean")
+                                         else rocq_declaration_lines(path, cited_sources[path]))
         actual = module_declarations[path].get(name)
         if actual != int(line):
             correction = f"is on line {actual}" if actual else "is absent from this module"
@@ -227,7 +245,7 @@ def render_paper(manuscript, sources):
     if errors:
         raise ValueError("\n".join(errors))
     if not citations:
-        raise ValueError("The manuscript has no Lean declaration citations")
+        raise ValueError("The manuscript has no declaration citations")
 
     html = run(
         "pandoc", "--from=json", "--to=html5", "--standalone", "--math-method=mathml",
@@ -266,10 +284,15 @@ def typeset_pdf(article, revision_time, *, online):
     appendix = ""
     for block in doc["blocks"][2:]:
         anchor = block["c"][1][0] if block["t"] == "Header" else ""
+        if block["t"] == "Para" and len(block["c"]) == 2 and block["c"][0]["t"] == "RawInline":
+            # The proof concordance has an explicit HTML anchor before its heading and table.
+            fmt, raw = block["c"][0]["c"]
+            if fmt == "html" and (match := re.fullmatch(r'<a id="([\w-]+)">', raw)):
+                anchor = match[1]
         is_appendix_heading = anchor.startswith(("appendix-a.", "appendix-b."))
         if is_appendix_heading:
             appendix = anchor.split(".")[0]
-        if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk", "conclusion"}:
+        if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk", "conclusion", "three-move-checks"}:
             blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
         if appendix == "appendix-a" and block["t"] == "Para" and block["c"][0]["t"] == "Strong":
             # Keep each entry's declaration paths with the first lines of its statement.
@@ -284,9 +307,10 @@ def typeset_pdf(article, revision_time, *, online):
     for node in pandoc_nodes(doc["blocks"]):
         if node.get("t") == "Link" and online:
             target = node["c"][2]
-            match = re.fullmatch(r"lean/(.+\.lean)\.html(#L[0-9]+)", target[0])
+            match = re.fullmatch(r"(lean/.+\.lean|rocq/.+\.v)\.html(#L[0-9]+)", target[0])
             if match:
-                target[0] = f"https://github.com/Protonk/landfall/blob/{REVISION}/formal/{match[1]}{match[2]}"
+                raw_path = match[1].replace("lean/", "formal/", 1) if match[1].startswith("lean/") else match[1]
+                target[0] = f"https://github.com/Protonk/landfall/blob/{REVISION}/{raw_path}{match[2]}"
         elif node.get("t") == "Code" and re.fullmatch(r"[\w./-]+\.lean", node["c"][1]):
             # Long lists of module paths in Appendix A can break at a directory separator.
             node.update(t="RawInline", c=["latex", r"\texttt{\nolinkurl{" + node["c"][1] + "}}"])
@@ -339,7 +363,7 @@ def scrollable(match):
 
 
 def source_view_path(path):
-    return f"lean/{path.removeprefix('formal/')}.html"
+    return f"{path.replace('formal/', 'lean/', 1)}.html"
 
 
 def source_view(path, source):
@@ -362,11 +386,11 @@ def source_view(path, source):
 <body>
 <nav aria-label="Paper and source">
   <a href="{paper_url}">Read the paper</a>
-  <a href="{escape(raw_url)}" download>Raw Lean source</a>
+  <a href="{escape(raw_url)}" download>Raw source</a>
 </nav>
 <main>
 <h1>{escape(path)}</h1>
-<p>Formal Git tree <code>{FORMAL_TREE}</code></p>
+<p>Source Git tree <code>{SOURCE_TREES[path.split('/')[0]]}</code></p>
 {lines}
 </main>
 </body>
@@ -391,7 +415,7 @@ class PageLinks(HTMLParser):
         if tag == "a" and (href := dict(attrs).get("href")):
             self.current_link = (href, [])
             title = dict(attrs).get("title") or ""
-            if LEAN_NAME.fullmatch(title):
+            if PROOF_NAME.fullmatch(title):
                 self.claims.append((title, href))
         for key, value in attrs:
             if not value:
@@ -413,7 +437,7 @@ class PageLinks(HTMLParser):
         if tag == "a" and self.current_link:
             url, text = self.current_link
             name = "".join(text).strip()
-            if LEAN_NAME.fullmatch(name):
+            if PROOF_NAME.fullmatch(name):
                 self.claims.append((name, url))
             self.current_link = None
 
@@ -434,7 +458,7 @@ def check_links(pages, files, citations):
     for page in parsed.values():
         for name, url in page.claims:
             if citations.get(name) != url:
-                errors.append(f"{page.path}: {name} must link to its declaration in the pinned formal tree")
+                errors.append(f"{page.path}: {name} must link to its pinned declaration")
         for url, outgoing in page.urls:
             parts = urlsplit(url)
             path = unquote(parts.path)
@@ -477,7 +501,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manuscript", type=Path, default=PAPER / "THERE-AND-BACK-AGAIN.md")
     parser.add_argument("--output", type=Path, default=PAPER / "there-and-back-again-referee.zip")
-    parser.add_argument("--html-only", action="store_true", help="build the HTML and Lean packet without either PDF")
+    parser.add_argument("--html-only", action="store_true", help="build the HTML and proof sources without either PDF")
     args = parser.parse_args()
     try:
         files = pinned_sources()
@@ -485,8 +509,15 @@ def main():
         pages = {"index.html": article}
         pages.update({source_view_path(path): source_view(path, source) for path, source in sources.items()})
         files.update({path: (html.encode("utf-8"), 0o100644) for path, html in pages.items()})
-        check_file = ["import Arithmetic", "", *(f"#check {name}" for name in sorted(citations)), ""]
+        lean = sorted(name for name, path in citations.items() if path.startswith("lean/"))
+        rocq = sorted(name for name, path in citations.items() if path.startswith("rocq/"))
+        check_file = ["import Arithmetic", "", *(f"#check {name}" for name in lean), ""]
         files["CheckPaper.lean"] = ("\n".join(check_file).encode("utf-8"), 0o100644)
+        imports = sorted({name.rsplit(".", 1)[0] for name in rocq})
+        check_file = [*(f"Require {module}." for module in imports), ""]
+        for name in rocq:
+            check_file.extend([f"Check {name}.", f"Print Assumptions {name}."])
+        files["CheckPaper.v"] = (("\n".join(check_file) + "\n").encode("utf-8"), 0o100644)
         check_links(pages, files, citations)
         archive = args.output.resolve()
         if args.html_only:
@@ -505,7 +536,7 @@ def main():
                 standalone.replace(pdf_path)
     except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
-    print(f"{args.output} ({len(citations)} declarations in {len(sources)} modules, formal tree {FORMAL_TREE})")
+    print(f"{args.output} ({len(lean)} Lean and {len(rocq)} Rocq declarations in {len(sources)} modules, revision {REVISION})")
 
 
 if __name__ == "__main__":

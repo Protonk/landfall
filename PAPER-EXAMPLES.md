@@ -6,6 +6,10 @@ The working title is *There and Back Again: Arithmetic Memory and Logarithmic Ri
 
 Babbage opens the paper after the abstract. A cast list introduces Alice, Eve and Dido before Part I. Paintapu opens Part III with the credit to Lewis (1994), p. 285. Barbossa opens §13.4. All three epigraphs keep the wording of the earlier draft and stand on their own. The first question asks why addition is hard in scientific notation. At the end the reader hands on the chalk, gives the next reader a question and the evidence to judge it, and returns to the original sum. The earlier draft has one bibliographic entry. [Manuscript](paper/THERE-AND-BACK-AGAIN.md)
 
+## The next board question
+
+After the two board tasks in §13.4, Fable sets the next question. The partner first gets the G–H record with both interior marks covered. A further replay with one reversal comes after the verdict. The writer's side uses one rooted stretch and two installed scales. [Three-move exercise](paper/THERE-AND-BACK-AGAIN.md#135-fable-takes-the-chalk) · [Paired proof declarations](paper/THERE-AND-BACK-AGAIN.md#three-move-checks) · [Try another drawing](clients/README.md#try-your-own-drawing-for-135)
+
 ## Cancellation over two moves
 
 **Abstract priority.** On the rooted $3/2$ walk, a strictly increasing reading agrees with the logarithm at $9/8$ and $81/64$ and reads low at the intervening $27/16$. Along $9/8\to27/16\to81/64$ the first advance falls short of the original piece $\rho=\log_2(3/2)$ by exactly as much as the second exceeds it. Lean checks both strict inequalities and the correct total $2\rho$. [Worked cancellation](CONSECUTIVE-COPY-TESTS.md) · [three_arrivals](formal/Arithmetic/ConsecutiveCopies.lean#L167) · [halving_endpoint_counterexample](formal/Arithmetic/ConsecutiveCopies.lean#L175)
