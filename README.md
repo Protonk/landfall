@@ -18,7 +18,7 @@ Both rulers give Dido the same total over these two moves. To distinguish them s
 
 ## From the paper to the proofs
 
-[Appendix A](paper/THERE-AND-BACK-AGAIN.md#appendix-a-statements-and-their-formal-counterparts) pairs the paper’s statements with their formal declarations and spells out the hypotheses. [Appendix B](paper/THERE-AND-BACK-AGAIN.md#appendix-b-finite-certificates-and-worked-records) gives the finite calculations behind the examples.
+[Appendix A](paper/THERE-AND-BACK-AGAIN.md#appendix-a-statements-and-their-formal-counterparts) pairs the paper’s statements with their formal declarations and spells out the hypotheses. [Appendix B](paper/THERE-AND-BACK-AGAIN.md#appendix-b-finite-certificates-and-worked-records) gives the finite calculations behind the examples. In [Appendix C](paper/THERE-AND-BACK-AGAIN.md#appendix-c), Alice writes silences and Eve shows how to force a check in every open arc.
 
 | Question in the paper | Where to check it |
 | --- | --- |

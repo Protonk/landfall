@@ -108,7 +108,7 @@ def ranks(worked):
 
 
 def chains(worked):
-    g = page("Get to the mark from either side", "§§10.2 and 11.4   /   Ordered moves", worked)
+    g = page("Get to the mark from either side", "§§10.2 and 11.3   /   Ordered moves", worked)
     lines(g, 116, [
         "Each division is 1/8 turn. Position runs across the page, ruler reading up it.",
         "The root is (0, 0). One turn later its copy is (8, 8). Checked starts at 0, 6, 8",

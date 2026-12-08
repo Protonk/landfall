@@ -28,7 +28,7 @@
 
 ## The non-logarithmic witness: what reaches the referee
 
-**Challenges.** The refereed game in §11.3 gives the controller a private arrival signal and a held marker. Showing its view to Dido would answer the question before she receives the report. Keep contact, arrival, rearming, and publication of the bit visibly distinct. The equality of the endpoint total is supplied by the marks. A pair of coincident pixels could never certify it.
+**Challenges.** The refereed game in §11.2 gives the controller a private arrival signal and a held marker. Showing its view to Dido would answer the question before she receives the report. Keep contact, arrival, rearming, and publication of the bit visibly distinct. The equality of the endpoint total is supplied by the marks. A pair of coincident pixels could never certify it.
 
 **Learning objective.** Reconstruct a check from the two supplied readings, the move’s halving bit, and the retained first piece. Identify the evidence furnished by contact and the additional evidence needed to establish equality of advances.
 
@@ -92,7 +92,7 @@ On the sixteen-notch board, cover the native labels while Dido compares pieces. 
 
 **Affordances.** Keep the point at $11/8$ and draw a line at $\sqrt2$. The interval $[11/8,3/2)$ for `011` straddles that line. Appending two zeros brings the upper edge down to $45/32<\sqrt2$. The first logarithmic bit is now `0` for every continuation. In the separate $7/12$ trial, tick 53 gives a finite refutation after 52 passing ticks. [Point and continuation calculation](../RETAINED-MARKS.md#the-digit-at-011)
 
-For §11.4 put the rejected $7/12$ back on the board. Mark the twelve grid points $7j/12$ on a circle and shift each to $j\theta$ modulo one. The largest new gap is less than $2/12$ of a turn. Show the actual successful starts on a second copy of the circle so the reader can distinguish the verifier’s landmarks from the coverage the checks earned. Both enter the finite error estimate. [Finite-tolerance argument](../ALTERNATE-RETURNS.md#what-finitely-many-successful-returns-certify)
+For §11.3 put the rejected $7/12$ back on the board. Mark the twelve grid points $7j/12$ on a circle and shift each to $j\theta$ modulo one. The largest new gap is less than $2/12$ of a turn. Show the actual successful starts on a second copy of the circle so the reader can distinguish the verifier’s landmarks from the coverage the checks earned. Both enter the finite error estimate. [Finite-tolerance argument](../ALTERNATE-RETURNS.md#what-finitely-many-successful-returns-certify)
 
 ## Whose clock runs through a handoff?
 

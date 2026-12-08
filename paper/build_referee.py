@@ -298,11 +298,11 @@ def typeset_pdf(article, revision_time, print_figures, *, online):
     for block in doc["blocks"][2:]:
         anchor = block["c"][1][0] if block["t"] == "Header" else ""
         if block["t"] == "Para" and len(block["c"]) == 2 and block["c"][0]["t"] == "RawInline":
-            # The proof concordance has an explicit HTML anchor before its heading and table.
+            # A section can have an explicit HTML anchor just before its heading.
             fmt, raw = block["c"][0]["c"]
             if fmt == "html" and (match := re.fullmatch(r'<a id="([\w-]+)">', raw)):
                 anchor = match[1]
-        is_appendix_heading = anchor.startswith(("appendix-a.", "appendix-b."))
+        is_appendix_heading = anchor.startswith(("appendix-a.", "appendix-b.")) or anchor == "appendix-c"
         if is_appendix_heading:
             appendix = anchor.split(".")[0]
         if is_appendix_heading or anchor in {"i.-the-circle", "return-the-chalk", "conclusion", "three-move-checks"}:

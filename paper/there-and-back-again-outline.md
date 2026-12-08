@@ -84,7 +84,7 @@ $$
 
 with equality precisely for equal advances. Separate the circle’s static equality from this timed equality. The notch-9 scale passes the local test without becoming logarithmic.
 
-**3.4. Announce the recognition theorem.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Point directly to the order-and-density proof in §10. Use the descent to ask how a controller can certify the silent move in §11.3, what Dido can hand over to compare two past errors in §12, and how the binary scale supplies the first guess in §13.
+**3.4. Announce the recognition theorem.** For irrational logarithmic stride, the starting positions of the checked moves must be dense, and that condition is sufficient, to leave only the logarithm among the allowed fixed scales. Give the reader two things to try before the descent. Order the issued marks for $9/8$ and $3/2$, then lift the first by one turn. Bracket the unvisited $\sqrt2$ between visited labels and ask what knowing their readings could buy. Point directly to the order-and-density proof in §10. Use the descent to ask how a controller can certify the silent move in §11.2, what Dido can hand over to compare two past errors in §12, and how the binary scale supplies the first guess in §13.
 
 **3.5. Give a partner two bookmarks.** Play two hands with the root tick covered. One more H lets the listener give back the opening slip. One more G makes her wait. Ask what she would need to see to tell whether both moves of the first H paid the same piece.
 
@@ -198,7 +198,7 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 **10.1. State the recognition theorem.** Fix a multiplier with irrational $\theta=\log_2m$ and a set of checked move indices. Among fixed nondecreasing readings $f:[1,2)\to[0,1]$ with $f(1)=0$, the logarithm is the only reading whose checked advances all equal its first piece **if and only if the checked starting positions are dense in $[1,2)$**.
 
-**10.2. Prove sufficiency in three stages.** Lift Alice’s marks by the accumulated halvings. Use order to pass to checked starts just above or below a desired position and chain the equal payments. First, bounded discrepancy over arbitrarily many hops fixes the piece at $\theta$. Second, bracket the target between two chains from translated orbit landmarks. The slack in payments and the gaps to checked starts give the finite bound used in §11.4. Third, monotonicity squeezes every unvisited point between visited ones. Identify each stage’s hypotheses where it is used; continuity of Alice’s scale is not assumed.
+**10.2. Prove sufficiency in three stages.** Lift Alice’s marks by the accumulated halvings. Use order to pass to checked starts just above or below a desired position and chain the equal payments. First, bounded discrepancy over arbitrarily many hops fixes the piece at $\theta$. Second, bracket the target between two chains from translated orbit landmarks. The slack in payments and the gaps to checked starts give the finite bound used in §11.3. Third, monotonicity squeezes every unvisited point between visited ones. Identify each stage’s hypotheses where it is used; continuity of Alice’s scale is not assumed.
 
 **10.3. Build the rival, not just the warning.** Begin with a scale equal to the logarithm through $m$ and bent above it. Every halving lands below $m$, so every total between post-halving endpoints agrees. In the abstract’s two moves, $9/8$ and $81/64$ both lie below $3/2$. Lowering the reading at $27/16>3/2$ shortens the first advance by exactly what the second gains. For the full converse, write $f=\log_2+e$. Show how the translated tents cancel in the move error $e(y)-e(x)$ for every start $x$ outside the missed interval. A single bump in that interval could still change a move ending there.
 
@@ -210,15 +210,15 @@ The gap between the departures equals the gap between the arrivals. Neither gap 
 
 ### 11. Choose checks that can be carried out
 
-**11.1. Play before naming the topology.** Alice and Eve append nonempty finite blocks of calls and silences. On her $j$th turn Eve writes $j$ consecutive calls, whatever Alice has written. Apply the long-run theorem at irrational stride. Each run condition is open and dense in the topology of finite prefixes. Use their intersection to explain why the recognizing schedules are comeagre and identify the Banach–Mazur game.
+Ask how Eve can force a checked departure in every open arc when Alice may append as many silences as she likes. Point to Appendix C for the game.
 
-**11.2. Call at a sound.** On the $3/2$ walk, Eve can call every other return by flipping one bit at each witnessed halving. Explain why the walk makes the called openings dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
+**11.1. Call at a sound.** On the $3/2$ walk, Eve can call every other return by flipping one bit at each witnessed halving. Explain why the walk makes the called openings dense in $[1,3/2)$. Name G and H for the one-move and two-move returns. Dido will use the same tags to compare Day errors.
 
-**11.3. Settle the call.** Suppose the controller receives a private arrival signal and may hold the marker at closure. Copy the retained piece from the actual departure, credit endpoint contact, and rearm from the held arrival. Each hit supplies a lower bound. If the controller reports “all reached” and the total equals the promised number of pieces, each move paid one piece. Replay the lower bend, logarithm, and upper bend through $9/8\to27/16\to81/64$. Their totals agree, and only the logarithm reaches both pegs. If every called return settles, the alternate-call theorem forces the fixed admissible reading to be logarithmic.
+**11.2. Settle the call.** Suppose the controller receives a private arrival signal and may hold the marker at closure. Copy the retained piece from the actual departure, credit endpoint contact, and rearm from the held arrival. Each hit supplies a lower bound. If the controller reports “all reached” and the total equals the promised number of pieces, each move paid one piece. Replay the lower bend, logarithm, and upper bend through $9/8\to27/16\to81/64$. Their totals agree, and only the logarithm reaches both pegs. If every called return settles, the alternate-call theorem forces the fixed admissible reading to be logarithmic.
 
-**11.4. Stop after finitely many checks.** State what a finite record earns: a refutation, an enclosure, or an error bound controlled by coverage and comparison tolerance. Give the finite-tolerance argument in the paper and distinguish it from the exact infinite recognition statement. Carry the same commitments across the handoff rather than resetting the scale.
+**11.3. Stop after finitely many checks.** State what a finite record earns: a refutation, an enclosure, or an error bound controlled by coverage and comparison tolerance. Give the finite-tolerance argument in the paper and distinguish it from the exact infinite recognition statement. Carry the same commitments across the handoff rather than resetting the scale.
 
-Lean checks recognition from arbitrarily long runs, the category result and the alternate-return implication. The finite-tolerance estimate has a paper proof. Telgársky supplies the classical game correspondence. [`CheckSchedules`][check-schedules] · [`HalvingVisits`][halving-visits] · [`MovePassage`][move-passage] · [`SilentPassage`][silent-passage] · [`DenseReturns.alternate_calls_force_reading`][dense-returns] · [Finite estimate][finite-returns]
+Lean checks the alternate-return implication. The finite-tolerance estimate has a paper proof. [`HalvingVisits`][halving-visits] · [`MovePassage`][move-passage] · [`SilentPassage`][silent-passage] · [`DenseReturns.alternate_calls_force_reading`][dense-returns] · [Finite estimate][finite-returns]
 
 ### 12. Later news about an earlier error
 
@@ -276,7 +276,11 @@ Provide a compact concordance from each paper theorem, counterexample, and execu
 
 ### B. Finite certificates and worked records
 
-Collect the exact inputs and short certificates for the $3/2$ traces, rectangle continuations, two waiting times in §7, communication collision, and G–H–H–H bookmark handoff. For each printed record, give a hand-checkable certificate or an exact executable specification, and identify the maintained Lean examples where present. Give direct source passages for Bandle, Telgársky, Bowen, Coonen, and Day. No mathematical step required by the paper is delegated to a development memo that will be archived.
+Collect the exact inputs and short certificates for the $3/2$ traces, rectangle continuations, two waiting times in §7, communication collision, and G–H–H–H bookmark handoff. For each printed record, give a hand-checkable certificate or an exact executable specification, and identify the maintained Lean examples where present. Give direct source passages for Bandle, Bowen, Coonen, and Day. No mathematical step required by the paper is delegated to a development memo that will be archived.
+
+### C. Give Eve a counter
+
+Alice and Eve append nonempty finite blocks of calls and silences. On her $j$th turn Eve writes $j$ consecutive calls, whatever Alice has written. Apply the long-run theorem at irrational stride. Each run condition is open and dense in the topology of finite prefixes. Use their intersection to explain why the recognizing schedules are comeagre and identify the Banach–Mazur game. Lean checks recognition from arbitrarily long runs and the category result. Telgársky supplies the classical game correspondence. [`CheckSchedules`][check-schedules]
 
 [baseline]: https://github.com/Protonk/landfall/tree/36b13e753373fa3e449b5026ec38e2ab0fd75eac
 [circle-memo]: https://github.com/Protonk/wedoincircles/blob/6a215d98692fc066fc6683216d93f06f3f2a497a/BNHA/SirNighteye/DONT-BELIEVE-ME-JUST-WATCH.md

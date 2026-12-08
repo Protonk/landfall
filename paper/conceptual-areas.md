@@ -30,7 +30,7 @@ At tick 12 the position is $3^{12}/2^{19}=531441/524288$. At tick 53 it is $3^{5
 
 ## The non-logarithmic witness: what reaches the referee
 
-**Challenges.** In §§3 and 10 Dido receives both readings of each checked move. In the refereed return game of §11.3 she can hear H after *two* moves while receiving only the opening and closing marks. The rules give the controller a private signal at each arrival. It credits contact through arrival and rearms from the held marker before the next move. At the closing halving it tells Dido whether every peg fired. The paper grants this observation for its game. Transferring the witness to the wider chase would require establishing those permissions there.
+**Challenges.** In §§3 and 10 Dido receives both readings of each checked move. In the refereed return game of §11.2 she can hear H after *two* moves while receiving only the opening and closing marks. The rules give the controller a private signal at each arrival. It credits contact through arrival and rearms from the held marker before the next move. At the closing halving it tells Dido whether every peg fired. The paper grants this observation for its game. Transferring the witness to the wider chase would require establishing those permissions there.
 
 **Learning objective.** Run one check with just Alice’s two readings, the move’s halving bit, and the piece retained from her first move. For $x\to y$ compare $f(y)-f(x)+c$ with that piece. Explain why no logarithm, tick number, or cumulative count is needed. For a peg-based check, say exactly what extra observation turns a lower bound into an equality.
 
@@ -102,17 +102,17 @@ The bound holds wherever the verifier stops, forcing $\rho=\theta$. Here $k$ cou
 
 ## Finite evidence: a point, a promise, or an error bound
 
-**Challenges.** “The digit is correct” needs a subject. It may refer to the named point or to every point still allowed by the prefix. Likewise, a finite error bound in §11.4 refers to one committed scale. It depends on how well successful move starts cover the circle and how accurately their advances were checked. A long list of successes can leave a whole interval untested.
+**Challenges.** “The digit is correct” needs a subject. It may refer to the named point or to every point still allowed by the prefix. Likewise, a finite error bound in §11.3 refers to one committed scale. It depends on how well successful move starts cover the circle and how accurately their advances were checked. A long list of successes can leave a whole interval untested.
 
 **Learning objective.** Give a true point answer and decline an unwarranted continuation promise on the same input. Distinguish refuting a figure, bounding an error at stated precision, and identifying a scale from an infinite family of checks.
 
 **Affordances.** The address `011` names $11/8$. Its first fractional logarithmic bit is `0`: $(11/8)^2<2$. But its possible continuations fill $[11/8,3/2)$, which straddles $\sqrt2$, so the answer for *all* continuations is `?`. Append two zeros. The point has not moved, yet its smaller interval $[11/8,45/32)$ lies entirely below $\sqrt2$. The reader gains a promise without gaining a different point. On the separate, rooted $3/2$ walk, $7/12$ predicts 52 halving bits correctly; tick 53 refutes it. A finite failure is decisive in a way that any finite string of passes is not. [Point and promise][retained] · [The 53rd move][tick53]
 
-The same $7/12$ that failed as an exact stride is useful in §11.4 as a convergent. For a convergent $p/q$ of $\theta$, the points $jp/q\bmod 1$ for $0\le j<q$ form an exact grid. Moving them to $j\theta\bmod 1$ shifts them in one direction by amounts spanning $(q-1)|\theta-p/q|<1/q$. The largest new gap is less than $2/q$. Thus $7/12$ bounds the gaps between the first twelve orbit positions by $1/6$ of a turn. The verifier combines such a bound with the coverage and tolerance of the actual checks to bound the error of the whole reading. The caller can keep flipping its toggle without knowing $q$. [Finite-tolerance derivation for §11.4][finite-returns]
+The same $7/12$ that failed as an exact stride is useful in §11.3 as a convergent. For a convergent $p/q$ of $\theta$, the points $jp/q\bmod 1$ for $0\le j<q$ form an exact grid. Moving them to $j\theta\bmod 1$ shifts them in one direction by amounts spanning $(q-1)|\theta-p/q|<1/q$. The largest new gap is less than $2/q$. Thus $7/12$ bounds the gaps between the first twelve orbit positions by $1/6$ of a turn. The verifier combines such a bound with the coverage and tolerance of the actual checks to bound the error of the whole reading. The caller can keep flipping its toggle without knowing $q$. [Finite-tolerance derivation for §11.3][finite-returns]
 
 ## Whose clock runs through a handoff?
 
-**Challenges.** A count from the root and a count since joining can refer to the same closing halving and support different verdicts. Which opening did the receiver witness, and what survived from it? Alice commits a scale and, in §11.1, appends blocks of calls and silences. The paper times Eve’s moves and counts witnessed reports. A rooted tick number available to the verifier can still be unknown to Dido.
+**Challenges.** A count from the root and a count since joining can refer to the same closing halving and support different verdicts. Which opening did the receiver witness, and what survived from it? Alice commits a scale and, in Appendix C, appends blocks of calls and silences. The paper times Eve’s moves and counts witnessed reports. A rooted tick number available to the verifier can still be unknown to Dido.
 
 **Learning objective.** For a proposed deadline, name the starting event, who witnessed it, and what information survives the handoff. Distinguish a test of a constant rate against a running count from Dido’s single-move comparison of a committed scale, which needs no running count.
 
@@ -162,7 +162,7 @@ What would it cost to take the ruler away? Fix $1<m<2$. Joining $(1,0),(m,r),(2,
 
 ## What comes back from the descent?
 
-**Challenges.** A reader going straight from Part II to §10 has the lift, near returns, and order needed for exact recognition. What the descent adds is a way to ask whether someone holding a particular record could act on the theorem. In §11.4 its convergents bound a finite error. In §§11–12 its handoff test applies twice. Cover the history, give a second reader the surviving record, and ask the same question of every history that could have produced it.
+**Challenges.** A reader going straight from Part II to §10 has the lift, near returns, and order needed for exact recognition. What the descent adds is a way to ask whether someone holding a particular record could act on the theorem. In §11.3 its convergents bound a finite error. In §§11–12 its handoff test applies twice. Cover the history, give a second reader the surviving record, and ask the same question of every history that could have produced it.
 
 **Learning objective.** Use the rectangle heads from §5 to teach that test. Evaluating either interrupted head at tail zero gives $1/2$. Resume the two heads with the same digit 2 and their completed question-mark readings are $3/8$ and $5/8$. Now ask “did both moves pay exactly?” of the identical H records from the logarithm and the upper bend. The extra controller bit earns its place by separating those two answers.
 

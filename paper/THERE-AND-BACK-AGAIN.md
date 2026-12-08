@@ -139,7 +139,7 @@ Equality holds precisely when each advance is $S/n$. On the unit circle the path
 
 At irrational stride the checked moves force $f(x)=\log_2x$ throughout the octave exactly when their **starting positions** are dense there. Inverting that reading gives the curve $x=2^t$ on the binade, with $t$ measured in Alice's turns. The proof in §10 can be read from here. Keep the root, the common piece and the order of the marks. Put the marks for $9/8$ and $3/2$ in native order, then add one turn to the first. Its native label is still smaller, but its lifted reading records a later arrival. Now put $\sqrt2$ between two visited labels. Once their readings are fixed and the labels can approach $\sqrt2$ on both sides, how far can Alice move the stranger’s mark? [Theorem 10.1](#recognition-theorem)
 
-The theorem takes a checked payment as given. What can Dido check if she hears only “two moves, one wrap”? On the descent two unfinished divisions can both report $1/2$, yet appending the same digit takes their answers to opposite sides of $1/2$. Back on the rim, this test of what survives a handoff lets us try the controller in §11.3 twice, resetting its peg at the first strike and then at the silent arrival. In §12 Dido saves a bound that lets a later halving report decide which of two earlier readings on the binary scale had the greater error. That same scale supplies the machine’s first guess in §13.
+The theorem takes a checked payment as given. What can Dido check if she hears only “two moves, one wrap”? On the descent two unfinished divisions can both report $1/2$, yet appending the same digit takes their answers to opposite sides of $1/2$. Back on the rim, this test of what survives a handoff lets us try the controller in §11.2 twice, resetting its peg at the first strike and then at the silent arrival. In §12 Dido saves a bound that lets a later halving report decide which of two earlier readings on the binary scale had the greater error. That same scale supplies the machine’s first guess in §13.
 
 #### 3.5. Give a partner two bookmarks
 
@@ -153,7 +153,7 @@ H tells her $243x/256<4/3$. The straight span is now less than $52/729$. Can fou
 
 Try a fourth G instead. Now $1024/729\le x<3/2$. Could the listener give the same answer? At rooted arrivals 6 and 42 she hears just these four tags. The player holding the tape gets a straight span below $3/40$ at 6 and above $7/93$ at 42. The octave span lies between those two fractions, as $(256/243)^{40}>2^3$ and $(256/243)^{93}<2^7$. The listener must answer *wait*. [The two comparisons](#tally-key)
 
-One more job for the listener. Did *both* moves of the first H pay the same piece? Its opening and closing labels lie below $3/2$. On either play the silent middle label lies above $3/2$. That label, $9x/8$, could coincide with $3/2$ only at $x=4/3$, while every rooted label has a power of two for its denominator. Keep the other marks in this return fixed. Lower the middle reading a little, then join the marks in native order to make one increasing ruler. One payment shortens by exactly what the other gains. Which arrival would you ask to see? In §11.3 Dido gets to put a peg there. In §12 she will have only the reports to spend on her two slips.
+One more job for the listener. Did *both* moves of the first H pay the same piece? Its opening and closing labels lie below $3/2$. On either play the silent middle label lies above $3/2$. That label, $9x/8$, could coincide with $3/2$ only at $x=4/3$, while every rooted label has a power of two for its denominator. Keep the other marks in this return fixed. Lower the middle reading a little, then join the marks in native order to make one increasing ruler. One payment shortens by exactly what the other gains. Which arrival would you ask to see? In §11.2 Dido gets to put a peg there. In §12 she will have only the reports to spend on her two slips.
 
 ## III. The descent
 
@@ -499,15 +499,9 @@ None. Every finer dyadic parent lies inside one sixteenth. By order its middle r
 
 ### 11. Choose checks that can be carried out
 
-#### 11.1. Give Eve a counter
+Alice and Eve take turns writing the schedule for a walk of irrational stride, a finite string of calls and silences at a time. If Alice can append as many silences as she likes on every turn, how can Eve still force a checked departure in every open arc? (See [Appendix C](#appendix-c) for Eve’s strategy.)
 
-Write a public schedule from left to right. Alice and Eve take turns appending nonempty finite strings. A 1 calls for comparison on the corresponding move. A 0 lets it go. On her first turn Eve writes 1, on her second 11, on her third 111. On her $j$th turn she writes $j$ consecutive ones. Whatever Alice writes between turns, the finished schedule contains a run of calls of every length. Eve need only count her own turns.
-
-**Proposition 11.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs])
-
-A finite prefix specifies a *cylinder* of possible completions. For each $j\ge1$, the schedules containing a run of $j$ calls form an open set because a finite prefix witnesses the run. The set is dense because any prefix can be extended by $j$ ones. The intersection over $j$ is comeagre, meaning its complement is a countable union of sets whose closures have empty interior. Every schedule in the intersection recognizes, so the recognizing schedules are comeagre too. Telgársky identifies this game of appending finite binary strings with the Banach–Mazur game on binary sequence space. (*Lean* · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual]) · [Telgársky, §5, p. 241, discussion of Davis’s game][telgarsky-blocks]
-
-#### 11.2. Call at a sound
+#### 11.1. Call at a sound
 
 On the $3/2$ walk Eve can choose her calls at the sound of a halving. At each witnessed halving she acts on one bit, call or skip, then flips it. The call binds the return beginning at that opening. Her toggle has now done its job. Dido still needs evidence of what was paid on that return. Start from either bit. Every opening is in $[1,3/2)$. If its native label $x$ is at least $4/3$, the next product reaches two and the next halving is one move away (G). For $x<4/3$ the next arrival is silent, and its successor halves (H). Thus the next opening is
 $$
@@ -518,9 +512,9 @@ T(x)=
 \end{cases}
 $$
 
-**Proposition 11.2 (where alternate calls open).** From any first called halving, alternate calls open densely in $[1,3/2)$. In phase $s=\log_2x$ the opening interval has length $\theta=\log_2(3/2)$. A return adds $2\theta-1$ on H and $\theta-1$ on G. These agree modulo $\theta$. Two successive returns therefore give one rotation by $4-2/\theta$ on the opening circle rescaled to length one. This number is irrational because $\theta$ is irrational. Its orbit from either initial phase is dense. The report ordinals used to prove density need never be announced. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
+**Proposition 11.1 (where alternate calls open).** From any first called halving, alternate calls open densely in $[1,3/2)$. In phase $s=\log_2x$ the opening interval has length $\theta=\log_2(3/2)$. A return adds $2\theta-1$ on H and $\theta-1$ on G. These agree modulo $\theta$. Two successive returns therefore give one rotation by $4-2/\theta$ on the opening circle rescaled to length one. This number is irrational because $\theta$ is irrational. Its orbit from either initial phase is dense. The report ordinals used to prove density need never be announced. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
-#### 11.3. What settles the silent move?
+#### 11.2. What settles the silent move?
 
 Suppose the controller can receive a **private arrival signal** at the end of each multiplication during a called return. The sender holds the marker there until acknowledged. On each move the marker sweeps forward, and the controller has armed a peg one original piece ahead of the *actual* departure. Credit contact at the closing endpoint. Fold the strike latch into a running “all reached” bit, disarm the peg and clear the latch. At a silent arrival, rearm from the held marker before releasing it. At the closing halving publish the accumulated bit. Dido receives the original piece, the two return endpoint marks, the tag G or H, and this one bit. She hears nothing at the silent middle arrival. Jens Sparsø describes the timing of such an acknowledgement. The sender presents valid data and waits for the receiver to take them before starting another transfer. Here holding the marker and crediting contact at closure are permissions of the proposed controller. Dido hears only the public result. [Sparsø, §2.1.1, fig. 2.1](https://backend.orbit.dtu.dk/ws/files/424861944/JSPA-async-book-2020-PDF.pdf#page=27)
 
@@ -540,13 +534,13 @@ Replay $9/8\to27/16\to81/64$. Use the lower bend $h_-$ from §10.3, $h(x)=x$, an
 
 All three pay exactly $2\rho$ over the span. Both the logarithm and the upper reading hit the first peg. Rearming at that strike would discard the distance the upper marker still travels before closure. Their ordinary return records agree, so no function of that record alone decides whether both moves were exact. The two peg columns are for a reader auditing the apparatus. Dido gets their conjunction. (*Lean* · [the peg strikes on the three scales][lean-SilentPassage-three_rows] · [what the ordinary return record cannot decide][lean-SilentPassage-no_return_decoder])
 
-**Theorem 11.3 (recognition by alternate returns).** If every alternate call settles for the same admissible reading, then $\rho=\log_2(3/2)$ and $f(x)=\log_2x$ throughout $[1,2)$. Indeed the covered first moves start densely below $3/2$ by Proposition 11.2. The called openings below $4/3$ are dense in $[1,4/3)$. Each opens an H whose second move starts at $3x/2$. These second starts are dense in $[3/2,2)$. Together the covered moves meet every open interval, and settlement establishes each individual payment. Lemma 10.2 applies. Across a handoff the toggle, the original piece and the commitment to $f$ must continue. Within an open call its opening mark, armed peg, strike latch, accumulated bit and demand through closure must also survive. The theorem assumes these permissions whenever the corresponding record is needed. (*Lean* · [recognition from settled alternate returns][lean-DenseReturns-alternate_calls_force_reading])
+**Theorem 11.2 (recognition by alternate returns).** If every alternate call settles for the same admissible reading, then $\rho=\log_2(3/2)$ and $f(x)=\log_2x$ throughout $[1,2)$. Indeed the covered first moves start densely below $3/2$ by Proposition 11.1. The called openings below $4/3$ are dense in $[1,4/3)$. Each opens an H whose second move starts at $3x/2$. These second starts are dense in $[3/2,2)$. Together the covered moves meet every open interval, and settlement establishes each individual payment. Lemma 10.2 applies. Across a handoff the toggle, the original piece and the commitment to $f$ must continue. Within an open call its opening mark, armed peg, strike latch, accumulated bit and demand through closure must also survive. The theorem assumes these permissions whenever the corresponding record is needed. (*Lean* · [recognition from settled alternate returns][lean-DenseReturns-alternate_calls_force_reading])
 
-#### 11.4. What can a finite record earn?
+#### 11.3. What can a finite record earn?
 
-A total mismatch refutes the proposed payments. With an interior piece and the controller of §11.3, a false contact bit certifies that a constituent move fell short. Even a full finite record of successful calls on the logarithmic scale leaves room for a rival. Choose a phase interval whose closure misses the root, the end of the first piece and every constituent departure and arrival in the record. Add a triangular tent there with slopes of magnitude less than one. The perturbed reading remains strictly increasing, and gives exactly the same endpoint marks, peg contacts, totals and reported bits on those calls. A finite list with specified tolerances can certify how far *any* surviving reading lies from the logarithm. The bound requires knowing where the checks started. Its verifier may locate those starts in logarithmic phase even when the caller herself only heard halvings.
+A total mismatch refutes the proposed payments. With an interior piece and the controller of §11.2, a false contact bit certifies that a constituent move fell short. Even a full finite record of successful calls on the logarithmic scale leaves room for a rival. Choose a phase interval whose closure misses the root, the end of the first piece and every constituent departure and arrival in the record. Add a triangular tent there with slopes of magnitude less than one. The perturbed reading remains strictly increasing, and gives exactly the same endpoint marks, peg contacts, totals and reported bits on those calls. A finite list with specified tolerances can certify how far *any* surviving reading lies from the logarithm. The bound requires knowing where the checks started. Its verifier may locate those starts in logarithmic phase even when the caller herself only heard halvings.
 
-**Proposition 11.4 (finite error, paper proof).** Keep one rooted nondecreasing reading, the same first piece and the same $3/2$ walk. On each of finitely many returns assume a true bit certifies each stride is at least $\rho-\varepsilon$, and the measured lifted endpoint total differs from $d\rho$ by at most $\varepsilon$ (including any measurement uncertainty in this bound on the true total). Let $S$ comprise the starting phases of *all constituent moves* in these returns. Suppose every point on the whole unit circle lies within circular distance $\delta$ of $S$, with $\delta,\varepsilon\ge0$. Let $G_N$ be the largest circular gap in $\{n\theta\bmod1:0\le n<N\}$, with $G_1=1$. For every integer $N\ge1$,
+**Proposition 11.3 (finite error, paper proof).** Keep one rooted nondecreasing reading, the same first piece and the same $3/2$ walk. On each of finitely many returns assume a true bit certifies each stride is at least $\rho-\varepsilon$, and the measured lifted endpoint total differs from $d\rho$ by at most $\varepsilon$ (including any measurement uncertainty in this bound on the true total). Let $S$ comprise the starting phases of *all constituent moves* in these returns. Suppose every point on the whole unit circle lies within circular distance $\delta$ of $S$, with $\delta,\varepsilon\ge0$. Let $G_N$ be the largest circular gap in $\{n\theta\bmod1:0\le n<N\}$, with $G_1=1$. For every integer $N\ge1$,
 $$
 \theta-2\delta-2\varepsilon\le\rho\le\theta+2\delta+\varepsilon,\qquad
 \sup_{1\le x<2}|f(x)-\log_2x|\le
@@ -678,7 +672,7 @@ Across the rows, $4+1+4+1+4+1+10=25$. Down the columns, $7+4+4+4+1+1+1+1+1+1=25$
 
 What if we timed the receiver from §12.2 on those same openings? On rows 1, 3 and 5 the seventh report already puts the whole opening interval below the tie. Its scheduled bisections use three more reports on each of those rows. At width ten that receiver would mark 34 strokes. Our sheet stops a row when the tags settle its winner. [The two clocks](#tally-key)
 
-**Where to put the next cut.** On H the next opening is $9x/8$. Its $u$ increases by $\log_2(9/8)/\theta=2-1/\theta$. Call this step $\alpha$. On G the factor is $3/4$, and $u$ increases by $\alpha-1$. Thus from halving to halving the strip makes one rotation by $\alpha$ modulo one. G is the wrap of this rotation, when $u\ge1-\alpha$. One step here is one report. Eve’s original clock counts multiplications and the calling rule of §11.2 takes every second halving.
+**Where to put the next cut.** On H the next opening is $9x/8$. Its $u$ increases by $\log_2(9/8)/\theta=2-1/\theta$. Call this step $\alpha$. On G the factor is $3/4$, and $u$ increases by $\alpha-1$. Thus from halving to halving the strip makes one rotation by $\alpha$ modulo one. G is the wrap of this rotation, when $u\ge1-\alpha$. One step here is one report. Eve’s original clock counts multiplications and the calling rule of §11.1 takes every second halving.
 
 Each G counts one crossing of the seam. Starting at $0\le u<1$, the number of G’s in $j$ reports is therefore $\lfloor u+j\alpha\rfloor$. Slide the starting point along the strip. This count ticks up at $\{-j\alpha\}$. Hearing a word of $m$ reports fixes all its prefix counts, and their successive differences give the word back. A count $g$ at report $j$ restricts $u$ to $g-j\alpha\le u<g+1-j\alpha$. Their intersection is again an interval, and crossing any cut changes a count. So the cuts are $0,-\alpha,\ldots,-m\alpha$ modulo one, with one word per gap, including its left edge. They are distinct because $\theta$ is irrational, hence so is $\alpha=2-1/\theta$.
 
@@ -921,19 +915,15 @@ The first declaration uses checked move indices $2k$. `DependentControl.multipli
 
 The lower bound is a paper count of twelve payments and seven wraps. The exact rational marks in Appendix B attain it on a single nondecreasing scale. Order inside each sixteenth supplies the all-depth bound. [The 46-space construction](#the-writers-46-space-hoop)
 
-**11.1. Schedules**  ·  `Arithmetic/CheckSchedules.lean`
-
-In Lean, `HasRun j s` means that somewhere in schedule `s` there are $j$ consecutive calls. Eve supplies such a run on her $j$th turn for every positive $j$. Lean proves that every completed schedule with arbitrarily long runs recognizes at irrational stride, and that recognizing schedules are comeagre in the product topology on `ℕ → Bool`. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs] · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual])
-
-**11.2. Dense return openings**  ·  `Arithmetic/HalvingVisits.lean`
+**11.1. Dense return openings**  ·  `Arithmetic/HalvingVisits.lean`
 
 `spaced_openings_dense` finds a post-halving opening in $(a,b)$ whose halving number is `first + d * j`, for $1\le a<b\le m$, positive `first` and $d\ne0$. The return opens at arrival $n+1$ after a halving on move $n$. Here $m=3/2$ and $d=2$. (*Lean* · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
 
-**11.3. Settlement under the private controller**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/SilentPassage.lean` · `Arithmetic/DenseReturns.lean`
+**11.2. Settlement under the private controller**  ·  `Arithmetic/MovePassage.lean` · `Arithmetic/SilentPassage.lean` · `Arithmetic/DenseReturns.lean`
 
 Strikes lie in the half-open lifted arc $(a,b]$. `reached_iff` assumes $0<\rho<1$. `SettledReturn` includes a halving gap, contacts on the appropriate moves, arming from actual departures, an exact total and a true aggregate bit. Settlement implies exact payments for every rooted piece. `three_rows` checks both hits and the span, and the two upper readings give the same ordinary return record. `alternate_calls_force_reading` assumes each halving numbered $\mathrm{first}+2j$ opens a settled return of the same rooted nondecreasing $f$. The private signal and the hold at closure are permissions of the game. (*Lean* · [when the move reaches the peg][lean-MovePassage-reached_iff] · [each move in a settled return pays its due][lean-MovePassage-exact_of_settled_return] · [the peg strikes on the three scales][lean-SilentPassage-three_rows] · [what the ordinary return record cannot decide][lean-SilentPassage-no_return_decoder] · [recognition from settled alternate returns][lean-DenseReturns-alternate_calls_force_reading])
 
-**11.4. Finite tolerance**
+**11.3. Finite tolerance**
 
 This is a paper proof. The covering radius $\delta$ concerns the starts of all covered constituent moves on the whole circle. The same $\varepsilon$ bounds the possible shortfall on a credited hit and the error on the total. The $N$ landmarks used to define $G_N$ come from the verifier’s rotation. Appendix B checks the sample bounds by rational arithmetic.
 
@@ -979,7 +969,7 @@ For the two-move replay, both provers identify the deficit in §3.3 with the squ
 
 **13.5. Three moves and a covered halving**
 
-The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the two-switch reading. On the next replay she sees the lamp. Both proofs take the saved reading as a premise for the light. Section 11.3 assumes a private arrival signal to its peg controller during a called return. A chase counter would need access to that signal and to the distance traveled.
+The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the two-switch reading. On the next replay she sees the lamp. Both proofs take the saved reading as a premise for the light. Section 11.2 assumes a private arrival signal to its peg controller during a called return. A chase counter would need access to that signal and to the distance traveled.
 
 | What can the reviewer check? | Lean | Rocq |
 | --- | --- | --- |
@@ -992,6 +982,10 @@ The counter identities hold for arbitrary real advances and a retained piece $p$
 Try 2 for the covered halving and 17 for the silent mark. Could they fit? Write the two numbers and your verdict, `yes` or `no`, on a line in a copy of `clients/three-move-drawings.tsv`. Run `sh clients/check.sh my-drawings.tsv` from the packet root with that file. For each row the Lean client imports `Arithmetic.ThreeMoveReplay` and the Rocq client imports `Board.ThreeMoves`. Each kernel checks the claim that such a scale exists or that it is impossible.
 
 For a paper check, keep the worked §13.4 drawing with middle mark 18 as well. In the native order in Appendix B, insert $9/8$ at 4 between the covered halving and the close, $81/64$ at 8 between the close and the opening, and $27/16$ at 18 after the silent mark. With the covered halving at $h$, the enlarged list increases precisely when $0<h<4$. Joining neighbors by straight lines gives all three whole-notch choices in the table in Appendix B. The two `ReplayCounter` clients check the upper bound from $9/8$ at 4. They also let you compare a notch click with a distance on the half-space drawing and try the G switch by itself. For the handoff they check both dark drawings and which comparison locates the short move.
+
+**C.1. Schedules**  ·  `Arithmetic/CheckSchedules.lean`
+
+In Lean, `HasRun j s` means that somewhere in schedule `s` there are $j$ consecutive calls. Eve supplies such a run on her $j$th turn for every positive $j$. Lean proves that every completed schedule with arbitrarily long runs recognizes at irrational stride, and that recognizing schedules are comeagre in the product topology on `ℕ → Bool`. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs] · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual])
 
 ## Appendix B. Finite certificates and worked records
 
@@ -1194,9 +1188,9 @@ For the two trials in §12.5, make six more native labels by starting at $x_{30}
 
 ### The middle peg and finite phase coverage (§§10–11)
 
-The H replay needs three inputs and one stopping rule. Begin at the post-halving $9/8$ with the copy multiplier $3/2$ in exponentiated coordinates. At the silent $27/16$, hold the mark through endpoint contact and evaluate $h_-$, the identity, or $h_+$ of §11.3. Multiplying their numerators $201,216,231$ over $128$ by $3/2$ places the second pegs over the denominator $256$. At the next halving, $81/64$ is reached after one wrap, giving the local lifted finish $2(81/64)=648/256$. Compare it to each second peg, take the conjunction with the first hit, and stop. This gives the three rows of §11.3.
+The H replay needs three inputs and one stopping rule. Begin at the post-halving $9/8$ with the copy multiplier $3/2$ in exponentiated coordinates. At the silent $27/16$, hold the mark through endpoint contact and evaluate $h_-$, the identity, or $h_+$ of §11.2. Multiplying their numerators $201,216,231$ over $128$ by $3/2$ places the second pegs over the denominator $256$. At the next halving, $81/64$ is reached after one wrap, giving the local lifted finish $2(81/64)=648/256$. Compare it to each second peg, take the conjunction with the first hit, and stop. This gives the three rows of §11.2.
 
-The following exact specification reproduces the gap computations for Proposition 11.4. For an ordered finite list of positive native marks on a phase circle of period $\log_2 P$, the maximum of successive ratios, including the ratio $P\min/\max$ across the seam, is $2^{\text{largest gap}}$. The code uses rational arithmetic throughout.
+The following exact specification reproduces the gap computations for Proposition 11.3. For an ordered finite list of positive native marks on a phase circle of period $\log_2 P$, the maximum of successive ratios, including the ratio $P\min/\max$ across the seam, is $2^{\text{largest gap}}$. The code uses rational arithmetic throughout.
 
 ~~~python
 from fractions import Fraction as F
@@ -1240,9 +1234,7 @@ assert F('0.00153775') < a/d <= b/c < F('0.00153776')
 assert b/c + 664 * F(7, 10**6) < F('0.006186')
 ~~~
 
-The first assertion puts the largest opening gap strictly below $1/100$ of a full turn. Changing the first opening only rotates this set on the opening circle. At most 209 further halving reports open the 105th call and at most 210 close it, counting the initial witnessed report as zero and allowing either initial toggle. For the run starting at $9/8$, the bound on the ratio for all 179 starts puts the largest whole-circle gap below $3/400$ of a turn. The covering radius is half that gap. The next loop generates the verifier’s 665 landmarks independently of the calls. Integrating the geometric series for $2/(1-z^2)$ gives the series for $\log((1+z)/(1-z))$. Bounding each omitted denominator by $25$ gives the displayed upper tail. Thus $a/d$ and $b/c$ enclose $G_{665}$. The last assertion uses the finer hypothesized net and tolerance of $10^{-6}$ in §11.4.
-
-Telgársky discusses Mazur’s interval game in §4, pp. 232–233. The paragraph following the definition of the Davis game in §5, p. 241 identifies alternating finite binary strings with the Banach–Mazur game on $2^\omega$. In our application a position is the cylinder of all schedules extending the present prefix. [Telgársky, §5, p. 241][telgarsky-blocks]
+The first assertion puts the largest opening gap strictly below $1/100$ of a full turn. Changing the first opening only rotates this set on the opening circle. At most 209 further halving reports open the 105th call and at most 210 close it, counting the initial witnessed report as zero and allowing either initial toggle. For the run starting at $9/8$, the bound on the ratio for all 179 starts puts the largest whole-circle gap below $3/400$ of a turn. The covering radius is half that gap. The next loop generates the verifier’s 665 landmarks independently of the calls. Integrating the geometric series for $2/(1-z^2)$ gives the series for $\log((1+z)/(1-z))$. Bounding each omitted denominator by $25$ gives the displayed upper tail. Thus $a/d$ and $b/c$ enclose $G_{665}$. The last assertion uses the finer hypothesized net and tolerance of $10^{-6}$ in §11.3.
 
 ### The G–H–H handoff (§12)
 
@@ -1358,6 +1350,23 @@ Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2
 Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wohl temperirte Clavier”*, part 1, Staatliches Institut für Musikforschung. Under “The Syntonic Comma,” Lindley derives the ratio $81/80$ by comparing two major thirds. [Calculation and tuning demonstration][lindley-comma]
 
 An earlier draft of this paper appeared as [Adam, *Landfall*](https://adampunk.com/documents/landfall.pdf).
+
+<a id="appendix-c"></a>
+
+## Appendix C. Give Eve a counter
+
+Write a public schedule from left to right. Alice and Eve take turns appending nonempty finite strings. A 1 calls for comparison on the corresponding move. A 0 lets it go. Suppose Alice writes three silences, then five, then two. Eve answers with one call, then two, then three. With a bar at each handoff, their schedule so far reads
+$$
+000 \mid 1 \mid 00000 \mid 11 \mid 00 \mid 111.
+$$
+
+On her $j$th turn Eve writes $j$ consecutive ones. Whatever Alice writes between turns, the finished schedule contains a run of calls of every length. Eve need only count her own turns.
+
+**Proposition C.1 (schedules).** At irrational stride Eve can force a recognizing schedule, and the set of recognizing schedules is comeagre. To see what a long run buys, choose an open arc. The grid in Proposition 2.3 gives a finite list of consecutive starts whose largest circular gap is shorter than the arc. Starting the list at a later move rotates all its points and preserves the gaps. A run that long therefore checks a start in the arc wherever it begins. Eve’s schedule meets the long-run hypothesis, and Theorem 10.1 gives recognition. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs])
+
+A position in the game is the *cylinder* of schedules extending the prefix written so far. For each $j\ge1$, the schedules containing a run of $j$ calls form an open set because a finite prefix witnesses the run. The set is dense because any prefix can be extended by $j$ ones. The intersection over $j$ is comeagre, meaning its complement is a countable union of sets whose closures have empty interior. Every schedule in the intersection recognizes, so the recognizing schedules are comeagre too. (*Lean* · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual])
+
+Telgársky discusses Mazur’s interval game in §4, pp. 232–233. In §5 he identifies Davis’s game of appending finite binary strings with the Banach–Mazur game on $2^\omega$. [Telgársky, §5, p. 241][telgarsky-blocks]
 
 [lean-DenseChecks-recognizes_iff_dense]: ../formal/Arithmetic/Recognition/DenseStarts.lean#L339 "Landfall.DenseChecks.recognizes_iff_dense"
 [lean-DenseChecks-dense_checks_force_rate]: ../formal/Arithmetic/Recognition/OrderedHops.lean#L172 "Landfall.DenseChecks.dense_checks_force_rate"

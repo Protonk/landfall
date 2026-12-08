@@ -18,7 +18,7 @@ After the two board tasks in §13.4, Fable sets the next question on a fresh sca
 
 The listening question in §2.3 returns after §10.4. The 46-space drawing prices twelve exact fifth payments and every dyadic midpoint check on one nondecreasing ruler. Appendix B gives the writer’s marks in both orders. [Two spaces are necessary and sufficient](paper/THERE-AND-BACK-AGAIN.md#spend-comma)
 
-The exact-tape observers and keyboard exercise stay in §6.4. The rounded machine in §6.5 compares the two half-notch losses on its seven-move lap. Count the ranks lost between exact landings and stored keys, then bracket the next label. The same landmark count returns in §§10.2 and 11.4. The four departure-residue tallies in Appendix B test the extra hypothesis needed for the scaled-bias prediction. [Rounded lap](paper/THERE-AND-BACK-AGAIN.md#rounded-lap) · [Prediction](paper/THERE-AND-BACK-AGAIN.md#bias-prediction)
+The exact-tape observers and keyboard exercise stay in §6.4. The rounded machine in §6.5 compares the two half-notch losses on its seven-move lap. Count the ranks lost between exact landings and stored keys, then bracket the next label. The same landmark count returns in §§10.2 and 11.3. The four departure-residue tallies in Appendix B test the extra hypothesis needed for the scaled-bias prediction. [Rounded lap](paper/THERE-AND-BACK-AGAIN.md#rounded-lap) · [Prediction](paper/THERE-AND-BACK-AGAIN.md#bias-prediction)
 
 ## What Dido learns after a handoff
 
