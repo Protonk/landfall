@@ -10,7 +10,7 @@ import typst
 
 SOURCE = Path(__file__).resolve().with_name("WHAT-A-RETURN-REMEMBERS.md")
 LAYOUT = """
-#set page(paper: "us-letter", margin: (x: 66pt, y: 58pt), numbering: "1")
+#set page(paper: "us-letter", margin: (x: 66pt, y: 55pt), numbering: "1")
 #set text(font: "Libertinus Serif", size: 11.9pt, lang: "en")
 #set par(justify: true, leading: 0.64em, spacing: 0.77em)
 #set heading(numbering: none)
