@@ -8,7 +8,7 @@ Start at 1, repeatedly multiply by $3/2$, and halve whenever the product reaches
 
 We construct a game in which the logarithm is recognized without the referee evaluating a logarithm. For a multiplier with irrational logarithmic stride, we prove that the logarithm is the unique rooted nondecreasing scale assigning its first advance to every checked move if and only if the starting positions of those moves are dense. On the $3/2$ walk, one bit of scheduling memory suffices to select returns that force this conclusion, provided the referee can certify that each constituent move paid its due.
 
-Following the arithmetic into continued fractions and Minkowski’s question-mark function, we distinguish the value of a computation from the information needed to continue it, establishing exact memory bounds for finite continuation problems. Back on the $3/2$ walk, the referee marks two halving arrivals and keeps listening. The reports eventually tell her at which of the two marks the affine scale of binary floating point differs more from the logarithm. The wait after the second mark can be arbitrarily long.
+Following the arithmetic into continued fractions and Minkowski’s question-mark function, we distinguish the value of a computation from the information needed to continue it, establishing exact memory bounds for finite continuation problems. Back on the $3/2$ walk, the referee marks two halving arrivals and keeps listening. The reports eventually tell her at which of the two marks the affine scale of binary floating point differs more from the logarithm. With the second mark fixed at the third closing of G–H–H, the average number of further reports needed over successive such openings grows beyond every bound.
 
 > "On two occasions I have been asked, – 'Pray, Mr. Babbage, if
 > you put into the machine wrong figures, will the right answers
@@ -96,6 +96,8 @@ The twelfth arrival on the $3/2$ walk is $3^{12}/2^{19}$, a little above 1. Arri
 **Proposition 2.3 (visiting an arc).** At irrational stride the forward walk enters every open phase interval, even if one discards a finite beginning. Divide one turn into $N$ equal cells and inspect the $N+1$ phases of the first arrivals including zero. Two lie in the same cell and are distinct. Their positive index difference $q$ advances by $h$ or $-h$ modulo one, where $0<h<1/N$. Starting anywhere, the phases at intervals of $q$ moves make a grid of gaps at most $h$ on the first circuit. Take the phases at steps numbered $0$ through $\lfloor1/h\rfloor$. Choose $1/N$ smaller than the desired arc. The argument works from any later departure as well. (*Lean* · [visits to every open arc][lean-CarryClock-dense_orbit])
 
 **Which fifth comes home?** Hold a reference tone of 440 Hz. Play twelve keyboard fifths, seven equal-tempered semitones each, dropping an octave at 880 Hz. Then try twelve pure fifths, beginning $440\to660\to495$ Hz. Predict the two endings before listening. The keyboard goes up 84 semitones, exactly seven octaves. Eve comes home sharp by the ratio $r=531441/524288$, the Pythagorean comma. Against the reference her final tone beats about six times a second, since the frequency difference is $440(r-1)$ Hz. Counting keys and comparing the two integers suffice to check the ear.
+
+Twelve pure fifths finish a little sharp. Could Alice put that last note at home on her ruler? What would she have to get wrong along the way?
 
 #### 2.4. What did we leave on the line?
 
@@ -234,6 +236,10 @@ Now enter $7/12$. The lower endpoint at tick twelve still survives through 52, w
 
 **Reader exercise. Return to Alice’s keyboard.** The convergents $3/5$, $7/12$ and $31/53$ take respectively 3 of 5, 7 of 12 and 31 of 53 equal pitch steps per octave to approximate a pure fifth. On the twelve-tone keyboard Alice's lifted key number after $n$ pure fifths is $\lfloor12n\theta\rfloor=7n+\lfloor n\log_2 r\rfloor$, with $r=531441/524288$ from §2.3. Integer powers give $1<r^{51}<2<r^{52}<4$. Alice therefore pays seven semitones on each of the first 51 moves and eight on move 52. The rooted carry observer first rejects $7/12$ on tick 53. What did each observer count?
 
+<a id="rounded-lap"></a>
+
+#### 6.5. A ruler from one rounded lap
+
 **Use the rounded key as the next departure.** From any key, a pure fifth lands between the keys seven and eight semitones higher. Round down and play from there. Alice pays seven forever. Now take the equally spaced notches off the keyboard and put them on the native interval from 1 to 2. Moving one notch adds $1/N$ to the mantissa. Where should the labels go on a blank hoop?
 
 Store the numerator $k$ of $k/N$, with $N\le k<2N$. Multiply by $3/2$, halve if the product is at least 2, and take the notch at or just below the result as the next departure. In integers the new numerator is
@@ -243,7 +249,7 @@ k'=\begin{cases}
 \lfloor 3k/4\rfloor & 3k\ge4N.
 \end{cases}
 $$
-At $N=16$, start at 1 and write just the numerators.
+For the counts in this experiment, start at $k=N$. At the first repeated key, cross out the beginning before its first occurrence and cover the repeated closing key. Each departure left on the page gets one vote. Try $N=16$ and write just the numerators.
 $$
 16\to24\to18\to27\to20\to30\to22\to16.
 $$
@@ -253,17 +259,41 @@ Cover the repeated 16. Which entries lie strictly below 20? Just 16 and 18. Belo
 
 On move four both markers leave $27/16$, rank five, and both wrap. The rounded marker lands at $20/16$. Two visits are strictly below it. Eve lands at $81/64$, and now $20/16=80/64$ counts too. The two payments are $(7+2-5)/7=4/7$ and $(7+3-5)/7=5/7$. [The seven payments](#fourth-fifth)
 
-**Try a finer grid (paper proof).** There are only $N$ possible departures. When a numerator repeats, discard the beginning before its first occurrence and cover the repeat. Place $x$ at the fraction of this lap spent strictly below $x$. One step permutes the visits on this lap. Why should *any* lap give the logarithmic reading as $N$ increases?
+Look at the last two arrows on the seven-move lap. $22\frac12$ rounds down to 22 and $16\frac12$ rounds down to 16. **Both lost half a notch. Which lost more of a turn?** Compare $45/44$ with $33/32$ before taking any logarithms.
 
-Take two successive convergents of $\theta=\log_2(3/2)$ from §6.3, with denominators $q<q'$. They straddle $\theta$ and have determinant one, so the first, $p/q$, misses $\theta$ by less than $1/(qq')<1/q^2$. The denominators keep growing since the stride is irrational. From any starting phase, $q$ positions spaced by the step $p/q$ run through a regular $q$-gon. The residues $0,p,2p,\ldots,(q-1)p$ modulo $q$ are all different.
+The last arrow costs more. Recovering its half-notch takes a factor of $1+1/32$ against $1+1/44$ on the preceding arrow. The turns lost are the logarithms of those factors. There is a third loss on this lap, from $81/4$ down to 20. Multiply all three factors. What remains of the seven stored positions?
 
-Start the polygon and the rounded walk at the same phase. On each move normalize the product first, taking an exact landing at 2 back to 1. The resulting $y\ge1$ rounds down to $z=\lfloor Ny\rfloor/N\ge1$. Since $y-z<1/N$, the phase lost to rounding is $\log_2(y/z)<\eta_N=\log_2(1+1/N)$. Measure distance around the circle so that a mark just before home is close to one just after. An exact rotation preserves that distance. After $i$ moves the two markers are therefore at most $i(\eta_N+|\theta-p/q|)$ apart. For this $q$, choose $N$ large enough that $q\eta_N<1/q$. Each of the $q$ positions, starting with $i=0$, is within $2/q$ of its polygon mark. (*Lean* · [the one-step phase error][nc-phase_error])
+Write $z_i=k_i/N$ for a stored departure, $c_i$ for its wrap bit, and $y_i=(3/2)z_i/2^{c_i}$ for its landing before rounding. The loss on that move is $\log_2(y_i/z_{i+1})$. On a lap of $p$ moves with $c$ wraps, $z_p=z_0$, so
+$$
+\prod_{i=0}^{p-1}\frac{y_i}{z_{i+1}}
+ =\frac{(3/2)^p}{2^c}\,
+   \frac{z_0}{z_1}\frac{z_1}{z_2}\cdots\frac{z_{p-1}}{z_0}
+ =\frac{(3/2)^p}{2^c}.
+$$
+On the seven-move lap this says $(81/80)(45/44)(33/32)=(3/2)^7/2^4$. Taking the logarithm and dividing by $p$ gives the mean phase loss $\theta-c/p$. Each $y_i$ is less than one notch above $z_{i+1}\ge1$, so this mean is between zero and $\eta_N=\log_2(1+1/N)$, strictly below the upper bound. On an even grid, an unhalved landing stays at or above the notch $3/2$ and a halved one stays below. Each landing is the next departure on the lap. The strict visit count at $3/2$ therefore reads $c/p$ on our ruler.
 
-Lay out a half-open arc of length $L$. Move each end out by $2/q$ to count every polygon mark whose rounded partner could be inside. Move each end in by $2/q$ to count marks whose partners must be inside. Work around the rim even when the arc crosses home. Stop at the whole circle when enlarging and at the empty arc when shrinking. Either change costs at most $4/q$ in length. Marks spaced $1/q$ apart give either $\lfloor qL\rfloor$ or $\lceil qL\rceil$ hits in an arc of length $L$ (unroll it and count integers). Thus the fraction of rounded hits in our block of $q$ differs from $L$ by at most $5/q$.
+A notch has width $1/N$. To compare losses as the notch gets smaller, keep the **scaled bias** $B_N=N(\theta-c/p)$. Cover the second row and predict what one more bit will do to the lap.
+
+| Grid $N$ | Period $p$ | Wraps $c$ | $B_N$ |
+| ---: | ---: | ---: | ---: |
+| 4,096 | 701 | 410 | 0.34306487 |
+| 8,192 | 53 | 31 | 0.46563610 |
+
+Where have we seen $31/53$ before? The finer of these two grids took the shorter lap. Its scaled loss went up. [Try counting the discarded parts in Appendix B](#bias-prediction)
+
+**Try a finer grid (paper proof).** Place $x$ at the fraction of a lap spent strictly below $x$. One step permutes the visits on that lap. Why should *any* choice of laps give the logarithmic ruler as $N$ increases?
+
+<a id="polygon-count"></a>
+
+**The regular-polygon comparison.** Start at any phase on a circle of one turn. Mark the departure and the next $q-1$ positions. For a fraction $p/q$ in lowest terms the marks at offsets $0,\ldots,q-1$ form a regular $q$-gon. The residues $0,p,\ldots,(q-1)p$ modulo $q$ are all different. Unroll a half-open arc of length $L$ and count the polygon marks inside. Their spacing is $1/q$, so the count is either $\lfloor qL\rfloor$ or $\lceil qL\rceil$.
+
+Now pair each mark with a dot at circular distance at most $\delta$ from it. Move each end of the arc out by $\delta$ to catch every mark whose dot could be inside. Move the ends in by $\delta$ to count marks whose dots must be inside. Stop at the whole circle or the empty arc. Each change costs at most $2\delta$ in length and the polygon count costs at most $1/q$ in the fraction. The fraction of dots in the original arc thus differs from $L$ by at most $2\delta+1/q$, wherever the polygon began.
+
+Here is how to find such a polygon for an irrational step $a$. Successive convergents from §6.3 straddle $a$ and have determinant one. With denominators $q<q'$ the earlier fraction satisfies $|a-p/q|<1/(qq')<1/q^2$. These denominators grow without bound. In a block of $q$ exact rotation marks, the dot at offset $i$ misses its partner by at most $i|a-p/q|<1/q$. We will use this exact comparison again in §12.6.
+
+For the rounded walk take $a=\theta$. Start the polygon at the stored phase. An exact rotation preserves circular distance and rounding costs less than $\eta_N$ on each move. After $i$ moves the miss is at most $i(|\theta-p/q|+\eta_N)$. For this $q$ choose $N$ large enough that $q\eta_N<1/q$. All $q$ dots are within $2/q$ of their partners, so the fraction of rounded hits differs from $L$ by at most $5/q$. (*Lean* · [the one-step phase error][nc-phase_error])
 
 Now start one such block **at every place on the lap**. Circle one visit. How many blocks count it, with repetitions if a block runs more than once around the lap? For each of the $q$ offsets there is exactly one starting place that puts the circled visit at that offset. Each visit contributes $q$ times. Add the block counts and divide by the total number of positions counted. This gives the lap fraction itself. It too lies within $5/q$ of $L$. Take $q$ as large as you please first, then make the grid fine enough for that $q$. The arc for visits strictly below $x$ is $[0,\log_2 x)$ in phase. At $x=1$ it is empty and at $x=2$ it is the whole turn. Whichever lap you chose, its reading tends to $\log_2 x$.
-
-On an **even** grid the mark $3/2$ gives an extra finite check. The visits strictly below that notch count the halvings on the lap, and its reading falls short of $\log_2(3/2)$ by less than $\eta_N$. [Product over one lap](#one-lap)
 
 ### 7. One near return, two waiting times
 
@@ -336,20 +366,13 @@ Dido checked the move from $1$ to $3/2$, let the next move go, and checked the m
 
 #### 9.1. Hear Bowen’s question
 
+Lewis Bowen asks how to average a local measurement in hyperbolic space. His packing and tiling arguments are in [the Bowen notes](#bowen-notes). Try a counting puzzle on a tree.
+
 On the walk we counted every tick from the root. The fraction with a halving, $C_n/n$, settled to a limit. Now color the root of a full binary tree black, its two children white, their four children black, and continue alternating. What fraction of the vertices are black? If you count through depth $2k$, the black count is $1+4+\cdots+4^k=(4^{k+1}-1)/3$ out of $2^{2k+1}-1$. Stop one generation later and the numerator is unchanged while the denominator becomes $2^{2k+2}-1$. The answers tend to $2/3$ and $1/3$ respectively. Every vertex gave a perfectly definite report. Who chose where the count should stop?
-
-Lewis Bowen asks how to average a local measurement in hyperbolic space. Suppose $P$ is a packing and a rule assigns a tiling to it in such a way that moving the packing moves the tiling with it. For a fixed point $p$ let $\tau_p(P)$ be its tile, defined almost everywhere for the integration. In each tile measure the fraction of its volume occupied by the packing. Given a probability measure $\mu$ on packings invariant under the orientation-preserving isometries, Bowen obtains
-$$
-D(\mu)=\int\frac{\operatorname{vol}(P\cap\tau_p(P))}
-                         {\operatorname{vol}(\tau_p(P))}\,d\mu(P).
-$$
-The measure says how much weight to give each observation. Its invariance allows the reference point to be moved. This is equation (2.5), pp. 24–25 of his dissertation, *Density in Hyperbolic Spaces*. Bowen and Radin give the corresponding formula in equation (21). [Bowen and Radin, pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12)
-
-What if every tiling points somewhere? The protrusions in Penrose's decorated binary tilings pick out a common point on the ideal boundary. Rotating or translating a complete tiling moves its chosen point in the same way. A probability on those tilings invariant under the full orientation-preserving isometry group would give an invariant probability on the ideal boundary. In the upper half-plane that boundary is $\mathbb R\cup\{\infty\}$. Translation by one gives all intervals $[j,j+1)$ the same mass. Finiteness forces each to have mass zero, so countable additivity places all mass at $\infty$. The isometry $z\mapsto-1/z$ sends that point to zero. This rules out the proposed probability. Bowen gives the endpoint argument in §2.3.1, p. 43. The alternating tree tally is a separate calculation we can do at the board. [Bowen and Radin, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
 
 #### 9.2. What can Dido put together?
 
-We chose the cutoff when we counted the tree, and about half the weight fell on the last generation. Dido needs neither an average nor a probability distribution over Alice’s errors. The root fixes zero on her lifted ruler, Alice’s scale puts all four marks in order, and Dido has the piece she laid against both moves.
+We chose the cutoff when we counted the tree, and about half the weight fell on the last generation. To recognize the ruler, Dido needs no average over Alice’s errors. The root fixes zero on her lifted ruler, Alice’s scale puts all four marks in order, and Dido has the piece she laid against both moves.
 
 #### 9.3. Transport a comparison
 
@@ -412,6 +435,22 @@ The two tents on the right are centred at $c$ and $c+w$. Their supports lie insi
 Even-numbered moves alone recognize because $2\theta$ is irrational and the starts $\{2j\theta\}$ are dense. Comparing totals between every pair of halving endpoints, however far apart, allowed the bend of §10.3. On a recognizing schedule a particular wrong installation must fail at some finite check. Conversely, any specified finite list of starts misses an interval, and Lemma 10.3 supplies a rival for that list. One cannot change tomorrow’s reading and count yesterday’s payments as evidence for the new installation. (*Lean* · [checking every other move][lean-DenseChecks-alternate_checks_force_reading])
 
 **Example 10.4 (a dependent multiplier).** There is exactly one $m_*\in(1,2)$ with $m_*+\log_2m_*=2$ because the left side increases continuously from $1$ to $3$. If the stride were rational, $m_*=2-\log_2m_*$ would be rational too, and Proposition 2.2 would make its stride irrational. Thus Theorem 10.1 applies even though the nonzero polynomial $X+Y-2$ vanishes on this pair. (*Lean* · [the unique multiplier][lean-DependentControl-existsUnique_multiplier] · [the polynomial relation][lean-DependentControl-polynomial_relation] · [irrationality of its stride][lean-DependentControl-stride_irrational] · [recognition on this walk][lean-DependentControl-recognizes_iff_dense])
+
+<a id="spend-comma"></a>
+
+#### 10.5. Spend the comma
+
+Draw a hoop of 46 equal spaces for the last note in §2.3. Alice installs one nondecreasing ruler on $[1,2]$. Put 1 at zero and the upper seam, 2, at 46. A space is a unit of measure. A reading can fall anywhere between two tick marks.
+
+Dido can bisect any dyadic parent (a native interval made by halving $[1,2]$ repeatedly). How far is its middle reading from the average of its end readings? Or she can check any of Eve’s first twelve exact fifths from 1. Its payment is the arrival reading less the departure reading, plus 46 for a wrap. How far is it from the first payment? Can Alice keep **every error strictly below two spaces**? Add up what she could pay.
+
+The first midpoint is $3/2$, also the first fifth. The end readings average 23, so the first payment would be less than 25. Each of the next eleven must be within two spaces of the first, hence less than 27. But $25+11\cdot27=322=7\cdot46$. Eve wrapped seven times. As the intervening readings cancel, the payments must cover 322 **plus the final reading**, which is at least zero. A total strictly below 322 cannot do it.
+
+Allow exactly two spaces. Even one payment below its upper bound would leave the sum short. Alice must pay 25 first, 27 on every later move, and read zero at the twelfth arrival. Eve did not land at 1. She landed at $531441/524288$. Alice put two different native labels at the same mark. Her ruler was allowed to do that.
+
+Can you place the rest of the labels in order? The [writer’s drawing](#the-writers-46-space-hoop) fits all twelve arrivals among the native sixteenths. Its largest midpoint errors at the four successive depths are $2,\frac12,1,\frac12$ spaces. **The readings at neighboring sixteenths are at most four spaces apart. How many deeper midpoints must you check?**
+
+None. Every finer dyadic parent lies inside one sixteenth. By order its middle reading lies between its endpoint readings, hence within half their span of their average. Half of four is two. **Two spaces, or $1/23$ turn, is the exact price for twelve fifths and every subdivision depth.** Keeping all those subdivisions, when, if ever, do additional fifths raise the price?
 
 ### 11. Choose checks that can be carried out
 
@@ -575,6 +614,53 @@ After a prefix $w$, the current coordinate is $a_w x$ for a rational product $a_
 
 At the near return in §7, one observer waited for a carry mismatch and the other for a count residual to leave a closed turn. Here Dido waits for two spans of a fixed pair to separate. The ratio is already known at selection. It is the unknown original opening, and hence the native span of that pair, that new tags can locate.
 
+<a id="bookmark-tally"></a>
+
+#### 12.6. Give each opening one vote
+
+Every actual case ends, but there is no deadline for them all. Are the long waits rare enough that the average is finite?
+
+Recall the last generation on the tree in §9.1. This time choose who gets a vote before the counting begins. Run Eve’s exact walk from 1. Give one row to each actual halving opening that begins G–H–H, in occurrence order. Dido bookmarks that opening and the third closing. She hears only the successive tags from the opening. The root tick and the native coordinate are covered. Count **additional reports**, starting at zero just after the third closing. Call the wait $T$. It ends as soon as every rooted opening compatible with the word heard so far has the same winning bookmark. A receiver might do more bisections in §12.2. Here we count how long the reports themselves leave two answers possible.
+
+**Make the strip.** Mark the eligible interval from $4/3$ up to $3/2$, with the right end open. Use a logarithmic scale, placing $x$ at $u=\log_2(x)/\theta$ with $\theta=\log_2(3/2)$. Mark the tie $x_*=(256/13)\log_2(256/243)$ on it. The opening wins to its left and the third closing wins to its right. Shade the whole strip after G–H–H. The fourth report cuts at $1024/729$ (§12.3). Which piece still allows both winners? After each new report keep shaded just the interval whose word still leaves that choice open.
+
+![Shaded openings still admit both winners. The vertical line marks the tie. Labels along the top are native coordinates on the logarithmically spaced strip.](figures/bookmark-strip.png)
+
+**Make the tally.** Stop at ten columns. Put a stroke in column $j$ exactly when the row needs at least $j$ additional reports. The dots on the strip are the first seven eligible openings, numbered as they occur. To fill column one, look at the shading *before* report four. Cover the table and follow each dot down the strip. Count the strokes across the rows, then down the columns. [Reconstruct these rows](#tally-key)
+
+| Row | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| ---: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 | $\vert$ | $\vert$ | $\vert$ | $\vert$ | | | | | | |
+| 2 | $\vert$ | | | | | | | | | |
+| 3 | $\vert$ | $\vert$ | $\vert$ | $\vert$ | | | | | | |
+| 4 | $\vert$ | | | | | | | | | |
+| 5 | $\vert$ | $\vert$ | $\vert$ | $\vert$ | | | | | | |
+| 6 | $\vert$ | | | | | | | | | |
+| 7 | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ | $\vert$ |
+
+Across the rows, $4+1+4+1+4+1+10=25$. Down the columns, $7+4+4+4+1+1+1+1+1+1=25$. That is $25/7$ strokes per row, with the seventh row at the edge of the paper. At width $W$ each row contributes $\min(T,W)$. Divide either count by the number of rows. The mean is the sum, through column $W$, of the fractions of rows carrying a stroke.
+
+**Where to put the next cut.** On H the next opening is $9x/8$. Its $u$ increases by $\log_2(9/8)/\theta=2-1/\theta$. Call this step $\alpha$. On G the factor is $3/4$, and $u$ increases by $\alpha-1$. Thus from halving to halving the strip makes one rotation by $\alpha$ modulo one. G is the wrap of this rotation, when $u\ge1-\alpha$. One step here is one report. Eve’s original clock counts multiplications and the calling rule of §11.2 takes every second halving.
+
+Each G counts one crossing of the seam. Starting at $0\le u<1$, the number of G’s in $j$ reports is therefore $\lfloor u+j\alpha\rfloor$. Slide the starting point along the strip. This count ticks up at $\{-j\alpha\}$. Hearing a word of $m$ reports fixes all its prefix counts, and their successive differences give the word back. A count $g$ at report $j$ restricts $u$ to $g-j\alpha\le u<g+1-j\alpha$. Their intersection is again an interval, and crossing any cut changes a count. So the cuts are $0,-\alpha,\ldots,-m\alpha$ modulo one, with one word per gap, including its left edge. They are distinct because $\theta$ is irrational, hence so is $\alpha=2-1/\theta$.
+
+Write $J=[1-\alpha,1)$ for the initial G–H–H interval in $u$. By §12.5 the tie is internal and irrational in *native* coordinates, while the cuts in those coordinates are rational. The tie is inside one gap $I_m$ for every $m\ge3$. Actual rooted openings occur on both sides of the tie in that gap by §12.4. Every other gap in $J$ lies wholly on one winning side. This proves the shading rule and tells us exactly which rows have $T>n$. They are the openings in $I_{3+n}$.
+
+**How often does a column get a stroke?** Take a convergent $p/q$ of the one-report angle $\alpha$. In any block of $q$ successive halving openings, each dot misses its polygon partner by less than $1/q$. By the [regular-polygon comparison](#polygon-count), the fraction in any half-open arc differs from its length by at most $3/q$. Count $M$ successive openings in whole blocks. What can the discarded final block cost? Fewer than $q$ visits, so the error in the fraction is at most $3/q+q/M$. First take $q$ large, then $M$ large. The limiting fraction is the arc’s length in $u$.
+
+Apply the count to both $I_{3+n}$ and $J$. A positive fraction $|J|=\alpha$ of the openings earn rows. Stop the count at the opening of the last row you want. Dividing the two counts gives
+$$
+\lim_{R\to\infty}\frac{\#\{\text{first }R\text{ eligible rows with }T>n\}}{R}
+=\frac{|I_{3+n}|}{|J|}.
+$$
+Both lengths are measured in **normalized logarithmic phase**. Column $n+1$ has precisely this limiting fraction of strokes. At any fixed width we can add the column fractions, just as we did at width ten.
+
+**Can the columns run out of strokes fast enough?** Put the cuts $-j\alpha$ beside their polygon marks $-jp/q$. For two cuts whose indices differ by $1\le d\le q/2$, their polygon marks are distinct and at least $1/q$ apart around the circle. Subtract the two displacements. Their *relative* error uses only $d$ copies of the step error, at most $d|\alpha-p/q|<1/(2q)$. Thus through depth $m\le q/2$ every gap between cuts, including the one containing the tie, has length at least $1/(2q)$.
+
+Use the depths from $\lceil q/4\rceil$ through $\lfloor q/2\rfloor$. For $q\ge16$ they give at least $q/8$ columns, contributing at least $(q/8)/(2q|J|)=1/(16|J|)$ in all. Skip denominators until one exceeds $2q$. Its columns are new. The denominators grow without bound, so take enough disjoint groups to beat the proposed average. Draw a *finite* sheet through their last column. Its limiting average already exceeds the proposal. Each full row is at least as long as its entry on the sheet, and it ends by Claim 12.4. [Column numbers and integer endpoints](#tally-key)
+
+**Theorem 12.6 (paper proof). Every row ends. Yet for any proposed average, a sufficiently wide tally sheet already exceeds it in the long run.**
+
 ### 13. The first guess, seen again
 
 #### 13.1. Two rulers on the hoop
@@ -733,13 +819,15 @@ With a producing tape and irrational $\theta\in[0,1)$, `qmf_prefix` identifies t
 
 At arrival 53 the turn count is 31 and $7/12$ fails the closed test. The earliest failures for $7/12$ and $3/5$ are calculated in Appendix B. For irrational stride and $W>0$, `FitsFresh` gives each start and each length $1\le d\le W$ its own opening mark in $[0,1]$. (*Lean* · [seven twelfths fails at tick 53][d-seven-twelfths] · [rates that fit every restarted window][d-fresh])
 
-**6.4. A ruler from one lap**  ·  `Arithmetic/NativeCycle.lean`
+**6.5. A ruler from one rounded lap**  ·  `Arithmetic/NativeCycle.lean`
 
 The integer successor stays on the native grid, agrees with flooring the exact normalized step, and returns $N$ when $3k=4N$. Among the first $N+1$ positions two are equal. Lean checks the seven transitions and the two strict visit counts at $N=16$. (*Lean* · [the step stays on the grid][nc-step_mem] · [rounding the exact step down][nc-step_eq_project] · [landing on the seam][nc-step_at_seam] · [a grid position repeats][nc-repeats] · [the seven moves on the sixteenths grid][nc-sixteenths_lap] · [the two visit counts][nc-sixteenths_counts])
 
-The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The passage from these bounds to visit fractions on arbitrary laps is a paper proof in §6.4. It counts a block of polygon marks from every place on the lap. Appendix B gives a second proof using Galatolo and Sorrentino’s Theorem 2. (*Lean* · [the rounding ratio bound][nc-rounding_ratio] · [the phase error bound][nc-phase_error]) · [Theorem 2][gs-stability]
+The one-step ratio and phase distance bounds hold for every real arrival $y\ge1$ and every $N>0$. The passage from these bounds to visit fractions on arbitrary laps is a paper proof in §6.5. It counts a block of polygon marks from every place on the lap. Appendix B gives a second proof using Galatolo and Sorrentino’s Theorem 2. (*Lean* · [the rounding ratio bound][nc-rounding_ratio] · [the phase error bound][nc-phase_error]) · [Theorem 2][gs-stability]
 
 Lean counts arrivals $1,\ldots,p$. On a closed lap, exchanging the closing arrival for the opening one gives the board count. On even grids the strict $3/2$ test detects exactly the halved moves. The product bound needs only a positive period and return to the start on a positive grid. On even grids Lean gives the resulting logarithmic error bound for the computed reading at $3/2$. (*Lean* · [detecting a halving on an even grid][nc-below_three_halves_iff] · [reading three halves from the count][nc-reading_three_halves] · [the product bound over a lap][nc-cycle_product] · [the error at three halves][nc-three_halves_error])
+
+The scaled biases are integer-lap experiments with logarithms evaluated for display. The low-bit prediction in Appendix B adds a hypothesis about residues within each departure interval. [Experiment and hypothesis](#bias-prediction)
 
 **7.3. The two deadlines**  ·  `Arithmetic/CarryRateDigits.lean`
 
@@ -781,6 +869,10 @@ The first two declarations use a bounded sequence $q_n$ rooted at zero and order
 
 The first declaration uses checked move indices $2k$. `DependentControl.multiplier` solves $(m-1)+\log_2m=1$. Its nonzero relation is $X+Y-2$ over $\mathbb Q$. The stride is irrational, so the recognition criterion applies to each set of checked indices for this multiplier. (*Lean* · [checking every other move][lean-DenseChecks-alternate_checks_force_reading] · [the unique multiplier][lean-DependentControl-existsUnique_multiplier] · [the polynomial relation][lean-DependentControl-polynomial_relation] · [irrationality of its stride][lean-DependentControl-stride_irrational] · [recognition on this walk][lean-DependentControl-recognizes_iff_dense])
 
+**10.5. Twelve fifths and the midpoint checks**
+
+The lower bound is a paper count of twelve payments and seven wraps. The exact rational marks in Appendix B attain it on a single nondecreasing scale. Order inside each sixteenth supplies the all-depth bound. [The 46-space drawing](#the-writers-46-space-hoop)
+
 **11.1. Schedules**  ·  `Arithmetic/CheckSchedules.lean`
 
 In Lean, `HasRun j s` means that somewhere in schedule `s` there are $j$ consecutive calls. Eve supplies such a run on her $j$th turn for every positive $j$. Lean proves that every completed schedule with arbitrarily long runs recognizes at irrational stride, and that recognizing schedules are comeagre in the product topology on `ℕ → Bool`. (*Lean* · [recognition from arbitrarily long runs][lean-CheckSchedules-recognizes_of_long_runs] · [recognizing schedules form a comeagre set][lean-CheckSchedules-recognizing_residual])
@@ -816,6 +908,10 @@ Spacing $d=1$ visits all future halvings. Every later witnessed occurrence has a
 **12.5. No uniform report deadline**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/HalvingVisits.lean`
 
 In the paper proof in §12.5, Proposition 2.2 places the tie at an irrational opening. All cuts for the first $3+N$ reports are rational, and density gives rooted openings on both sides of the tie in the same interval between cuts. (*Lean* · [irrational stride for a rational multiplier][lean-CarryClock-rational_factor] · [dense openings at regularly spaced halvings][lean-HalvingVisits-spaced_openings_dense])
+
+**12.6. Mean wait over the G–H–H openings**
+
+The paper proof counts the extra reports needed for agreement among all rooted openings compatible with the public word. The circle rotation, conditional visit fractions and lower bounds for groups of columns give divergence of the average. The checked eventual verdict in §12.4 supplies pointwise termination. [Strip and tally indices](#tally-key)
 
 **13.1. The two spacing rules and their largest separation**  ·  `Arithmetic/CarryClock.lean` · `Arithmetic/Recognition/DenseStarts.lean` · `Arithmetic/DayComparison.lean`
 
@@ -888,9 +984,9 @@ For the midpoint handoff, the sender at tick 12 reports $71/120$, and the receiv
 
 <a id="one-lap"></a>
 
-### A ruler from one lap (§6.4)
+### A ruler from one lap (§6.5)
 
-Write $T$ for the exact normalized multiplication by $3/2$ of §2.1. Identify 2 with 1 and take each arrival’s representative $y$ in $[1,2)$. Put $P_N(y)=\lfloor Ny\rfloor/N$. Galatolo and Sorrentino’s discretization projects the output of a map onto the grid at each iteration. Here the grid is equally spaced in the native mantissa. The machine iterates $P_N\circ T$ using the two integer divisions in §6.4. At $3k=4N$ the product reaches 2 exactly and the second division returns $N$. [Galatolo and Sorrentino, §5, pp. 23–24][gs-grid]
+Write $T$ for the exact normalized multiplication by $3/2$ of §2.1. Identify 2 with 1 and take each arrival’s representative $y$ in $[1,2)$. Put $P_N(y)=\lfloor Ny\rfloor/N$. Galatolo and Sorrentino’s discretization projects the output of a map onto the grid at each iteration. Here the grid is equally spaced in the native mantissa. The machine iterates $P_N\circ T$ using the two integer divisions in §6.5. At $3k=4N$ the product reaches 2 exactly and the second division returns $N$. [Galatolo and Sorrentino, §5, pp. 23–24][gs-grid]
 
 To see what one lap measures, use phase $h(y)=\log_2 y\bmod 1$. In this coordinate $T$ adds the irrational angle $\log_2(3/2)$ by §2. For every exact arrival $y$, we have $P_N(y)\ge1$ and $0\le y-P_N(y)<1/N$. Hence
 $$
@@ -898,15 +994,7 @@ $$
 $$
 The circular distance between the phases of the two arrivals is at most their difference on the line, $\log_2(y/P_N(y))$. Thus on the whole phase circle the Borel map $h\circ P_N\circ T\circ h^{-1}$ lies within $\log_2(1+1/N)$ of that rotation.
 
-There is also a measure-theoretic route to the limit proved by counting in §6.4. Give each visit on the chosen lap mass $1/p$, where $p$ is its length. One step shifts the visits cyclically, so their phase measure is invariant for the rounded map. As the phase error tends to zero, Theorem 2 of Galatolo and Sorrentino gives weak convergence of these measures to uniform measure on the circle. For $1<x<2$ the arc $h([1,x))$ has length $\log_2 x$. Its two boundary points have zero uniform mass, so weak convergence gives convergence of the actual strict counts divided by $p$. At $x=1$ the count is zero and at $x=2$ it is $p$ on every lap. The choice of lap at one precision places no condition on the next. [Galatolo and Sorrentino, Theorem 2, p. 6][gs-stability]
-
-One mark already gives a finite guarantee. On an even grid $3/2$ is a notch. An unhalved arrival is at least $3/2$ and stays at or above that notch under flooring. A halved arrival is strictly below $3/2$ because its departure was strictly below 2. The $c$ halvings therefore give exactly the $c$ visits below the notch in a lap of $p$ moves. To bound this reading, write $z_i$ for the stored positions, $c_i$ for the halving bits and $y_i=(3/2)z_i/2^{c_i}$ for the exact arrivals. Multiply the rounding ratios along the lap. Since $P_N(y_i)=z_{i+1}$ and $z_p=z_0$, all the stored factors cancel.
-$$
-1\le\prod_{i=0}^{p-1}\frac{y_i}{z_{i+1}}
-=\frac{(3/2)^p}{2^c}
-<\left(1+\frac1N\right)^p .
-$$
-Taking logarithms and dividing by $p>0$ gives $0\le\log_2(3/2)-c/p<\log_2(1+1/N)$. At other labels the argument above gives a limit as the mesh shrinks.
+There is also a measure-theoretic route to the limit proved by counting in §6.5. Give each visit on the chosen lap mass $1/p$, where $p$ is its length. One step shifts the visits cyclically, so their phase measure is invariant for the rounded map. As the phase error tends to zero, Theorem 2 of Galatolo and Sorrentino gives weak convergence of these measures to uniform measure on the circle. For $1<x<2$ the arc $h([1,x))$ has length $\log_2 x$. Its two boundary points have zero uniform mass, so weak convergence gives convergence of the actual strict counts divided by $p$. At $x=1$ the count is zero and at $x=2$ it is $p$ on every lap. The choice of lap at one precision places no condition on the next. [Galatolo and Sorrentino, Theorem 2, p. 6][gs-stability]
 
 <a id="fourth-fifth"></a>
 
@@ -917,6 +1005,56 @@ $$
 Each rise gains four places. Each drop loses three places on a halving, so crediting seven gives four again. Dido’s first piece is $4/7$ of a turn, and every rounded move pays it. (*Lean* · [the seven moves on the sixteenths grid][nc-sixteenths_lap])
 
 Give Eve back her exact fifth. The first three arrivals in §2.1 are the same $24/16,18/16,27/16$, with the same halvings. On move four both walks halve. The rounded arrival is $20/16=80/64$ and the exact one is $81/64$. The strict count at $20/16$ includes only 16 and 18. At $81/64$ it picks up 20 as well, since $80/64<81/64<22/16$. From rank five Dido measures $(7+2-5)/7=4/7$ on the rounded walk and $(7+3-5)/7=5/7$ on Eve’s. The two pitches differ by $(81/64)/(80/64)=81/80$, the syntonic comma. The extra seventh of a turn comes from crossing that one visit. [Mark Lindley, “The Syntonic Comma”][lindley-comma]
+
+<a id="bias-prediction"></a>
+
+### A prediction to try to break
+
+On each grid $N=2^b$, start at $k=N$ and follow the keys to the lap. Choose a fixed interval $[s,t)$ of positive width in the departure mantissas, $1\le s<t\le2$. Give a vote to each departure $x=k/N$ in it. **Prediction.** Within *each such interval*, the fraction of votes in each of the four classes $k\bmod4$ tends to $1/4$ as $b\to\infty$. The strict visit counts in §6.5 tell how many votes the interval gets in proportion to the lap. They leave open how those votes divide among the four classes.
+
+Draw four columns headed 0, 1, 2, 3. Write a stroke under the remainder when the **departure** numerator $k$ is divided by four. Try the short lap at $N=8192$. Start at $k=N$, discard the transient, go around once and cover the repeated closing position. Tally the departures below $4/3$ on one line and the rest on another. To count in a different interval, change the two endpoints in these commands. Run them in the checkout’s `paper/` directory or in the extracted referee packet.
+
+~~~sh
+python3 ruler_checks.py laps 13 --interval 1 4/3
+python3 ruler_checks.py laps 13 --interval 4/3 2
+~~~
+
+| Departure $k/N$ | $k\bmod4=0$ | 1 | 2 | 3 |
+| --- | ---: | ---: | ---: | ---: |
+| $[1,4/3)$ | 3 | 10 | 4 | 5 |
+| $[4/3,2)$ | 2 | 12 | 9 | 8 |
+
+What would four equal columns do to the bias? Write $r$ for the fraction of a notch discarded. Below $4/3$ the machine divides $3k$ by 2. Read across the columns and the losses are $0,1/2,0,1/2$. At or above the cut it divides by 4 and loses $0,3/4,1/2,1/4$. Equal columns would give respective means of $1/4$ and $3/8$ of a notch.
+
+A notch costs different amounts around the hoop. If the unrounded landing is $y$, the rounded one is $y-r/N$. The scaled loss $N\log_2(y/(y-r/N))$ lies between $r/(y\ln2)$ and $r/((y-r/N)\ln2)$, by integrating $1/(t\ln2)$ between the two landings. These bounds approach each other uniformly since the stored landing is at least 1. Thus the local weight of the discarded part is $1/(y\ln2)$.
+
+The lap ruler gives $[s,t)$ limiting mass $\log_2 t-\log_2 s$, or $dx/(x\ln2)$ in a narrow strip at departure $x$. Cut each branch into strips. On a fixed strip the hypothesis gives the four proportions, and its least and greatest notch costs bound the weighted loss. Making the strips narrower brings the bounds together. Substitute $y=3x/2$ on the first branch and $y=3x/4$ on the second. The resulting **conditional prediction** is
+$$
+\begin{aligned}
+\lim_{b\to\infty} B_{2^b}
+&=\frac{1}{(\ln2)^2}\left(
+ \frac16\int_1^{4/3}\frac{dx}{x^2}
+ +\frac12\int_{4/3}^{2}\frac{dx}{x^2}\right)\\
+&=\frac{1}{6(\ln2)^2}\ \approx\ 0.34689483 .
+\end{aligned}
+$$
+Both integrals are $1/4$, since the integral of $1/x^2$ from $s$ to $t$ is $1/s-1/t$. Compare the longer laps below with the two consecutive precisions first tried on the hoop. [The experiment in §6.5](#rounded-lap)
+
+The periods, wraps and residue votes come from integer transitions. Only the displayed logarithms need approximation.
+
+| Bits $b$ | Period $p$ | Wraps $c$ | $B_{2^b}$ |
+| ---: | ---: | ---: | ---: |
+| 16 | 2,925 | 1,711 | 0.34313102 |
+| 20 | 6,344 | 3,711 | 0.34785732 |
+| 24 | 20,256 | 11,849 | 0.34340263 |
+| 28 | 1,207,315 | 706,234 | 0.34644323 |
+| 32 | 2,908,183 | 1,701,178 | 0.34669805 |
+
+~~~sh
+python3 ruler_checks.py laps 12 13 16 20 24 28 32 --interval 5/4 4/3
+~~~
+
+The same command counts the full lap for $p$ and $c$ and uses your interval only for the four tally columns. Whether the proportions approach quarters on every fixed strip remains open.
 
 ### The two waiting times (§7)
 
@@ -974,6 +1112,33 @@ Thus the residual at the first failure is $N\rho-(P-1)=1+1/q_9=49006/49005$. In 
 The public length is $S$, the sum of the head digits, so there are $n=S-1$ gap bits. Use selector $e=0$ for no appended digit, $e=1$ for appended digit 2. Given the mask $x$, form its head $h$, and return the selected bit of the integer $K=2^{n+2}H_h(e/2)$, where $H_h$ denotes the composition in §5.4. The index $j$ is an unsigned binary integer on $\lfloor\log_2(n+2)\rfloor+1$ wires, with the low bit of $K$ at index zero. Indices $j\ge n+3$ return zero. For public digit 2, the nonempty prefix lengths $k=1,\ldots,n$ are exactly the queries $j=n+2-k$. With zero-based gap index $i=k-1$ the corresponding query is $j=n+1-i$. Every cut mask is a possible input, including masks whose digit lists end in 1. The record has a fixed number $b$ of bits and the receiver gets only that record and the late query in addition to the frame. (*Lean* · [the bit selected by the query][d-answer-spec] · [queries above the highest bit][d-unused-index] · [the first differing gap decides a query][d-first-gap])
 
 In the rectangle collision $S=2$ and the two one-bit masks are $0$ and $1$. With $e=0$, the scaled integer is $4$ in both cases. With $e=1$, the two integers are $3$ and $5$. Query $j=2$ returns zero and one, respectively. For the menu theorem, the allowed query indices are the images of the lengths announced before the record is sent, and there is a separate query for each such length. (*Lean* · [the exact cost of a fixed menu][d-menu])
+
+### The writer’s 46-space hoop
+
+For the drawing in §10.5, label the sixteenths $s_j=1+j/16$. Read along them from 1 through 2 in spaces.
+$$
+0,\ 3,\ 6,\ 10,\ 13,\ 17,\ 20,\ 23,\ 25,\ 28,\ 31,\ 33,\ 36,\ 38,\ 40,\ 43,\ 46 .
+$$
+On separate slips write the twelve fifth arrivals $x_n$. To make each label exactly, start with $x_0=1$, multiply by $3/2$, and halve if the product reaches 2. Read down the left half of the table, then the right. The payment is the new reading less the old, plus 46 on the wrapped moves $2,4,6,7,9,11,12$.
+
+| Fifth $n$ | Native $x_n$ | Reading | Fifth $n$ | Native $x_n$ | Reading |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | $3/2$ | 25 | 7 | $2187/2048$ | 3 |
+| 2 | $9/8$ | 6 | 8 | $6561/4096$ | 30 |
+| 3 | $27/16$ | 33 | 9 | $19683/16384$ | 11 |
+| 4 | $81/64$ | 14 | 10 | $59049/32768$ | 38 |
+| 5 | $243/128$ | 41 | 11 | $177147/131072$ | 19 |
+| 6 | $729/512$ | 22 | 12 | $531441/524288$ | 0 |
+
+![The twelve arrivals on a hoop with 46 spaces, beside the fixed ruler obtained by joining all the native marks. The twelfth arrival and the root have the same reading.](figures/comma-ruler.png)
+
+Sort the slips by **native label**. The shared labels $x_1=s_8$, $x_2=s_2$, $x_3=s_{11}$ read 25, 6, 33 on both lists. Insert the other nine into the gaps shown below. For instance $x_{12}$ goes immediately after $s_0$.
+
+| Gap, from $s_j$ to $s_{j+1}$ | 0 | 1 | 3 | 4 | 5 | 6 | 9 | 12 | 14 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Insert arrival $n$ | 12 | 7 | 9 | 4 | 11 | 6 | 8 | 10 | 5 |
+
+Join neighboring points $(x,\text{reading})$ by straight segments. The readings never decrease. Notice the little horizontal segment at zero. Follow the slips in *walking* order to check the payments. The first is 25, the second is $6-25+46=27$, and the remaining ten are all 27. To check the midpoint errors use just the sixteenth readings. The first split gives $|25-23|=2$. The next two give $|13-25/2|=|36-71/2|=1/2$. The four errors at the next depth are $1/2,1,1/2,1$. The eight at the last depth are $0,1/2,1/2,1/2,0,1/2,0,0$. The largest change from one sixteenth to the next is four spaces. In the checkout’s `paper/` directory or the extracted packet, `python3 ruler_checks.py board` prints the rational labels, the sorted drawing and the four maxima. [The all-depth count](#spend-comma)
 
 ### The middle peg and finite phase coverage (§§10–11)
 
@@ -1065,6 +1230,16 @@ The referee can verify both rooted openings by normalizing $x_n=3^n/2^{n+C_n}$. 
 
 The log satisfies $1/14<\log_2(256/243)<7/93$, from $2\cdot243^{14}<256^{14}$ and $256^{93}<2^7\cdot243^{93}$. Thus the smaller native span at arrival 11 gives the opening the larger error. At arrival 42 the larger native span gives the closing the larger error. These are referee inputs only. Lean's *Halves 10* and *Halves 41* name the moves into the two arrivals. (*Lean* · [which move counts as a halving][lean-HalvingBookmarks-Halves] · [the same three reports with opposite winners][lean-BookmarkTrace-opposite_histories])
 
+<a id="tally-key"></a>
+
+### The ten-column sheet (§12.6)
+
+To reproduce the shaded strips without rounding a cut, start at $v_0=1$. Take one halving report *backwards* from the seam for each new cut. A closing $v<9/8$ came from a G opening at $4v/3$. A closing $v\ge9/8$ came from H at $8v/9$. Thus $v_j$ is the native label at phase $\{-j\alpha\}$. Through $j=12$ the successive record highs are $1,4/3,1024/729,262144/177147$ at $j=0,1,4,7$. All are below $37/25<x_*$, where the last inequality follows from $2^{481}243^{6400}<256^{6400}$. The right edge of the shaded strip stays at $3/2$ through these reports. For example, its left edge after seven is the fraction $262144/177147$ just to the left of the tie in the drawing.
+
+The first seven eligible root ticks are $6,11,18,23,30,35,42$. These tick numbers let the writer check the sheet. Dido hears the word beginning at the witnessed halving. For column $j$ compare each native opening to the shaded strip after $3+(j-1)$ reports. The ten columns use depths 3 through 12. From the checkout’s `paper/` directory or the extracted packet, `python3 ruler_checks.py tally` reproduces the strokes using rational comparisons.
+
+In the proof a depth $m=3+n$ corresponds to column $j=n+1=m-2$. The integer depths from $\lceil q/4\rceil$ through $\lfloor q/2\rfloor$ number at least $q/4-1\ge q/8$ for $q\ge16$. All are at least 3. If the next chosen denominator is $Q>2q$, then $Q/4>q/2$. Its first column is beyond the last one already counted. Each bound in §12.6 sums only finitely many column limits. [Return to the tally](#bookmark-tally)
+
 ### The writer's side of the two hoops (§13.4)
 
 **The 24-notch record.** Use the native return $9/8\to27/16\to81/64$. Place $9/8$ at notch 4 and $81/64$ at notch 8. The label $27/16$ lies above $3/2$ at notch 14 and below the seam at lifted notch 24, so any middle notch $k$ from 15 through 23 preserves the order. Interpolate between the marks in native order to obtain one fixed increasing scale for each choice. The two payments are $k-4$ and $24+8-k$, always 28 spaces in all. Only $k=18$ makes both payments 14. Try two neighboring notches.
@@ -1116,7 +1291,16 @@ Mike Day, *Generalising the Fast Reciprocal Square Root Algorithm*, arXiv:2307.1
 
 Catherine Bandle, *Dido’s Problem and Its Impact on Modern Mathematics* (2017), p. 980, gives the merchant's perimeter test. Her co-area formula on p. 983 integrates over the level sets of a function. The peg tally in §3.2 counts the lifts of a point in the traversed interval. [Bandle, p. 980](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=1) · [Co-area formula, p. 983](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=4)
 
-Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002), §2.1, equation (2.5), pp. 24–25, assumes an invariant packing measure and an equivariantly assigned tiling. Section 2.3.1, p. 43, sends a complete binary tiling to its preferred boundary point. Both arguments also appear in Bowen and Radin, *Optimally Dense Packings of Hyperbolic Space*, equation (21), pp. 11–12, and Example 6, pp. 13–14. [Density formula](https://arxiv.org/pdf/math/0211417#page=12) · [Endpoint argument](https://arxiv.org/pdf/math/0211417#page=14)
+<a id="bowen-notes"></a>
+
+**Bowen’s packing question (§9.1).** Let $\Sigma$ be a compact, invariant space of packings of hyperbolic space, with a probability measure $\mu$ invariant under the orientation-preserving isometries. Suppose a rule assigns a tiling to each packing $P$ equivariantly, so moving $P$ moves its tiling with it. For a fixed point $p$ let $\tau_p(P)$ be its tile, defined almost everywhere for the integral. Measure the fraction of that tile occupied by the packing. Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002), §2.1, equation (2.5), pp. 24–25, obtains
+$$
+D(\mu)=\int_\Sigma\frac{\operatorname{vol}(P\cap\tau_p(P))}
+                         {\operatorname{vol}(\tau_p(P))}\,d\mu(P).
+$$
+The measure weights the observations. Invariance allows the reference point to move. Bowen and Radin give the corresponding formula in *Optimally Dense Packings of Hyperbolic Space*, equation (21). [Bowen and Radin, pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12)
+
+In Penrose’s decorated binary tilings the protrusions select a common point on the ideal boundary. Moving a complete tiling moves that point with it. A probability on those tilings invariant under the full orientation-preserving isometry group would therefore give an invariant probability on the boundary $\mathbb R\cup\{\infty\}$ of the upper half-plane. Translation by one gives all intervals $[j,j+1)$, $j\in\mathbb Z$, the same mass. Finiteness forces each mass to be zero. By countable additivity all mass is then at $\infty$, which the isometry $z\mapsto-1/z$ takes to zero. This rules out that probability. Bowen gives the endpoint argument in §2.3.1, p. 43. The alternating tree tally in §9.1 is a separate calculation. [Bowen and Radin, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
 
 Stefano Galatolo and Alfonso Sorrentino, *Quantitative statistical stability and linear response for irrational rotations and diffeomorphisms of the circle*, Discrete and Continuous Dynamical Systems 42 (2022), 815–839. In arXiv:2006.15937v2, §5 gives the projected iteration and Theorem 2 gives weak statistical stability for measurable perturbations of an irrational rotation. [Published article](https://doi.org/10.3934/dcds.2021138) · [Discretization, pp. 23–24][gs-grid] · [Theorem 2, p. 6][gs-stability]
 

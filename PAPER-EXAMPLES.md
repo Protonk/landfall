@@ -14,6 +14,12 @@ After the two board tasks in §13.4, Fable sets the next question on a fresh sca
 
 **Abstract priority.** On the rooted $3/2$ walk, a strictly increasing reading agrees with the logarithm at $9/8$ and $81/64$ and reads low at the intervening $27/16$. Along $9/8\to27/16\to81/64$ the first advance falls short of the original piece $\rho=\log_2(3/2)$ by exactly as much as the second exceeds it. Lean checks both strict inequalities and the correct total $2\rho$. [Worked cancellation](CONSECUTIVE-COPY-TESTS.md) · [three_arrivals](formal/Arithmetic/ConsecutiveCopies.lean#L167) · [halving_endpoint_counterexample](formal/Arithmetic/ConsecutiveCopies.lean#L175)
 
+## Two prices on the hoop
+
+The listening question in §2.3 returns after §10.4. The 46-space drawing prices twelve exact fifth payments and every dyadic midpoint check on one nondecreasing ruler. Appendix B gives the writer’s marks in both orders. [Two spaces are necessary and sufficient](paper/THERE-AND-BACK-AGAIN.md#spend-comma)
+
+The exact-tape observers and keyboard exercise stay in §6.4. The rounded machine in §6.5 compares the two half-notch losses on its seven-move lap. The visit-frequency proof supplies the large-scale count. The four departure-residue tallies in Appendix B test the extra hypothesis needed for the scaled-bias prediction. [Rounded lap](paper/THERE-AND-BACK-AGAIN.md#rounded-lap) · [Prediction](paper/THERE-AND-BACK-AGAIN.md#bias-prediction)
+
 ## What Dido learns after a handoff
 
 **Section lead only.** On the rooted $3/2$ walk Dido bookmarks two witnessed halvings. Her calculation uses only public tags heard since joining at the first bookmark. After G–H–H the saved log lower bound is $19/256$. The next H puts the native span of those same bookmarks below $52/729<19/256$. The first bookmark wins using the saved bound. Lean checks the restored handoff and the verdict before the ninth bisection. [Worked handoff](DAY-ERROR-COMPARISON.md#a-fourth-report-decides-an-earlier-pair) · [worked_handoff](formal/Arithmetic/BookmarkTrace.lean#L20) · [fourth_report_with_saved_log](formal/Arithmetic/BookmarkTrace.lean#L66)
@@ -21,3 +27,5 @@ After the two board tasks in §13.4, Fable sets the next question on a fresh sca
 Joining at rooted arrival 11 or 42 gives the same three tags, handoff calculation and exact log span. The first bookmark wins from arrival 11 and the second from arrival 42. Lean’s `Halves 10` and `Halves 41` name the moves into those arrivals. [opposite_histories](formal/Arithmetic/BookmarkTrace.lean#L42)
 
 **Written corollary.** Even with the second bookmark fixed at the G–H–H closing, no fixed number of further reports suffices for every rooted opening. [Deadline argument](DAY-ERROR-COMPARISON.md#no-uniform-report-deadline)
+
+**Paper theorem in §12.6.** Give each actual G–H–H opening one vote and count additional reports from the third closing until the compatible rooted openings agree. Every row ends. Finite-width tally sheets have arbitrarily large limiting averages. [Strip and double count](paper/THERE-AND-BACK-AGAIN.md#bookmark-tally)

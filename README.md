@@ -6,7 +6,7 @@
 >
 > We construct a game in which the logarithm is recognized without the referee evaluating a logarithm. For a multiplier with irrational logarithmic stride, we prove that the logarithm is the unique rooted nondecreasing scale assigning its first advance to every checked move if and only if the starting positions of those moves are dense. On the $3/2$ walk, one bit of scheduling memory suffices to select returns that force this conclusion, provided the referee can certify that each constituent move paid its due.
 >
-> Following the arithmetic into continued fractions and Minkowski’s question-mark function, we distinguish the value of a computation from the information needed to continue it, establishing exact memory bounds for finite continuation problems. Back on the $3/2$ walk, the referee marks two halving arrivals and keeps listening. The reports eventually tell her at which of the two marks the affine scale of binary floating point differs more from the logarithm. The wait after the second mark can be arbitrarily long.
+> Following the arithmetic into continued fractions and Minkowski’s question-mark function, we distinguish the value of a computation from the information needed to continue it, establishing exact memory bounds for finite continuation problems. Back on the $3/2$ walk, the referee marks two halving arrivals and keeps listening. The reports eventually tell her at which of the two marks the affine scale of binary floating point differs more from the logarithm. With the second mark fixed at the third closing of G–H–H, the average number of further reports needed over successive such openings grows beyond every bound.
 
 **[Read the paper (PDF)](paper/THERE-AND-BACK-AGAIN.pdf)** · **[Explore the Lean proofs](formal/Arithmetic)** · [Markdown manuscript](paper/THERE-AND-BACK-AGAIN.md)
 
@@ -51,7 +51,7 @@ lake env lean Audit.lean
 lake env leanchecker -v Arithmetic
 ```
 
-The [referee ZIP](paper/there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, both pinned proof libraries, the reviewer clients and the declaration checks `CheckPaper.lean` and `CheckPaper.v`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to local, line-numbered declarations. Appendix A gives the commands for both kernels. The separately distributed PDF has the same pages and links to the pinned source on GitHub.
+The [referee ZIP](paper/there-and-back-again-referee.zip) includes the typeset paper, an HTML edition, both pinned proof libraries, the reviewer clients, the paper’s drawings and arithmetic checker, and the declaration checks `CheckPaper.lean` and `CheckPaper.v`. Extract the whole archive before opening its PDF or `index.html`. Both editions link to local, line-numbered declarations. Appendix A gives the commands for both kernels. The separately distributed PDF has the same pages and links to the pinned source on GitHub.
 
 Run `python3 paper/build_referee.py` to build the pair from the manuscript. Use Python 3.9 or later, Git, Pandoc, XeLaTeX with its standard table and math packages, and DejaVu Sans Mono. For a temporary build, `--output /tmp/landfall-review.zip` writes the ZIP and the standalone PDF in that directory. Adding `--html-only` builds the HTML and proof packet with Git and Pandoc.
 

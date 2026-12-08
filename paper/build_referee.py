@@ -24,6 +24,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parent
+DRAWINGS = ("figures/comma-ruler.png", "figures/bookmark-strip.png")
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
 REVISION = "c6da630798159f3e4a9e915b5b6d128db2a55ce4"
 SOURCE_TREES = {
@@ -261,7 +262,7 @@ def render_paper(manuscript, sources):
     return document, html, citations, cited_sources
 
 
-def typeset_pdf(article, revision_time, *, online):
+def typeset_pdf(article, revision_time, drawings, *, online):
     """Both print editions use one layout. Only their source-link destinations differ."""
     doc = deepcopy(article)
     heading, byline = doc["blocks"][:2]
@@ -338,6 +339,10 @@ def typeset_pdf(article, revision_time, *, online):
         # Relative names stay stable across temporary directories and concurrent builds.
         source = Path(directory) / f"paper-{identity}.tex"
         source.write_bytes(latex)
+        for name, content in drawings.items():
+            target = source.parent / name
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(content)
         for _ in range(2):  # The second pass resolves the manuscript's cross-references.
             run("xelatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode",
                 source.name, cwd=directory, env=environment)
@@ -505,6 +510,9 @@ def main():
     args = parser.parse_args()
     try:
         files = pinned_sources()
+        drawings = {name: (PAPER / name).read_bytes() for name in DRAWINGS}
+        files.update({name: (content, 0o100644) for name, content in drawings.items()})
+        files["ruler_checks.py"] = ((PAPER / "ruler_checks.py").read_bytes(), 0o100644)
         document, article, citations, sources = render_paper(args.manuscript.resolve(), files)
         pages = {"index.html": article}
         pages.update({source_view_path(path): source_view(path, source) for path, source in sources.items()})
@@ -528,10 +536,10 @@ def main():
             if archive == pdf_path or pdf_path.is_dir():
                 raise ValueError(f"Expected separate PDF and archive file paths, got {pdf_path} and {archive}")
             revision_time = run("git", "show", "-s", "--format=%ct", REVISION).decode().strip()
-            files[pdf_name] = (typeset_pdf(document, revision_time, online=False), 0o100644)
+            files[pdf_name] = (typeset_pdf(document, revision_time, drawings, online=False), 0o100644)
             with TemporaryDirectory(dir=archive.parent) as staging:
                 standalone = Path(staging) / pdf_name
-                standalone.write_bytes(typeset_pdf(document, revision_time, online=True))
+                standalone.write_bytes(typeset_pdf(document, revision_time, drawings, online=True))
                 write_zip(archive, files)
                 standalone.replace(pdf_path)
     except (OSError, ValueError) as error:

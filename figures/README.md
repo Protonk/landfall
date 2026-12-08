@@ -2,6 +2,8 @@
 
 For the Parts I–II teaching packet, see [What to print](section-i-ii-group/README.md#what-to-print). The [shared table sheet](shared-handout-material/at-the-table.pdf) stays with the readers through §§1–3.
 
+The paper embeds the [opening strip](../paper/THERE-AND-BACK-AGAIN.md#bookmark-tally) and the [46-space hoop](../paper/THERE-AND-BACK-AGAIN.md#the-writers-46-space-hoop). Regenerate those two print-resolution drawings with `python3 figures/draw_paper_rulers.py` and `rsvg-convert` installed.
+
 ## Manuscript figures
 
 Use the manuscript as the source for every numerical detail. The inputs in [draw.py](draw.py) are transcribed by hand from the passages linked under each figure. When an example changes, edit its inputs and caption together. To regenerate all three SVGs, run `python3 figures/draw.py` from the repository root with Python 3.9 or later.
@@ -12,7 +14,7 @@ Use the manuscript as the source for every numerical detail. The inputs in [draw
 
 ![A staircase counts visits strictly below each native mantissa. A detail enlarges the step between the rounded and exact fourth arrivals.](one-lap.svg)
 
-**Figure 2. One visit changes the fourth payment.** Each step records one of the seven visits on the $N=16$ lap. The filled dot gives the reading at the visited label itself. At $80/64$ two visits lie below the label. At $81/64$ the visit at $80/64$ counts too, and the reading rises to $3/7$. Both moves leave rank five and halve, so the rounded move pays $4/7$ of a turn and the exact fifth pays $5/7$ on the same ruler. [The lap in §6.4](../paper/THERE-AND-BACK-AGAIN.md#64-two-observers-disagree-correctly) · [The fourth move in Appendix B](../paper/THERE-AND-BACK-AGAIN.md#fourth-fifth)
+**Figure 2. One visit changes the fourth payment.** Each step records one of the seven visits on the $N=16$ lap. The filled dot gives the reading at the visited label itself. At $80/64$ two visits lie below the label. At $81/64$ the visit at $80/64$ counts too, and the reading rises to $3/7$. Both moves leave rank five and halve, so the rounded move pays $4/7$ of a turn and the exact fifth pays $5/7$ on the same ruler. [The lap in §6.5](../paper/THERE-AND-BACK-AGAIN.md#rounded-lap) · [The fourth move in Appendix B](../paper/THERE-AND-BACK-AGAIN.md#fourth-fifth)
 
 ![The native span overlaps the saved log enclosure after G–H–H. After another H its upper edge lies to the left of the saved lower edge.](bookmark-spans.svg)
 
