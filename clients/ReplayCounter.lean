@@ -25,4 +25,20 @@ theorem reversing_only_at_G :
     s.total = 42 ∧ s.reverseAfterFirst = -14 ∧ s.alternating = 12 ∧ ¬ s.allPay 14 := by
   norm_num [Payments.total, Payments.reverseAfterFirst, Payments.alternating, Payments.allPay]
 
+theorem dark_lamp_opposite_shortfalls :
+    (∃ f, Fits f ∧ payments f = ⟨13, 14, 15⟩ ∧ (payments f).reverseAfterFirst = -16) ∧
+    (∃ f, Fits f ∧ payments f = ⟨15, 14, 13⟩ ∧ (payments f).reverseAfterFirst = -12) := by
+  constructor
+  · obtain ⟨f, fits, _, _, row⟩ := rooted_realization 1 (by norm_num) (by norm_num)
+    refine ⟨f, fits, ?_, ?_⟩ <;> rw [row] <;> norm_num [Payments.reverseAfterFirst]
+  · obtain ⟨f, fits, row⟩ := same_record_opposite_verdicts.2
+    exact ⟨f, fits, row, by rw [row]; norm_num [Payments.reverseAfterFirst]⟩
+
+theorem short_move_of_G_reading (s : Payments) (p : ℝ)
+    (total : s.total = 3 * p) (counter : s.alternating = p) :
+    (s.reverseAfterFirst < -p ↔ s.first < p) ∧ (-p < s.reverseAfterFirst ↔ s.last < p) := by
+  obtain ⟨middle, outer⟩ := (alternating_record_iff s p).mp ⟨total, counter⟩
+  unfold Payments.reverseAfterFirst
+  constructor <;> constructor <;> intro h <;> linarith
+
 end ReplayCounter

@@ -29,3 +29,24 @@ Proof. reflexivity. Qed.
 Example reversing_only_at_G : let s := Pay 14 15 13 in
   total s = 42 /\ reverse_after_first s = -14 /\ alternating s = 12 /\ ~ all_pay s 14.
 Proof. cbv [total reverse_after_first alternating all_pay first middle last]; intuition lra. Qed.
+
+Example dark_lamp_opposite_shortfalls :
+  (exists f, fits f /\ board_payments f = Pay 13 14 15 /\ reverse_after_first (board_payments f) = -16) /\
+  (exists f, fits f /\ board_payments f = Pay 15 14 13 /\ reverse_after_first (board_payments f) = -12).
+Proof.
+  split.
+  - destruct (rooted_realization 1 ltac:(lra) ltac:(lra)) as [f [fit [_ [_ row]]]].
+    exists f. split; [exact fit|]. rewrite row. split.
+    + f_equal; lra.
+    + unfold reverse_after_first. cbn [first middle last]. ring.
+  - destruct same_record_opposite_verdicts as [_ [f [fit row]]].
+    exists f. split; [exact fit|]. split; [exact row|].
+    rewrite row. unfold reverse_after_first. cbn [first middle last]. ring.
+Qed.
+
+Example short_move_of_G_reading s p : total s = 3*p -> alternating s = p ->
+  (reverse_after_first s < -p <-> first s < p) /\ (-p < reverse_after_first s <-> last s < p).
+Proof.
+  intros sum count. destruct (proj1 (alternating_record_iff s p) (conj sum count)) as [mid outer].
+  unfold reverse_after_first. split; split; intros; lra.
+Qed.
