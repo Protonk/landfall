@@ -1,0 +1,9 @@
+1. For (2) the ordinary value is 1/(2+1/2) = 2/5, and for (1,1) it is 1/(1+1/(1+1/2)) = 3/5. The question-mark values are 3/8 and 5/8, respectively. The stopped 1/2 was correct. The first wrong entries are the copied 1/2 in the new value box and the zero in the change-magnitude box. With the reuse notice alone, Dido has no single correct value she can write. She can write 1/8 for the magnitude because both values are that far from 1/2. An odd/even division mark would also let her correct the value.
+
+2. She can enter 5/8. The note excludes (2), whose continuation is below 1/2, and leaves (1,1).
+
+3. At tick 12 the intersection is [7/12,3/5). At tick 16 it is [7/12,10/17). Both ticks are even. She can guarantee that the value is below 3/5, but she cannot tell whether 3/5 or 10/17 is the exact updated upper edge.
+
+4. After removing 22 the row is 16, 18, 20, 24, 27, 30. Three entries wrap. Three slots forward takes 16 to 24 and then 24 to 16. The intact lap has four wraps. Four slots forward takes 16 to 24 and then 24 to 18. The first arrow agrees and the second disagrees. The rule is justified by a promise that the supplied row contains all departures from a complete lap.
+
+I reread “Which calculation could Dido complete?” to check whether the odd/even mark was supposed to let her do both repairs or specifically resolve the value repair that was still ambiguous. I also reread “which updated upper edge can she guarantee?” because 3/5 is a guaranteed upper bound, while an exact edge depends on which tick occurred.

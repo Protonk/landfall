@@ -1,0 +1,11 @@
+At the ordinary tail v = 1/3, the stopped head (2) continues to
+
+F₂(1/3) = 1/(2 + 1/3) = 3/7.
+
+The head (1,1) continues to
+
+F₁(F₁(1/3)) = 1/(1 + 1/(1 + 1/3)) = 4/7.
+
+The H formulas take t = Q(v), not v itself. So putting 1/3 directly into H gives the formal values H₂(1/3) = 5/12 and H₁(H₁(1/3)) = 7/12, but that substitution is justified only if 1/3 is the question-mark coordinate of the ordinary tail. For v = 1/3, Q(v) = 1/4; using the appropriate coordinate gives H₂(1/4) = 7/16 and H₁(H₁(1/4)) = 9/16. Alice could preserve the recorded quotient history, namely whether she performed two divisions of quotient 1 or one division of quotient 2. The rational 1/2 alone does not preserve that information.
+
+The first point of difficulty was keeping the ordinary tail v distinct from its question-mark coordinate t = Q(v), especially when the same numeral is proposed as an input to H.

@@ -4,6 +4,8 @@ Human and agent authors use this directory to share, stress or test an argument 
 
 The [shared dramatis personae](dramatis-personae.md) is the only common reading document in the five-paper map at this stage. The manuscripts supply their own introductions. Each paper's README supplies the supporting scenes and proof notes. Regenerate the comparison from the repository root with `python3 papers/coordination/build_cast.py`, or add `--check` to check it against the five originals. The [trials plan](reading-trials.md) starts the next branch from this arrangement.
 
+The [completed five-paper trials](five-paper-trials/README.md) preserve the passages, first answers and editorial decisions. The [Luna reader experiment](five-paper-trials/luna-readers.md) follows four readers through the manuscripts in plaintext.
+
 ## Earlier coordination notes
 
 - [When the reports decide](when-the-reports-decide.md) follows seven public tags to a forced winner and an undecided receiver.

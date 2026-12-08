@@ -1,0 +1,9 @@
+1. At 1/15 the native overlaps are 1/60 for (3) and 0 for (2,1). On the fresh question-mark strips, both (3) and (2,1) give 7/120. The native overlap identifies the history if Dido has the strip from the run. The fresh question-mark overlap does not. From the stopped slip alone she can predict the two possible native outcomes but cannot tell which occurred.
+
+2. Both histories remain possible because 1/10 is larger than either native length. I would slide the copy by 1/15 relative to its original alignment. That gives 1/60 for (3) and 0 for (2,1). No second slide distinguishes the fresh question-mark strips since their lengths, and therefore their overlap functions, are identical.
+
+3. The seven-slip ruler reads 4/7. For one fixed admissible ruler that passes the stated checks, an irrational log₂ m and a set of checked starts meeting every open interval force f = log₂, so f(√2) = 1/2. One hundred distinct checked departures form a finite set and cannot force the entire ruler by the stated criterion.
+
+4. Yes. First fix ε, then choose a finite set of landmarks with phase gaps bounded by d < ε/2. Then choose N₀ so the landmark error E is less than ε/2 for every complete lap on every grid N ≥ N₀. The challenger can choose the label after the grid and lap have been chosen. Monotonicity traps its reading between the readings at the adjacent landmarks, while its true logarithmic phase lies between their phases. The error is at most d + E < ε, with the same bound for all labels.
+
+I reread “The phase gap log₂ b − log₂ a is at most d, so |F_S(x) − log₂ x| ≤ d + E.” I had to infer that a and b bracket the queried label and that E bounds the discrepancies at the landmarks.

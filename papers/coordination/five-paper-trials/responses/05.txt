@@ -1,0 +1,9 @@
+1. At a slide of 1/15, the native (3) strip overlaps by 1/60 and the native (2,1) strip overlaps by 0. Each fresh question-mark strip overlaps by 7/120. The native overlap identifies the history if Dido can measure the strip from the run. The fresh strips give the same measurement. The stopped slip lets Dido predict the two native outcomes, but it gives her no way to tell which one happened.
+
+2. Both histories remain possible. The slide of 1/10 exceeds both native lengths. A second slide of 1/15 gives 1/60 for (3) and zero for (2,1). No second slide can distinguish the two fresh strips by overlap length, because their lengths are equal and the overlap depends only on the strip length and the absolute slide distance.
+
+3. The seven-slip ruler reads 4/7 at √2. For a fixed multiplier with irrational log₂ m, if Alice commits to one nondecreasing reading with f(1) = 0 and passes the checks on a set of departures whose starts meet every open interval, that reading must equal the logarithm everywhere, hence must give exactly 1/2 at √2. A hundred distinct checked departures cannot force the entire ruler, since a finite set of starts cannot meet every open interval.
+
+4. Yes. Given ε, choose landmarks so that the gaps between their logarithmic phases are less than ε/2, then choose N₀ so that the landmark reading error E is less than ε/2 on every complete lap of every grid N ≥ N₀. Once a grid and lap are chosen, the challenger can select any label. The reading of a label between two landmarks is between the two landmark readings by monotonicity. Its logarithmic phase is also between the two true landmark phases, so the error is at most the phase gap plus E, which is less than ε. The same bound works even if the label changes on every grid.
+
+I reread “The phase gap log₂ b − log₂ a is at most d, so |F_S(x) − log₂ x| ≤ d + E.” I had to infer from the surrounding sentences that a and b bracket x and that E bounds the error at the landmarks.

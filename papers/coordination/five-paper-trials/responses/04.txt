@@ -1,0 +1,9 @@
+1. The (2) history gives 1/(2 + 1/2) = 2/5 on the ordinary ruler and 1/2 − (1/2)/4 = 3/8 on the question-mark ruler. The (1,1) history gives 1/(1 + 1/(1 + 1/2)) = 3/5 on the ordinary ruler and 1/2 + (1/2)/4 = 5/8 on the question-mark ruler. The stopped entry was correct. The first wrong entries are the copied continued value 1/2 and the zero for the magnitude of the change. With only the reuse notice Dido has no single correct value, but can write 1/8 for the magnitude. An odd division count selects 3/8 and an even count selects 5/8, so with that mark she can correct either box.
+
+2. She can enter 5/8. The note rules out the one-division history (2), where 1/2 is too high. The two-division history (1,1) remains.
+
+3. Tick 12 gives [7/12, 3/5) because the entire old cell satisfies its new constraint. Tick 16 gives [7/12, 10/17). Both ticks are even, so she cannot guarantee either number as the exact updated upper edge. If the question means an upper bound valid in both rows, she can guarantee t < 3/5.
+
+4. After removing 22, the wraps are 24, 27, and 30. Three slots ahead takes 16 to 24, then 24 back to 16. The intact row has four wraps and takes 16 to 24, then 24 to 18. The first arrow happens to agree and the second differs. The rule is justified by a promise that the sorted slips contain all the departures from one complete lap.
+
+I reread “The clerk's appended 2 supplies a tail of 1/2 on both rulers.” I initially wondered if the tail was the final value, since 1/2 is also the entry Dido copied. I also reread “With 71/120 and the next zero, which updated upper edge can she guarantee?” to distinguish an exact edge from a bound valid for both ticks.

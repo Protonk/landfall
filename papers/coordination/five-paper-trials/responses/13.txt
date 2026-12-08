@@ -1,0 +1,9 @@
+1. Day’s error fell. If H opens at x, its silent multiplication increases the position by x/2, while the logarithmic advance is θ = log₂(3/2). H closes at 9x/8, and the next report G implies 9x/8 ≥ 4/3. So x/2 ≥ 16/27 > 10/17 > θ, and the change in error θ − x/2 is negative. Dido can conclude this when G arrives, using the order H, G and no tick numbers.
+
+2. The total paid was B − A + 1 = 2ρ. The verdict on both paying ρ is undetermined. With the logarithmic ruler, each move pays ρ. With a ruler that agrees at 1, the saved payment’s endpoint 3/2, and the two reported endpoints, but lowers the silent mark by d = log₂(72/67), the payments are ρ − d and ρ + d. The lowered mark log₂(201/128) is still above log₂(3/2), so it can be fitted into a nondecreasing ruler with those same observed marks.
+
+3. The controller privately witnesses each move’s arrival, including the silent middle arrival. It counts contact at that endpoint before resetting the peg one piece ahead of the actual arrival mark. A true bit gives a lower bound of ρ on each payment, and the original receipt gives a total of 2ρ, so both payments equal ρ. For a total of 25 spaces, both (12, 13) and (13, 12) satisfy the bit and receipt. The recipient cannot tell which move exceeded 12.
+
+4. Five slips are strictly below 27/16. Three are strictly below 81/64, since 81/64 is 20.25 sixteenths. Two are strictly below 20/16. The exact move paid 1 + 3/7 − 5/7 = 5/7 of a turn, and the stored move paid 1 + 2/7 − 5/7 = 4/7. The slip at 20/16 changes the rank. The calculation needed to know where the landing fell relative to that slip, with equality excluded by the strict counting rule.
+
+I went back to “She reads the fraction strictly below each position” in question 4. I had counted the 20/16 slip at the stored landing, which would have made the payments equal.

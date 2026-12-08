@@ -1,0 +1,35 @@
+What Must Be Put Right
+
+At u = 0 both give 1/3. At u = 1 they give 1/4 and 2/5, so the lengths are 1/12 and 1/15. […] On the question-mark ruler Q the tail reads t = Q(u) and Q(B_a(u)) = H_a(t) on [0,1]. Zero and one keep their labels. The stop reads 1/4, with H_3(t) = 1/4 − t/8 and H_2(H_1(t)) = 1/4 + t/8. Each fresh strip has length 1/8.
+
+Make a copy of an unmarked strip. Lay it over the original, slide it a known distance s, and measure how much still overlaps. For an interval I of length L, sliding either way through |s| ≤ L uncovers |s| of paper. The entire record is
+
+g_I(s) = length(I ∩ (I+s)) = max(0, L − |s|).
+
+It gives L at slide zero. Every interval of that length gives the same record, wherever it was cut and whichever end Alice touched first.
+
+Give Dido the actual native strip from the previous page and tell her it came from one of those two heads at 1/3. Slide a copy by 1/15. The (3) strip leaves 1/12 − 1/15 = 1/60 of overlap. With (2,1) the tips just meet and the overlap has length zero. Even after rubbing out every mark, Dido can discover the history from this measurement. With only the stopped slip she can predict both outcomes. She has no strip from the run to decide between them.
+
+Make the same slide on either fresh question-mark strip. Both give 1/8 − 1/15 = 7/120.
+
+There and Back Again
+
+Fix the multiplier 1 < m < 2 and the set I of move indices that Dido will check. Alice commits to one nondecreasing reading f: [1,2) → [0,1] with f(1) = 0. Dido saves the first piece ρ = f(m) − f(1). When move n is called she receives the two issued marks and the halving bit cₙ. She asks whether f(xₙ₊₁) − f(xₙ) + cₙ = ρ. […]
+
+Suppose θ = log₂ m is irrational. The logarithm is the unique admissible reading that passes every check in I if and only if the starts {xₙ: n ∈ I} meet every open interval in [1,2). […]
+
+Finally, place the stranger’s label. Take any 1 < x < 2 and write s = log₂ x. For arbitrarily small b > 0 there are visited phases on each side of s at distances less than b. Their issued readings equal those phases. Order now confines f(x) to [s−b,s+b].
+
+Rounded-lap paper
+
+The phase gap log₂ b − log₂ a is at most d, so |F_S(x) − log₂ x| ≤ d + E. Given ε > 0, choose the landmarks for d < ε/2, then choose N₀ so every lap on every grid N ≥ N₀ has E < ε/2. The same choices work for every label and every choice of complete lap. […]
+
+Take back the original seven slips. Where would you put √2? Dido squares the neighboring numerators and finds 22² < 2·16² < 24². Four slips lie below the mark, so she writes 4/7. Every key of every finite grid is rational. Eve will never stand at √2 on any of these laps. Yet whichever laps Dido brings home on finer grids, their readings there approach 1/2.
+
+1. For the slide of 1/15 give the two native overlap lengths, labeled by history, and the two fresh question-mark overlap lengths. Which measurements can identify the history if Dido has the object from the run? What could she conclude from just the stopped slip?
+
+2. A new clerk insists on a first slide of 1/10 and reports zero overlap on the actual native strip. Which histories remain possible? Give a second slide and its predicted overlaps that would decide between them. Could a choice of second slide ever decide between the fresh question-mark strips?
+
+3. Dido is asked for the mark at √2. What does the seven-slip ruler read? Under which assumptions can one fixed ruler already be forced to read exactly 1/2? Would 100 distinct checked departures on that ruler suffice to force the entire ruler?
+
+4. After the mesh and complete lap have been chosen at each refinement, a challenger may choose a different label on that grid. For any given ε > 0, can Dido eventually guarantee error below ε against all such choices? Explain the order of choices and what monotonicity does. Report any sentence that you had to reread.

@@ -1,0 +1,44 @@
+Start Eve at 1. Multiply by 3/2 on every tick and halve the product whenever it reaches or exceeds 2. Join at the first halving and listen only at subsequent halving arrivals. At each closing Eve reports G if one multiplication has elapsed since the opening halving, H if one silent multiplication intervened before the closing one.
+
+[…]
+
+Put D(x) = log₂ x − (x − 1). For two positions u < v in the binade, subtract the two errors to get
+
+D(v) − D(u) = log₂(v/u) − (v − u).
+
+[…]
+
+Let L(x) = log₂ x. […] Here θ = L(3/2). […]
+
+The first move calibrates the piece from the root. The second leaves a witnessed halving at tick 4. With the logarithmic installation the opening marks themselves satisfy 0 = L(1) < L(81/64). A receiver joining later need not have the root record. Neither silent arrival sends her an endpoint mark. She can even infer the second sign retrospectively from the next two reports, H at tick 6 and G at tick 7. If H opens at x, it closes at 9x/8. The following G requires 9x/8 ≥ 4/3, whence the affine advance x/2 ≥ 16/27. The integer inequality 3¹⁷ < 2²⁷ gives θ < 10/17 < 16/27. This inference identifies the first move of that H once G arrives. Scoring a demand at the silent arrival would require an earlier witness.
+
+[…]
+
+Give Dido Eve’s multiplier, 3/2, and return to two earlier moves of this very walk. Alice has installed a ruler. Its reading f stays fixed, is nondecreasing on [1,2), takes values in [0,1], and reads zero at 1. On a move from x to y, Alice pays f(y) − f(x) turns, plus one turn if Eve halved. Dido saved the first payment ρ = f(3/2) − f(1).
+
+At ticks 2, 3, and 4, Eve traces the path
+
+9/8 → 27/16 → 81/64.
+
+Dido reads Alice’s mark A at the opening halving. The middle arrival passes in silence. At the closing halving she receives the mark B and the truthful report H, “two moves, one wrap.” Write L = log₂. On the record in front of her, ρ = L(3/2), A = L(9/8), and B = L(81/64). Dido can sign for a total of two pieces since
+
+B − A + 1 = L(2 · (81/64)/(9/8)) = L(9/4) = 2ρ.
+
+[…]
+
+Call the unreported middle reading M. It enters one payment as M − A and the other as B − M + 1. At 27/16 the bend changes the input to L from 216/128 to 201/128. Lowering M by d = L(216/201) = L(72/67) > 0 costs the first move exactly what it gives the second.
+
+[…]
+
+At the opening, a controller arms a peg one saved piece ahead of Alice’s mark. It latches strikes during the forward sweep. At each privately witnessed arrival it credits any endpoint contact before rearming one piece ahead of the actual held mark. A bit starts true and clears if a move closes without a hit. Dido hears that single bit at the closing halving.
+
+[…]
+
+For a peg set from the actual departure, a payment sᵢ hits precisely when sᵢ ≥ ρ, since 0 < ρ < 1. A true public bit therefore gives Dido two lower bounds. Independently, her endpoint readings and the wrap give her the sum.
+
+1. Dido hears H followed by G after joining Eve at a halving. On H’s silent move did Day’s error rise or fall? Give the comparison that decides it and say when Dido can make it without the auditor’s tick count.
+2. At the earlier H, Dido has the saved piece ρ, endpoints A and B, and the report. Fill in two ledger boxes: the total paid, and a yes/no verdict on whether both moves paid ρ. If a verdict cannot be issued, exhibit two compatible plays and describe both payments.
+3. What privately witnessed event makes a controller’s bit usable? State what a true bit and the original receipt establish together. As a new case, a two-move receipt on another dial gives a saved piece of 12 spaces, a total of 25 spaces and a true bit from the same kind of controller. Can the recipient identify which move exceeded 12? Justify your answer with possible payment pairs.
+4. In a separate replay, Dido’s complete sorted row of departure slips in sixteenths is 16, 18, 20, 22, 24, 27, 30. She reads the fraction strictly below each position and credits one turn for a wrap. An exact and a stored move both wrap from 27/16; one lands at 81/64, the other at 20/16. Compute both payments and identify the slip that changed the answer. Which observation did this calculation need beyond the halving report?
+
+Which sentence, term or step, if any, made you go back and change an answer? Identify it briefly.

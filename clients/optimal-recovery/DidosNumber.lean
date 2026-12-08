@@ -101,4 +101,38 @@ theorem check_two_moves {f : ℝ → ℝ} (bit : Bool) (piece : firstPiece f ∈
   obtain ⟨contacts, armed, rfl⟩ := controller
   exact return_settled_iff actual_returns.1 piece armed
 
+/-- At ticks 4–6 both installations issue the same H receipt, even when the
+following G is known. Lowering the silent mark transfers exactly d between moves. -/
+theorem later_H_receipt :
+    let d := L (5184 / 4963)
+    HalvingGap 3 .H ∧ HalvingGap 5 .G ∧
+    returnRecord rival 3 .H = returnRecord L 3 .H ∧ 0 < d ∧
+    stride L m (X 4) = firstPiece L ∧ stride L m (X 5) = firstPiece L ∧
+    stride rival m (X 4) = firstPiece rival - d ∧
+    stride rival m (X 5) = firstPiece rival + d := by
+  dsimp only
+  have ends : rival (X 4) = L (X 4) ∧ rival (X 6) = L (X 6) := by
+    norm_num [rival, bend, orbit, step]
+  have middle : L (X 5) - rival (X 5) = L (5184 / 4963) := by
+    rw [show X 5 = 243 / 128 by norm_num [orbit, step], rival,
+        show bend (243 / 128) = 14889 / 8192 by norm_num [bend],
+        ← Real.logb_div (by norm_num) (by norm_num)]
+    norm_num
+  have piece : firstPiece rival = firstPiece L := by norm_num [firstPiece, rival, bend]
+  have paid (n : ℕ) : stride L m (X n) = firstPiece L := by
+    simpa [firstPiece] using (log_passes (show m ∈ Set.Ico 1 2 by norm_num)).2 n
+  refine ⟨by norm_num [HalvingGap, orbit, step, carry], actual_returns.2, ?_,
+    Real.logb_pos (by norm_num) (by norm_num), paid 4, paid 5, ?_, ?_⟩
+  · change ReturnRecord.mk _ (rival (X 4)) (rival (X 6)) .H = _
+    rw [piece, ends.1, ends.2]
+    rfl
+  · have straight := paid 4
+    change L (X 5) - L (X 4) + carry m (X 4) = _ at straight
+    change rival (X 5) - rival (X 4) + carry m (X 4) = _
+    linarith only [ends.1, middle, piece, straight]
+  · have straight := paid 5
+    change L (X 6) - L (X 5) + carry m (X 5) = _ at straight
+    change rival (X 6) - rival (X 5) + carry m (X 5) = _
+    linarith only [ends.2, middle, piece, straight]
+
 end DidosNumber

@@ -1,0 +1,26 @@
+2. Undo the Gauss step
+
+Given the first quotient a and the remaining tail v, the original stride was F_(a)(v) = 1/(a + v). A head h = (a₁, …, a_(k)) is thus a function F_(h) = F_(a₁) ∘ ⋯ ∘ F_(a_(k)). At v = 0 the heads (2) and (1, 1) both give 1/2. Putting back the same tail 1/2 gives two answers.
+
+$$F_2(1/2)=\frac1{2+1/2}=\frac25,\qquad
+F_1(F_1(1/2))=\frac1{1+1/(1+1/2)}=\frac35 .$$
+
+In Hermann Minkowski’s question-mark coordinate Q, the two functions are straight lines. To see their slopes, pair the Stern–Brocot subdivision of [0/1, 1/1] by mediants with the subdivision of [0, 1] by midpoints, matching the children in increasing order. After n splits along any path, neighboring denominators b, d have b + d ≥ n + 2 since each split replaces one by their sum. Their determinant stays one. Hence the cell width 1/(bd) ≤ 1/(n + 1) tends to zero, as does its partner’s width 2^(−n). The nested intervals specify Q everywhere, with both paths at a shared endpoint giving the same value.
+
+On numerator-denominator pairs, M(v) = v/(1 + v) and F₁(v) send (p, q) respectively to (p, p + q) and (q, p + q). Both preserve addition of pairs. Hence they carry every subsequent mediant split into the left and right subtrees respectively. The right subtree is read backwards, since F₁ interchanges the order of the endpoints. Their dyadic actions are t/2 and 1 − t/2. From F_(a) = M^(a − 1) ∘ F₁ we get, with t = Q(v),
+
+$$H_a(t)=\frac{2-t}{2^a},\qquad
+H_2(t)=\frac12-\frac t4,\qquad
+H_1(H_1(t))=\frac12+\frac t4 .$$
+
+In particular Q(1/2) = 1/2 and the new readings are 3/8 and 5/8. Lean checks the conjugacy with the tail free throughout [0, 1]. Given the branch value y = H_(a)(t), inversion recovers t = 2 − 2^(a)y, the accelerated binary map described alongside the Gauss map by Bettin, Drappeau and Spiegelhofer. Minkowski, plate, fig. 7 · Panti, §1 · Bettin, Drappeau and Spiegelhofer, §2.2
+
+Why keep both spellings of 1/2? A canonical expansion identifies the rational perfectly. Choosing that expansion after the fact cannot tell us which divisions have already taken place. Lay out a 5 × 2 rectangle and strip off two squares of side 2. Beside it lay a 5 × 3 rectangle and strip off one square of side 3, then one of side 2. Cover what remains in each. The recorded quotients are (2) and (1, 1). Uncover the strips. Both measure 2 × 1. Reconstructing the first rectangle from that remainder ratio takes one inversion. Reconstructing the second takes two. Increasing the ratio decreases the first answer and increases the second. The common value at zero has forgotten which way the next interval faces.
+
+The circle game, its handoff and recognition theorems, and the bookmark waiting-time argument are due to Adam in There and Back Again. Adam credits Charlotte Lee, Jerome Coonen and Jeong Dongwoo for making that work possible. Adam, There and Back Again, §§5–12 · Proofs and clients for this paper
+
+Reader questions
+
+At an ordinary unread tail of 1/3, compute both continuations of the stopped heads (2) and (1,1). A reader inserts the same numeral 1/3 into H as into the ordinary formula. What would have to be known for that substitution to be justified? Which fact could Alice preserve to select one of her two heads?
+
+What did you have to reread? Give the first point of difficulty, or say if there was none.
