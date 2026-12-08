@@ -372,6 +372,10 @@ Fix a public sum $S\ge1$. The inputs are lists of positive digits of total $S$, 
 
 With digit 2 fixed, suppose Dido announces a menu of $t$ distinct lengths from $1$ to $S-1$ before the handoff and will later choose one length from it. At $S=3$ the available lengths are 1 and 2. Announce either singleton before Alice writes and one parity bit suffices. Keep the choice between 1 and 2 private until afterward and Alice must serve both lengths. All four pairs of parities occur, so she needs two bits. For a public menu of size $t$, sending the $t$ queried parities in menu order suffices. Every pattern of those parities occurs. Assign any values at the other lengths, set the parity at length zero to zero, and use consecutive XOR differences for the gaps. Thus the shortest record has $t$ bits. A circuit allowed to use all the original inputs when processing the query can still access the gaps themselves and calculate the needed parity. The record bound concerns the receiver whose access to those inputs ends at the handoff. (*Lean* · [the exact cost of a fixed menu][d-menu])
 
+Play again with three squares and both continuations. Before Alice writes, hand Dido the integer on the stopped strip, $K_0=2^{S+1}H_h(0)$. How many of the two message bits can Alice keep? The heads $(3)$ and $(2,1)$ both hand over 4. Append 2 and they give 3 and 5, with opposite answers at bit 2. The other pair, $(1,2)$ and $(1,1,1)$, both hand over 12 and give 13 and 11. In each pair an odd number of divisions takes the stopped integer down one and an even number takes it up one. Alice can send just “odd” or “even.” Dido can now read any bit of either integer.
+
+Let Dido keep a switch as well. Set it to even before the first square and flip it each time a **division closes**, including the last. All four trials used three squares. The switch tells Dido which way to go, and Alice can leave the message blank. At any public sum $S\ge2$ the same two trials $(S)$ and $(S-1,1)$ still hand over 4 and still disagree at bit 2 after appending. Given the stopped integer, Alice owes exactly one more bit. If Dido holds the switch too, Alice owes none. At $S=1$ there is only one head. To decide whether any proposed message suffices, put together everything Dido will hold. Every pair giving her that same record must agree on every legal later question. If they do, she can tabulate the common answer for each record and question. (*Lean* · [the record test][held-lean-agree] · [the one-bit price][held-lean-cost] · [reading the switch][held-lean-parity]) (*Rocq* · [the record test][held-rocq-agree] · [the one-bit price][held-rocq-cost] · [reading the switch][held-rocq-parity])
+
 John Myhill and Anil Nerode studied the analogous test for finite automata. A common continuation that makes one history accepted and the other rejected distinguishes the histories. Here the challenger uses the two histories to exhibit one such query. Dido need only answer the query she receives. [Rabin and Scott, Theorem 2 and Corollary 2.1](https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf#page=5)
 
 For a concrete change in access, take David Barrington's five-state AND program. It reads $x_1,x_2,x_1,x_2$ in that order. A 0 leaves the state alone. On a 1 the four respective instructions apply the cycles $(12345),(13542),(54321),(24531)$. If either input is zero, the remaining permutations cancel in inverse pairs. Two ones give the nonidentity cycle $(13254)$. The third and fourth instructions have access to the same input bits as the first two. To replay those later reads after a handoff, Dido would have to recover $x_1$ and $x_2$. Ask her only for the final permutation and Alice can send the single bit $x_1\wedge x_2$. It selects the identity or the displayed cycle. [Barrington, §3, worked example, p. 153](https://people.cs.umass.edu/~barring/publications/bwbp.pdf#page=4)
@@ -783,7 +787,7 @@ Nothing is ever done alone, though Math can feel awfully lonely sometimes. This 
 
 ## Appendix A. Statements and their formal counterparts
 
-Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `c6da630798159f3e4a9e915b5b6d128db2a55ce4`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
+Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `35e83791f2799f7092569e9ae53971596528f3d2`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -805,9 +809,9 @@ lake env leanchecker -v Arithmetic
 lake env lean ../CheckPaper.lean
 ~~~
 
-A fresh extraction built 2,297 jobs using the nine pinned dependency checkouts. The Lean audit reports 1,381 declarations and the kernel checker replays 106 project modules including the root. `CheckPaper.lean` prints the types of the 96 Lean declarations cited here.
+A fresh extraction built 2,298 jobs using the nine pinned dependency checkouts. The Lean audit reports 1,387 declarations and the kernel checker replays 107 project modules including the root. `CheckPaper.lean` prints the types of the 99 Lean declarations cited here.
 
-From the extracted packet root, build the Rocq libraries in a fresh directory. `CheckPaper.v` prints the types and assumptions of all 11 cited Rocq declarations. The last command submits the same table of proposed hidden marks to both kernels.
+From the extracted packet root, build the Rocq libraries in a fresh directory. `CheckPaper.v` prints the types and assumptions of all 14 cited Rocq declarations. The last command submits the same table of proposed hidden marks to both kernels.
 
 ~~~sh
 build=$(mktemp -d)
@@ -884,6 +888,8 @@ The worked words for $m=3/2$ and $151/100$ agree through tick 16. The packet is 
 **8.3. Exact cost of a handoff**  ·  `Arithmetic/Continuation/FixedWidth.lean` · `Arithmetic/Continuation/FirstGap.lean` · `Arithmetic/CircuitInterface.lean` · `Arithmetic/Continuation/Frame.lean` · `Arithmetic/ContinuationMenu.lean`
 
 Lean’s $n=S-1$ counts gaps. The mask has type `Fin n → Bool`, the fixed record has $b$ bits, and `e = true` appends digit 2. If the first differing gap has zero-based index $i$, query $j=n+1-i$ separates the masks. `Handoff.Correct` allows all encoded indices and both selectors. `keepMask` sends all gaps. For the menu, `T : Finset (Fin n)` encodes public lengths $i+1$ and correctness is tested only on their queries. (*Lean* · [the exact fixed width for both selectors][d-exact-width] · [the exact width with digit 2 public][d-appended-width] · [the first differing gap decides a query][d-first-gap] · [the message length lower bound][d-handoff-lower] · [one bit per gap suffices][d-keep-mask] · [the exact cost of a fixed menu][d-menu])
+
+For the second trial, the two `CompleteRecord` modules take a specified observation of the head and a fixed-width message. A total lookup serves both selectors exactly when all legal heads producing each attainable record agree on every legal query. With the scaled stopped integer in hand the least additional width is $\min(S-1,1)$. Its upper bound sends the parity of the number of completed divisions. If that parity is already observed, the decoder takes it directly. The packet’s `clients/CompleteRecord.lean` and `clients/CompleteRecord.v` run the lookup at sum three. (*Lean* · [record agreement][held-lean-agree] · [integer cost][held-lean-cost] · [decoder][held-lean-parity]) (*Rocq* · [record agreement][held-rocq-agree] · [integer cost][held-rocq-cost] · [decoder][held-rocq-parity])
 
 **8.4. An autonomous carry predictor**  ·  `Arithmetic/CarryClock.lean`
 
@@ -1323,6 +1329,8 @@ $$
 
 Put the covered halving at $h$. The middle payment puts the silent mark at $h+14$. The seven marks $0,h,6,12,14,h+14,24$ increase precisely when $0<h<6$. Join the neighbors by straight lines. All five whole notches work. The table uses $h=1,2,3$. The opening index and covered marks are for the verifier.
 
+What did Dido have before the lamp replay? The second and third rows both begin at 12, report G then H, close at 6 after two wraps, and leave 14 on the two-switch counter. Now uncover the payments. Asked whether all three moves paid the saved 14, the $14,14,14$ drawing owes yes and the $15,14,13$ drawing owes no. On that shared record, any receiver that gives Dido a correct answer whenever it speaks must wait. Both kernels check this consequence in the packet’s `ReplayCounter` clients. [The two legal drawings](#three-move-checks)
+
 Reverse only at G. The reading $r=a-b-c=2a-42$ lights the lamp at $-14$ exactly when $a=14$. The saved count then gives $c=14$ too. With just the G switch, marks 2 and 17 would pay $14,15,13$ and light the lamp. Their two-switch count is 12. A reversal only at the silent tick tests $c=14$ by lighting at $a+b-c=42-2c=14$.
 
 Cover the G-only readings. With the total of 42 and the two-switch count of 14, a dark lamp says exactly one outer move fell short. The two dark rows give the next reader the same record and put the shortfall on opposite moves. To name it, save one more bit on a dark finish. Was $r$ below $-14$? Below gives $a<14$. Above gives $a>14$, so $c<14$. [Check the drawings and the handoff](#three-move-checks)
@@ -1368,45 +1376,45 @@ A position in the game is the *cylinder* of schedules extending the prefix writt
 
 Telgársky discusses Mazur’s interval game in §4, pp. 232–233. In §5 he identifies Davis’s game of appending finite binary strings with the Banach–Mazur game on $2^\omega$. [Telgársky, §5, p. 241][telgarsky-blocks]
 
-[lean-DenseChecks-recognizes_iff_dense]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Recognition/DenseStarts.lean#L339 "Landfall.DenseChecks.recognizes_iff_dense"
-[lean-DenseChecks-dense_checks_force_rate]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Recognition/OrderedHops.lean#L172 "Landfall.DenseChecks.dense_checks_force_rate"
-[lean-DenseChecks-dense_checks_force_marks]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Recognition/OrderedHops.lean#L192 "Landfall.DenseChecks.dense_checks_force_marks"
-[lean-DenseChecks-dense_checks_force_reading]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Recognition/OrderedHops.lean#L237 "Landfall.DenseChecks.dense_checks_force_reading"
-[lean-ConsecutiveCopies-three_arrivals]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ConsecutiveCopies.lean#L167 "Landfall.ConsecutiveCopies.three_arrivals"
-[lean-ConsecutiveCopies-halving_endpoint_counterexample]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ConsecutiveCopies.lean#L175 "Landfall.ConsecutiveCopies.halving_endpoint_counterexample"
-[lean-DenseChecks-gap_admits_rival]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Recognition/DenseStarts.lean#L234 "Landfall.DenseChecks.gap_admits_rival"
-[lean-DenseChecks-alternate_checks_force_reading]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Recognition/DenseStarts.lean#L75 "Landfall.DenseChecks.alternate_checks_force_reading"
-[lean-DependentControl-existsUnique_multiplier]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DependentControl.lean#L18 "Landfall.DependentControl.existsUnique_multiplier"
-[lean-DependentControl-polynomial_relation]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DependentControl.lean#L47 "Landfall.DependentControl.polynomial_relation"
-[lean-DependentControl-stride_irrational]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DependentControl.lean#L33 "Landfall.DependentControl.stride_irrational"
-[lean-DependentControl-recognizes_iff_dense]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DependentControl.lean#L57 "Landfall.DependentControl.recognizes_iff_dense"
-[lean-CheckSchedules-recognizes_of_long_runs]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CheckSchedules.lean#L40 "Landfall.CheckSchedules.recognizes_of_long_runs"
-[lean-CheckSchedules-recognizing_residual]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CheckSchedules.lean#L49 "Landfall.CheckSchedules.recognizing_residual"
-[lean-HalvingVisits-spaced_openings_dense]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingVisits.lean#L44 "Landfall.HalvingVisits.spaced_openings_dense"
-[lean-MovePassage-reached_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/MovePassage.lean#L41 "Landfall.MovePassage.reached_iff"
-[lean-MovePassage-exact_of_settled_return]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/MovePassage.lean#L193 "Landfall.MovePassage.exact_of_settled_return"
-[lean-SilentPassage-three_rows]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/SilentPassage.lean#L135 "Landfall.SilentPassage.three_rows"
-[lean-SilentPassage-no_return_decoder]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/SilentPassage.lean#L157 "Landfall.SilentPassage.no_return_decoder"
-[lean-DenseReturns-alternate_calls_force_reading]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DenseReturns.lean#L63 "Landfall.DenseReturns.alternate_calls_force_reading"
+[lean-DenseChecks-recognizes_iff_dense]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Recognition/DenseStarts.lean#L339 "Landfall.DenseChecks.recognizes_iff_dense"
+[lean-DenseChecks-dense_checks_force_rate]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Recognition/OrderedHops.lean#L172 "Landfall.DenseChecks.dense_checks_force_rate"
+[lean-DenseChecks-dense_checks_force_marks]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Recognition/OrderedHops.lean#L192 "Landfall.DenseChecks.dense_checks_force_marks"
+[lean-DenseChecks-dense_checks_force_reading]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Recognition/OrderedHops.lean#L237 "Landfall.DenseChecks.dense_checks_force_reading"
+[lean-ConsecutiveCopies-three_arrivals]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ConsecutiveCopies.lean#L167 "Landfall.ConsecutiveCopies.three_arrivals"
+[lean-ConsecutiveCopies-halving_endpoint_counterexample]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ConsecutiveCopies.lean#L175 "Landfall.ConsecutiveCopies.halving_endpoint_counterexample"
+[lean-DenseChecks-gap_admits_rival]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Recognition/DenseStarts.lean#L234 "Landfall.DenseChecks.gap_admits_rival"
+[lean-DenseChecks-alternate_checks_force_reading]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Recognition/DenseStarts.lean#L75 "Landfall.DenseChecks.alternate_checks_force_reading"
+[lean-DependentControl-existsUnique_multiplier]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DependentControl.lean#L18 "Landfall.DependentControl.existsUnique_multiplier"
+[lean-DependentControl-polynomial_relation]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DependentControl.lean#L47 "Landfall.DependentControl.polynomial_relation"
+[lean-DependentControl-stride_irrational]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DependentControl.lean#L33 "Landfall.DependentControl.stride_irrational"
+[lean-DependentControl-recognizes_iff_dense]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DependentControl.lean#L57 "Landfall.DependentControl.recognizes_iff_dense"
+[lean-CheckSchedules-recognizes_of_long_runs]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CheckSchedules.lean#L40 "Landfall.CheckSchedules.recognizes_of_long_runs"
+[lean-CheckSchedules-recognizing_residual]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CheckSchedules.lean#L49 "Landfall.CheckSchedules.recognizing_residual"
+[lean-HalvingVisits-spaced_openings_dense]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingVisits.lean#L44 "Landfall.HalvingVisits.spaced_openings_dense"
+[lean-MovePassage-reached_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/MovePassage.lean#L41 "Landfall.MovePassage.reached_iff"
+[lean-MovePassage-exact_of_settled_return]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/MovePassage.lean#L193 "Landfall.MovePassage.exact_of_settled_return"
+[lean-SilentPassage-three_rows]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/SilentPassage.lean#L135 "Landfall.SilentPassage.three_rows"
+[lean-SilentPassage-no_return_decoder]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/SilentPassage.lean#L157 "Landfall.SilentPassage.no_return_decoder"
+[lean-DenseReturns-alternate_calls_force_reading]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DenseReturns.lean#L63 "Landfall.DenseReturns.alternate_calls_force_reading"
 [telgarsky-blocks]: https://web.archive.org/web/20261202173704/https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-17/issue-2/Topological-games--On-the-50th-anniversary-of-the-Banach/10.1216/RMJ-1987-17-2-227.pdf#page=15
-[lean-DayComparison-advance_difference]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Bookmarks/DayDifference.lean#L7 "Landfall.DayComparison.advance_difference"
-[lean-DayComparison-return_comparison]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DayComparison.lean#L94 "Landfall.DayComparison.return_comparison"
-[lean-HalvingBookmarks-opening_spec]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L177 "Landfall.HalvingBookmarks.opening_spec"
-[lean-BookmarkReceiver-logCell_spec]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Bookmarks/Enclosures.lean#L21 "Landfall.BookmarkReceiver.logCell_spec"
-[lean-HalvingBookmarks-pair_record]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L252 "Landfall.HalvingBookmarks.pair_record"
-[lean-HalvingBookmarks-verdict_sound]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L312 "Landfall.HalvingBookmarks.verdict_sound"
-[lean-BookmarkTrace-worked_handoff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/BookmarkTrace.lean#L20 "Landfall.BookmarkTrace.worked_handoff"
-[lean-BookmarkTrace-fourth_report_with_saved_log]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/BookmarkTrace.lean#L66 "Landfall.BookmarkTrace.fourth_report_with_saved_log"
-[lean-BookmarkTrace-opposite_histories]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/BookmarkTrace.lean#L42 "Landfall.BookmarkTrace.opposite_histories"
-[lean-HalvingBookmarks-Halves]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L42 "Landfall.HalvingBookmarks.Halves"
-[lean-HalvingBookmarks-opening_width_tendsto]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L212 "Landfall.HalvingBookmarks.opening_width_tendsto"
-[lean-HalvingBookmarks-no_tie]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L303 "Landfall.HalvingBookmarks.no_tie"
-[lean-HalvingBookmarks-verdict_eventually]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L352 "Landfall.HalvingBookmarks.verdict_eventually"
-[lean-HalvingBookmarks-compare_bookmarks]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/HalvingBookmarks.lean#L395 "Landfall.HalvingBookmarks.compare_bookmarks"
-[lean-CarryClock-rational_factor]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L263 "Landfall.CarryClock.rational_factor"
-[lean-CarryClock-dyadic_marks_force_affine]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
-[lean-DayComparison-bracket_peak]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DayComparison.lean#L162 "Landfall.DayComparison.bracket_peak"
-[lean-DayComparison-strict_maximum]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/DayComparison.lean#L196 "Landfall.DayComparison.strict_maximum"
+[lean-DayComparison-advance_difference]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Bookmarks/DayDifference.lean#L7 "Landfall.DayComparison.advance_difference"
+[lean-DayComparison-return_comparison]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DayComparison.lean#L94 "Landfall.DayComparison.return_comparison"
+[lean-HalvingBookmarks-opening_spec]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L183 "Landfall.HalvingBookmarks.opening_spec"
+[lean-BookmarkReceiver-logCell_spec]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Bookmarks/Enclosures.lean#L21 "Landfall.BookmarkReceiver.logCell_spec"
+[lean-HalvingBookmarks-pair_record]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L257 "Landfall.HalvingBookmarks.pair_record"
+[lean-HalvingBookmarks-verdict_sound]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L317 "Landfall.HalvingBookmarks.verdict_sound"
+[lean-BookmarkTrace-worked_handoff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/BookmarkTrace.lean#L20 "Landfall.BookmarkTrace.worked_handoff"
+[lean-BookmarkTrace-fourth_report_with_saved_log]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/BookmarkTrace.lean#L66 "Landfall.BookmarkTrace.fourth_report_with_saved_log"
+[lean-BookmarkTrace-opposite_histories]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/BookmarkTrace.lean#L42 "Landfall.BookmarkTrace.opposite_histories"
+[lean-HalvingBookmarks-Halves]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L42 "Landfall.HalvingBookmarks.Halves"
+[lean-HalvingBookmarks-opening_width_tendsto]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L217 "Landfall.HalvingBookmarks.opening_width_tendsto"
+[lean-HalvingBookmarks-no_tie]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L308 "Landfall.HalvingBookmarks.no_tie"
+[lean-HalvingBookmarks-verdict_eventually]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L357 "Landfall.HalvingBookmarks.verdict_eventually"
+[lean-HalvingBookmarks-compare_bookmarks]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/HalvingBookmarks.lean#L400 "Landfall.HalvingBookmarks.compare_bookmarks"
+[lean-CarryClock-rational_factor]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L263 "Landfall.CarryClock.rational_factor"
+[lean-CarryClock-dyadic_marks_force_affine]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
+[lean-DayComparison-bracket_peak]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DayComparison.lean#L162 "Landfall.DayComparison.bracket_peak"
+[lean-DayComparison-strict_maximum]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/DayComparison.lean#L196 "Landfall.DayComparison.strict_maximum"
 [day-eta]: https://arxiv.org/pdf/2307.15600v1#page=6
 [day-pseudolog]: https://arxiv.org/pdf/2307.15600v1#page=3
 [day-constant]: https://arxiv.org/pdf/2307.15600v1#page=14
@@ -1417,86 +1425,92 @@ Telgársky discusses Mazur’s interval game in §4, pp. 232–233. In §5 he id
 [coonen-newton]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=4
 [coonen-history]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=5
 [kahan-history]: https://archive.computerhistory.org/resources/access/text/2023/09/102803612-05-01-acc.pdf#page=79
-[d-padding]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CoordinateReading.lean#L41 "Landfall.CoordinateReading.same_mark_iff_padding"
-[d-affine]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
-[d-q-left]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/SternBrocot.lean#L362 "Landfall.SternBrocot.questionMark_left"
-[d-q-right]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/SternBrocot.lean#L404 "Landfall.SternBrocot.questionMark_right"
-[d-conjugate]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ChangeEvaluation.lean#L41 "Landfall.ChangeEvaluation.conjugate"
-[d-append]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/HeadAction.lean#L60 "Landfall.ChangeEvaluation.ofDigits_append"
-[d-denominator]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCells.lean#L11 "Landfall.CarryCells.denominator_bound"
-[d-direction]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCells.lean#L91 "Landfall.CarryCells.threshold_direction"
-[d-read-cell]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCells.lean#L123 "Landfall.CarryCells.read_cell"
-[d-extrema]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCells.lean#L169 "Landfall.CarryCells.extrema"
-[d-candidates]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCells.lean#L190 "Landfall.CarryCells.candidates"
-[d-q-prefix]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCells.lean#L400 "Landfall.CarryCells.qmf_prefix"
-[d-close]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryRateDigits.lean#L123 "Landfall.CarryRateDigits.digit_closure"
-[d-seven-twelfths]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L425 "Landfall.CarryClock.seven_twelfths_fails"
-[d-fresh]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/FreshWindows.lean#L30 "Landfall.FreshWindows.fitsFresh_iff_cell"
-[d-convergent]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryRateDigits.lean#L151 "Landfall.CarryRateDigits.convergent_exposure"
-[d-half-controls]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ChangeEvaluation.lean#L311 "Landfall.ChangeEvaluation.half_controls"
-[d-worked-handoff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CellMidpoint.lean#L951 "Landfall.CellMidpoint.handoff"
-[d-midpoint-decode]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCellMidpoint.lean#L23 "Landfall.CarryCellMidpoint.decodeCell_midpoint_read"
-[d-midpoint-follow]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCellMidpoint.lean#L102 "Landfall.CarryCellMidpoint.follow_midpoint"
-[d-midpoint-forced]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryCellMidpoint.lean#L55 "Landfall.CarryCellMidpoint.midpoint_forced"
-[d-survival]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CellMidpoint.lean#L301 "Landfall.CellMidpoint.mediant_passes_iff"
-[d-first-gap]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/FirstGap.lean#L180 "Landfall.PrefixParity.first_gap_separates"
-[d-handoff-lower]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CircuitInterface.lean#L48 "Landfall.CircuitInterface.handoff_lower"
-[d-keep-mask]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/Frame.lean#L99 "Landfall.CircuitInterface.keepMask_correct"
-[d-menu]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ContinuationMenu.lean#L51 "Landfall.ContinuationMenu.answer_menu_iff"
-[d-finite-machine]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L573 "Landfall.CarryClock.finite_machine_merges"
-[d-answer-spec]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/ScaledAction.lean#L54 "Landfall.CircuitInterface.answer_spec"
-[d-unused-index]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/Frame.lean#L84 "Landfall.CircuitInterface.unused_index"
+[d-padding]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CoordinateReading.lean#L41 "Landfall.CoordinateReading.same_mark_iff_padding"
+[d-affine]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L436 "Landfall.CarryClock.dyadic_marks_force_affine"
+[d-q-left]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/SternBrocot.lean#L362 "Landfall.SternBrocot.questionMark_left"
+[d-q-right]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/SternBrocot.lean#L404 "Landfall.SternBrocot.questionMark_right"
+[d-conjugate]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ChangeEvaluation.lean#L41 "Landfall.ChangeEvaluation.conjugate"
+[d-append]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/HeadAction.lean#L60 "Landfall.ChangeEvaluation.ofDigits_append"
+[d-denominator]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCells.lean#L11 "Landfall.CarryCells.denominator_bound"
+[d-direction]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCells.lean#L91 "Landfall.CarryCells.threshold_direction"
+[d-read-cell]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCells.lean#L123 "Landfall.CarryCells.read_cell"
+[d-extrema]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCells.lean#L169 "Landfall.CarryCells.extrema"
+[d-candidates]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCells.lean#L190 "Landfall.CarryCells.candidates"
+[d-q-prefix]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCells.lean#L400 "Landfall.CarryCells.qmf_prefix"
+[d-close]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryRateDigits.lean#L123 "Landfall.CarryRateDigits.digit_closure"
+[d-seven-twelfths]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L425 "Landfall.CarryClock.seven_twelfths_fails"
+[d-fresh]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/FreshWindows.lean#L30 "Landfall.FreshWindows.fitsFresh_iff_cell"
+[d-convergent]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryRateDigits.lean#L151 "Landfall.CarryRateDigits.convergent_exposure"
+[d-half-controls]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ChangeEvaluation.lean#L311 "Landfall.ChangeEvaluation.half_controls"
+[d-worked-handoff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CellMidpoint.lean#L951 "Landfall.CellMidpoint.handoff"
+[d-midpoint-decode]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCellMidpoint.lean#L23 "Landfall.CarryCellMidpoint.decodeCell_midpoint_read"
+[d-midpoint-follow]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCellMidpoint.lean#L102 "Landfall.CarryCellMidpoint.follow_midpoint"
+[d-midpoint-forced]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryCellMidpoint.lean#L55 "Landfall.CarryCellMidpoint.midpoint_forced"
+[d-survival]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CellMidpoint.lean#L301 "Landfall.CellMidpoint.mediant_passes_iff"
+[d-first-gap]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/FirstGap.lean#L180 "Landfall.PrefixParity.first_gap_separates"
+[d-handoff-lower]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CircuitInterface.lean#L48 "Landfall.CircuitInterface.handoff_lower"
+[d-keep-mask]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/Frame.lean#L99 "Landfall.CircuitInterface.keepMask_correct"
+[d-menu]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ContinuationMenu.lean#L51 "Landfall.ContinuationMenu.answer_menu_iff"
+[d-finite-machine]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L573 "Landfall.CarryClock.finite_machine_merges"
+[d-answer-spec]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/ScaledAction.lean#L54 "Landfall.CircuitInterface.answer_spec"
+[d-unused-index]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/Frame.lean#L84 "Landfall.CircuitInterface.unused_index"
 [d-day-coarse]: https://arxiv.org/pdf/2307.15600v1#page=2
 [d-coonen-coarse]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=2
 [d-coonen-history]: https://0x5f37642f.com/documents/CoonenFunParts.pdf#page=5
 [d-kahan]: https://archive.computerhistory.org/resources/access/text/2023/09/102803612-05-01-acc.pdf#page=79
 [d-copeland]: https://users.renyi.hu/~p_erdos/1946-01.pdf#page=1
-[lean-CarryClock-orbit_pow]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L57 "Landfall.CarryClock.orbit_pow"
-[lean-CarryClock-turns_floor]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L79 "Landfall.CarryClock.turns_floor"
-[lean-CarryClock-dense_orbit]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L305 "Landfall.CarryClock.dense_orbit"
-[lean-CarryClock-log_stride]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L116 "Landfall.CarryClock.log_stride"
-[lean-CarryClock-sum_stride]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L106 "Landfall.CarryClock.sum_stride"
-[lean-CarryClock-energy]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L139 "Landfall.CarryClock.energy"
-[lean-CarryClock-energy_eq_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/CarryClock.lean#L152 "Landfall.CarryClock.energy_eq_iff"
+[lean-CarryClock-orbit_pow]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L57 "Landfall.CarryClock.orbit_pow"
+[lean-CarryClock-turns_floor]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L79 "Landfall.CarryClock.turns_floor"
+[lean-CarryClock-dense_orbit]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L305 "Landfall.CarryClock.dense_orbit"
+[lean-CarryClock-log_stride]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L116 "Landfall.CarryClock.log_stride"
+[lean-CarryClock-sum_stride]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L106 "Landfall.CarryClock.sum_stride"
+[lean-CarryClock-energy]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L139 "Landfall.CarryClock.energy"
+[lean-CarryClock-energy_eq_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/CarryClock.lean#L152 "Landfall.CarryClock.energy_eq_iff"
 
 [gs-grid]: https://arxiv.org/pdf/2006.15937v2#page=23
 [gs-stability]: https://arxiv.org/pdf/2006.15937v2#page=6
 
-[nc-step_mem]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L17 "Landfall.NativeCycle.step_mem"
-[nc-step_at_seam]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L22 "Landfall.NativeCycle.step_at_seam"
-[nc-step_eq_project]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L39 "Landfall.NativeCycle.step_eq_project"
-[nc-rounding_ratio]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L54 "Landfall.NativeCycle.rounding_ratio"
-[nc-phase_error]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L74 "Landfall.NativeCycle.phase_error"
-[nc-below_three_halves_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L89 "Landfall.NativeCycle.below_three_halves_iff"
-[nc-repeats]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L106 "Landfall.NativeCycle.repeats"
-[nc-reading_three_halves]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L127 "Landfall.NativeCycle.reading_three_halves"
-[nc-cycle_product]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L140 "Landfall.NativeCycle.cycle_product"
-[nc-three_halves_error]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L185 "Landfall.NativeCycle.three_halves_error"
-[nc-sixteenths_lap]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L202 "Landfall.NativeCycle.sixteenths_lap"
-[nc-sixteenths_counts]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/NativeCycle.lean#L205 "Landfall.NativeCycle.sixteenths_counts"
+[nc-step_mem]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L17 "Landfall.NativeCycle.step_mem"
+[nc-step_at_seam]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L22 "Landfall.NativeCycle.step_at_seam"
+[nc-step_eq_project]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L39 "Landfall.NativeCycle.step_eq_project"
+[nc-rounding_ratio]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L54 "Landfall.NativeCycle.rounding_ratio"
+[nc-phase_error]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L74 "Landfall.NativeCycle.phase_error"
+[nc-below_three_halves_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L89 "Landfall.NativeCycle.below_three_halves_iff"
+[nc-repeats]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L106 "Landfall.NativeCycle.repeats"
+[nc-reading_three_halves]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L127 "Landfall.NativeCycle.reading_three_halves"
+[nc-cycle_product]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L140 "Landfall.NativeCycle.cycle_product"
+[nc-three_halves_error]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L185 "Landfall.NativeCycle.three_halves_error"
+[nc-sixteenths_lap]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L202 "Landfall.NativeCycle.sixteenths_lap"
+[nc-sixteenths_counts]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/NativeCycle.lean#L205 "Landfall.NativeCycle.sixteenths_counts"
 
 [lindley-comma]: https://www.simpk.de/forschung/publikationen/online-publikationen/1-lindley.html
 
-[d-exact-width]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/FixedWidth.lean#L7 "Landfall.CircuitInterface.exact_cost"
-[d-appended-width]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/Continuation/FirstGap.lean#L218 "Landfall.PrefixParity.fixed_handoff_iff"
+[d-exact-width]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/FixedWidth.lean#L7 "Landfall.CircuitInterface.exact_cost"
+[d-appended-width]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/FirstGap.lean#L218 "Landfall.PrefixParity.fixed_handoff_iff"
 
-[chalk-lean-two_move_deficit]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L9 "Landfall.ThreeMoveReplay.two_move_deficit"
-[chalk-lean-alternating_record_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L22 "Landfall.ThreeMoveReplay.alternating_record_iff"
-[chalk-lean-first_reversal_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L27 "Landfall.ThreeMoveReplay.first_reversal_iff"
-[chalk-lean-second_reversal_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L37 "Landfall.ThreeMoveReplay.second_reversal_iff"
-[chalk-lean-rooted_GH]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L50 "Landfall.ThreeMoveReplay.rooted_GH"
-[chalk-lean-total_of_fits]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L72 "Landfall.ThreeMoveReplay.total_of_fits"
-[chalk-lean-rooted_realization]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L119 "Landfall.ThreeMoveReplay.rooted_realization"
-[chalk-lean-possible_hidden_marks_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L135 "Landfall.ThreeMoveReplay.possible_hidden_marks_iff"
-[chalk-lean-same_record_opposite_verdicts]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/formal/Arithmetic/ThreeMoveReplay.lean#L155 "Landfall.ThreeMoveReplay.same_record_opposite_verdicts"
-[chalk-rocq-two_move_deficit]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L7 "Board.ThreeMoves.two_move_deficit"
-[chalk-rocq-alternating_record_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L17 "Board.ThreeMoves.alternating_record_iff"
-[chalk-rocq-first_reversal_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L21 "Board.ThreeMoves.first_reversal_iff"
-[chalk-rocq-second_reversal_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L28 "Board.ThreeMoves.second_reversal_iff"
-[chalk-rocq-rooted_GH]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L41 "Board.ThreeMoves.rooted_GH"
-[chalk-rocq-total_of_fits]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L76 "Board.ThreeMoves.total_of_fits"
-[chalk-rocq-rooted_realization]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L119 "Board.ThreeMoves.rooted_realization"
-[chalk-rocq-possible_hidden_marks_iff]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L138 "Board.ThreeMoves.possible_hidden_marks_iff"
-[chalk-rocq-same_record_opposite_verdicts]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/board/ThreeMoves.v#L156 "Board.ThreeMoves.same_record_opposite_verdicts"
-[chalk-rocq-dense_forces_reading]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/dense/Forcing.v#L56 "Dense.Forcing.dense_forces_reading"
-[chalk-rocq-recover_assigned]: https://github.com/Protonk/landfall/blob/c6da630798159f3e4a9e915b5b6d128db2a55ce4/rocq/dense/RightLimits.v#L70 "Dense.RightLimits.recover_assigned"
+[chalk-lean-two_move_deficit]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L9 "Landfall.ThreeMoveReplay.two_move_deficit"
+[chalk-lean-alternating_record_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L22 "Landfall.ThreeMoveReplay.alternating_record_iff"
+[chalk-lean-first_reversal_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L27 "Landfall.ThreeMoveReplay.first_reversal_iff"
+[chalk-lean-second_reversal_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L37 "Landfall.ThreeMoveReplay.second_reversal_iff"
+[chalk-lean-rooted_GH]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L50 "Landfall.ThreeMoveReplay.rooted_GH"
+[chalk-lean-total_of_fits]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L72 "Landfall.ThreeMoveReplay.total_of_fits"
+[chalk-lean-rooted_realization]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L119 "Landfall.ThreeMoveReplay.rooted_realization"
+[chalk-lean-possible_hidden_marks_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L135 "Landfall.ThreeMoveReplay.possible_hidden_marks_iff"
+[chalk-lean-same_record_opposite_verdicts]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/ThreeMoveReplay.lean#L155 "Landfall.ThreeMoveReplay.same_record_opposite_verdicts"
+[chalk-rocq-two_move_deficit]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L7 "Board.ThreeMoves.two_move_deficit"
+[chalk-rocq-alternating_record_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L17 "Board.ThreeMoves.alternating_record_iff"
+[chalk-rocq-first_reversal_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L21 "Board.ThreeMoves.first_reversal_iff"
+[chalk-rocq-second_reversal_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L28 "Board.ThreeMoves.second_reversal_iff"
+[chalk-rocq-rooted_GH]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L41 "Board.ThreeMoves.rooted_GH"
+[chalk-rocq-total_of_fits]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L76 "Board.ThreeMoves.total_of_fits"
+[chalk-rocq-rooted_realization]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L119 "Board.ThreeMoves.rooted_realization"
+[chalk-rocq-possible_hidden_marks_iff]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L138 "Board.ThreeMoves.possible_hidden_marks_iff"
+[chalk-rocq-same_record_opposite_verdicts]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/board/ThreeMoves.v#L156 "Board.ThreeMoves.same_record_opposite_verdicts"
+[chalk-rocq-dense_forces_reading]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/dense/Forcing.v#L56 "Dense.Forcing.dense_forces_reading"
+[chalk-rocq-recover_assigned]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/dense/RightLimits.v#L70 "Dense.RightLimits.recover_assigned"
+[held-lean-agree]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/CompleteRecord.lean#L21 "Landfall.CompleteRecord.decoder_iff_same_answers"
+[held-rocq-agree]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/continuation/CompleteRecord.v#L28 "Continuation.CompleteRecord.decoder_iff_same_answers"
+[held-lean-parity]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/CompleteRecord.lean#L88 "Landfall.CompleteRecord.read_stopped_correct"
+[held-rocq-parity]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/continuation/CompleteRecord.v#L70 "Continuation.CompleteRecord.read_stopped_correct"
+[held-lean-cost]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/formal/Arithmetic/Continuation/CompleteRecord.lean#L113 "Landfall.CompleteRecord.stopped_cost"
+[held-rocq-cost]: https://github.com/Protonk/landfall/blob/35e83791f2799f7092569e9ae53971596528f3d2/rocq/continuation/CompleteRecord.v#L93 "Continuation.CompleteRecord.stopped_cost"

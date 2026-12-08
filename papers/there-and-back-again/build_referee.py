@@ -25,12 +25,12 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 PAPER = Path(__file__).resolve().parent
 FIGURE_DIR = PAPER / "figures" / "inline-figures"
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
-REVISION = "c6da630798159f3e4a9e915b5b6d128db2a55ce4"
+REVISION = "35e83791f2799f7092569e9ae53971596528f3d2"
 PINNED_BLOB = f"https://github.com/Protonk/landfall/blob/{REVISION}/"
 SOURCE_TREES = {
-    "formal": "988ccf325a8cbba90956d3fdd7bc99f3a8cf20da",
-    "rocq": "bc4123988b9e4a2239f6711bcaf9fb7cc11434cd",
-    "clients": "863b8aff142b98655a82f6f0a2e7c76b8867c574",
+    "formal": "2eb8e2647a075c2e0555fde8e37388c986eb5d86",
+    "rocq": "0ab039165df76fe48db6beb5fd2bee13ec9802e5",
+    "clients": "522ab8a0f3c9154118b49d107075840a91614052",
 }
 ROCQ_LIBRARIES = {"rocq": "Bookmark", "rocq/continuation": "Continuation",
                   "rocq/dense": "Dense", "rocq/board": "Board"}
@@ -49,7 +49,7 @@ LEAN_TOKEN = re.compile(r'/-|--[^\n]*|"(?:[^"\\\n]|\\.)*"')
 BLOCK_COMMENT_TOKEN = re.compile(r"/-|-/")
 ROCQ_TOKEN = re.compile(r'\(\*|\*\)|"(?:[^"]|"")*"')
 ROCQ_BLOCK_TOKEN = re.compile(r'\(\*|\*\)')
-ROCQ_DECLARATION = re.compile(r"^(?:Theorem|Lemma|Definition|Record|Example|Corollary)\s+(\w+)\b")
+ROCQ_DECLARATION = re.compile(r"^[ \t]*(?:Theorem|Lemma|Definition|Record|Example|Corollary)\s+(\w+)\b")
 SCROLLABLE = re.compile(r'<table\b[^>]*>.*?</table>|<math display="block"[^>]*>.*?</math>', re.S)
 PANDOC_TOC = re.compile(r'<nav\b(?=[^>]*\bid="TOC")[^>]*>.*?</nav>\s*', re.S)
 
