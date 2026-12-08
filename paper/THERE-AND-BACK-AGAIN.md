@@ -633,9 +633,11 @@ Keep the writer's side in Appendix B covered until both verdicts are in. Ask why
 
 #### 13.5. Fable takes the chalk
 
-Same 24 notches, same piece of 14. At a halving Dido sees notch 12. She hears G and then H. The mark at the halving between them is covered, as is the silent mark on the next tick. At the close she sees notch 6. Three moves, two wraps. On the replay start the counter at zero, counting up. At each of the two intervening ticks switch its direction while Alice keeps moving forward. Dido reads it only at the end. It shows 14. Did all three moves pay 14?
+Same 24 notches, same piece of 14. Start a fresh drawing with 1 at 0 and $3/2$ at 14. Alice chooses the rest of her increasing scale and keeps it for this play and its replays. At a halving Dido sees notch 12. She hears G at the next halving. The mark at G is covered, as is the silent mark one tick later. At the close she hears H and sees notch 6. Three moves, two wraps.
 
-Give your verdict before you take another replay. This time you may reverse the counter at just one of the two ticks and give Dido one light at the finish. When would you reverse it, and what should make the light come on?
+On the board replay start the counter at zero, counting up by the distance Alice travels. Half a space counts half. G switches the counter to counting down. At the silent arrival a private signal switches it back up. Alice keeps moving forward. Dido reads the counter only at the end. It shows 14. Did all three moves pay 14?
+
+Give your verdict before you take another replay. Keep that reading of 14. This time you may reverse the counter at just one of the two ticks and give Dido one light at the finish. When would you reverse it, and what should make the light come on?
 
 ### 14. Conclusion
 
@@ -651,7 +653,7 @@ Nothing is ever done alone, though Math can feel awfully lonely sometimes. This 
 
 ## Appendix A. Statements and their formal counterparts
 
-Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `598ef8e8bbe6c1cfa20601cc89dc11000e660d51`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
+Extract `there-and-back-again-referee.zip` and open its PDF or `index.html`. Each proof citation opens its declaration in a local, line-numbered source view. The separately distributed PDF links to the same lines on GitHub. The packet contains the complete `formal/`, `rocq/` and `clients/` directories from Landfall revision `e5f51ea7712e34b518cc3c484c54c7737611ceae`. Lean is pinned to 4.33.1 with its Lake manifest. The Rocq pin specifies core 9.3.0, Stdlib 9.2.0 and OCaml 5.5.2.
 
 Run the following in the extracted `formal/` directory with Git and Elan available. Lake resolves the public dependencies at the revisions in the manifest. For a first build, the cache command below fetches precompiled mathlib dependencies. A populated matching dependency cache also works.
 
@@ -827,7 +829,7 @@ For the two-move replay, both provers identify the deficit in §3.3 with the squ
 
 **13.5. Three moves and a covered halving**
 
-The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the final count.
+The counter identities hold for arbitrary real advances and a retained piece $p$. The rooted examples fix arrival 6 on the $3/2$ walk. Both provers construct a single strictly increasing scale on $[1,2]$ for each drawing, in spaces with endpoints 0 and 24. The verifier uses native positions to construct it. Dido receives the piece, the two endpoint notches, G then H, and the final count. Both proofs take the two-switch reading as a premise for the light. Section 11.3 assumes a private arrival signal to its peg controller during a called return. A chase counter would need access to that signal and to the distance traveled.
 
 | What can the reviewer check? | Lean | Rocq |
 | --- | --- | --- |
@@ -838,6 +840,8 @@ The counter identities hold for arbitrary real advances and a retained piece $p$
 | Which single reversal settles the replay? | [First tick][chalk-lean-first_reversal_iff] · [second tick][chalk-lean-second_reversal_iff] | [First tick][chalk-rocq-first_reversal_iff] · [second tick][chalk-rocq-second_reversal_iff] |
 
 Try 2 for the covered halving and 17 for the silent mark. Could they fit? Write the two numbers and your verdict, `yes` or `no`, on a line in a copy of `clients/three-move-drawings.tsv`. Run `sh clients/check.sh my-drawings.tsv` from the packet root with that file. For each row the Lean client imports `Arithmetic.ThreeMoveReplay` and the Rocq client imports `Board.ThreeMoves`. Each kernel checks the claim that such a scale exists or that it is impossible.
+
+For a paper check, keep the worked §13.4 drawing with middle mark 18 as well. In the native order in Appendix B, insert $9/8$ at 4 between the covered halving and the close, $81/64$ at 8 between the close and the opening, and $27/16$ at 18 after the silent mark. With the covered halving at $h$, the enlarged list increases precisely when $0<h<4$. Joining neighbors by straight lines gives all three whole-notch choices. Both printed drawings still fit. The two `ReplayCounter` clients check the upper bound from $9/8$ at 4. They also let you compare a notch click with a distance on the half-space drawing and try the G switch by itself.
 
 ## Appendix B. Finite certificates and worked records
 
@@ -1091,9 +1095,9 @@ $$
 1<3x/4<27x/32<x<3/2<9x/8<2.
 $$
 
-If the covered halving is at notch $h$, the middle payment puts the silent mark at $h+14$. In the order just written the seven marks are $0,h,6,12,14,h+14,24$. They increase precisely when $0<h<6$. Join the neighbors by straight lines. This gives one fixed scale for each of the five whole-notch choices, and the two rows use $h=2$ and $h=3$. The opening index and the two covered readings belong to the person checking the drawing.
+Put the covered halving at $h$. The middle payment puts the silent mark at $h+14$. The seven marks $0,h,6,12,14,h+14,24$ increase precisely when $0<h<6$. Join the neighbors by straight lines. Each of the five whole notches works in the fresh drawing. The rows use $h=2$ and $h=3$. The opening index and the two covered readings belong to the person checking the drawing.
 
-On a further replay reverse only at the first tick. The finish reads $a-b-c=2a-42$. Light the lamp at $-14$. Then $a=14$, and the first record already gave $b=14$ and $a+c=28$. Conversely, three payments of 14 light the lamp. Reversing only at the second tick also works. It gives $a+b-c=42-2c$, so light that lamp at $+14$. [Check the two drawings and both lights](#three-move-checks)
+On a further replay reverse only at G. Lighting the lamp at $a-b-c=2a-42=-14$ tests whether $a=14$. The saved count gave $b=14$ and $a+c=28$, so this settles all three. Try marks 2 and 17 with just the G switch. They pay $14,15,13$ and the lamp lights. Their two-switch count would have been 12, which is how Dido rules them out. Alternatively, let the private signal make the only reversal. Lighting at $a+b-c=42-2c=14$ tests $c=14$ and settles all three with the same saved record. [Check the two drawings and both lights](#three-move-checks)
 
 ### Sources for the coarse step and refinement (§13)
 

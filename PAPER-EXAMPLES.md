@@ -8,7 +8,7 @@ Babbage opens the paper after the abstract. A cast list introduces Alice, Eve an
 
 ## The next board question
 
-After the two board tasks in §13.4, Fable sets the next question. The partner first gets the G–H record with both interior marks covered. A further replay with one reversal comes after the verdict. The writer's side uses one rooted stretch and two installed scales. [Three-move exercise](paper/THERE-AND-BACK-AGAIN.md#135-fable-takes-the-chalk) · [Paired proof declarations](paper/THERE-AND-BACK-AGAIN.md#three-move-checks) · [Try another drawing](clients/README.md#try-your-own-drawing-for-135)
+After the two board tasks in §13.4, Fable sets the next question on a fresh scale fixed for this play and its replays. The partner gets the G–H record with both interior marks covered and the final reading of a distance counter switched at G and at the silent arrival. A further replay with one reversal comes after the verdict. The writer's side uses one rooted stretch and two installed scales. [Three-move exercise](paper/THERE-AND-BACK-AGAIN.md#135-fable-takes-the-chalk) · [Paired proof declarations](paper/THERE-AND-BACK-AGAIN.md#three-move-checks) · [Try another drawing](clients/README.md#try-your-own-drawing-for-135)
 
 ## Cancellation over two moves
 

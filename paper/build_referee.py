@@ -25,11 +25,11 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parent
 TITLE = "There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle"
-REVISION = "598ef8e8bbe6c1cfa20601cc89dc11000e660d51"
+REVISION = "e5f51ea7712e34b518cc3c484c54c7737611ceae"
 SOURCE_TREES = {
     "formal": "988ccf325a8cbba90956d3fdd7bc99f3a8cf20da",
     "rocq": "bc4123988b9e4a2239f6711bcaf9fb7cc11434cd",
-    "clients": "201c13ae32fec1623e91afa119388640391138be",
+    "clients": "b6c9f058f34ad1643abc8a02c9c7862d9f313bf1",
 }
 ROCQ_LIBRARIES = {"rocq": "Bookmark", "rocq/continuation": "Continuation",
                   "rocq/dense": "Dense", "rocq/board": "Board"}
