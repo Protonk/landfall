@@ -15,7 +15,12 @@ paired_clients="HeadAtFour OpaqueAfterH WrongAtFiveFourths ReplayCounter"
 for unit in $paired_clients; do
   cp "$src/$unit.lean" "$src/$unit.v" "$work/client/"
 done
-client_units="$paired_clients BoardQueries"
+return_clients="OpeningStride ContinuationInspection CalledMoves TagAgreement"
+for unit in $return_clients; do
+  cp "$src/return/$unit.lean" "$src/return/$unit.v" "$work/client/"
+done
+client_units="$paired_clients BoardQueries $return_clients"
+cd "$work/client"
 set --
 for unit in $client_units; do
   rocq c -q -Q "$work/library" '' -Q "$work/client" Client "$work/client/$unit.v"
@@ -24,7 +29,10 @@ done
 rocq check -silent -Q "$work/library" '' -Q "$work/client" Client "$@"
 
 cd "$repo/formal"
-lake build Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay
+lake build Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver \
+  Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay \
+  Arithmetic.HalvingBookmarks Arithmetic.CarryRateDigits Arithmetic.ContinuationMenu \
+  Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns
 for unit in $client_units; do
   lake env lean -DwarningAsError=true -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"
 done
