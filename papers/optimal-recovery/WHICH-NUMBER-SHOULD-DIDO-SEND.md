@@ -119,7 +119,7 @@ $$
 
 Both payments equal $\rho$. Conversely two exact payments each land on their peg. The controller can discard the middle mark once it has placed the second peg. What reaches Dido is the answer to “did every move reach its peg?” With a false bit, even the enriched records of the lower and upper bends agree. Either move could have been the short one.[^settle]
 
-Try another dial with a saved piece of 12 spaces. The controller’s bit says both pegs were reached. A receipt for 24 spaces settles both payments. If the receipt reads 25, can Dido tell which move paid extra? Write down two ways to spend the extra space.
+Try another dial with a saved piece of 12 spaces. The controller’s bit says both pegs were reached. A receipt for 24 spaces settles both payments. The receipt now reads 25 spaces. Can Dido certify that a particular move paid more than 12? Could both have done so? Write down payments that support your answers.
 
 ### Which ruler passes?
 

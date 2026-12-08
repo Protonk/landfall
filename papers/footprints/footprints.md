@@ -37,7 +37,7 @@ Lift 18 off the table and close the gap. You still count four wraps. The shorten
 
 Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. An earlier form of this inquiry appeared as *Landfall*. Its floating-point word gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
 
-Measure a move by subtracting its departure reading from its landing reading and adding one turn if Eve halved. Start both walks at 16. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Put your finger on the slip tied with the stored landing. Count only the slips to its left. Now slide your finger to the exact landing. Which slip did you just pass?
+Keep Dido’s slips for both walks. Subtract the departure reading from the landing reading and add one turn for a wrap. Start both walks at 16. On the rounded walk, store the landing rounded down to a sixteenth. On the exact walk, keep the landing itself. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Put your finger on the slip tied with the stored landing. Count only the slips to its left. Now slide your finger to the exact landing. Which slip did you just pass?
 
 It is $20/16=80/64$. It does not count below itself. It counts below $81/64$. The two payments are $(7+2-5)/7=4/7$ and $(7+3-5)/7=5/7$. [Move four in Rocq.][rocq-fourth]
 
@@ -47,7 +47,7 @@ $$
 C_S(z)+p\,b(x)=C_S(x)+c.
 $$
 
-Thus each stored move pays exactly $c$ ranks, or $c/p$ turns. The identity retains the turn at the seam. Take the rank on the right modulo $p$ and look up the unique slip at that rank. [Lifted rank rotation in Lean.][rank]
+Each stored step pays $c/p$ turns on this lap, including the turn credit at the seam. Take the rank on the right modulo $p$ and look up the unique slip at that rank. To check an exact step from the same key, read its exact landing against the slips. [Lifted rank rotation in Lean.][rank]
 
 There are two ways to collect the slips. Dido took departures $k_0,\ldots,k_{p-1}$. The library counts arrivals $k_1,\ldots,k_p$. Closing the walk replaces $k_0$ with $k_p=k_0$. Going around once lets Dido count each key once. Stop after $16\to24$ and the departure below 20 counts once while the arrival counts zero. Go around twice and the arrival counter at 20 reads four, though only two distinct slips lie below it. [Arrival and departure counts in Lean.][visits]
 
