@@ -9,9 +9,9 @@ import typst
 
 SOURCE = Path(__file__).with_name("WHICH-NUMBER-SHOULD-DIDO-SEND.md").resolve()
 LAYOUT = """
-#set page(paper: "us-letter", margin: (x: 64pt, top: 49pt, bottom: 49pt), numbering: "1")
-#set text(font: "Libertinus Serif", size: 11.8pt, lang: "en")
-#set par(justify: true, leading: 0.60em, spacing: 0.81em)
+#set page(paper: "us-letter", margin: (x: 57pt, top: 43pt, bottom: 43pt), numbering: "1")
+#set text(font: "Libertinus Serif", size: 11.6pt, lang: "en")
+#set par(justify: true, leading: 0.55em, spacing: 0.74em)
 #set heading(numbering: none)
 #show heading: set par(justify: false)
 #show heading: set text(hyphenate: false)
