@@ -28,12 +28,14 @@ for unit in $client_units; do
 done
 rocq check -silent -Q "$work/library" '' -Q "$work/client" Client "$@"
 
+cp "$src/optimal-recovery/DidosNumber.lean" "$work/client/"
+lean_units="$client_units DidosNumber"
 cd "$repo/formal"
 lake build Arithmetic.Continuation.CompleteRecord Arithmetic.Continuation.FixedWidth Arithmetic.Bookmarks.Receiver \
   Arithmetic.Recognition.OrderedHops Arithmetic.ThreeMoveReplay \
   Arithmetic.BookmarkTrace Arithmetic.CarryRateDigits Arithmetic.ContinuationMenu \
-  Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns
-for unit in $client_units; do
+  Arithmetic.ChangeEvaluation Arithmetic.CarryCellMidpoint Arithmetic.DenseReturns Arithmetic.SilentPassage
+for unit in $lean_units; do
   lake env lean -DwarningAsError=true -R "$work/client" -o "$work/$unit.olean" "$work/client/$unit.lean"
 done
-lake env sh -ec 'export LEAN_PATH="$1:$LEAN_PATH"; shift; leanchecker -v "$@"' sh "$work" $client_units
+lake env sh -ec 'export LEAN_PATH="$1:$LEAN_PATH"; shift; leanchecker -v "$@"' sh "$work" $lean_units
