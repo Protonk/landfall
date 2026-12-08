@@ -366,9 +366,16 @@ Dido checked the move from $1$ to $3/2$, let the next move go, and checked the m
 
 #### 9.1. Hear Bowen’s question
 
-Lewis Bowen asks how to average a local measurement in hyperbolic space. His packing and tiling arguments are in [the Bowen notes](#bowen-notes). Try a counting puzzle on a tree.
+On the walk we counted every tick from the root. The fraction with a halving, $C_n/n$, settled to the rotation number we met in §2.1. Now color the root of a full binary tree black, its two children white, their four children black, and continue alternating. What fraction of the vertices are black? If you count through depth $2k$, the black count is $1+4+\cdots+4^k=(4^{k+1}-1)/3$ out of $2^{2k+1}-1$. Stop one generation later and the numerator is unchanged while the denominator becomes $2^{2k+2}-1$. The answers tend to $2/3$ and $1/3$ respectively. Every vertex gave a perfectly definite report. Who chose where the count should stop?
 
-On the walk we counted every tick from the root. The fraction with a halving, $C_n/n$, settled to a limit. Now color the root of a full binary tree black, its two children white, their four children black, and continue alternating. What fraction of the vertices are black? If you count through depth $2k$, the black count is $1+4+\cdots+4^k=(4^{k+1}-1)/3$ out of $2^{2k+1}-1$. Stop one generation later and the numerator is unchanged while the denominator becomes $2^{2k+2}-1$. The answers tend to $2/3$ and $1/3$ respectively. Every vertex gave a perfectly definite report. Who chose where the count should stop?
+Lewis Bowen asks how to average a local measurement in hyperbolic space. Suppose a rule assigns a tiling to each packing $P$ in a compact space $\Sigma$ of packings. Moving a packing by an orientation-preserving isometry keeps it in $\Sigma$ and moves its tiling with it. Give $\Sigma$ a probability measure $\mu$ invariant under those same isometries. Fix a point $p$. For almost every packing, $p$ lies in a single tile $\tau_p(P)$. Measure the fraction of that tile’s volume occupied by the packing. Bowen obtains
+$$
+D(\mu)=\int_\Sigma\frac{\operatorname{vol}(P\cap\tau_p(P))}
+                         {\operatorname{vol}(\tau_p(P))}\,d\mu(P).
+$$
+The measure says how much weight to give each observation. Its invariance allows the reference point to be moved. [Bowen, eq. (2.5), pp. 24–25](#bowen-notes) · [Bowen and Radin, eq. (21), pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12)
+
+What if every tiling points somewhere? In one of Penrose’s decorated binary tilings, follow the protrusions from any tile. Every such path leads to the same point on the ideal boundary. Moving the complete tiling moves its chosen point with it. A probability on those tilings invariant under the full orientation-preserving isometry group would give an invariant probability on the ideal boundary. In the upper half-plane that boundary is $\mathbb R\cup\{\infty\}$. Translation by one gives all intervals $[j,j+1)$, for integer $j$, the same mass. Finiteness forces each to have mass zero, so countable additivity places all mass at $\infty$. The isometry $z\mapsto-1/z$ sends that point to zero. This rules out the proposed probability. The alternating tree tally is a separate calculation we can do at the board. [Bowen, §2.3.1, p. 43](#bowen-notes) · [Bowen and Radin, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
 
 #### 9.2. What can Dido put together?
 
@@ -620,7 +627,9 @@ At the near return in §7, one observer waited for a carry mismatch and the othe
 
 Every actual case ends, but there is no deadline for them all. Are the long waits rare enough that the average is finite?
 
-Recall the last generation on the tree in §9.1. This time choose who gets a vote before the counting begins. Run Eve’s exact walk from 1. Give one row to each actual halving opening that begins G–H–H, in occurrence order. Dido bookmarks that opening and the third closing. She hears only the successive tags from the opening. The root tick and the native coordinate are covered. Count **additional reports**, starting at zero just after the third closing. Call the wait $T$. It ends as soon as every rooted opening compatible with the word heard so far has the same winning bookmark. A receiver might do more bisections in §12.2. Here we count how long the reports themselves leave two answers possible.
+When we met Poincaré in §2.1, each tick of Eve’s walk counted once toward the halving rate. Bowen’s question in §9.1 was how much weight to give each observation. Suppose one opening keeps Dido waiting ten more reports. Would you give that opening ten rows on the tally sheet, or one?
+
+Run Eve’s exact walk from 1. Give one row to each actual halving opening that begins G–H–H, in occurrence order. Dido bookmarks that opening and the third closing. She hears only the successive tags from the opening. The root tick and the native coordinate are covered. Count **additional reports**, starting at zero just after the third closing. Call the wait $T$. It ends as soon as every rooted opening compatible with the word heard so far has the same winning bookmark. A receiver might do more bisections in §12.2. Here we count how long the reports themselves leave two answers possible.
 
 **Make the strip.** Mark the eligible interval from $4/3$ up to $3/2$, with the right end open. Use a logarithmic scale, placing $x$ at $u=\log_2(x)/\theta$ with $\theta=\log_2(3/2)$. Mark the tie $x_*=(256/13)\log_2(256/243)$ on it. The opening wins to its left and the third closing wins to its right. Shade the whole strip after G–H–H. The fourth report cuts at $1024/729$ (§12.3). Which piece still allows both winners? After each new report keep shaded just the interval whose word still leaves that choice open.
 
@@ -653,7 +662,7 @@ $$
 \lim_{R\to\infty}\frac{\#\{\text{first }R\text{ eligible rows with }T>n\}}{R}
 =\frac{|I_{3+n}|}{|J|}.
 $$
-Both lengths are measured in **normalized logarithmic phase**. Column $n+1$ has precisely this limiting fraction of strokes. At any fixed width we can add the column fractions, just as we did at width ten.
+The walk gives column $n+1$ its weight, the ratio of these two lengths in **normalized logarithmic phase**. At any fixed width we can add the column fractions, just as we did at width ten.
 
 **Can the columns run out of strokes fast enough?** Put the cuts $-j\alpha$ beside their polygon marks $-jp/q$. For two cuts whose indices differ by $1\le d\le q/2$, their polygon marks are distinct and at least $1/q$ apart around the circle. Subtract the two displacements. Their *relative* error uses only $d$ copies of the step error, at most $d|\alpha-p/q|<1/(2q)$. Thus through depth $m\le q/2$ every gap between cuts, including the one containing the tie, has length at least $1/(2q)$.
 
@@ -1293,14 +1302,9 @@ Catherine Bandle, *Dido’s Problem and Its Impact on Modern Mathematics* (2017)
 
 <a id="bowen-notes"></a>
 
-**Bowen’s packing question (§9.1).** Let $\Sigma$ be a compact, invariant space of packings of hyperbolic space, with a probability measure $\mu$ invariant under the orientation-preserving isometries. Suppose a rule assigns a tiling to each packing $P$ equivariantly, so moving $P$ moves its tiling with it. For a fixed point $p$ let $\tau_p(P)$ be its tile, defined almost everywhere for the integral. Measure the fraction of that tile occupied by the packing. Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002), §2.1, equation (2.5), pp. 24–25, obtains
-$$
-D(\mu)=\int_\Sigma\frac{\operatorname{vol}(P\cap\tau_p(P))}
-                         {\operatorname{vol}(\tau_p(P))}\,d\mu(P).
-$$
-The measure weights the observations. Invariance allows the reference point to move. Bowen and Radin give the corresponding formula in *Optimally Dense Packings of Hyperbolic Space*, equation (21). [Bowen and Radin, pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12)
+Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002). The packing formula in §9.1 is equation (2.5), pp. 24–25. Section 2.3.1, p. 43, sends a complete binary tiling to its preferred boundary point.
 
-In Penrose’s decorated binary tilings the protrusions select a common point on the ideal boundary. Moving a complete tiling moves that point with it. A probability on those tilings invariant under the full orientation-preserving isometry group would therefore give an invariant probability on the boundary $\mathbb R\cup\{\infty\}$ of the upper half-plane. Translation by one gives all intervals $[j,j+1)$, $j\in\mathbb Z$, the same mass. Finiteness forces each mass to be zero. By countable additivity all mass is then at $\infty$, which the isometry $z\mapsto-1/z$ takes to zero. This rules out that probability. Bowen gives the endpoint argument in §2.3.1, p. 43. The alternating tree tally in §9.1 is a separate calculation. [Bowen and Radin, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
+Lewis Bowen and Charles Radin, *Optimally Dense Packings of Hyperbolic Space*. [Density formula, eq. (21), pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12) · [Endpoint argument, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
 
 Stefano Galatolo and Alfonso Sorrentino, *Quantitative statistical stability and linear response for irrational rotations and diffeomorphisms of the circle*, Discrete and Continuous Dynamical Systems 42 (2022), 815–839. In arXiv:2006.15937v2, §5 gives the projected iteration and Theorem 2 gives weak statistical stability for measurable perturbations of an irrational rotation. [Published article](https://doi.org/10.3934/dcds.2021138) · [Discretization, pp. 23–24][gs-grid] · [Theorem 2, p. 6][gs-stability]
 
