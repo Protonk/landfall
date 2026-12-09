@@ -119,8 +119,14 @@ def bind(output):
     title_page = PdfReader(BytesIO(typeset(cover, {}, title="Landfall", title_page=True)))
     if len(title_page.pages) != 1:
         raise ValueError("Expected one title page")
-    introduction = PdfReader(BytesIO(typeset(intro, {}, title="Intro", first_page=2)))
-    toc_page = 2 + len(introduction.pages)
+    questions_title = "Three things I don’t know"
+    questions = markdown_document((BOOK / "three-questions.md").read_text(encoding="utf-8"))
+    questions_page = PdfReader(BytesIO(typeset(questions, {}, title=questions_title, first_page=2)))
+    if len(questions_page.pages) != 1:
+        raise ValueError("Expected the three questions to fit on one page")
+    intro_page = 2 + len(questions_page.pages)
+    introduction = PdfReader(BytesIO(typeset(intro, {}, title="Intro", first_page=intro_page)))
+    toc_page = intro_page + len(introduction.pages)
     # Two-digit placeholders reserve the space taken by printed page references.
     placeholders = {path: 88 for _, path in chapters + back}
     contents = render_contents(toc, placeholders, toc_page)
@@ -157,6 +163,7 @@ def bind(output):
     writer = PdfWriter()
     writer.add_metadata({"/Title": "Landfall"})
     append_section(writer, title_page, "Landfall")
+    append_section(writer, questions_page, questions_title)
     append_section(writer, introduction, "Intro")
     append_section(writer, final_contents, "What to bring to each paper")
     for title, path, reader, blank_before in sections:

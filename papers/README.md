@@ -14,7 +14,7 @@ python3 papers/when-to-tack/build_paper.py
 
 ## Bind the book
 
-Start with the [introduction](book/introduction.md). The [prerequisites](book/prerequisites.md) supply the seven chapter links and their binding order. Readers can take them in any order. The [acknowledgements](book/acknowledgements.md) and [postscript](book/postscript.md) close the volume. The contents also link to the [dramatis personae](coordination/dramatis-personae.md) and [library guide](book/library.md) as companions.
+The [three questions](book/three-questions.md) open the book before the [introduction](book/introduction.md). The [prerequisites](book/prerequisites.md) supply the seven chapter links and their binding order. Readers can take them in any order. The [acknowledgements](book/acknowledgements.md) and [postscript](book/postscript.md) close the volume. The contents also link to the [dramatis personae](coordination/dramatis-personae.md) and [library guide](book/library.md) as companions.
 
 The title page takes its title from the introduction. All seven papers and the shared sections use the [print rules from *There and Back Again*](reading_copy.py). One blank page separates successive papers. Page numbers in the contents include those leaves and jump to the corresponding opening. The PDF also carries the cast and library guide as HTML attachments for offline reading. [Collected reading copy](book/LANDFALL.pdf)
 
