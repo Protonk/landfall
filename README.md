@@ -21,9 +21,3 @@ Dido bookmarks two of Eve’s halving arrivals. She wants to name the one where 
 ### Reproduce the Lean passes
 
 The guide gives the commands to build the library, inspect the assumptions, and replay the proofs. The reviewer clients let you run the checks for individual boards in Lean and Rocq. [Build and check the libraries](papers/book/library.md#build-and-check-the-libraries) · [Reviewer clients](clients/README.md)
-
-## Project record
-
-The research plan traces the question back to Dido’s circle and Day’s approximation to the logarithm. The audit records what each observer received and which conclusions those observations support. [Research plan](LANDFALL-LEAN-PLAN.md) · [Audit handoff](AUDIT-HANDOFF.md) · [Open questions](OPEN-QUESTIONS.md) · [Publishing and build guide](papers/README.md)
-
-In the editorial trials, eighteen model readers each received an anonymized packet drawn from the first five papers. Four readers reported counting a slip as strictly below itself. That prompted an instruction to point to the tied slip before counting. [Trial methods and results](papers/coordination/five-paper-trials/README.md) · [Revisions and follow-up readings](papers/coordination/five-paper-trials/repairs/README.md)
