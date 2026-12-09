@@ -1,14 +1,6 @@
 # There and Back Again: Arithmetic Memory and Logarithmic Rigidity in a Game on the Circle
 
-Adam (adam@adampunk.com)
-
-## Abstract
-
-Start at 1, repeatedly multiply by $3/2$, and halve whenever the product reaches or exceeds 2. Consider the two successive moves $9/8\to27/16\to81/64$. A strictly increasing scale can measure their combined advance correctly while measuring both individual advances incorrectly. Indeed, a nonlogarithmic scale can survive every comparison between successive halving endpoints.
-
-We construct a game in which the logarithm is recognized without the referee evaluating a logarithm. For a multiplier with irrational logarithmic stride, we prove that the logarithm is the unique rooted nondecreasing scale assigning its first advance to every checked move if and only if the starting positions of those moves are dense. On the $3/2$ walk, one bit of scheduling memory suffices to select returns that force this conclusion, provided the referee can certify that each constituent move paid its due.
-
-Following the arithmetic into continued fractions and Minkowski’s question-mark function, we distinguish the value of a computation from the information needed to continue it, establishing exact memory bounds for finite continuation problems. Back on the $3/2$ walk, the referee marks two halving arrivals and keeps listening. The reports eventually tell her at which of the two marks the affine scale of binary floating point differs more from the logarithm. With the second mark fixed at the third closing of G–H–H, the average number of further reports needed over successive such openings grows beyond every bound.
+**Abstract.** Eve starts at 1, multiplies by $3/2$, and halves whenever the product reaches or exceeds 2. Along $9/8\to27/16\to81/64$, a strictly increasing ruler can underpay the first move by exactly what it overpays the second. That ruler gives the correct total between every pair of halving arrivals. For a multiplier with irrational logarithmic stride, we prove that the logarithm is the unique rooted nondecreasing ruler paying its first advance on every checked move exactly when the checked departures are dense. On the $3/2$ walk, calling alternate returns suffices if Dido can certify each constituent payment. She can do this without evaluating a logarithm. A continued-fraction game gives exact memory bounds for answering a question chosen after the digits are gone. With the halving reports alone, Dido can eventually tell at which of two bookmarked arrivals the affine floating-point ruler differs more from the logarithm. When she bookmarks the ends of three returns lasting one, two and two moves, the average wait in further reports grows without bound over successive such openings.
 
 > "On two occasions I have been asked, – 'Pray, Mr. Babbage, if
 > you put into the machine wrong figures, will the right answers
@@ -781,9 +773,29 @@ Go back to the two numbers we started with. In base ten a full turn of the hoop 
 
 I hope you know that now. I hope the voyage changes who you are. **That** is the beautiful inquisitiveness of the Sciences.
 
-<a id="appendix-a-statements-and-their-formal-counterparts"></a>
+### 15. Sources
 
-The [guide to the library](../book/library.md#there-and-back-again-by-section) pairs the statements in each section with their proofs.
+Catherine Bandle, *Dido’s Problem and Its Impact on Modern Mathematics* (2017), p. 980, gives the merchant's perimeter test. Her co-area formula on p. 983 integrates over the level sets of a function. The peg tally in §3.2 counts the lifts of a point in the traversed interval. [Bandle, p. 980](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=1) · [Co-area formula, p. 983](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=4)
+
+<a id="bowen-notes"></a>
+
+Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002). The packing formula in §9.1 is equation (2.5), pp. 24–25. Section 2.3.1, p. 43, sends a complete binary tiling to its preferred boundary point.
+
+Lewis Bowen and Charles Radin, *Optimally Dense Packings of Hyperbolic Space*. [Density formula, eq. (21), pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12) · [Endpoint argument, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
+
+Jerome Coonen, *Quake 3 Reciprocal Square Root: The Fun Parts* (16 April 2022), [pp. 2–5][coonen-pseudolog].
+
+Mike Day, *Generalising the Fast Reciprocal Square Root Algorithm*, arXiv:2307.15600v1 (28 July 2023), [pp. 2–14][day-newton].
+
+Stefano Galatolo and Alfonso Sorrentino, *Quantitative statistical stability and linear response for irrational rotations and diffeomorphisms of the circle*, Discrete and Continuous Dynamical Systems 42 (2022), 815–839. In arXiv:2006.15937v2, §5 gives the projected iteration and Theorem 2 gives weak statistical stability for measurable perturbations of an irrational rotation. [Published article](https://doi.org/10.3934/dcds.2021138) · [Discretization, pp. 23–24][gs-grid] · [Theorem 2, p. 6][gs-stability]
+
+William Kahan, SIAM oral history, [pp. 79–80][kahan-history].
+
+Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2nd ed., University of Hawaii Press, 1994, p. 285. [Publisher’s edition](https://uhpress.hawaii.edu/title/we-the-navigators-the-ancient-art-of-landfinding-in-the-pacific/)
+
+Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wohl temperirte Clavier”*, part 1, Staatliches Institut für Musikforschung. Under “The Syntonic Comma,” Lindley derives the ratio $81/80$ by comparing two major thirds. [Calculation and tuning demonstration][lindley-comma]
+
+<a id="appendix-a-statements-and-their-formal-counterparts"></a>
 
 ## Appendix A. Finite certificates and worked records
 
@@ -1103,7 +1115,9 @@ If a visited phase $t$ reads high by $\eta>0$, choose a later phase $t+k\theta$ 
 
 With a scale already assigned at every label, you may start that same comparison at the stranger's phase $s$. Suppose $F(s)=s+\eta$ with $\eta>0$. Choose $s+k\theta$ less than $\eta$ below an integer $j$. Step right to actual checked starts with total gaps smaller than $j-(s+k\theta)$. You finish below $j$ with a reading at least $F(s)+k\theta>j=F(j)$. For a low reading step left and finish above $j$. Order licenses the first step from the stranger. Every move used to earn a piece begins at a checked start.
 
-### The writer's side of Fable's question (§13.5)
+<a id="the-writers-side-of-fables-question-135"></a>
+
+### The writer's side of “What must we keep for the next question?” (§13.5)
 
 Unroll the two wraps from 12 to 54. The three payments satisfy $a+b+c=42$ and the counter gives $a-b+c=14$. Subtract. The middle paid 14. The first and last together paid 28.
 
@@ -1128,28 +1142,6 @@ What did Dido have before the lamp replay? The second and third rows both begin 
 Reverse only at G. The reading $r=a-b-c=2a-42$ lights the lamp at $-14$ exactly when $a=14$. The saved count then gives $c=14$ too. With just the G switch, marks 2 and 17 would pay $14,15,13$ and light the lamp. Their two-switch count is 12. A reversal only at the silent tick tests $c=14$ by lighting at $a+b-c=42-2c=14$.
 
 Cover the G-only readings. With the total of 42 and the two-switch count of 14, a dark lamp says exactly one outer move fell short. The two dark rows give the next reader the same record and put the shortfall on opposite moves. To name it, save one more bit on a dark finish. Was $r$ below $-14$? Below gives $a<14$. Above gives $a>14$, so $c<14$. [Check the drawings and the handoff](../book/library.md#three-move-checks)
-
-### Sources for the coarse step and refinement (§13)
-
-Jerome Coonen, *Quake 3 Reciprocal Square Root: The Fun Parts*, 16 April 2022. Pages 2–3 lay out the word and remove its bias. Page 3 gives the untuned constant, page 4 derives the Newton update, and page 5 discusses tuning and the historical line through Kahan. [Coonen, pp. 2–5][coonen-pseudolog] · [Kahan's own account in the SIAM oral history, pp. 79–80][kahan-history]
-
-Mike Day, *Generalising the Fast Reciprocal Square Root Algorithm*, arXiv:2307.15600v1, 28 July 2023. The Quake implementation appears on p. 2, listing 1. Page 3, equations (3)–(6), gives the pseudolog and its inverse, and equations (7)–(10) give the correction problem. Page 6, figure 3, gives the exponentiated one-binade defect. The rescaled ideal minimax objective is on p. 8, §4.4 and equation (44), and the reciprocal-square-root intercept is on p. 12, §7.2. Page 14, equation (62) and §9.2, turns the intercept into an integer constant and discusses evaluation order and rounding. [Day, pp. 2–14][day-newton]
-
-### Further sources
-
-Catherine Bandle, *Dido’s Problem and Its Impact on Modern Mathematics* (2017), p. 980, gives the merchant's perimeter test. Her co-area formula on p. 983 integrates over the level sets of a function. The peg tally in §3.2 counts the lifts of a point in the traversed interval. [Bandle, p. 980](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=1) · [Co-area formula, p. 983](https://web.archive.org/web/20260617075726id_/https://www.ams.org/journals/notices/201709/rnoti-p980.pdf#page=4)
-
-<a id="bowen-notes"></a>
-
-Lewis Bowen, *Density in Hyperbolic Spaces* (University of Texas at Austin, 2002). The packing formula in §9.1 is equation (2.5), pp. 24–25. Section 2.3.1, p. 43, sends a complete binary tiling to its preferred boundary point.
-
-Lewis Bowen and Charles Radin, *Optimally Dense Packings of Hyperbolic Space*. [Density formula, eq. (21), pp. 11–12](https://arxiv.org/pdf/math/0211417#page=12) · [Endpoint argument, Example 6, pp. 13–14](https://arxiv.org/pdf/math/0211417#page=14)
-
-Stefano Galatolo and Alfonso Sorrentino, *Quantitative statistical stability and linear response for irrational rotations and diffeomorphisms of the circle*, Discrete and Continuous Dynamical Systems 42 (2022), 815–839. In arXiv:2006.15937v2, §5 gives the projected iteration and Theorem 2 gives weak statistical stability for measurable perturbations of an irrational rotation. [Published article](https://doi.org/10.3934/dcds.2021138) · [Discretization, pp. 23–24][gs-grid] · [Theorem 2, p. 6][gs-stability]
-
-Lewis, D. *We, the Navigators: The Ancient Art of Landfinding in the Pacific*. 2nd ed., University of Hawaii Press, 1994, p. 285. [Publisher’s edition](https://uhpress.hawaii.edu/title/we-the-navigators-the-ancient-art-of-landfinding-in-the-pacific/)
-
-Mark Lindley, *Valuable nuances of tuning for Part I of J. S. Bach’s “Das wohl temperirte Clavier”*, part 1, Staatliches Institut für Musikforschung. Under “The Syntonic Comma,” Lindley derives the ratio $81/80$ by comparing two major thirds. [Calculation and tuning demonstration][lindley-comma]
 
 <a id="appendix-b"></a>
 

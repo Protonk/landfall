@@ -1,5 +1,7 @@
 # What Must Be Put Right
 
+**Abstract.** Alice stops her Euclidean divisions and hands Dido their reading on Minkowski’s question-mark ruler. If the positive division counts have known sum $S\ge 2$, exactly two histories give each possible stopped reading $v$. Appending a tail with reading $0\le t\le 1$ gives the two continuations $v-2^{-S}t$ and $v+2^{-S}t$. Dido can enter the magnitude of the change exactly. Asked to give the continued value, she can write $v$ and guarantee an error of at most $2^{-S}t$. No other entry gives a smaller worst-case error.
+
 Alice removes two squares from a rectangle. In one history she takes both in a single Euclidean division and records $(2)$. In the other she takes one in each of two divisions and records $(1,1)$. Asked to stop there, she writes $1/2$ in either case. Check her entries.
 
 On Minkowski's question-mark ruler a count of $a$ squares acts on the reading $t$ of the unread tail by
@@ -73,7 +75,7 @@ $$
 
 If the order specifies a single number $F(y)$ from the continued value $y$, Dido can write it exactly when $F(v-d)=F(v+d)$, assuming she can evaluate and write the common number. To work for every announced tail, $F$ must agree at points reflected about $v$ throughout $[v-2^{-S},v+2^{-S}]$. To work on all slips it must pass this test at each attainable stop. Distance from $v$ and squared distance give $d$ and $d^2$. The value itself and the signed change each require the choice of side whenever $t>0$. At $t=0$, carrying forward $v$ and writing zero change would be correct.
 
-Alice could toggle a bit at each division and leave an instruction to subtract $d$ for odd or add $d$ for even. She must still have the parity when she makes that instruction. A clerk with the actual list could replay it on $t$. Told simply to replay from the stopped slip, Dido can reconstruct and run *both* lists. In the shared handoff, one additional bit suffices for every later bit query at stop or append $2$, and some pair forces that cost at each $S\ge2$. The last-gap argument locates the ambiguity at every value.[^handoff]
+Alice could toggle a bit at each division and leave an instruction to subtract $d$ for odd or add $d$ for even. She must still have the parity when she makes that instruction. A clerk with the actual list could replay it on $t$. Told simply to replay from the stopped slip, Dido can reconstruct and run *both* lists. In the shared handoff Dido receives the stopped integer and a fixed-width message. Only then does she learn whether to stop or append $2$, and which bit of the result to give. Histories with the same record must agree on every such answer. One additional bit suffices, and some pair forces that cost at each $S\ge2$. The last-gap argument locates the ambiguity at every value.
 
 Now give the order *write any real number within $\varepsilon$ of the continued value*, with $\varepsilon\ge 0$ and equality allowed. The two closed intervals of acceptable entries have centres $v-d$ and $v+d$ and radius $\varepsilon$. A common entry $x$ must satisfy both inner bounds,
 
@@ -85,13 +87,11 @@ These bounds suffice, and they leave room exactly when $\varepsilon\ge d$. At eq
 
 Try a tolerance of $3/16$. The first row permits $[3/16,9/16]$ and the second permits $[7/16,13/16]$. From their overlap Dido chooses $7/16$ to replace the stale entry. It misses $3/8$ by $1/16$ and $5/8$ by $3/16$. Here the two rows accept different sets of answers. One entry satisfies both.
 
-[^handoff]: In the shared libraries a fixed-width message supplements the stopped integer. The selector and bit index arrive later. Each query owes one bit, so a decoder exists precisely when equal records give equal answers to every query. From the Landfall repository root, `sh clients/check.sh` replays both `RepairOrders` clients. Both kernels check the common repair criterion and the two orders with rational entries. Lean reads the integers in eighths and Rocq evaluates the rational heads. Lean also proves that the terminal pair after any prefix exhausts its stopped value. The tolerance bound is the interval calculation on this page. [Lean handoff][lean-cost] · [Rocq handoff][rocq-cost]
-
 <!-- page break -->
 
 ## Cut a strip at one third
 
-In Figure 1 of Kesseböhmer and Stratmann, a point on the ordinary unit ruler is black if some partial sum of its continued-fraction digits equals $S$. Adding the black lengths gives the Lebesgue measure of that set. The number of histories doubles with each new square. The authors prove that the black length tends to zero.[^levels]
+In Figure 1 of Kesseböhmer and Stratmann, a point on the ordinary unit ruler is black if some partial sum of its continued-fraction digits equals $S$. Adding the black lengths gives the Lebesgue measure of that set. The number of histories doubles with each new square. The authors prove that the black length tends to zero.
 
 Take the left black component at $S=3$. It hides a join at $1/3$. On this native ruler one digit acts by $B_a(u)=1/(a+u)$, where $0\le u\le1$ is the unread native tail. Lay out both possible continuations before changing rulers.
 
@@ -108,11 +108,7 @@ On the question-mark ruler $Q$ the tail reads $t=Q(u)$ and $Q(B_a(u))=H_a(t)$ on
 
 At sum $S$ each strip has length $2^{-S}$. At the first unequal digit of two heads the intervals $H_a([0,1])=[2^{-a},2^{1-a}]$ have disjoint interiors. The common prefix preserves this, so the $2^{S-1}$ strips cover question-mark length $1/2$.
 
-Write the new labels on the ends of an existing native strip and it still covers the same paper. To get the lengths in the lower row, place those labels on a uniformly graduated ruler and cut fresh paper between the marks.[^stick]
-
-[^levels]: Marc Kesseböhmer and Bernd O. Stratmann, “On the asymptotic behaviour of the Lebesgue measure of sum-level sets for continued fractions,” *DCDS* 32 (2012), 2437–2451. [Preprint, Fig. 1 and Thm. 1.1, p. 2][levels-fig] · [Journal article][levels-journal]
-
-[^stick]: Descartes has a blind traveller feel a tree's resistance through a stick. In the example Barad takes from Bohr, a loose grip lets the hand feel the stick itself, a firm grip the obstacle at its tip. Here the change of experiment takes place at the scissors. [Descartes, *Dioptrics*, First Discourse][descartes] · [Barad, *Meeting the Universe Halfway*, ch. 4, pp. 154–155][barad]
+Write the new labels on the ends of an existing native strip and it still covers the same paper. To get the lengths in the lower row, place those labels on a uniformly graduated ruler and cut fresh paper between the marks.
 
 <!-- page break -->
 
@@ -129,7 +125,7 @@ It gives $L$ at slide zero. Every interval of that length gives the same record,
 
 Averkov and Bianchi study the planar *covariogram*, the area of overlap at every translation. They prove that the record determines a planar convex body up to translation and reflection in a point. Even a triangle gives equal areas for opposite slides, since the two overlaps are translates. When does the body itself coincide with its reflection up to translation?
 
-Their §4 answers this question for a strictly convex body $K$ with $C^1$ boundary. Theorem 4.2 says that $K$ has a centre $c$ with $K=2c-K$ exactly when the determinant of the Hessian of its covariogram is $-1$ at every nonzero point inside its support. For the strip we can see its centre directly. Reflect the interval about its midpoint and the paper falls on itself. A dot at the stopped end would move to the other end.[^overlap]
+Their §4 answers this question for a strictly convex body $K$ with $C^1$ boundary. Theorem 4.2 says that $K$ has a centre $c$ with $K=2c-K$ exactly when the determinant of the Hessian of its covariogram is $-1$ at every nonzero point inside its support. For the strip we can see its centre directly. Reflect the interval about its midpoint and the paper falls on itself. A dot at the stopped end would move to the other end.
 
 Give Dido the unmarked native strip from the run. She knows its two possible cuts. From the stop at $1/3$, $(3)$ runs to $1/4$ and $(2,1)$ runs to $2/5$. Align a copy exactly over her strip and slide it by $1/10$. Both possible lengths are shorter than the slide. A zero overlap leaves both histories possible.
 
@@ -146,7 +142,17 @@ $$
 
 Asked now for the continued value, she can still say only **$3/8$ or $5/8$**. Which one belongs in the first box is the number she does not know.
 
-[^overlap]: Gennadiy Averkov and Gabriele Bianchi, “Confirmation of Matheron's conjecture on the covariogram of a planar convex body,” *J. Eur. Math. Soc.* 11 (2009), 1187–1202. [Theorem 1.1][overlap-main] · [§4, Theorem 4.2][overlap-sym]
+<!-- page break -->
+
+## Sources
+
+Marc Kesseböhmer and Bernd O. Stratmann, “On the asymptotic behaviour of the Lebesgue measure of sum-level sets for continued fractions,” *DCDS* 32 (2012), 2437–2451. [Preprint, Fig. 1 and Thm. 1.1, p. 2][levels-fig] · [Journal article][levels-journal]
+
+The comparison at the scissors recalls two ways of using a stick. Descartes has a blind traveller feel a tree's resistance through it. In the example Barad takes from Bohr, a loose grip lets the hand feel the stick itself and a firm grip the obstacle at its tip. [Descartes, *Dioptrics*, First Discourse][descartes] · [Barad, *Meeting the Universe Halfway*, ch. 4, pp. 154–155][barad]
+
+Gennadiy Averkov and Gabriele Bianchi, “Confirmation of Matheron's conjecture on the covariogram of a planar convex body,” *J. Eur. Math. Soc.* 11 (2009), 1187–1202. [Theorem 1.1][overlap-main] · [§4, Theorem 4.2][overlap-sym]
+
+Lean and Rocq check the one-bit handoff, the common repair criterion and the two orders with rational entries. Lean reads the entries in eighths and proves that the terminal pair after any prefix exhausts its stopped value. Rocq evaluates the rational heads. The tolerance bound follows from the two intervals of acceptable entries. From the Landfall repository root, `sh clients/check.sh` replays both `RepairOrders` clients. [Lean handoff][lean-cost] · [Rocq handoff][rocq-cost] · [Lean client](https://github.com/Protonk/landfall/blob/42709e9a0499d0af662cc95e56bf1af614ac74c2/clients/what-must-be-put-right/RepairOrders.lean) · [Rocq client](https://github.com/Protonk/landfall/blob/42709e9a0499d0af662cc95e56bf1af614ac74c2/clients/what-must-be-put-right/RepairOrders.v)
 
 [lean-cost]: https://github.com/Protonk/landfall/blob/03de5e723b0dd9ccd85f067999fe343291bf9fa1/formal/Arithmetic/Continuation/CompleteRecord.lean#L113
 [rocq-cost]: https://github.com/Protonk/landfall/blob/03de5e723b0dd9ccd85f067999fe343291bf9fa1/rocq/continuation/CompleteRecord.v#L93

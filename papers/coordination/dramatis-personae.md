@@ -50,7 +50,7 @@ Either partner can take the first hoop away.
 - [There and Back Again](../there-and-back-again/THERE-AND-BACK-AGAIN.md#dramatis-personae) · [Cast and proofs](../there-and-back-again/README.md#cast-and-proofs)
 - [What a Return Remembers](../return-remembers/WHAT-A-RETURN-REMEMBERS.md#dramatis-personae) · [Cast and proofs](../return-remembers/README.md#cast-and-proofs)
 - [Which Number Should Dido Send?](../optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md#dramatis-personae) · [Cast and proofs](../optimal-recovery/README.md#cast-and-proofs)
-- [Rounded-lap paper (untitled)](../footprints/footprints.md#dramatis-personae) · [Cast and proofs](../footprints/README.md#cast-and-proofs)
+- [A Ruler Made of Footprints](../footprints/footprints.md#dramatis-personae) · [Cast and proofs](../footprints/README.md#cast-and-proofs)
 - [What Must Be Put Right](../what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#dramatis-personae) · [Cast and proofs](../what-must-be-put-right/README.md#cast-and-proofs)
 - [Which Way Is Out?](../which-way-is-out/WHICH-WAY-IS-OUT.md) · [What the kernels check](../which-way-is-out/README.md#what-the-kernels-check)
 - [When to Tack: Waves and Wavelets in Paintapu’s field](../when-to-tack/WHEN-TO-TACK.md) · [What the kernels check](../when-to-tack/README.md#what-the-kernels-check)

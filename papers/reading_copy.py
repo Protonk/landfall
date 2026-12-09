@@ -41,7 +41,7 @@ def pandoc_nodes(value):
             yield from pandoc_nodes(child)
 
 
-def set_title(doc, title, *, byline=None, prefix=()):
+def set_title(doc, title, *, prefix=()):
     """Give the native article title its subtitle on the first paper's measure."""
     colon = next((i for i, word in enumerate(title)
                   if word["t"] == "Str" and word["c"].endswith(":")), None)
@@ -59,8 +59,6 @@ def set_title(doc, title, *, byline=None, prefix=()):
         title = [{"t": "RawInline", "c": ["latex", r"{\normalfont\normalsize "]},
                  *prefix, {"t": "RawInline", "c": ["latex", r"\par}"]}, *title]
     doc["meta"]["title"] = {"t": "MetaInlines", "c": title}
-    if byline is not None:
-        doc["meta"]["author"] = {"t": "MetaInlines", "c": byline}
 
 
 def print_figure(name, content, epoch):
@@ -83,6 +81,10 @@ def typeset(doc, figures, *, title, first_page=1, title_page=False, epoch=PRINT_
         layout += ["-V", rf"header-includes=\AtBeginDocument{{\setcounter{{page}}{{{first_page}}}}}"]
     if title_page:
         layout += ["-V", "classoption=titlepage"]
+    elif "title" in doc["meta"] and not any(key in doc["meta"] for key in ("author", "date")):
+        # The article class otherwise reserves a byline and date under an unsigned title.
+        layout += ["-V", r"header-includes=\makeatletter\renewcommand{\@maketitle}{"
+                         r"\begin{center}{\LARGE\@title\par}\end{center}\vspace{.5em}}\makeatother"]
     identity = sha256(data + " ".join(layout).encode()).hexdigest()[:32]
     latex = run(
         "pandoc", "--from=json", "--to=latex", "--standalone", "--pdf-engine=xelatex", "--fail-if-warnings",

@@ -1,3 +1,7 @@
+# A Ruler Made of Footprints
+
+**Abstract.** Eve multiplies by three halves, halves the product if it reaches or passes two, and rounds down to the grid. Given the departures from one complete lap and a starting slip, Dido can recover the order of travel by sorting the slips and counting how many departures wrap. To read a mark $x$, she takes the fraction of slips strictly below it. As the grid grows finer, these readings converge uniformly to $\log_2 x$ on $[1,2]$, whichever complete lap she chooses on each grid.
+
 > “It's called wayfinding, Princess. It's not just sails and knots. It's seeing where you're going in your mind. Knowing where you are by knowing where you've been.”\
 > — Disney’s Maui
 
@@ -25,6 +29,8 @@ $$
 
 Lift 18 off the table and close the gap. You still count four wraps. The shortened row points from 16 to 27, although Eve's first landing was 24. Put 18 back. Now lift out 22 and push its neighbors together. The row reads 16, 18, 20, 24, 27, 30. Circle its three wrapped departures. From 16 count three places to 24. Where do three more places take you? Compare with Eve's second landing. Restore all seven slips. If nobody told you where Eve began, you could start at any of the seven slips and tell the same journey around the circle.
 
+<!-- page break -->
+
 ### Dramatis personae
 
 **Eve**, the walker. She steps from the stored landing on the rounded lap. On the exact walk she keeps even a landing between notches and applies the same halving rule.
@@ -32,8 +38,6 @@ Lift 18 off the table and close the gap. You still count four wraps. The shorten
 **Dido**, the collector of departure slips. With the complete row and a named start she can retrace the journey. She reads a label by counting the slips strictly below it and dividing by the number of slips.
 
 **Alice**, the reader of the native grid. At a native notch she counts the notches strictly below it. On the sixteenths grid she divides that count by sixteen.
-
-<!-- page break -->
 
 ## Keep the slips. Let Eve walk exactly.
 

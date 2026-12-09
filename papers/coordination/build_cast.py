@@ -12,7 +12,7 @@ PAPERS = (
     ("There and Back Again", "there-and-back-again/THERE-AND-BACK-AGAIN.md"),
     ("What a Return Remembers", "return-remembers/WHAT-A-RETURN-REMEMBERS.md"),
     ("Which Number Should Dido Send?", "optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md"),
-    ("Rounded-lap paper (untitled)", "footprints/footprints.md"),
+    ("A Ruler Made of Footprints", "footprints/footprints.md"),
     ("What Must Be Put Right", "what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md"),
 )
 PEOPLE = {"Alice", "Eve", "Dido"}

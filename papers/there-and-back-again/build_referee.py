@@ -217,12 +217,12 @@ def render_document(markdown, directory, sources, page_title):
 def typeset_pdf(article, revision_time, print_figures, *, online, first_page=1):
     """Both print editions use one layout. Only their source-link destinations differ."""
     doc = deepcopy(article)
-    heading, byline = doc["blocks"][:2]
-    if heading["t"] != "Header" or byline["t"] != "Para":
-        raise ValueError("Expected the title and byline before the abstract")
-    set_title(doc, heading["c"][2], byline=byline["c"])
+    heading = doc["blocks"].pop(0)
+    if heading["t"] != "Header" or heading["c"][0] != 1:
+        raise ValueError("Expected the manuscript title before the abstract")
+    set_title(doc, heading["c"][2])
     blocks = []
-    for block in doc["blocks"][2:]:
+    for block in doc["blocks"]:
         anchor = block["c"][1][0] if block["t"] == "Header" else ""
         if block["t"] == "Para" and len(block["c"]) == 2 and block["c"][0]["t"] == "RawInline":
             # A section can have an explicit HTML anchor just before its heading.

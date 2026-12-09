@@ -1,6 +1,8 @@
 # When to Tack: Waves and Wavelets in Paintapu’s field
 
-Paintapu told the crew when to tack. In an Abemaman tradition recorded by Fr Sabatier and related by David Lewis, she was navigating from Tarawa to Abemama. The wind was contrary. For hours she lay in the bottom of the canoe looking up at the sky, giving the orders for the turns. Lewis inferred that she had been observing an overhead star. A few pages later he says that the actual method of making such observations is unknown. What comes down to us is the order she gave. How she arrived at it is open.[^lewis]
+**Abstract.** What can a navigator order from two looks at a turning field of lights? On a notched hoop, one matching turn and the rotational symmetries of the first pattern give every turn compatible with two complete views. An order is justified when it works for all of them. On an eight-notch hoop, a wave measured around the whole rim and a short Haar strip together tell the navigator when a gap reaches the bow. Either strip alone can give the same reading for “hold” and “tack.”
+
+Paintapu told the crew when to tack. In an Abemaman tradition recorded by Fr Sabatier and related by David Lewis, she was navigating from Tarawa to Abemama. The wind was contrary. For hours she lay in the bottom of the canoe looking up at the sky, giving the orders for the turns. Lewis inferred that she had been observing an overhead star. A few pages later he says that the actual method of making such observations is unknown. What comes down to us is the order she gave. How she arrived at it is open.
 
 Keep her question for the crew at your table. The hoops and their rules are ours. Give the navigator two wide views. Trace each rim below on a separate piece of transparent film or tracing paper. A short stroke marks a notch. On the earlier sheet a solid dot means lit. On the later sheet an open circle means lit, so you can see a dot through it. The triangle on each sheet records the bow at the instant of the look. All the lights move together by a whole number of notches. The bow stays with the observer.
 
@@ -11,8 +13,6 @@ Put the sheets together with the bows aligned. **What happened at the notch that
 Now keep the later sheet still. Turn the earlier sheet until the *whole* pattern comes into register. Where is its bow mark now? Which light came under your finger? You may answer by pointing.
 
 **Which motions carry the entire observed pattern into the next one, and do those motions call for different acts?**
-
-[^lewis]: David Lewis, *We, the Navigators* (1972). Lewis credits Sabatier (1939, pp. 94–95) for the tradition and discusses the uncertainty about technique separately. [Printed pp. 240–242](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/35973a2c-80e5-49ef-9b0a-38ee01bbdf4f/content#page=259) · [Printed p. 244](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/35973a2c-80e5-49ef-9b0a-38ee01bbdf4f/content#page=263)
 
 <!-- page break -->
 
@@ -73,11 +73,9 @@ If several actions can succeed, write $G(s)$ for those that work on play $s$ and
 
 $$A\ \cap\! \bigcap_{s\in M} G(s)\ \ne\ \varnothing.$$
 
-Here $M$ is the nonempty set of allowed matches. Send any action in the intersection. Any safe order must belong to it. The new calculation on a rim is finding which plays go into that intersection.[^repair]
+Here $M$ is the nonempty set of allowed matches. Send any action in the intersection. Any safe order must belong to it. The new calculation on a rim is finding which plays go into that intersection.
 
 Two snapshots constrain the net rotation modulo a full turn. Extra laps, reversals between looks and the physical cause of the change are beyond their record. Your hand did no Euclidean division when it turned the overlay. It still distinguished lit from dark and a full match from a near miss. You could make all those comparisons before giving a single light a name.
-
-[^repair]: Use the earlier criterion with the pair of views as the record and the announced order as the success test. [*What Must Be Put Right*, “Two boxes in Dido’s ledger”](https://github.com/Protonk/landfall/blob/647a7bf8db6755f592c2002b3a74c678f2687671/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#two-boxes-in-didos-ledger)
 
 <!-- page break -->
 
@@ -91,11 +89,9 @@ Give one reader the moving field and the other two measuring strips traced from 
 
 The first strip carries one wave all the way around the rim, $+,-,+,-,+,-,+,-$ in order from zero. Call its reading $W$. The second covers notches $4,5,6,7$ with weights $+,+,-,-$. Its reading $H$ is the count on the first half minus the count on the second.
 
-Ingrid Daubechies asks how readily you can tell when a note sounded. A full Fourier transform carries timing information in its phase, yet the time can be hard to read off. Our $W$ is just one coefficient. What could a measurement at a chosen place and scale expose? In §2.3 Daubechies uses Alfred Haar’s wavelet, positive on the first half of an interval and negative on the second. Our short strip is its unnormalized four-notch detail. Try it on the starting field. At $4,5,6,7$ it reads $+1$. Slide it to $0,1,2,3$ and it reads zero. Return it to the bow alignment for the game.[^haar]
+Ingrid Daubechies asks how readily you can tell when a note sounded. A full Fourier transform carries timing information in its phase, yet the time can be hard to read off. Our $W$ is just one coefficient. What could a measurement at a chosen place and scale expose? In §2.3 Daubechies uses Alfred Haar’s wavelet, positive on the first half of an interval and negative on the second. Our short strip is its unnormalized four-notch detail. Try it on the starting field. At $4,5,6,7$ it reads $+1$. Slide it to $0,1,2,3$ and it reads zero. Return it to the bow alignment for the game.
 
 Deal all eight turns, including no turn. For each, move the gap with the field, read both strips and decide whether to call. Cover the next page until each reader has tried the clockwise and counterclockwise one-step turns.
-
-[^haar]: Ingrid Daubechies, *Wavelet Transforms and Orthogonal Wavelet Bases* (1993). [§1 on localization](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=1) · [§2.3 on Haar’s basis](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=7)
 
 <!-- page break -->
 
@@ -115,9 +111,7 @@ Close your hand over the table. Why does **$W=-3$ together with $H=+1$** authori
 
 The wave has put all three lights on the odd set. If that set were full, the short strip would see one light at $5$ on its plus half and one at $7$ on its minus half. They would cancel. Only one light is missing. A reading of $+1$ means the light at $5$ is present and the light at $7$ is missing. Conversely, a gap at $7$ puts the field on the odd set and leaves precisely that $+1$. The width and position of the strip matter. A two-notch strip over $6,7$ alone would see two dark notches on the tack play.
 
-On turns three and five the same pair of readings, $(-3,0)$, earns a hold. The crew can perform that order with the gap still unresolved between two places. Carry both strips over to the watch.[^checks]
-
-[^checks]: The companion Lean and Rocq clients, both named *HoopOrders*, check the finite registrations, the two orders on the alternating field, the eight strip pairs and the first call below. The proof for arbitrary rim size is the argument with $s_0$ and the symmetries of $X$.
+On turns three and five the same pair of readings, $(-3,0)$, earns a hold. The crew can perform that order with the gap still unresolved between two places. Carry both strips over to the watch.
 
 <!-- page break -->
 
@@ -135,7 +129,7 @@ Now put the fourth light back at $6$ on the starting hoop. Try the two one-step 
 
 ## When may the first hoop go?
 
-George Parker Bidder Sr., explaining his mental calculation, distinguished computing a result from registering it accurately enough to use it. He could take in $763$ as one quantity. Remembering a $7$, a $6$ and a $3$ separately would give him three things to keep straight. In multiplication he incorporated a partial product into the running total so that he could release it. Take his question to the hoops. Which intermediate result must you still carry accurately to give the crew its order?[^bidder]
+George Parker Bidder Sr., explaining his mental calculation, distinguished computing a result from registering it accurately enough to use it. He could take in $763$ as one quantity. Remembering a $7$, a $6$ and a $3$ separately would give him three things to keep straight. In multiplication he incorporated a partial product into the running total so that he could release it. Take his question to the hoops. Which intermediate result must you still carry accurately to give the crew its order?
 
 **Announce a fresh order before either look.** On seven notches the dealer may start with any three lights and make any rigid turn. Call “tack” for a net turn of exactly one notch clockwise. Call “hold” for every other turn. Give your partner control of when the first hoop leaves.
 
@@ -147,4 +141,14 @@ Exchange roles once more. A partner who received a justified hold now asks, “D
 
 Hand your partner the command and clear the table. Have them say why the hoops could go *then*. If they move the moment of removal back one look, put the two possible earlier skies in their hands.
 
-[^bidder]: George Parker Bidder, *On Mental Calculation*, address to the Institution of Civil Engineers, 1856. [Running calculation, transcription p. 8](https://www.devonperspectives.co.uk/georgebidder/OnMentalCalculation.pdf#page=8) · [Registration and 763, transcription p. 9](https://www.devonperspectives.co.uk/georgebidder/OnMentalCalculation.pdf#page=9)
+## Sources
+
+David Lewis, *We, the Navigators* (1972). Lewis credits Sabatier (1939, pp. 94–95) for the account of the voyage. [The voyage and the overhead star, printed pp. 240–242](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/35973a2c-80e5-49ef-9b0a-38ee01bbdf4f/content#page=259) · [Uncertainty about the technique, printed p. 244](https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/35973a2c-80e5-49ef-9b0a-38ee01bbdf4f/content#page=263)
+
+Ingrid Daubechies, *Wavelet Transforms and Orthogonal Wavelet Bases* (1993). [§1 on localization](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=1) · [§2.3 on Haar’s basis](https://sites.math.duke.edu/~ingrid/publications/Diff_persp.pdf#page=7)
+
+George Parker Bidder, *On Mental Calculation*, address to the Institution of Civil Engineers, 1856. [Running calculation, transcription p. 8](https://www.devonperspectives.co.uk/georgebidder/OnMentalCalculation.pdf#page=8) · [Registration and 763, transcription p. 9](https://www.devonperspectives.co.uk/georgebidder/OnMentalCalculation.pdf#page=9)
+
+On the rim the pair of views supplies the record for the common repair criterion, and the announced order sets the success test. [*What Must Be Put Right*, “Two boxes in Dido’s ledger”](https://github.com/Protonk/landfall/blob/647a7bf8db6755f592c2002b3a74c678f2687671/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md#two-boxes-in-didos-ledger)
+
+The Lean and Rocq `HoopOrders` clients check the finite registrations, the two orders on the alternating field, the eight strip pairs and the first call in the watch. For arbitrary rim size, the proof in “What an order requires” uses one match $s_0$ and the symmetries of $X$. [Lean client](https://github.com/Protonk/landfall/blob/47f07551753718e1f9044fb6761fa15866f01a42/clients/when-to-tack/HoopOrders.lean) · [Rocq client](https://github.com/Protonk/landfall/blob/47f07551753718e1f9044fb6761fa15866f01a42/clients/when-to-tack/HoopOrders.v)

@@ -1,5 +1,7 @@
 # What a Return Remembers: Continued Fractions and Logarithmic Rigidity on the Circle
 
+**Abstract.** Listen to Eve’s $3/2$ walk only when she halves. In logarithmic coordinates the walk from one halving to the next is itself a rotation. Reversing its orientation gives the stride left after removing the first continued-fraction digit. Suppose Alice sees a head of positive digits of known sum $S$. Before erasing them she must leave enough information for Dido to ask for any bit of the stopped value on Minkowski’s question-mark scale, or of its value after appending the digit 2. The minimum fixed message length is $S-1$ bits. If Dido already knows the stopped value, the parity of the number of digits suffices. Back on the circle, a peg reset at each arrival lets Dido certify the individual payments on alternate returns. Their dense departures force any rooted nondecreasing ruler that passes every check to be logarithmic. Later halving reports also decide at which of two earlier halving marks the affine and logarithmic readings differ more.
+
 ## 1. Perform one Gauss step by listening
 
 Start Eve at 1. Multiply by $3/2$ on every tick and halve the product whenever it reaches or exceeds 2. Join at the first halving and listen only at subsequent halving arrivals. At each closing Eve reports **G** if one multiplication has elapsed since the opening halving, **H** if one silent multiplication intervened before the closing one. Let $\theta=\log_2(3/2)$. You know the rotation $s\mapsto\{s+\theta\}$ in phase $s=\log_2 x$. What angle do you hear?
@@ -49,8 +51,6 @@ In particular $Q(1/2)=1/2$ and the new readings are $3/8$ and $5/8$. Lean checks
 Try a tail of $v=1/3$ with a pencil. Split the left Stern–Brocot cell $[0/1,1/2]$ at its mediant and its partner $[0,1/2]$ at its midpoint. What goes into each pair of head functions? The mediant gives $v=1/3$ for the ordinary divisions, so the two heads give $3/7$ and $4/7$. The midpoint gives $t=Q(1/3)=1/4$ for the straight lines, so the same two answers read $7/16$ and $9/16$ on the question-mark scale.
 
 Why keep both spellings of $1/2$? A canonical expansion identifies the rational perfectly. Choosing that expansion after the fact cannot tell us which divisions have already taken place. Lay out a $5\times2$ rectangle and strip off two squares of side 2. Beside it lay a $5\times3$ rectangle and strip off one square of side 3, then one of side 2. Cover what remains in each. The recorded quotients are $(2)$ and $(1,1)$. Uncover the strips. Both measure $2\times1$. Reconstructing the first rectangle from that remainder ratio takes one inversion. Reconstructing the second takes two. Increasing the ratio decreases the first answer and increases the second. The common value at zero has forgotten which way the next interval faces.
-
-The circle game, its handoff and recognition theorems, and the bookmark waiting-time argument are due to Adam in *There and Back Again*. Adam credits Charlotte Lee, Jerome Coonen and Jeong Dongwoo for making that work possible. [Adam, *There and Back Again*, §§5–12](https://github.com/Protonk/landfall/blob/48f3ff7d86dc3eb82484bcda3b6c6218857e12b5/paper/THERE-AND-BACK-AGAIN.md) · [Proofs and clients for this paper](https://github.com/Protonk/landfall/tree/35e83791f2799f7092569e9ae53971596528f3d2/clients/return)
 
 ## 3. Stop before hearing the question
 

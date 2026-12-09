@@ -75,21 +75,12 @@ def render_contents(toc, starts, first_page):
 
 def render_questions(source, title, first_page):
     doc = markdown_document(source.read_text(encoding="utf-8"))
-    heading, questions, closing = doc["blocks"]
-    if questions["t"] != "OrderedList":
-        raise ValueError("Expected a numbered list on the opening questions page")
-    numbering, items = questions["c"]
-    centered = []
-    for number, (paragraph,) in enumerate(items, start=numbering[0]):
-        label = {"t": "Str", "c": f"{number}.\N{NO-BREAK SPACE}"}
-        centered.append({"t": "Para", "c": [label, *paragraph["c"]]})
     doc["blocks"] = [
         {"t": "RawBlock", "c": ["latex", r"\noindent\begin{minipage}[c][\textheight][c]{\linewidth}"
-                                r"\centering\setlength{\parskip}{.9\baselineskip}"]},
-        heading, *centered,
-        {"t": "RawBlock", "c": ["latex", r"\bigskip"]},
-        closing,
-        {"t": "RawBlock", "c": ["latex", r"\end{minipage}"]},
+                                r"\centering\begin{minipage}{.78\linewidth}"
+                                r"\raggedright\setlength{\parskip}{.7\baselineskip}"]},
+        *doc["blocks"],
+        {"t": "RawBlock", "c": ["latex", r"\end{minipage}\end{minipage}"]},
     ]
     return PdfReader(BytesIO(typeset(doc, {}, title=title, first_page=first_page)))
 
@@ -161,8 +152,6 @@ def bind(output):
         page = toc_page + len(contents.pages)
         starts, sections = {}, []
         for title, path in chapters + back:
-            blank_before = path in chapter_paths and bool(sections)
-            page += int(blank_before)
             starts[path] = page
             if path == first_paper:
                 pdf = build_referee.typeset_pdf(doc, epoch, figures, online=True, first_page=page)
@@ -171,8 +160,8 @@ def bind(output):
             else:
                 pdf = typeset(markdown_document(path.read_text(encoding="utf-8")), {}, title=title, first_page=page)
             reader = PdfReader(BytesIO(pdf))
-            sections.append((title, path, reader, blank_before))
-            page += len(reader.pages)
+            sections.append((title, path, reader))
+            page += len(reader.pages) + int(path in chapter_paths)
         final_contents = render_contents(toc, starts, toc_page)
         if len(final_contents.pages) == len(contents.pages):
             break
@@ -186,10 +175,10 @@ def bind(output):
     append_section(writer, questions_page, questions_title)
     append_section(writer, introduction, "Intro")
     append_section(writer, final_contents, "What to bring to each paper")
-    for title, path, reader, blank_before in sections:
-        if blank_before:
-            writer.add_blank_page()
+    for title, path, reader in sections:
         append_section(writer, reader, title, headings=path in chapter_paths)
+        if path in chapter_paths:
+            writer.add_blank_page()
 
     destinations = {online(path): writer.pages[page - 1].indirect_reference for path, page in starts.items()}
     linked = set()

@@ -20,7 +20,7 @@ CLIENT_SHELVES = {
     ".": "There and Back Again",
     "return": "What a Return Remembers",
     "optimal-recovery": "Which Number Should Dido Send?",
-    "footprints": "The rounded-lap paper",
+    "footprints": "A Ruler Made of Footprints",
     "what-must-be-put-right": "What Must Be Put Right",
     "which-way-is-out": "Which Way Is Out?",
     "when-to-tack": "When to Tack",
