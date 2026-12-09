@@ -4,6 +4,10 @@ $$1,-2,3,-4,\ldots$$
 
 **Abstract.** Eve’s counter takes her farther from zero at each tick while her reports alternate in sign. Joining the ends of the number line gives her tape a limit at the seam. With the ends apart, a tape that eventually leaves every bounded interval reaches a signed end exactly when its sign settles. In another trial Eve changes the sign from plus to minus if a given program halts. The magnitude on tick $n$ is still $n$. A procedure that always named the end from the program number would decide the halting problem.
 
+> “But of that day and hour knoweth no man,\
+> no, not the angels of heaven, but my Father only.”\
+> — Matthew 24:36 (King James Version)
+
 Give Eve a counter showing one and a sign showing plus. On each tick she reports the signed number, advances the counter by one and reverses the sign. Write her first four reports on a slip. Keep it for both trials.
 
 Take a strip with zero in the middle. Give every real number its own place, the negatives to the left and the positives to the right. Space the labels closer together as you approach either tip. There is room for another number beyond any number you mark. Leave the tips themselves for the ends.

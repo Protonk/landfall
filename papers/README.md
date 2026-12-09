@@ -30,7 +30,7 @@ To update the library index after editing a proof source, run `python3 papers/bo
 
 ## Publish a standalone paper
 
-Use a title without a byline and a one-paragraph abstract where possible, two paragraphs at most. Keep qualifications with the argument and collect source notes in the paper’s Sources section. Reserve footnotes for cases where the note needs to appear on the same page as the passage.
+Use a title without a byline and a one-paragraph abstract where possible, two paragraphs at most. Follow the abstract with an opening epigraph. Keep qualifications with the argument and collect source notes in the paper’s Sources section. Reserve footnotes for cases where the note needs to appear on the same page as the passage.
 
 1. Put the manuscript and its figures in a directory such as `papers/third-paper/`. Run `python3 papers/reading_copy.py papers/third-paper/PAPER.md` to write the PDF beside its source. To give a reader time to try a board before turning to its answer, insert `<!-- page break -->` between the two. For a standalone build, copy the builder beside the manuscript, keep the relative figure paths and pass the manuscript name to the builder.
 2. Cite the public statements you use, with the hypotheses your reader supplies. Put any new typed witnesses under `clients/third-paper/` and include them in `clients/check.sh` alongside the existing clients. Run `sh clients/check.sh` from the root with the pinned toolchains. The guide gives the Lean package path `formal/` and Rocq logical imports such as `Bookmark.Soundness`. [Client guide](../clients/README.md)
