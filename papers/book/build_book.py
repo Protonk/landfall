@@ -73,6 +73,27 @@ def render_contents(toc, starts, first_page):
     return PdfReader(BytesIO(pdf))
 
 
+def render_questions(source, title, first_page):
+    doc = markdown_document(source.read_text(encoding="utf-8"))
+    heading, questions, closing = doc["blocks"]
+    if questions["t"] != "OrderedList":
+        raise ValueError("Expected a numbered list on the opening questions page")
+    numbering, items = questions["c"]
+    centered = []
+    for number, (paragraph,) in enumerate(items, start=numbering[0]):
+        label = {"t": "Str", "c": f"{number}.\N{NO-BREAK SPACE}"}
+        centered.append({"t": "Para", "c": [label, *paragraph["c"]]})
+    doc["blocks"] = [
+        {"t": "RawBlock", "c": ["latex", r"\noindent\begin{minipage}[c][\textheight][c]{\linewidth}"
+                                r"\centering\setlength{\parskip}{.9\baselineskip}"]},
+        heading, *centered,
+        {"t": "RawBlock", "c": ["latex", r"\bigskip"]},
+        closing,
+        {"t": "RawBlock", "c": ["latex", r"\end{minipage}"]},
+    ]
+    return PdfReader(BytesIO(typeset(doc, {}, title=title, first_page=first_page)))
+
+
 def outline_nodes(items):
     for item in items:
         if isinstance(item, list):
@@ -120,8 +141,7 @@ def bind(output):
     if len(title_page.pages) != 1:
         raise ValueError("Expected one title page")
     questions_title = "Three things I don’t know"
-    questions = markdown_document((BOOK / "three-questions.md").read_text(encoding="utf-8"))
-    questions_page = PdfReader(BytesIO(typeset(questions, {}, title=questions_title, first_page=2)))
+    questions_page = render_questions(BOOK / "three-questions.md", questions_title, first_page=2)
     if len(questions_page.pages) != 1:
         raise ValueError("Expected the three questions to fit on one page")
     intro_page = 2 + len(questions_page.pages)

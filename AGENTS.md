@@ -6,7 +6,7 @@ For work on *There and Back Again*, start with the [accepted examples and their 
 
 Read the opening of [the plan](LANDFALL-LEAN-PLAN.md) for the question and the source manuscripts. For the completed experiments, start with [the audit handoff](AUDIT-HANDOFF.md). It identifies the exact declarations and what each observer receives. The old build order is historical. Use the [README](README.md#reproduce-the-lean-passes) to reproduce the checked results.
 
-The `origin` remote is the private GitHub repository `Protonk/landfall`. Keep it up to date by committing completed work and pushing the working branch to `origin`.
+The `origin` remote is the public GitHub repository `Protonk/landfall`. Keep it up to date by committing completed work and pushing the working branch to `origin`.
 
 ## Questions for the owner
 
