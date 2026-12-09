@@ -110,6 +110,20 @@ The Lean and Rocq clients check the $R+1$ witness for every peg setting, the lat
 
 <!-- page break -->
 
+### Give Eve a program number
+
+Write a program number $e$ on Eve’s slip. Give Dido the same number and the reporting rule. Eve runs program $e$ on input $e$, one step per tick. On tick $n\ge1$ she reports $+n$ if the program is still running and $-n$ if it has halted by then. Every tick gets a report, even if the program runs forever. Once a minus appears, she keeps the minus.
+
+**When does the joined lamp stay lit?** Set the pegs at $-R,R$ and cover the sign with your thumb. The magnitude on tick $n$ is $n$, so the lamp lights exactly when $n>R$. The first tick is still $R+1$.
+
+**Does each tape reach a signed end on the strip?** Yes. Each tape escapes, and its sign changes at most once. By the peg criterion you just proved, the tape reaches the left end if the program halts and the right end if it runs forever. On the opening tape the sign keeps alternating, so neither signed end exists.
+
+**Can Dido always name the end and finish?** No. A minus report certifies the left end. A run of pluses, however long, tells her only that the program was still running on the last tick she saw. If Dido had a procedure that took any program number $e$, always finished and named the correct end, she could decide whether $e$ halts on its own input, contrary to the diagonal halting theorem.
+
+The peg criterion `signed_end_iff` is checked in [Lean](https://github.com/Protonk/landfall/blob/647a7bf8db6755f592c2002b3a74c678f2687671/clients/which-way-is-out/PegLamps.lean#L35) and [Rocq](https://github.com/Protonk/landfall/blob/647a7bf8db6755f592c2002b3a74c678f2687671/clients/which-way-is-out/PegLamps.v#L28). The reduction is a paper argument using [“Recursive Functions,” §3.3, Corollary 3.1](https://plato.stanford.edu/entries/recursive-functions/).
+
+<!-- page break -->
+
 ## Exchange the slips
 
 Take Eve’s rule off the table. Give two readers identical copies of the first four entries. Each may add entries to their own copy. Every old entry must stay. The first reader must make the reports converge to a signed end. The second must give the hoop a tape with no limit anywhere. Write your continuations out of each other’s sight.

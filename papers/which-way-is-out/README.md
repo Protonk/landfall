@@ -1,6 +1,6 @@
 # Which Way Is Out?
 
-Eve runs a signed counter. Leave the ends of a numbered strip apart, then bring them together. Where do the same reports settle? The six-page reading copy gives two readers a place to record their answers, a lamp to wire, and a slip to exchange. [Manuscript](WHICH-WAY-IS-OUT.md) · [Reading copy (PDF)](WHICH-WAY-IS-OUT.pdf)
+Eve runs a signed counter. Leave the ends of a numbered strip apart, then bring them together. Where do the same reports settle? The seven-page reading copy gives two readers a place to record their answers, a lamp to wire, and a slip to exchange. [Manuscript](WHICH-WAY-IS-OUT.md) · [Reading copy (PDF)](WHICH-WAY-IS-OUT.pdf)
 
 ## Run the lamps
 
@@ -20,6 +20,8 @@ In the first run the left lamp lights at four and the right at five. In the home
 Both clients take real-valued tapes on natural-number ticks. Every cutoff is positive, so tick one opens the run. For a nonnegative integer $r$, `beyond` compares a report with the peg on a specified side. `Outside` joins those tests with OR. `Escapes` asks for an eventually lit OR at every radius. `AtEnd` fixes one side for all radii. `AtFinite` asks for eventual membership in every open interval of positive radius about the proposed label. The manuscript explains why the pegs give a neighborhood test at each end and at the seam. [Lean definitions](../../clients/which-way-is-out/PegLamps.lean#L7) · [Rocq definitions](../../clients/which-way-is-out/PegLamps.v#L4)
 
 The shared library guide gives the claim-by-claim correspondence. [The cutoff, exclusion of finite limits and the signed-end criterion](../book/library.md#the-peg-lamps)
+
+The program-number trial applies the checked criterion `signed_end_iff` to each escaping tape. The proof that no procedure can return the correct end for every program is a paper reduction from diagonal halting. [Give Eve a program number](WHICH-WAY-IS-OUT.md#give-eve-a-program-number)
 
 Both kernels also check the individual contacts in `ticks_three_to_five` at $r=3$. The proof for every later tick uses the counter rule. The returns to zero, the reciprocal tolerance witness and the two continuations of an arbitrary finite slip have written proofs in the manuscript. [Two changes of tape](WHICH-WAY-IS-OUT.md#change-eves-tape) · [Exchange the slips](WHICH-WAY-IS-OUT.md#exchange-the-slips)
 

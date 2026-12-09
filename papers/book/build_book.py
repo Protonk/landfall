@@ -73,23 +73,32 @@ def render_contents(toc, starts, first_page):
     return PdfReader(BytesIO(pdf))
 
 
+def outline_nodes(items):
+    for item in items:
+        if isinstance(item, list):
+            yield from outline_nodes(item)
+        else:
+            yield item.indirect_reference.get_object()
+
+
 def append_section(writer, reader, title, *, headings=False):
-    # Different articles can give a cast list the same name. Resolve a local
-    # link in its own document before importing it into the book.
+    # TeX reuses destination names across articles. Resolve links and bookmarks
+    # to pages in their own article before the book combines the name tables.
     names = reader.named_destinations
-    for page in reader.pages:
-        for reference in page.get("/Annots", []):
-            annotation = reference.get_object()
-            holder = annotation.get("/A", {})
-            if "/Dest" in annotation:
-                holder, key = annotation, "/Dest"
-            elif holder.get("/S") == "/GoTo":
-                key = "/D"
-            else:
-                continue
-            destination = holder[key]
-            if isinstance(destination, str):
-                holder[NameObject(key)] = names[destination].dest_array
+    links = [ref.get_object() for page in reader.pages for ref in page.get("/Annots", [])]
+    if headings:
+        links.extend(outline_nodes(reader.outline))
+    for link in links:
+        holder = link.get("/A", {})
+        if "/Dest" in link:
+            holder, key = link, "/Dest"
+        elif holder.get("/S") == "/GoTo":
+            key = "/D"
+        else:
+            continue
+        destination = holder[key]
+        if isinstance(destination, str):
+            holder[NameObject(key)] = names[destination].dest_array
     writer.append(reader, outline_item=title, import_outline=headings)
 
 
