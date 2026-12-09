@@ -2,6 +2,11 @@
 
 **Abstract.** Alice stops her Euclidean divisions and hands Dido their reading on Minkowski’s question-mark ruler. If the positive division counts have known sum $S\ge 2$, exactly two histories give each possible stopped reading $v$. Appending a tail with reading $0\le t\le 1$ gives the two continuations $v-2^{-S}t$ and $v+2^{-S}t$. Dido can enter the magnitude of the change exactly. Asked to give the continued value, she can write $v$ and guarantee an error of at most $2^{-S}t$. No other entry gives a smaller worst-case error.
 
+> How have you made division of yourself?\
+> An apple cleft in two is not more twin\
+> Than these two creatures. Which is Sebastian?\
+> — Antonio in William Shakespeare’s [*Twelfth Night*, act 5, scene 1](https://www.folger.edu/explore/shakespeares-works/twelfth-night/read/5/1/)
+
 Alice removes two squares from a rectangle. In one history she takes both in a single Euclidean division and records $(2)$. In the other she takes one in each of two divisions and records $(1,1)$. Asked to stop there, she writes $1/2$ in either case. Check her entries.
 
 On Minkowski's question-mark ruler a count of $a$ squares acts on the reading $t$ of the unread tail by

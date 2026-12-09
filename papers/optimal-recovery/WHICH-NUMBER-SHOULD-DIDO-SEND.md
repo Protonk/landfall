@@ -2,6 +2,9 @@
 
 **Abstract.** Dido hears whether Eve halves after each multiplication and may send one fraction. The midpoint of the interval of possible halving rates uniquely minimizes the worst absolute error. On a twelve-bit tape, only the mediant gives a rate $t$ for which $0\le nt-C\le 1$ at the next splitting tick $n$ for either possible count $C$. The exact midpoint also encodes both ends of the interval, so a recipient who knows the elapsed tick can resume the calculation. A second trial gives Dido the total paid on two moves. She can decide whether both paid the saved piece if a controller reports one more bit, saying whether both moves reached a peg set that distance ahead of each departure.
 
+> “The fundamental problem of communication is that of reproducing at one point either exactly or approximately a message selected at another point.”\
+> — Claude E. Shannon, [*A Mathematical Theory of Communication*](https://cs-www.cs.yale.edu/homes/yry/readings/general/shannon1948.pdf#page=1)
+
 Dido has twelve carry bits and may send one exact rational number. Eve starts at 1 and multiplies by the same secret factor $m$, with $1<m<2$, on every tick. If the product reaches or exceeds 2, Eve halves it and Dido hears 1. Otherwise Eve keeps the product and Dido hears 0. Dido writes down the bits as they come in.
 
 $$

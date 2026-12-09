@@ -2,6 +2,9 @@
 
 **Abstract.** Listen to Eve’s $3/2$ walk only when she halves. In logarithmic coordinates the walk from one halving to the next is itself a rotation. Reversing its orientation gives the stride left after removing the first continued-fraction digit. Suppose Alice sees a head of positive digits of known sum $S$. Before erasing them she must leave enough information for Dido to ask for any bit of the stopped value on Minkowski’s question-mark scale, or of its value after appending the digit 2. The minimum fixed message length is $S-1$ bits. If Dido already knows the stopped value, the parity of the number of digits suffices. Back on the circle, a peg reset at each arrival lets Dido certify the individual payments on alternate returns. Their dense departures force any rooted nondecreasing ruler that passes every check to be logarithmic. Later halving reports also decide at which of two earlier halving marks the affine and logarithmic readings differ more.
 
+> “It’s a poor sort of memory that only works backwards,” the Queen remarked.\
+> — Lewis Carroll, [*Through the Looking-Glass*, chapter V](https://www.gutenberg.org/files/12/12-h/12-h.htm#chap05)
+
 ## 1. Perform one Gauss step by listening
 
 Start Eve at 1. Multiply by $3/2$ on every tick and halve the product whenever it reaches or exceeds 2. Join at the first halving and listen only at subsequent halving arrivals. At each closing Eve reports **G** if one multiplication has elapsed since the opening halving, **H** if one silent multiplication intervened before the closing one. Let $\theta=\log_2(3/2)$. You know the rotation $s\mapsto\{s+\theta\}$ in phase $s=\log_2 x$. What angle do you hear?

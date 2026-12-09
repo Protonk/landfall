@@ -2,6 +2,9 @@
 
 **Abstract.** What can a navigator order from two looks at a turning field of lights? On a notched hoop, one matching turn and the rotational symmetries of the first pattern give every turn compatible with two complete views. An order is justified when it works for all of them. On an eight-notch hoop, a wave measured around the whole rim and a short Haar strip together tell the navigator when a gap reaches the bow. Either strip alone can give the same reading for “hold” and “tack.”
 
+> “When the sun gets too high, you steer by the waves.”\
+> — Nainoa Thompson, [“On Wayfinding”](https://archive.hokulea.com/ike/hookele/on_wayfinding.html)
+
 Paintapu told the crew when to tack. In an Abemaman tradition recorded by Fr Sabatier and related by David Lewis, she was navigating from Tarawa to Abemama. The wind was contrary. For hours she lay in the bottom of the canoe looking up at the sky, giving the orders for the turns. Lewis inferred that she had been observing an overhead star. A few pages later he says that the actual method of making such observations is unknown. What comes down to us is the order she gave. How she arrived at it is open.
 
 Keep her question for the crew at your table. The hoops and their rules are ours. Give the navigator two wide views. Trace each rim below on a separate piece of transparent film or tracing paper. A short stroke marks a notch. On the earlier sheet a solid dot means lit. On the later sheet an open circle means lit, so you can see a dot through it. The triangle on each sheet records the bow at the instant of the look. All the lights move together by a whole number of notches. The bow stays with the observer.

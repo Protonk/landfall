@@ -62,6 +62,9 @@ Read these two instructions aloud with the pegs at $-3,3$.
 
 Tick four answers the first instruction. Try answering the second. After any proposed cutoff $N\ge1$, tick $2N$ reports $-2N$ and tick $2N+1$ reports $2N+1$. The negative report leaves the right lamp dark. The positive report leaves the left lamp dark. Whichever lead you picked, your partner can hand you a later tick that defeats it.
 
+> “In every army large enough, there is always somebody who doesn’t get the message, gets it wrong, or forgets it.”\
+> — A military maxim, via [Velvel Kahan](https://people.eecs.berkeley.edu/~wkahan/Infinity.pdf#page=5)
+
 On the hoop the two outer pieces meet at the seam. A finite report lies in that seam neighborhood exactly when the third lamp lights. Move both pegs far enough and the pieces fit inside any arc your partner keeps around the seam. The tick $R+1$ answers every such challenge. Call the seam $\infty$. Eve prints a finite number on every tick, and on this board her reports **converge to infinity**.
 
 On the strip each tip has its own lamp. Both tips have just failed. Could some finite label $a$ pass? Put $a$ and the whole interval $(a-1,a+1)$ between the pegs by choosing an integer $R>|a|+1$. From tick $R+1$ every report misses that interval. This rules out every finite label on either board. On the strip we have tried every kind of point. **No limit** means that none passes its test. There is nowhere else to point.
