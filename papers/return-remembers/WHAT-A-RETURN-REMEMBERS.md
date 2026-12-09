@@ -135,7 +135,7 @@ $$
 
 ![Eleven of twelve peaks cancel when one row of tents is shifted a stride. The two remaining peaks point in opposite directions inside the shaded gap.](figures/tents-on-a-missed-interval.svg)
 
-Adam's drawing takes $k=12$ on the $3/2$ walk. In general the surviving centers $c,c+w$ lie in the gap with both supports inside it. At $c$ the difference is positive. Outside the gap it vanishes, in particular at the root, so the first piece is still $\theta$.
+The drawing uses $k=12$ on the $3/2$ walk. In general the surviving centers $c,c+w$ lie in the gap with both supports inside it. At $c$ the difference is positive. Outside the gap it vanishes, in particular at the root, so the first piece is still $\theta$.
 
 Finally, adding these tents could in principle wreck the order. Each has Lipschitz constant $1/(2k)$, so their sum has constant at most $1/2$ even where they overlap. Thus $s+e(s)$ gains at least $(v-s)/2$ between $s<v$. It takes 0 and 1 at the seams. Reading $f(x)=\log_2 x+e(\log_2 x)$ installs one strictly increasing, nonlogarithmic rival that passes *all* checked moves. This proves necessity.
 

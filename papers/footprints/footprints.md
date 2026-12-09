@@ -41,7 +41,7 @@ Lift 18 off the table and close the gap. You still count four wraps. The shorten
 
 ## Keep the slips. Let Eve walk exactly.
 
-Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. The floating-point word in *Landfall* gives the affine ruler by counting equal native notches. What ruler does arithmetic supply if each departure gets one vote? [*Landfall*, §0.][landfall]
+Dido can use the sorted row to give *any* label $x$ in $[1,2)$ a reading. Count the slips strictly below $x$ and divide by seven. Try $5/4$. Alice finds four of the sixteen native notches below it and writes $1/4$, the affine reading. Dido finds only 16 and 18 below 20 on the lap, so the same notch reads $2/7$. What ruler does arithmetic supply if each departure gets one vote?
 
 Keep Dido’s slips for both walks. Subtract the departure reading from the landing reading and add one turn for a wrap. Start both walks at 16. On the rounded walk, store the landing rounded down to a sixteenth. On the exact walk, keep the landing itself. For three moves the landings are exact sixteenths. On move four both walks leave $27/16$, with five slips below it, and both wrap. One lands at $20/16$, the other at $81/64$. Put your finger on the slip tied with the stored landing. Count only the slips to its left. Now slide your finger to the exact landing. Which slip did you just pass?
 
@@ -121,7 +121,6 @@ The phase gap $\log_2 b-\log_2 a$ is at most $d$, so $|F_S(x)-\log_2 x|\le d+E$.
 
 Take back the original seven slips. Where would you put $\sqrt2$? Dido squares the neighboring numerators and finds $22^2<2\cdot16^2<24^2$. Four slips lie below the mark, so she writes $4/7$. Every key of every finite grid is rational. Eve will never stand at $\sqrt2$ on any of these laps. Yet whichever laps Dido brings home on finer grids, their readings there approach $1/2$.
 
-[landfall]: https://github.com/Protonk/SlideRule/blob/f484071d8f1e3323ba36beec2e19222b0e84bef8/landfall/LANDFALL.md?plain=1#L34-L49
 [rocq-fourth]: https://github.com/Protonk/landfall/blob/bf137dfdfa893a2bb093775e1d89e4f452e9c163/clients/footprints/SevenSlips.v#L42-L48
 [rank]: https://github.com/Protonk/landfall/blob/78e0d95719809632b9642088a63710c385e1717f/formal/Arithmetic/NativeRank.lean#L27-L39
 [visits]: https://github.com/Protonk/landfall/blob/78e0d95719809632b9642088a63710c385e1717f/formal/Arithmetic/NativeRank.lean#L71-L79
